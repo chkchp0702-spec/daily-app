@@ -1,14 +1,15 @@
 {
- "at": "2026-11-29 00:51",
+ "at": "2026-11-29 12:41",
  "ok": false,
  "problems": [
   "작업 실패: daily-app/mirror (11-25T02:47 failure)",
-  "작업 실패: daily-app/pages-build-deployment (11-28T15:36 failure)",
   "market-strategy-report 작업 목록을 못 읽음",
-  "📱 실사용 오류(2대·22번 · 화면 gap): reload|읽던 중 다시 열림(navigate)| · gap · y824 · h5883",
+  "📱 실사용 오류(2대·25번 · 화면 gap): reload|읽던 중 다시 열림(navigate)| · gap · y824 · h5883",
+  "📱 실사용 오류(1대·13번 · 화면 whale,gap): reload|읽던 중 다시 열림(navigate)| · whale · y1361 · h2382",
   "📱 실사용 오류(1대·13번 · 화면 whale): reload|읽던 중 다시 열림(navigate)| · whale · y1355 · h2376",
-  "📱 실사용 오류(1대·9번 · 화면 sigmore): reload|읽던 중 다시 열림(navigate)| · sigmore · y1679 · h3608",
-  "📱 실사용 오류(1대·9번 · 화면 whale): reload|읽던 중 다시 열림(navigate)| · whale · y1361 · h2382",
+  "📱 실사용 오류(1대·12번 · 화면 market): reload|읽던 중 다시 열림(navigate)| · market · y741 · h3602",
+  "📱 실사용 오류(1대·12번 · 화면 sigmore): reload|읽던 중 다시 열림(navigate)| · sigmore · y1679 · h3608",
+  "📱 실사용 오류(1대·12번 · 화면 whale): reload|읽던 중 다시 열림(navigate)| · whale · y1361 · h2382",
   "🗣 말 맞춤(끊긴 문장) 아침판 카드 「돈의 흐름」: 🇨🇳+2.1% · 🇭🇰+1.3% · 🇺🇸+1.7% · 🇯🇵-1.2% · 🇰🇷+0.9% 들어온 곳 바이오, 금광, 주택건설 /  → 마디 끝에서 자르기(pbbrief.py clip)",
   "🗣 말 맞춤(끊긴 문장) 아침판 카드 「행동」: 늘림 없음 · 줄임/피함 비트코인 IBIT, 반도체 SMH 그대로 나스닥100 코어, 전력·인프라, 에너지 → 마디 끝에서 자르기(pbbrief.py clip)",
   "🗣 말 맞춤(거리 방향) 고객 질문 답 「미국 주식은 괜찮아요? AI 거품 꺼지는 거」: S&P 11/25 7,182.78 → 11/26 휴장 → 11/27 단축장 7,297.49(+1.6%, 200일선 −0.78% → 「+n% 남음」 한 방향 (RULES.md 말 사전)"
@@ -17,91 +18,91 @@
   {
    "name": "💼 포트",
    "ok": true,
-   "age_h": 7.4,
+   "age_h": 5.2,
    "lim": 27
   },
   {
    "name": "⚡ 킥",
    "ok": true,
-   "age_h": 7.4,
+   "age_h": 5.2,
    "lim": 27
   },
   {
    "name": "🏠 홈",
    "ok": true,
-   "age_h": 7.4,
+   "age_h": 5.2,
    "lim": 27
   },
   {
    "name": "📊 성적표",
    "ok": true,
-   "age_h": 7.4,
+   "age_h": 5.2,
    "lim": 27
   },
   {
    "name": "🌏 동종주",
    "ok": true,
-   "age_h": 18.6,
+   "age_h": 6.4,
    "lim": 27
   },
   {
    "name": "🎯 집중",
    "ok": true,
-   "age_h": 7.4,
+   "age_h": 5.2,
    "lim": 80
   },
   {
    "name": "📰 피드",
    "ok": true,
-   "age_h": 0.1,
+   "age_h": 0.2,
    "lim": 1.5
   },
   {
    "name": "🧠 두뇌",
    "ok": true,
-   "age_h": 0.2,
+   "age_h": 0.0,
    "lim": 3
   },
   {
    "name": "🧪 단타 학습",
    "ok": true,
-   "age_h": 7.2,
+   "age_h": 19.0,
    "lim": 80
   },
   {
    "name": "📱 앱 목록",
    "ok": true,
-   "age_h": 3.0,
+   "age_h": 0.3,
    "lim": 30
   },
   {
    "name": "🎲 시장확률",
    "ok": true,
-   "age_h": 0.6,
+   "age_h": 0.4,
    "lim": 2
   },
   {
    "name": "🧭 섹터·종목 확률",
    "ok": true,
-   "age_h": 21.4,
+   "age_h": 33.2,
    "lim": 80
   }
  ],
  "app": [
   {
    "tab": "home",
-   "s": 1.8,
+   "s": 1.9,
    "cards": 21,
-   "len": 10179,
+   "len": 10183,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "market",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 30,
-   "len": 2480,
+   "len": 2579,
    "bad": [],
    "loading": 0,
    "errs": []
@@ -110,23 +111,23 @@
    "tab": "sector",
    "s": 0.7,
    "cards": 40,
-   "len": 1348,
+   "len": 1345,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "feed",
-   "s": 1.6,
+   "s": 1.5,
    "cards": 1,
-   "len": 12036,
+   "len": 11649,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "send",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 3,
    "len": 176,
    "bad": [],
@@ -153,7 +154,7 @@
   },
   {
    "tab": "bond",
-   "s": 0.4,
+   "s": 0.3,
    "cards": 3,
    "len": 3059,
    "bad": [],
@@ -162,7 +163,7 @@
   },
   {
    "tab": "fund",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 2,
    "len": 315,
    "bad": [],
@@ -180,7 +181,7 @@
   },
   {
    "tab": "divc",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 1,
    "len": 255,
    "bad": [],
@@ -189,7 +190,7 @@
   },
   {
    "tab": "onepager",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 1,
    "len": 350,
    "bad": [],
@@ -207,7 +208,7 @@
   },
   {
    "tab": "lab",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 6,
    "len": 621,
    "bad": [],
@@ -216,7 +217,7 @@
   },
   {
    "tab": "port",
-   "s": 2.0,
+   "s": 1.8,
    "cards": 15,
    "len": 849,
    "bad": [],
@@ -225,7 +226,7 @@
   },
   {
    "tab": "score",
-   "s": 1.2,
+   "s": 1.1,
    "cards": 11,
    "len": 298,
    "bad": [],
@@ -234,7 +235,7 @@
   },
   {
    "tab": "sigall",
-   "s": 1.0,
+   "s": 0.8,
    "cards": 4,
    "len": 840,
    "bad": [],
@@ -243,9 +244,9 @@
   },
   {
    "tab": "screen",
-   "s": 0.4,
+   "s": 0.3,
    "cards": 0,
-   "len": 3773,
+   "len": 3766,
    "bad": [],
    "loading": 0,
    "errs": []
@@ -254,41 +255,41 @@
    "tab": "sigmore",
    "s": 1.3,
    "cards": 3,
-   "len": 2192,
+   "len": 2011,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "whale",
-   "s": 0.4,
+   "s": 0.3,
    "cards": 21,
-   "len": 1161,
+   "len": 1150,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "cup",
-   "s": 0.4,
+   "s": 0.2,
    "cards": 12,
-   "len": 3025,
+   "len": 3037,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "gap",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 16,
-   "len": 2421,
+   "len": 2388,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "prob",
-   "s": 0.6,
+   "s": 0.4,
    "cards": 7,
    "len": 359,
    "bad": [],
@@ -315,7 +316,7 @@
   },
   {
    "tab": "tarot",
-   "s": 0.4,
+   "s": 0.3,
    "cards": 4,
    "len": 734,
    "bad": [],
@@ -324,7 +325,7 @@
   },
   {
    "tab": "lotto",
-   "s": 0.4,
+   "s": 0.5,
    "cards": 4,
    "len": 1765,
    "bad": [],
@@ -333,7 +334,7 @@
   },
   {
    "tab": "tax",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 3,
    "len": 324,
    "bad": [],
@@ -342,25 +343,25 @@
   },
   {
    "tab": "accum",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 11,
-   "len": 1119,
+   "len": 1111,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "danta",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 12,
-   "len": 2145,
+   "len": 2134,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "alarm",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 4,
    "len": 880,
    "bad": [],
@@ -369,7 +370,7 @@
   },
   {
    "tab": "idea",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 1,
    "len": 74,
    "bad": [],
@@ -443,13 +444,13 @@
     },
     {
      "tab": "market",
-     "buttons": 29,
+     "buttons": 28,
      "errs": [],
      "jumps": []
     },
     {
      "tab": "sector",
-     "buttons": 31,
+     "buttons": 32,
      "errs": [],
      "jumps": []
     },
@@ -663,7 +664,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 10179,
+     "len": 10183,
      "cards": 21
     },
     "market": {
@@ -676,7 +677,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 2480,
+     "len": 2579,
      "cards": 30
     },
     "sector": {
@@ -689,7 +690,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 1348,
+     "len": 1345,
      "cards": 40
     },
     "feed": {
@@ -702,7 +703,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 12036,
+     "len": 11649,
      "cards": 1
     },
     "send": {
@@ -884,7 +885,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 3773,
+     "len": 3766,
      "cards": 0
     },
     "sigmore": {
@@ -897,7 +898,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 2192,
+     "len": 2011,
      "cards": 3
     },
     "whale": {
@@ -910,7 +911,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 1161,
+     "len": 1150,
      "cards": 21
     },
     "cup": {
@@ -923,7 +924,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 3025,
+     "len": 3037,
      "cards": 12
     },
     "gap": {
@@ -936,7 +937,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 2421,
+     "len": 2388,
      "cards": 16
     },
     "prob": {
@@ -1027,7 +1028,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 1119,
+     "len": 1111,
      "cards": 11
     },
     "danta": {
@@ -1040,7 +1041,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 2145,
+     "len": 2134,
      "cards": 12
     },
     "alarm": {
@@ -1083,7 +1084,7 @@
    "repo": "daily-app",
    "job": "brief",
    "ok": true,
-   "when": "2026-11-28T04:17"
+   "when": "2026-11-29T03:18"
   },
   {
    "repo": "daily-app",
@@ -1101,19 +1102,19 @@
    "repo": "daily-app",
    "job": "bundle",
    "ok": true,
-   "when": "2026-11-28T07:14"
+   "when": "2026-11-29T03:31"
   },
   {
    "repo": "daily-app",
    "job": "cal",
    "ok": true,
-   "when": "2026-11-27T18:27"
+   "when": "2026-11-29T03:42"
   },
   {
    "repo": "daily-app",
    "job": "collect",
    "ok": true,
-   "when": "2026-11-28T15:26"
+   "when": "2026-11-29T03:53"
   },
   {
    "repo": "daily-app",
@@ -1149,7 +1150,7 @@
    "repo": "daily-app",
    "job": "feedback",
    "ok": true,
-   "when": "2026-11-28T15:12"
+   "when": "2026-11-29T03:12"
   },
   {
    "repo": "daily-app",
@@ -1161,7 +1162,7 @@
    "repo": "daily-app",
    "job": "fillcheck",
    "ok": true,
-   "when": "2026-11-28T03:13"
+   "when": "2026-11-29T01:57"
   },
   {
    "repo": "daily-app",
@@ -1179,13 +1180,13 @@
    "repo": "daily-app",
    "job": "health",
    "ok": true,
-   "when": "2026-11-28T07:00"
+   "when": "2026-11-28T15:51"
   },
   {
    "repo": "daily-app",
    "job": "keeper",
    "ok": true,
-   "when": "2026-11-28T10:17"
+   "when": "2026-11-29T01:12"
   },
   {
    "repo": "daily-app",
@@ -1209,19 +1210,19 @@
    "repo": "daily-app",
    "job": "live",
    "ok": true,
-   "when": "2026-11-28T15:23"
+   "when": "2026-11-28T22:29"
   },
   {
    "repo": "daily-app",
    "job": "lotto",
    "ok": true,
-   "when": "2026-11-22T01:55"
+   "when": "2026-11-29T02:51"
   },
   {
    "repo": "daily-app",
    "job": "mbpull",
    "ok": true,
-   "when": "2026-11-28T07:46"
+   "when": "2026-11-29T03:44"
   },
   {
    "repo": "daily-app",
@@ -1233,13 +1234,13 @@
    "repo": "daily-app",
    "job": "opdb",
    "ok": true,
-   "when": "2026-11-27T21:12"
+   "when": "2026-11-28T19:57"
   },
   {
    "repo": "daily-app",
    "job": "opest",
    "ok": true,
-   "when": "2026-11-28T12:17"
+   "when": "2026-11-28T22:56"
   },
   {
    "repo": "daily-app",
@@ -1251,37 +1252,37 @@
    "repo": "daily-app",
    "job": "opfix",
    "ok": true,
-   "when": "2026-11-27T23:45"
+   "when": "2026-11-28T22:15"
   },
   {
    "repo": "daily-app",
    "job": "opmedia",
    "ok": true,
-   "when": "2026-11-27T21:28"
+   "when": "2026-11-28T20:21"
   },
   {
    "repo": "daily-app",
    "job": "opnews",
    "ok": true,
-   "when": "2026-11-27T23:29"
+   "when": "2026-11-28T22:09"
   },
   {
    "repo": "daily-app",
    "job": "oppdf-all",
    "ok": true,
-   "when": "2026-11-27T23:23"
+   "when": "2026-11-28T22:06"
   },
   {
    "repo": "daily-app",
    "job": "oppdf",
    "ok": true,
-   "when": "2026-11-28T14:32"
+   "when": "2026-11-29T03:17"
   },
   {
    "repo": "daily-app",
    "job": "opprice",
    "ok": true,
-   "when": "2026-11-28T04:13"
+   "when": "2026-11-29T03:15"
   },
   {
    "repo": "daily-app",
@@ -1293,19 +1294,19 @@
    "repo": "daily-app",
    "job": "pdz_req",
    "ok": true,
-   "when": "2026-11-28T12:13"
+   "when": "2026-11-29T01:20"
   },
   {
    "repo": "daily-app",
    "job": "port_px",
    "ok": true,
-   "when": "2026-11-18T00:32"
+   "when": "2026-11-29T03:24"
   },
   {
    "repo": "daily-app",
    "job": "prob",
    "ok": true,
-   "when": "2026-11-28T15:14"
+   "when": "2026-11-29T03:14"
   },
   {
    "repo": "daily-app",
@@ -1329,7 +1330,7 @@
    "repo": "daily-app",
    "job": "regime",
    "ok": true,
-   "when": "2026-11-28T03:33"
+   "when": "2026-11-29T02:38"
   },
   {
    "repo": "daily-app",
@@ -1359,7 +1360,7 @@
    "repo": "daily-app",
    "job": "watch",
    "ok": true,
-   "when": "2026-11-28T11:17"
+   "when": "2026-11-28T18:58"
   },
   {
    "repo": "daily-app",
@@ -1370,8 +1371,8 @@
   {
    "repo": "daily-app",
    "job": "pages-build-deployment",
-   "ok": false,
-   "when": "2026-11-28T15:36"
+   "ok": true,
+   "when": "2026-11-29T03:58"
   },
   {
    "repo": "stock-screener",
@@ -1389,13 +1390,13 @@
    "repo": "stock-screener",
    "job": "premarket",
    "ok": true,
-   "when": "2026-11-27T23:50"
+   "when": "2026-11-28T23:50"
   },
   {
    "repo": "stock-screener",
    "job": "push-relay",
    "ok": true,
-   "when": "2026-11-28T07:56"
+   "when": "2026-11-28T17:36"
   },
   {
    "repo": "stock-screener",
@@ -1407,7 +1408,7 @@
    "repo": "stock-screener",
    "job": "screener",
    "ok": true,
-   "when": "2026-11-27T23:55"
+   "when": "2026-11-28T23:55"
   },
   {
    "repo": "stock-screener",
@@ -1419,37 +1420,37 @@
    "repo": "Cup",
    "job": "⏰ 새벽 알람 (제시간 시동)",
    "ok": true,
-   "when": "2026-11-28T01:52"
+   "when": "2026-11-29T00:27"
   },
   {
    "repo": "Cup",
    "job": "컵앤핸들 스캔 v2",
    "ok": true,
-   "when": "2026-11-28T03:20"
+   "when": "2026-11-29T02:16"
   },
   {
    "repo": "Gap",
    "job": "⏰ 새벽 알람 (제시간 시동)",
    "ok": true,
-   "when": "2026-11-28T01:54"
+   "when": "2026-11-29T00:29"
   },
   {
    "repo": "Gap",
    "job": "갭 돌파 스캔 v2",
    "ok": true,
-   "when": "2026-11-28T03:21"
+   "when": "2026-11-29T02:16"
   },
   {
    "repo": "whale40",
    "job": "whale40 daily",
    "ok": true,
-   "when": "2026-11-28T07:41"
+   "when": "2026-11-29T03:01"
   },
   {
    "repo": "whale40",
    "job": "⏰ 새벽 알람 (제시간 시동)",
    "ok": true,
-   "when": "2026-11-28T01:52"
+   "when": "2026-11-29T00:27"
   },
   {
    "repo": "whale40",
