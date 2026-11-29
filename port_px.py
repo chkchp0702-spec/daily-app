@@ -26,7 +26,7 @@ D = os.path.join(X, "port_px")
 DAYS = 7
 ETF = ["SPY", "QQQ", "GLD", "BIL"]
 BOND = ["IEF", "TLT"]
-NAMES = {"IEF": "미국채 7~10년 (IEF)", "TLT": "미국채 20년+ (TLT)", "BRBOND": "브라질국채 (헤알 국채 · 달러 환산)", "USDKRW": "원/달러 환율", "SPY": "S&P500 (SPY)", "QQQ": "나스닥100 (QQQ)", "GLD": "금 (GLD)", "BIL": "현금·단기채 (BIL)", "KOSPI": "코스피"}
+NAMES = {"IEF": "미국채 7~10년 (IEF)", "TLT": "미국채 20년+ (TLT)", "BRBOND": "브라질국채 (헤알 국채 · 달러 환산)", "USDKRW": "원/달러 환율", "SPY": "S&P500 (SPY)", "QQQ": "나스닥100 (QQQ)", "GLD": "금 (GLD)", "BIL": "현금·단기채 (BIL)", "KOSPI": "코스피", "KOSDAQ": "코스닥"}
 KST = datetime.timezone(datetime.timedelta(hours=9))
 
 
@@ -552,6 +552,15 @@ def main():
         last = max(P); old = (idx["assets"].get("KOSPI") or {})
         if old.get("to") != last or old.get("n") != len(P) or old.get("last") != round(P[last], 2) or "--force" in sys.argv:
             idx["assets"]["KOSPI"] = write("KOSPI", P, 7); idx["assets"]["KOSPI"]["last"] = round(P[last], 2); ch = True; print("✓ KOSPI", len(P), last)
+    # 🇰🇷 11/29 제안서 국내 주식 칸을 오늘 화면 규칙(코스피·코스닥 따로)대로 → 코스닥 지수(^KQ11)도 과거 계산용으로
+    try:
+        Q = dl("^KQ11", "2000-01-01", False)
+        if Q:
+            last = max(Q); old = (idx["assets"].get("KOSDAQ") or {})
+            if old.get("to") != last or old.get("n") != len(Q) or old.get("last") != round(Q[last], 2) or "--force" in sys.argv:
+                idx["assets"]["KOSDAQ"] = write("KOSDAQ", Q, 7); idx["assets"]["KOSDAQ"]["last"] = round(Q[last], 2); ch = True; print("✓ KOSDAQ", len(Q), last)
+    except Exception as x:
+        print("코스닥 못 받음", x)
     try:
         pool(True)
     except Exception as x:

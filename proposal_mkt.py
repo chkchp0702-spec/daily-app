@@ -171,7 +171,18 @@ def last(xs):
 
 
 # ───────── 과거로 돌려 보기 (주식·연금 폼) ─────────
-ASSET = {"spx": "SPY", "ndx": "QQQ", "k200": "KOSPI", "gold": "GLD", "cd": "BIL", "corp": "BIL"}
+ASSET = {"spx": "SPY", "ndx": "QQQ", "k200": "KOSPI", "kq": "KOSDAQ", "gold": "GLD", "cd": "BIL", "corp": "BIL"}
+
+
+def _kq_ok():
+    """코스닥 일봉이 2006년 전부터 있어야 「2006년부터」 계산이 안 짧아짐 — 없으면 코스피로 대신"""
+    s = series(os.path.join(PX, "KOSDAQ.json"))
+    return bool(s) and s[0][0] <= dt.date(2006, 1, 31)
+
+
+KQ_OK = _kq_ok()
+if not KQ_OK:
+    ASSET["kq"] = "KOSPI"
 
 
 def backtest(alloc, raw=False, start_at=None):
@@ -411,8 +422,8 @@ def mkt_korea(P, kospi):
         {"label": "52주 최고가 대비", "value": sg((v[-1] / hi52 - 1) * 100), "sub": f"최고 {hi52:,.0f}", "tone": 0},
         {"label": "오늘 오른 종목 비율", "value": f"{round(up / tot * 100)}%" if up and tot else "–", "sub": f"{up:,}개 / {tot:,}개" if up and tot else "", "tone": 1 if up and tot and up / tot > .5 else -1},
     ]
-    view = [
-        f"코스피는 200일 평균선보다 {sg(gap)} " + ("위 → 상승 추세가 살아 있음" if (gap or 0) > 0 else "아래 → 큰 흐름은 아직 회복 확인 전이라 나눠 사는 것이 안전함"),
+    # 🇰🇷 11/29 「1번으로」 — 앱 오늘 판정(코스피·코스닥 따로)과 같은 말
+    view = (P.kr_rule_lines() or [f"코스피는 200일 평균선보다 {sg(gap)} " + ("위 → 상승 추세가 살아 있음" if (gap or 0) > 0 else "아래 → 큰 흐름은 아직 회복 확인 전임")]) + [
         f"1달 {sg(chg(kospi, 21))} · 3달 {sg(chg(kospi, 63))} · 1년 {sg(chg(kospi, 252))} — 오르내림이 큰 구간임",
     ]
     if hot:
@@ -489,7 +500,7 @@ def lookthrough(alloc, P):
             "asof": (E.get("SPY") or {}).get("asof"), "us_pct": round(sum(a["pct"] for a in alloc if a["k"] in ("spx", "ndx")), 1)}
 
 
-REGION = {"spx": "미국 주식", "ndx": "미국 주식", "k200": "한국 주식", "gold": "금", "cd": "현금·채권", "corp": "현금·채권"}
+REGION = {"spx": "미국 주식", "ndx": "미국 주식", "k200": "한국 주식", "kq": "한국 주식", "gold": "금", "cd": "현금·채권", "corp": "현금·채권"}
 
 
 # 10/29 A10/29-1 건네기 모드 「안전 · 보통 · 적극」 — 기본폼(보통)에서 한 가지 규칙만 바꿈

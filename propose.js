@@ -256,12 +256,12 @@
      과거 계산은 고른 구성으로 앱에서 다시 셈 — proposal_mkt.py backtest() 와 같은 규칙(같은 port_px 자료 · 매달 첫 거래일 비중 맞춤) */
   /* 11/05 저녁 사용자 「코스피200 디폴트값도 없애야지」 → 코스피200도 칩으로 · 국내 주식 폼도 같은 방식
      켠 칸이 하나도 안 남은 몫(위험자산)은 「⭐ PB 선택 칸」으로 비워 두고, 아래 ⭐ 추천 종목·ETF로 채움 (못 채우면 만들기 막음) */
-  var CORE = [["spx", "🇺🇸", "S&P500"], ["ndx", "💻", "나스닥100"], ["k200", "🇰🇷", "코스피200"], ["gold", "🥇", "금"]];
+  var CORE = [["spx", "🇺🇸", "S&P500"], ["ndx", "💻", "나스닥100"], ["k200", "🇰🇷", "한국 지수"], ["gold", "🥇", "금"]];
   var CORE_F = {kr_stock: 1, gl_stock: 1, pension: 1, dc: 1, irp: 1};
   var SLOT_NM = "⭐ PB 선택 칸";
   // 11/05 저녁 사용자 「그래도 기본 구성 값은 좀 두자 — 각 지수 같은 것들 선택 편하게」 → 한 번에 고르는 구성 묶음
   var PRESET = [["all", "🌏 시황 그대로", {spx: 1, ndx: 1, k200: 1, gold: 1}, "지수 3개 + 금"], ["us", "🇺🇸 미국 지수", {spx: 1, ndx: 1, k200: 0, gold: 0}, "S&P500 + 나스닥100"],
-    ["uskr", "🇺🇸 미국 + 🇰🇷 한국", {spx: 1, ndx: 1, k200: 1, gold: 0}, "미국 지수 + 코스피200"], ["usg", "🛡 미국 + 금", {spx: 1, ndx: 1, k200: 0, gold: 1}, "미국 지수 + 금"],
+    ["uskr", "🇺🇸 미국 + 🇰🇷 한국", {spx: 1, ndx: 1, k200: 1, gold: 0}, "미국 지수 + 한국 지수(코스피·코스닥)"], ["usg", "🛡 미국 + 금", {spx: 1, ndx: 1, k200: 0, gold: 1}, "미국 지수 + 금"],
     ["spg", "🌱 S&P500 + 금", {spx: 1, ndx: 0, k200: 0, gold: 1}, "덜 출렁이게"], ["none", "✍️ 직접 고르기", {spx: 0, ndx: 0, k200: 0, gold: 0}, "⭐ 추천 종목으로 채움"]];
   function coreDef(){ try { var d = JSON.parse(localStorage.getItem("pp_core") || "null"); if (d && typeof d === "object") return {spx: d.spx ? 1 : 0, ndx: d.ndx ? 1 : 0, k200: d.k200 ? 1 : 0, gold: d.gold ? 1 : 0}; } catch(x) {} return {spx: 0, ndx: 0, k200: 0, gold: 0}; }
   function coreOf(k){ var o = ST.opt[k]; return (o && o.core) || coreDef(); }
@@ -270,7 +270,7 @@
   function coreTxt(c){ var on = CORE.filter(function(x){ return c[x[0]]; }).map(function(x){ return x[2]; }); return on.length ? on.join("·") : "지수·금 없음"; }
   function coreAlloc(al, c){
     al = al.map(function(a){ return JSON.parse(JSON.stringify(a)); });
-    var off = al.filter(function(a){ return CORE.some(function(x){ return x[0] === a.k; }) && !c[a.k] && +a.pct > 0; });
+    var off = al.filter(function(a){ var kk = a.k === "kq" ? "k200" : a.k; return CORE.some(function(x){ return x[0] === kk; }) && !c[kk] && +a.pct > 0; });   // 코스닥150 칸은 🇰🇷 코스피200 켜고 끄기를 같이 따름
     if (!off.length) return al;
     var keep = al.filter(function(a){ return off.indexOf(a) < 0; });
     ["위험", "안전"].forEach(function(kd){
@@ -289,8 +289,8 @@
     return keep.sort(function(a, b){ return b.pct - a.pct; });
   }
   // ── 앱에서 다시 세는 과거 계산 (proposal_mkt.py backtest · window · underwater 와 같은 규칙) ──
-  var CSYM = {spx: "SPY", ndx: "QQQ", k200: "KOSPI", gold: "GLD", cd: "BIL", corp: "BIL"};
-  var CREG = {spx: "미국 주식", ndx: "미국 주식", k200: "한국 주식", gold: "금", cd: "현금·채권", corp: "현금·채권"};
+  var CSYM = {spx: "SPY", ndx: "QQQ", k200: "KOSPI", kq: "KOSPI", gold: "GLD", cd: "BIL", corp: "BIL"};   // kq(코스닥150)는 코스닥 일봉이 2006년 전부터 있으면 KOSDAQ 으로 바뀜(cpxLoad)
+  var CREG = {spx: "미국 주식", ndx: "미국 주식", k200: "한국 주식", kq: "한국 주식", gold: "금", cd: "현금·채권", corp: "현금·채권"};
   var CRIS = [["2008 금융위기", "2008-05-19", "2009-03-09"], ["2011 미국 신용강등", "2011-04-29", "2011-10-03"], ["2018 미·중 무역분쟁", "2018-09-20", "2018-12-24"], ["2020 코로나 폭락", "2020-02-19", "2020-03-23"], ["2022 금리 쇼크", "2022-01-03", "2022-10-12"]];
   var CPX = null, CPXP = null, CSIM = {}, CWAIT = {};
   function dn(s){ return Math.round(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5); }
@@ -301,6 +301,8 @@
     CPXP = Promise.all(syms.map(function(sym){ var u = "archive/x/port_px/" + sym + ".json?" + Math.floor(Date.now() / 3600e3);
       return (typeof getJSON === "function" ? getJSON(u, {ttl: 3600e3}) : fetch(u).then(function(r){ return r.json(); })).then(function(j){
         var m = {}, d = dn(j.d0); (j.dd || []).forEach(function(g, i){ d += g; var c = j.c[i]; if (c != null) m[d] = +c; }); out[sym] = m; }); }))
+      .then(function(){ return (typeof getJSON === "function" ? getJSON("archive/x/port_px/KOSDAQ.json?" + Math.floor(Date.now() / 3600e3), {ttl: 3600e3}) : fetch("archive/x/port_px/KOSDAQ.json").then(function(r){ return r.json(); }))
+        .then(function(j){ if (!j || !j.d0 || j.d0 > "2006-01-31") return; var m = {}, d = dn(j.d0); (j.dd || []).forEach(function(g, i){ d += g; var c = j.c[i]; if (c != null) m[d] = +c; }); out.KOSDAQ = m; CSYM.kq = "KOSDAQ"; }).catch(function(){}); })
       .then(function(){ CPX = out; return out; }).catch(function(){ CPXP = null; return null; });
     return CPXP;
   }
@@ -379,7 +381,7 @@
   function coreUI(k){
     if (!CORE_F[k]) return "";
     var f0 = form(k); if (!f0 || !(f0.alloc || []).some(function(a){ return CORE.some(function(x){ return x[0] === a.k; }); })) return "";
-    var has0 = function(q){ return (f0.alloc || []).concat((((f0.alt || {}).usd || {}).alloc) || []).some(function(a){ return a.k === q; }); };
+    var has0 = function(q){ return (f0.alloc || []).concat((((f0.alt || {}).usd || {}).alloc) || []).some(function(a){ return a.k === q || (q === "k200" && a.k === "kq"); }); };
     var c = coreOf(k), d = coreDef(), same = CORE.every(function(x){ return !!c[x[0]] === !!d[x[0]]; });
     var fb = baseX(k), sl = fb && slotOf(fb.alloc), mus = ((ST.opt[k] || {}).must || []).filter(function(m){ return +m.pct > 0 && mustOK(m); });
     var empty = sl && !mus.length ? '<p class="pp-pw">💡 켠 지수가 없어 <b>' + pc(sl.pct) + '</b>가 「⭐ PB 선택 칸」으로 비어 있어요 — 아래 ⭐ 추천 종목·ETF를 넣으면 그 칸부터 채워요</p>'

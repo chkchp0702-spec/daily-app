@@ -95,6 +95,33 @@ SAY = remote("say.json")          # 🗣 11/29 오늘 판정 원본(앱 오늘 �
 SAY_US = SAY.get("us") or {}
 SAY_USM = next((m for m in (SAY.get("markets") or []) if m.get("key") == "us"), {}) or {}
 SAY_KR = next((m for m in (SAY.get("markets") or []) if m.get("key") == "kospi"), {}) or {}
+SAY_KQ = next((m for m in (SAY.get("markets") or []) if m.get("key") == "kosdaq"), {}) or {}
+
+
+def kr_shares():
+    """🇰🇷 11/29 사용자 「1번으로」 — 국내 주식 칸은 앱 오늘 화면 규칙 그대로: 코스피·코스닥 주식 몫(0~100%)을 따로
+       (say.json 이 없을 때만 예전처럼 코스피 200일선 위 100 · 아래 50)"""
+    sh = SAY.get("shares") or {}
+    ks = sh.get("kospi", SAY_KR.get("share"))
+    qs = sh.get("kosdaq", SAY_KQ.get("share"))
+    if ks is None:
+        ks = 100 if KR_UP else 50
+    if qs is None:
+        qs = ks
+    return float(ks), float(qs)
+
+
+def kr_rule_lines():
+    """코스피·코스닥 한 줄씩 — 오늘 화면과 같은 선·같은 조건"""
+    out = []
+    for m, nm in ((SAY_KR, "코스피"), (SAY_KQ, "코스닥")):
+        if not m:
+            continue
+        cl, ln = m.get("close"), m.get("line")
+        pos = f"{m.get('line_name', '기준선')}({m.get('line_txt', '').split(' ')[-1]})보다 {abs((cl / ln - 1) * 100):.1f}% {'아래' if cl < ln else '위'}" if cl and ln else ""
+        nxt = [st.get("cond") for st in (m.get("steps") or []) if not st.get("now") and st.get("dir") == "up"]
+        out.append(f"{nm}: {pos} → 오늘 판정 {m.get('share_txt', '')}" + (f" · 다시 담는 순서: " + " → ".join(nxt) if nxt else ""))
+    return out
 LEDGER = jl(os.path.join(X, "..", "market", "ledger.json"), {}) or {}
 
 REG = CONC.get("regime") or {}
@@ -118,11 +145,12 @@ I = {
     "spx": {"code": "360750", "name": "TIGER 미국S&P500", "us": "SPY"},
     "ndx": {"code": "133690", "name": "TIGER 미국나스닥100", "us": "QQQ"},
     "k200": {"code": "102110", "name": "TIGER 200", "us": None},
+    "kq": {"code": "232080", "name": "TIGER 코스닥150", "us": None},
     "gold": {"code": "0072R0", "name": "TIGER KRX금현물", "us": "GLD"},
     "cd": {"code": "499660", "name": "TIGER CD금리투자KIS(합성)", "us": "SGOV"},
     "corp": {"code": "438330", "name": "TIGER 우량회사채액티브", "us": None},
 }
-C = {"spx": "#2f6fdf", "ndx": "#7b5cff", "k200": "#e0533d", "gold": "#e6a817", "cd": "#3fb28f", "corp": "#1f9fb5",
+C = {"spx": "#2f6fdf", "ndx": "#7b5cff", "k200": "#e0533d", "kq": "#ff9f43", "gold": "#e6a817", "cd": "#3fb28f", "corp": "#1f9fb5",
      "s1": "#f08a3c", "s2": "#c9568f", "s3": "#4f8fbf", "short": "#3fb28f", "mid": "#2f6fdf", "long": "#7b5cff"}
 
 
@@ -170,7 +198,7 @@ def market_block():
     if not watch:
         watch = [[strip(s.get("when")), strip(s.get("what"))] for s in (D.get("schedule") or [])[:3]]
     us_line = "🇺🇸 " + us_rule_line()
-    kr_line = f"🇰🇷 한국: 코스피가 200일 평균선 {'위' if KR_UP else '아래'}" + (f"({sg(KR_GAP)})" if KR_GAP is not None else "") + f" → {'상승 추세' if KR_UP else '아직 회복 확인 전'}임"
+    kr_line = ("🇰🇷 한국: 코스피 " + SAY_KR.get("share_txt", "") + " · 코스닥 " + SAY_KQ.get("share_txt", "") + " (앱 오늘 판정)") if SAY_KR and SAY_KQ else (f"🇰🇷 한국: 코스피가 200일 평균선 {'위' if KR_UP else '아래'}" + (f"({sg(KR_GAP)})" if KR_GAP is not None else "") + f" → {'상승 추세' if KR_UP else '아직 회복 확인 전'}임")
     return {
         "date": D.get("date"), "edition": D.get("edition_label"), "asof": PB.get("asof") or "",
         "one": one, "talk": [strip(t) for t in (PB.get("talk") or [])][:3],
@@ -276,38 +304,50 @@ def kr_hot():
 
 
 def f_kr_stock():
-    core, tpct, cash = (55, 30, 15) if KR_UP else (35, 24, 41)
-    th = themes_for(tpct, True)
+    # 🇰🇷 11/29 사용자 「1번으로」 — 오늘 화면 규칙 그대로: 코스피·코스닥 주식 몫을 따로 · 안 담는 몫은 대기 자금
+    #   주식이 꽉 찬 날 기준: 코스피200 35 · 코스닥150 20 · 🧭 테마 30 · 대기 자금 15
+    ks, qs = kr_shares()
+    k_pct, q_pct = 35 * ks / 100, 20 * qs / 100
+    mix = (k_pct + q_pct) / 55
+    th = themes_for(30 * mix, True) if mix > 0 else []
     used = round(sum(t["w"] for t in th), 1)
-    core, tpct = core + tpct - used, used
-    al = [slot("k200", core, "코스피200 코어", "한국 대표 200개 기업을 한 번에 — 삼성전자·SK하이닉스 등 반도체 대형주가 이미 크게 들어 있음")]
+    if used < 3:                                # 테마 칸이 3% 안 되면 0.3% 같은 자투리 칸만 생김 → 코어에 합침
+        th, used = [], 0
+    left = 30 * mix - used                      # 국내 상장 ETF 없는 테마 몫은 코어로(코어 비율대로)
+    if k_pct + q_pct > 0:
+        k_pct, q_pct = k_pct + left * k_pct / (k_pct + q_pct), q_pct + left * q_pct / (k_pct + q_pct)
+    cash = 100 - k_pct - q_pct - used
+    al = [slot("k200", k_pct, "코스피200 코어", f"한국 대표 200개 기업 — 오늘 판정 {SAY_KR.get('share_txt', '')}" + (f" · {SAY_KR.get('cond')}" if SAY_KR.get("cond") else "")),
+          slot("kq", q_pct, "코스닥150 코어", f"코스닥 대표 150개(바이오·2차전지·기술 중소형) — 오늘 판정 {SAY_KQ.get('share_txt', '')}" + (f" · {SAY_KQ.get('cond')}" if SAY_KQ.get("cond") else ""))]
     if th:
-        al.append(theme_slot(tpct, th))
-    al.append(slot("cd", cash, "현금성 (대기 자금)", "하루만 맡겨도 CD금리만큼 이자가 붙는 ETF — 떨어질 때 나눠 사기 위한 총알", "안전"))
-    norm(al)
+        al.append(theme_slot(used, th))
+    al.append(slot("cd", cash, "현금성 (대기 자금)", "하루만 맡겨도 CD금리만큼 이자가 붙는 ETF — 다시 담는 신호가 오면 주식으로 옮길 총알", "안전"))
+    al = norm([a for a in al if a["pct"] > 0])
+    g = lambda q: next((a["pct"] for a in al if a["k"] == q), 0)
+    cash = g("cd")
+    eq = round(100 - cash, 1)
     hot = kr_hot()
-    lines = [
-        f"코스피가 200일 평균선 {'위' if KR_UP else '아래'}" + (f"({sg(KR_GAP)})" if KR_GAP is not None else "") + f"라 주식 {100 - cash}% · 대기 자금 {cash}%로 제안임",
-        "코어는 코스피200 ETF 하나로 — 한국 시장 전체를 담고, 반도체 대형주도 이미 크게 들어 있음",
-        (f"🧭 시황 테마는 매일 아침 리포트가 고른 테마 중 국내 상장 ETF가 있는 것만 담음: " + ", ".join(f"{t['name']} {t['w']:g}%" for t in th)) if th else "오늘은 국내 상장 ETF로 담을 시황 테마가 없어 코어에 합침",
+    lines = ["앱 오늘 판정과 같은 규칙으로 짬 — 코스피·코스닥을 따로 보고, 주식으로 안 담는 몫은 대기 자금으로 둠"] + kr_rule_lines() + [
+        f"그래서 지금은 주식 {eq:g}% · 대기 자금 {cash:g}% 제안임 — 신호가 하나씩 켜질 때마다 대기 자금에서 옮겨 담음",
+        (f"🧭 시황 테마는 리포트가 고른 테마 중 국내 상장 ETF가 있는 것만, 지금 주식 비중만큼만 담음: " + ", ".join(f"{t['name']} {t['w']:g}%" for t in th)) if th else "지금은 주식 몫이 없어 시황 테마 칸도 비워 둠",
         "개별 종목은 한 회사 소식에 크게 흔들려 돈은 ETF로 담고, 대표 종목은 참고로만 적음",
     ]
-    if not KR_UP:
-        lines.append("한 번에 다 사지 말고 3번(오늘·2주 뒤·한 달 뒤)에 나눠 담는 것을 권함")
+    parts = [f"코스피200 {g('k200'):g}%" if g("k200") else "", f"코스닥150 {g('kq'):g}%" if g("kq") else "", f"🧭 시황 테마 {g('theme'):g}%" if g("theme") else ""]
     tab = theme_table(th) if th else None
     return {
         "key": "kr_stock", "icon": "📈", "title": "국내 주식 포트폴리오", "short": "국내 주식", "color": "#e0533d",
-        "sub": "코스피200 코어 + 시황 테마 ETF + 대기 자금 — 매일 아침 시황 리포트 기준",
+        "sub": "코스피200·코스닥150 코어 + 시황 테마 ETF + 대기 자금 — 앱 오늘 판정(코스피·코스닥 따로) 기준",
         "fit": "국내 계좌로만 투자하시는 고객 · 해외 직접 투자가 부담스러운 고객",
-        "headline": f"코스피200 코어 {al[0]['pct']:g}%" + (f" + 🧭 시황 테마 {next((a['pct'] for a in al if a['k'] == 'theme'), 0):g}%" if th else "") + f" + 대기 자금 {cash}% 제안임",
+        "headline": " + ".join(x for x in parts if x) + (" + " if any(parts) else "") + f"대기 자금 {cash:g}% 제안임",
         "points": lines, "alloc": al, "themes": th, "kr_hot": hot,
         "table": tab,
         "chart": {"type": "donut"},
-        "split": None if KR_UP else [40, 30, 30],
+        "split": None,
         "risks": ["주식은 원금 손실이 날 수 있음 — 지수가 20~30% 빠지는 해도 있음",
-                  "테마 ETF는 한 업종에 몰려 있어 지수보다 크게 오르내림 — 그래서 주식의 일부만 담음",
-                  "시황 테마는 리포트 의견에 따라 바뀜 · 국내 상장 해외 테마 ETF는 환율 영향도 받음"],
-        "tags": ["국내 상장", "코어 + 테마", "분할 매수" if not KR_UP else "추세 유지"],
+                  "다시 담는 신호(50일선·200일선 회복)는 늦게 켜질 수 있음 — 바닥에서 반등 첫 구간은 놓칠 수 있음",
+                  "코스닥은 코스피보다 오르내림이 훨씬 큼 · 테마 ETF는 한 업종에 몰려 지수보다 크게 출렁임",
+                  "판정은 매일 종가로 바뀜 — 비중도 같이 바뀜"],
+        "tags": ["국내 상장", "코스피·코스닥 따로 판정", f"주식 {eq:g} · 대기 {cash:g}"],
     }
 
 
@@ -369,12 +409,19 @@ def gl_alloc(korean_only=False, usd=False):
     fs = spx / usx if usx else 0.5          # 🩹 11/29 S&P 코어가 0 인데 반반 나눠 S&P 1.5% 같은 이상한 칸이 생겼음 → 코어 비율대로
     spx, ndx = spx + (sl - used) * fs, ndx + (sl - used) * (1 - fs)     # 국내 상장 ETF 없는 테마 몫은 코어로
     usx = spx + ndx
-    sh = SAY_USM.get("share")
-    kr = (20 if KR_UP else 10) * ((sh if sh is not None else 100) / 100)   # 미국 주식 몫을 절반으로 줄인 날엔 한국 칸도 같은 비율로
-    kr = min(kr, usx)
-    al = [slot("spx", spx - kr * fs, "미국 S&P500", "미국 대표 500개 기업 — 포트의 뼈대"),
-          slot("ndx", ndx - kr * (1 - fs), "미국 나스닥100", "애플·엔비디아·마이크로소프트 같은 기술 성장주"),
-          slot("k200", kr, "한국 코스피200", "한국 대표 200개 기업 — " + ("추세가 살아 있어 비중을 늘림" if KR_UP else "추세 회복 전이라 조금만"))]
+    # 🇰🇷 11/29 「1번으로」 — 주식이 꽉 찬 날 기준 한국 20%(코스피200 12 + 코스닥150 8)를 미국 코어에서 떼고,
+    #   미국은 미국 규칙(절반 현금 등)대로 · 한국은 코스피·코스닥 각자 오늘 판정대로 → 안 담는 몫은 현금으로
+    up = ((LEDGER.get("skeleton") or {}).get("up") or {})
+    usfull = float(up.get("S&P500 코어", 0) or 0) + float(up.get("나스닥100 코어", 0) or 0) or 76.0
+    cut = 20 * min(1.0, usx / usfull) if usx else 0
+    ks, qs = kr_shares()
+    k_pct, q_pct = 12 * ks / 100, 8 * qs / 100
+    cash = max(0.0, cash + cut - k_pct - q_pct)
+    kwhy = lambda m, nm: f"{nm} — 오늘 판정 {m.get('share_txt', '')}" + (f" · {m.get('cond')}" if m.get("cond") else "")
+    al = [slot("spx", spx - cut * fs, "미국 S&P500", "미국 대표 500개 기업 — 포트의 뼈대"),
+          slot("ndx", ndx - cut * (1 - fs), "미국 나스닥100", "애플·엔비디아·마이크로소프트 같은 기술 성장주"),
+          slot("k200", k_pct, "한국 코스피200", kwhy(SAY_KR, "한국 대표 200개 기업")),
+          slot("kq", q_pct, "한국 코스닥150", kwhy(SAY_KQ, "코스닥 대표 150개(바이오·2차전지·기술 중소형)"))]
     if th:
         al.append(theme_slot(used, th))
     al.append(slot("gold", gold, "금", "주식이 크게 빠질 때 버팀목이 되는 보험"))
@@ -385,7 +432,7 @@ def gl_alloc(korean_only=False, usd=False):
             if a["k"] in USX:
                 a["code"], a["inst"], a["us"] = USX[a["k"]]["code"], USX[a["k"]]["name"], USX[a["k"]]["us"]
         for a in al:
-            if a["k"] == "k200":
+            if a["k"] in ("k200", "kq"):
                 a["why"] += " · 한국 몫은 원화로 국내 계좌에서"
     return norm([a for a in al if a["pct"] > 0]), th
 
@@ -396,7 +443,7 @@ def f_gl_stock(usd=False):
     cash = next((a["pct"] for a in al if a["k"] == "cd"), 0)
     tp = next((a["pct"] for a in al if a["k"] == "theme"), 0)
     us = sum(a["pct"] for a in al if a["k"] in ("spx", "ndx"))
-    kr = next((a["pct"] for a in al if a["k"] == "k200"), 0)
+    kr = sum(a["pct"] for a in al if a["k"] in ("k200", "kq"))
     eq = us + kr + tp
     nus = sum(1 for t in th if t["pick"]["where"].startswith("미국"))
     return {
@@ -408,7 +455,7 @@ def f_gl_stock(usd=False):
             us_rule_line(),
             f"주식 {eq:g}% · 금 {gold:g}%" + (f" · 현금 {cash:g}%" if cash else "") + " — 주식은 미국 지수 + 한국 + 시황 테마로 한 회사·한 업종에 몰리지 않게 함",
             (f"🧭 시황 테마 {tp:g}%는 매일 아침 리포트가 「돈이 몰리는 곳」으로 고른 {len(th)}개 테마를 ETF로 담음 — 리포트 의견이 바뀌면 비중도 같이 바뀜") if th else "오늘은 시황 테마 칸이 비어 있음",
-            f"한국은 {'추세가 살아 있어' if KR_UP else '추세 회복 전이라'} {kr:g}%만 · 금 {gold:g}%로 큰 하락에 대비함",
+            "한국은 앱 오늘 판정대로 " + " · ".join(x for x in (f"코스피 {SAY_KR.get('share_txt', '')}" if SAY_KR else "", f"코스닥 {SAY_KQ.get('share_txt', '')}" if SAY_KQ else "") if x) + f" → 한국 {kr:g}% · 금 {gold:g}%로 큰 하락에 대비함",
             ("💵 환전해서 미국 상장 ETF로 직접 — 달러로 보유 · 매매차익은 양도소득세 22%(연 250만원 공제 · 분리과세)라 금융소득종합과세에 안 잡힘" if usd else
              "💴 원화로 국내 상장 ETF만 — 환전 없이 원화로 바로 사고팖 · 매매차익·분배금은 배당소득세 15.4%(금융소득종합과세 대상)"),
         ],
@@ -484,7 +531,7 @@ def f_dc():
         "points": [
             "DC형은 운용 결과가 내 퇴직금이 됨 — 예금만 두면 물가를 못 따라갈 수 있음",
             "법으로 주식형(위험자산)은 70%까지 · 나머지 30%는 채권·현금성(안전자산)으로 채움",
-            ("미국 시장이 상승 추세라 한도(70%)까지 채움" if US_UP and risky >= 69.5 else f"미국 S&P500이 200일선 아래라 규칙대로 위험자산을 {risky:g}%로 낮춤 (한도 70%)"),
+            ("미국 시장이 상승 추세라 한도(70%)까지 채움" if US_UP and risky >= 69.5 else f"오늘 판정(미국·코스피·코스닥 각자 규칙)대로 위험자산을 {risky:g}%로 낮춤 (한도 70%)"),
             "회사가 넣는 돈과 별개로 내가 더 넣으면 IRP처럼 세액공제됨",
         ],
         "alloc": al, "themes": th, "table": theme_table(th) if th else None,
@@ -508,7 +555,7 @@ def f_irp():
             "연금저축과 합쳐 연 900만원까지 세액공제 — 연금저축 600만 + IRP 300만 조합이 흔함",
             "퇴직금을 IRP로 받으면 퇴직소득세를 바로 안 내고 연금으로 받을 때 30~40% 덜 냄",
             "주식형은 70%까지 · 나머지는 채권·현금성 · 예금·ELB 같은 원리금보장 상품도 안전 칸에 넣을 수 있음",
-            ("미국 상승 추세라 한도까지 채움" if US_UP and risky >= 69.5 else f"미국 S&P500이 200일선 아래라 규칙대로 위험자산 {risky:g}%로 낮춤 (한도 70%)"),
+            ("미국 상승 추세라 한도까지 채움" if US_UP and risky >= 69.5 else f"오늘 판정(미국·코스피·코스닥 각자 규칙)대로 위험자산 {risky:g}%로 낮춤 (한도 70%)"),
         ],
         "alloc": al, "themes": th, "table": theme_table(th) if th else None,
         "tax": {"kind": "irp", "limit": 900, "rates": [[16.5, "총급여 5,500만원 이하"], [13.2, "총급여 5,500만원 초과"]],
