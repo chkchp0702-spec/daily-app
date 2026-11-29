@@ -2022,7 +2022,7 @@
     var f = baseX(k); if (!f) return "";
     var R = riskyOf(f.alloc), t = tierOf(k);
     return '<div class="pp-pl2"><b>' + (ST.prof ? PROF_IC[ST.prof] + " " + e(profName()) : "🆕 신규 고객") + '</b> → 위험자산(주식·금) <b>' + pc(R) + '</b>' +
-      (!ST.prof ? ' · 오늘 기본폼 그대로' : t === "normal" && ST.prof === 5 ? ' · 오늘 기본폼(이미 위험자산 최대)' : t === "normal" ? ' · 오늘 기본폼' : '') + '</div>';
+      (!ST.prof ? ' · 오늘 기본폼 그대로' : t === "normal" && ST.prof === 5 ? (R < ((((form(k) || {}).sim || {}).tier_cap) || 100) - 1 ? ' · 오늘 기본폼 — 지금은 시장 규칙(현금 늘림)이 정한 비중이 최대' : ' · 오늘 기본폼(이미 위험자산 최대)')  : t === "normal" ? ' · 오늘 기본폼' : '') + '</div>';
   }
   function wdUI(k){   // 💸 월 출금금액 (개인연금·IRP만 · 11/17)
     if (!WD_F[k]) return ""; var v = (ST.opt[k] || {}).wd || "";

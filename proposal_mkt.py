@@ -71,7 +71,7 @@ def chg(s, days):
     return (s[-1][1] / s[-1 - days][1] - 1) * 100
 
 
-def chart_of(s, title, unit, color, n=260, with_ma=None, fmt_d=True):
+def chart_of(s, title, unit, color, n=253, with_ma=None, fmt_d=True):   # 🩹 11/29 253 = 첫 점이 딱 252거래일 전 → 그림 위 「1년」과 카드 「1년」이 같은 숫자
     vals = [c for _, c in s]
     m = ma(vals, with_ma) if with_ma else None
     s2 = last_n(s, n)[::-2][::-1] if n >= 200 else last_n(s, n)   # 끝(오늘)은 꼭 들어가게
@@ -381,7 +381,10 @@ def mkt_global(P, spy, qqq, gld, fx, k, f=None):
     fx_l = fx[-1][1] if fx else None
     fx_1y = (fx[-1][1] / fx[0][1] - 1) * 100 if len(fx) > 2 else None
     kp = [
-        {"label": "S&P500 (SPY)", "value": f"{sv[-1]:,.1f}", "sub": f"1년 {sg(chg(spy, 252))} · 200일선 {sg(gap)}", "tone": 1 if (gap or 0) > 0 else -1},
+        # 🩹 11/29 카드도 앱 오늘 판정과 같은 지수 숫자(SPY ETF 로 잰 −1.5% ↔ 지수 −0.8% 엇갈림)
+        ({"label": "S&P500 지수", "value": f"{P.SAY_USM['close']:,.0f}", "sub": f"1년 {sg(chg(spy, 252))} · 200일선 {sg((P.SAY_USM['close'] / P.SAY_USM['line'] - 1) * 100)}", "tone": 1 if P.SAY_USM["close"] > P.SAY_USM["line"] else -1}
+         if P.SAY_USM.get("close") and P.SAY_USM.get("line") else
+         {"label": "S&P500 (SPY)", "value": f"{sv[-1]:,.1f}", "sub": f"1년 {sg(chg(spy, 252))} · 200일선 {sg(gap)}", "tone": 1 if (gap or 0) > 0 else -1}),
         {"label": "나스닥100 (QQQ)", "value": f"{qqq[-1][1]:,.1f}", "sub": f"1년 {sg(chg(qqq, 252))} · 1달 {sg(chg(qqq, 21))}", "tone": 1 if (chg(qqq, 21) or 0) > 0 else -1},
         {"label": "금 (GLD)", "value": f"{gld[-1][1]:,.1f}", "sub": f"1년 {sg(chg(gld, 252))} · 1달 {sg(chg(gld, 21))}", "tone": 1 if (chg(gld, 21) or 0) > 0 else -1},
         {"label": "달러·원", "value": f"{fx_l:,.1f}원" if fx_l else "–", "sub": f"1년 {sg(fx_1y)} · 환노출 ETF 원화 수익에 더해짐", "tone": 0},
@@ -402,7 +405,7 @@ def mkt_global(P, spy, qqq, gld, fx, k, f=None):
     if k in ("dc", "irp"):
         view.append("퇴직연금은 위험자산 70% 한도 안에서 같은 배분을 담고, 나머지는 우량 회사채·현금성으로 채움")
     return {"title": "미국·글로벌 주식 시장 지금", "kpis": kp,
-            "charts": [chart_of(spy, "S&P500 (SPY) · 1년과 200일 평균선", "", "#2f6fdf", 260, 200), chart_of(qqq, "나스닥100 (QQQ) · 1년", "", "#7b5cff", 260)],
+            "charts": [chart_of(spy, "S&P500 (SPY ETF) · 1년과 200일 평균선", "", "#2f6fdf", 253, 200), chart_of(qqq, "나스닥100 (QQQ) · 1년", "", "#7b5cff", 253)],
             "view": view,
             "outlook": None}
 
@@ -418,7 +421,9 @@ def mkt_korea(P, kospi):
     hot = P.kr_hot()
     kp = [
         {"label": "코스피", "value": f"{v[-1]:,.0f}", "sub": f"오늘 {sg(chg(kospi, 1), 2)} · 1년 {sg(chg(kospi, 252))}", "tone": 1 if (chg(kospi, 1) or 0) > 0 else -1},
-        {"label": "200일 평균선과 거리", "value": sg(gap), "sub": "위면 상승 추세 · 아래면 회복 확인 전", "tone": 1 if (gap or 0) > 0 else -1},
+        ({"label": f"{P.SAY_KR.get('line_name', '50일선')}과 거리", "value": sg((P.SAY_KR['close'] / P.SAY_KR['line'] - 1) * 100), "sub": f"앱 판정 기준선 {P.SAY_KR['line']:,.0f} · 위 종가면 다시 담음 (200일선 {sg(gap)})", "tone": 1 if P.SAY_KR["close"] > P.SAY_KR["line"] else -1}
+         if P.SAY_KR.get("close") and P.SAY_KR.get("line") else
+         {"label": "200일 평균선과 거리", "value": sg(gap), "sub": "위면 상승 추세 · 아래면 회복 확인 전", "tone": 1 if (gap or 0) > 0 else -1}),
         {"label": "52주 최고가 대비", "value": sg((v[-1] / hi52 - 1) * 100), "sub": f"최고 {hi52:,.0f}", "tone": 0},
         {"label": "오늘 오른 종목 비율", "value": f"{round(up / tot * 100)}%" if up and tot else "–", "sub": f"{up:,}개 / {tot:,}개" if up and tot else "", "tone": 1 if up and tot and up / tot > .5 else -1},
     ]
@@ -430,7 +435,7 @@ def mkt_korea(P, kospi):
         view.append("오늘 한국에서 돈이 몰린 업종: " + " · ".join(f"{h['name']} {sg(h['r1'])} ({', '.join(h['lead'][:2])})" for h in hot))
     view.append("시황 리포트의 테마 판단은 국내 상장 ETF로 담고, 개별 종목은 참고로만 적음")
     return {"title": "한국 주식 시장 지금", "kpis": kp,
-            "charts": [chart_of(kospi, "코스피 · 1년과 200일 평균선", "", "#e0533d", 260, 200)],
+            "charts": [chart_of(kospi, "코스피 · 1년과 200일 평균선", "", "#e0533d", 253, 200)],
             "view": view,
             "outlook": {"title": "오늘 한국에서 돈이 몰린 업종", "cols": ["업종", "오늘", "5일", "대표 종목"],
                         "rows": [[h["name"], sg(h["r1"]), sg(h["r5"]), " · ".join(h["lead"])] for h in hot], "src": "앱 시장 흐름(장 마감 기준)"} if hot else None}
@@ -563,11 +568,28 @@ def risky_of(al):
     return round(sum(a["pct"] for a in al if a.get("kind") == "위험"), 1)
 
 
+def defensive(P, k):
+    """지금 시장 규칙이 주식 몫을 줄여 둔 상태인가 (앱 오늘 판정 say.json 기준)"""
+    try:
+        if k == "kr_stock":
+            ks, qs = P.kr_shares()
+            return min(ks, qs) < 100
+        sh = (P.SAY_USM or {}).get("share")
+        ks, qs = P.kr_shares()
+        return (sh is not None and sh < 100) or min(ks, qs) < 100
+    except Exception:
+        return False
+
+
 def sim_equity(f, k, P=None, tiers=True):
     out = _sim_equity(f, k, P)
     if out and tiers:
         T = {}
         for t in ("safe", "bold", "low", "zero"):
+            # 🩹 11/29 「성장형」(bold)은 안전 칸 절반을 주식으로 옮김 — 지금처럼 시장 규칙이 현금을 늘린 날엔 그 현금을 다시 주식으로 돌려
+            #   「규칙대로 절반 현금」이라는 말과 어긋남 → 규칙 현금이 있는 날엔 성장형도 오늘 기본폼 그대로
+            if t == "bold" and P is not None and defensive(P, k):
+                continue
             al2 = tier_alloc(f["alloc"], t, TIER_CAP.get(k))
             if not al2:
                 continue
@@ -887,13 +909,13 @@ def sim_els(f, P):
 
 # ───────── 앞으로 시나리오 — 근거 · 지난주 대비 · 이 상품엔 어떤 영향 (10/28 사용자 「시나리오를 빼던가 근거를 넣던가」) ─────────
 IMPACT = {
-    "eq": {"A": "나스닥 같은 성장주에 부담 · 금은 버팀목 — 추세가 꺾이면(200일선 아래 3일) 현금을 늘리는 규칙이 지켜 줌",
+    "eq": {"A": "나스닥 같은 성장주에 부담 · 금은 버팀목 — 추세가 꺾이면(200일선 아래) 미국 주식 몫을 절반씩 현금으로 옮기는 규칙이 지켜 줌",
            "B2": "나스닥·반도체가 앞장섬 → 미국 칸 비중이 큰 이 제안에 가장 유리함",
            "C": "주식이 약해지는 그림 — 금·현금 칸이 충격을 줄이고, 떨어질 때 나눠 사는 기회",
            "B": "주식·채권 모두 무난 — 지금 비중 그대로 가는 그림"},
     "kr": {"A": "외국인 자금이 빠지기 쉬워 코스피에 부담 — 대기 자금을 남겨 둔 이유",
-           "B2": "반도체가 큰 한국 증시에 유리 — 업종 칸보다 코스피200 코어가 더 오를 수 있음",
-           "C": "수출 둔화로 코스피 약세 — 나눠 사기로 평균 단가를 낮춤",
+           "B2": "반도체가 큰 한국 증시에 유리 — 코스피가 50일선을 되찾으면 대기 자금을 코스피200으로 옮김",
+           "C": "수출 둔화로 코스피 약세 — 대기 자금이 버팀목 · 신호가 켜질 때만 나눠 담음",
            "B": "무난한 회복 — 대기 자금을 계획대로 투입"},
     "bond": {"A": "채권값이 내려가는 그림 — 단기 위주라 충격이 작고, 만기까지 들고 가면 영향 없음 · 더 높은 금리로 장기를 추가할 기회",
              "B2": "주식이 더 좋을 때 — 채권은 이자를 그대로 받으며 안정 역할",
@@ -963,9 +985,9 @@ GLOSS = {
             ["과거 확률", "2006년부터 매일 같은 조건으로 가입했다고 치고 다시 돌려 본 결과"]],
 }
 CARE = {
-    "gl_stock": ["매일 아침: S&P500이 200일 평균선 아래로 3일 내려가면 주식 일부를 현금으로 옮김", "분기마다: 비중이 계획에서 5%p 넘게 벗어나면 다시 맞춤",
+    "gl_stock": ["매일 종가로 점검: S&P500이 200일선 아래면 미국 주식 몫 절반은 현금 · 20일선 반등 날 나머지 절반도 현금 · 200일선 위 3일이면 전부 복귀", "분기마다: 비중이 계획에서 5%p 넘게 벗어나면 다시 맞춤",
                  "환율: 달러가 많이 올랐을 땐(1년 범위 상단) 추가 매수를 나눠서 함", "해마다: 목표·기간이 바뀌었는지 함께 점검함"],
-    "kr_stock": ["3회 분할: 오늘 40% · 2주 뒤 30% · 한 달 뒤 30%", "코스피가 200일 평균선 위로 올라오면 대기 자금을 계획보다 빨리 투입함",
+    "kr_stock": ["날짜가 아니라 신호로 나눠 담음: 코스피는 50일선 위 종가면 코스피200 칸 전부", "코스닥은 지금 절반 · 50일선 회복 때 4분의 1 · 200일선 회복 때 나머지 4분의 1",
                  "업종 칸은 매주 확률 모델 순위를 보고 바꿀지 판단함", "한 종목이 −15% 넘게 빠지면 이유를 점검함"],
     "ktb": ["만기까지 보유가 기본 — 중간 값 변화는 신경 쓰지 않아도 됨", "금리가 크게 오르면(+1%p) 장기채를 더 담을 기회로 봄",
             "이자는 6개월마다 들어옴 — 재투자할지 함께 정함", "금융소득종합과세 기준(연 2,000만원)을 이자 기준으로 점검함"],
