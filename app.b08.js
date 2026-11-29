@@ -1,6 +1,6 @@
 /* 📦 app.b08.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 8/8 (ux1113.js … stab.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(8,83,["ux1113.js", "ux1122.js", "ux1116.js", "tax.js", "ux1118.js", "ux1119.js", "ux1123.js", "ux1124.js", "ux1124b.js", "say.js", "notice.js", "stab.js"],[4, 98, 142, 527, 985, 1363, 1556, 1685, 1912, 2007, 2277, 2345]);
+__bs(8,83,["ux1113.js", "ux1122.js", "ux1116.js", "tax.js", "ux1118.js", "ux1119.js", "ux1123.js", "ux1124.js", "ux1124b.js", "say.js", "notice.js", "stab.js"],[4, 98, 142, 527, 985, 1363, 1556, 1685, 1912, 2007, 2278, 2346]);
 /* ======== ux1113.js ======== */
 /* 📏 11/13 A11/13-1 「선이 내려오는 날 — 가격이 가만히 있어도 50일선·장기선이 지금 값에 닿는 날짜」 (사용자 「진행」)
    규칙의 기준선(50일선·200일선)은 지난 n개 종가의 평균이라 옛 종가가 하루씩 빠지며 스스로 움직임 →
@@ -2033,6 +2033,7 @@ __bk(91);
       .then(function(r){ if (r[0] && r[0].markets){ var first = !S; S = r[0]; T0 = Date.now(); if (first) setTimeout(function(){ try { if (window.__h2apply) __h2apply(true); } catch(x) {} }, 60); } K = r[1] || K; FU = r[2] || FU; FL = r[3] || FL; PT = r[4] || PT; BR = r[5] || BR; FB = r[6] || FB; BN = r[7] || BN; return S; });
   }
   window.__sayNow = function(){ return S; };
+  window.__bearNow = function(){ return BR; };   // 🗣 11/29 사용자 「왜 또 다른 얘기하냐 · 통일성!!!!」 — 닮은 장 카드도 오늘 표와 같은 bear.json 을 읽게
   window.__sayLoad = load;
 
   /* ── 모델 하나 — 화면과 고객 한 장이 같이 씀 ── */

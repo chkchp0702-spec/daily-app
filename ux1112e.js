@@ -13,8 +13,22 @@
                step3: "신호 3개 계단", a200: "200일선 위로 올라오면 사기", a50: "50일선 위로 올라오면 사기"};
   /* 🧭 11/22 사용자 「두 개가 다른 말을 하잖아 — 통일성을 갖추라고」: 이 카드는 따로 판정하지 않고 🐻 하락장 계기판(장 꼴 규칙 = pick)과 같은 말을 함.
      닮은 12번 숫자는 「참고 기록」으로만 아래에 남김 */
+  /* 🗣 11/29 사용자 「왜 또 다른 얘기하냐 · 통일성!!!!」 — 과창판50 이 오늘 표 100% · 이 카드 「주식 0%」로 갈라짐.
+     원인: 이 카드는 analog.json 의 pick(전날 종가로 계산 · 하루 1번)을, 오늘 표는 bear.json 의 analog(최신 종가 · 장중 매시)을 읽음.
+     → 주식 몫·다음 조건은 오늘 표와 같은 bear.json(markets+more)의 analog 을 먼저 씀. 없을 때만 say.json shares → 그래도 없으면 analog.json pick */
+  function nowPick(m){
+    var p = m.pick || {};
+    try {
+      var B = window.__bearNow && __bearNow(), hit = null;
+      if (B) ((B.markets || []).concat(B.more || [])).forEach(function(x){ if (x && x.key === m.key) hit = x; });
+      if (hit && hit.analog && hit.analog.stock != null){ var a = hit.analog; return {stock: a.stock, next: a.next || p.next, ok: a.ok, shape_name: a.shape_name || p.shape_name, rule: a.rule || p.rule, k: a.k || p.k, src: "bear", asof: hit.asof}; }
+      var SY = window.__sayNow && __sayNow(), sh = SY && SY.shares && SY.shares[m.key];
+      if (sh != null && typeof sh === "number" && sh !== p.stock) return {stock: sh, next: p.next, ok: true, shape_name: p.shape_name, rule: p.rule, k: p.k, src: "say"};
+    } catch(x) {}
+    return p;
+  }
   function verdict(m){
-    var p = m.pick || {}, st = p.stock;
+    var p = nowPick(m), st = p.stock;
     try { var SY = window.__sayNow && __sayNow(), U = SY && SY.us;   // 🗣 11/24 3번 — S&P500·나스닥 줄은 💼 포트 규칙과 같은 말(say.json us)
       if (U && U.share != null && (U.keys || []).indexOf(m.key) >= 0) return [U.share >= 100 ? "buy" : U.share <= 0 ? "wait" : "mid", U.share_txt + (U.share >= 100 ? " · 들고 가기" : U.share <= 0 ? " · 현금 지키기" : " · 나눠서"), "💼 포트 규칙과 같은 말 — " + U.cond + (U.cond2 ? " · " + U.cond2 : "")]; } catch(x) {}
     if (st != null && p.ok !== false){
