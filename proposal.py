@@ -42,7 +42,8 @@ def remote(name):
             return json.loads(r.read().decode("utf-8"))
     except Exception as e:
         print("못 받음", name, e)
-        return {}
+    # 서버를 못 읽으면 30분마다 받아 두는 사본(archive/mb ← 오라클 서버)
+    return jl(os.path.join("archive", "mb", "market", name), {}) or {}
 
 
 def strip(t):
@@ -90,6 +91,10 @@ LU = jl(os.path.join(X, "live_us.json"), {}) or {}
 PS = jl(os.path.join(X, "prob_sec.json"), {}) or {}
 PORT = remote("port.json")
 CONC = remote("conc.json")
+SAY = remote("say.json")          # 🗣 11/29 오늘 판정 원본(앱 오늘 화면·하락장 계기판이 읽는 것) — 제안서도 같은 말을 하게
+SAY_US = SAY.get("us") or {}
+SAY_USM = next((m for m in (SAY.get("markets") or []) if m.get("key") == "us"), {}) or {}
+SAY_KR = next((m for m in (SAY.get("markets") or []) if m.get("key") == "kospi"), {}) or {}
 LEDGER = jl(os.path.join(X, "..", "market", "ledger.json"), {}) or {}
 
 REG = CONC.get("regime") or {}
@@ -164,7 +169,7 @@ def market_block():
     watch = [[strip(a), strip(b)] for a, b in (adv.get("watch") or [])][:3]
     if not watch:
         watch = [[strip(s.get("when")), strip(s.get("what"))] for s in (D.get("schedule") or [])[:3]]
-    us_line = f"🇺🇸 미국: S&P500이 200일 평균선 {'위' if US_UP else '아래'}" + (f"({sg(SPX_GAP)})" if SPX_GAP is not None else "") + f" → {'상승 추세 유지' if US_UP else '조심 구간'}임"
+    us_line = "🇺🇸 " + us_rule_line()
     kr_line = f"🇰🇷 한국: 코스피가 200일 평균선 {'위' if KR_UP else '아래'}" + (f"({sg(KR_GAP)})" if KR_GAP is not None else "") + f" → {'상승 추세' if KR_UP else '아직 회복 확인 전'}임"
     return {
         "date": D.get("date"), "edition": D.get("edition_label"), "asof": PB.get("asof") or "",
@@ -308,13 +313,41 @@ def f_kr_stock():
 
 # ───────── 2. 주식 — 국내 + 해외 ─────────
 def base_now():
-    now = {h["name"]: h["pct"] for h in (PORT.get("hold") or [])}
-    spx = now.get("S&P500 코어", 47.5)
-    ndx = now.get("나스닥100 코어", 47.5)
-    gold = now.get("금", 5.0)
-    cash = now.get("현금·단기채", 0.0)
-    sl = round(sum(v for k, v in now.items() if str(k).startswith("🧭")), 1)
-    return spx, ndx, gold, cash, sl
+    """💼 기본 포트 지금 몫 — 🩹 11/29 사용자 「이것도 다른 얘기 하네」
+       예전엔 port.json hold(어제 종가에 들고 있던 몫)를 써서 11/24 「미국 주식 몫 절반 현금」 규칙이 빠진 채 주식 100%로 나갔음
+       → 앱 오늘 화면·verdict.js 와 같은 정본: say.json us.alloc → ledger.json allocation → (없을 때만) port.json hold"""
+    now = dict(SAY_USM.get("alloc") or {})
+    if not now:
+        now = {a.get("name"): a.get("pct") for a in (LEDGER.get("allocation") or [])}
+    if not now:
+        now = {h["name"]: h["pct"] for h in (PORT.get("hold") or [])}
+    spx = float(now.get("S&P500 코어", 0) or 0)
+    ndx = float(now.get("나스닥100 코어", 0) or 0)
+    gold = float(now.get("금", 0) or 0)
+    cash = float(now.get("현금·단기채", 0) or 0)
+    sl = now.get("🧭 섹터 칸")
+    if sl is None:
+        sl = sum(v for k, v in now.items() if str(k).startswith("🧭"))
+    return spx, ndx, gold, cash, round(float(sl or 0), 1)
+
+
+def us_rule_line():
+    """미국 줄 한 문장 — 앱 오늘 화면(say.json)과 같은 숫자·같은 말"""
+    m = SAY_USM
+    if not m:
+        return f"미국 S&P500이 200일 평균선 {'위' if US_UP else '아래'}" + (f"({sg(SPX_GAP)})" if SPX_GAP is not None else "") + f" → {'상승 추세 유지' if US_UP else '조심 구간'}임"
+    close, line = m.get("close"), m.get("line")
+    gap = (close / line - 1) * 100 if close and line else SPX_GAP
+    pos = f"200일 평균선({line:,.0f})보다 {abs(gap):.1f}% {'아래' if gap < 0 else '위'}" if gap is not None and line else "200일 평균선 " + ("아래" if m.get("below") else "위")
+    st = m.get("share")
+    if st is None or st >= 100:
+        act = "미국 주식 몫을 평소대로 다 들고 감"
+    elif st <= 0:
+        act = "규칙대로 미국 주식 몫을 모두 현금으로 옮긴 상태임"
+    else:
+        act = "규칙대로 미국 주식 몫의 절반을 현금으로 옮긴 상태임"
+    nxt = " · ".join(x for x in (m.get("cond"), m.get("cond2")) if x)
+    return f"미국 S&P500이 {pos} → {act}" + (f" ({nxt})" if nxt else "")
 
 
 def views():
@@ -332,16 +365,21 @@ def gl_alloc(korean_only=False, usd=False):
     spx, ndx, gold, cash, sl = base_now()
     th = themes_for(sl, korean_only, us_first=usd) if sl else []
     used = sum(t["w"] for t in th)
-    spx, ndx = spx + (sl - used) / 2, ndx + (sl - used) / 2     # 국내 상장 ETF 없는 테마 몫은 코어로
-    kr = 20 if KR_UP else 10
-    al = [slot("spx", spx - kr / 2, "미국 S&P500", "미국 대표 500개 기업 — 포트의 뼈대"),
-          slot("ndx", ndx - kr / 2, "미국 나스닥100", "애플·엔비디아·마이크로소프트 같은 기술 성장주"),
+    usx = spx + ndx
+    fs = spx / usx if usx else 0.5          # 🩹 11/29 S&P 코어가 0 인데 반반 나눠 S&P 1.5% 같은 이상한 칸이 생겼음 → 코어 비율대로
+    spx, ndx = spx + (sl - used) * fs, ndx + (sl - used) * (1 - fs)     # 국내 상장 ETF 없는 테마 몫은 코어로
+    usx = spx + ndx
+    sh = SAY_USM.get("share")
+    kr = (20 if KR_UP else 10) * ((sh if sh is not None else 100) / 100)   # 미국 주식 몫을 절반으로 줄인 날엔 한국 칸도 같은 비율로
+    kr = min(kr, usx)
+    al = [slot("spx", spx - kr * fs, "미국 S&P500", "미국 대표 500개 기업 — 포트의 뼈대"),
+          slot("ndx", ndx - kr * (1 - fs), "미국 나스닥100", "애플·엔비디아·마이크로소프트 같은 기술 성장주"),
           slot("k200", kr, "한국 코스피200", "한국 대표 200개 기업 — " + ("추세가 살아 있어 비중을 늘림" if KR_UP else "추세 회복 전이라 조금만"))]
     if th:
         al.append(theme_slot(used, th))
     al.append(slot("gold", gold, "금", "주식이 크게 빠질 때 버팀목이 되는 보험"))
     if cash:
-        al.append(slot("cd", cash, "현금·단기채", "시장이 조심 구간이라 쉬어 가는 돈", "안전"))
+        al.append(slot("cd", cash, "현금·단기채", "미국 S&P500이 200일선 아래라 규칙대로 쉬어 가는 돈 — 하루만 맡겨도 이자가 붙고, 복귀 신호에 다시 주식으로", "안전"))
     if usd:
         for a in al:
             if a["k"] in USX:
@@ -367,8 +405,8 @@ def f_gl_stock(usd=False):
         "fit": "한국·미국에 고루 나눠 투자하고 싶은 고객 · 장기 자산 증식",
         "headline": f"미국 지수 {us:g}% · 한국 {kr:g}%" + (f" · 🧭 시황 테마 {tp:g}%" if tp else "") + f" · 금 {gold:g}%" + (f" · 현금 {cash:g}%" if cash else "") + " 제안임",
         "points": [
-            f"미국 S&P500이 200일 평균선 {'위' if US_UP else '아래'}라 " + ("주식을 꽉 채우는 「상승장 뼈대」임" if US_UP else "현금을 늘린 「조심 뼈대」임"),
-            "뼈대 80%는 미국 두 지수(S&P500·나스닥100) + 한국 — 한 회사·한 업종에 몰리지 않게 함",
+            us_rule_line(),
+            f"주식 {eq:g}% · 금 {gold:g}%" + (f" · 현금 {cash:g}%" if cash else "") + " — 주식은 미국 지수 + 한국 + 시황 테마로 한 회사·한 업종에 몰리지 않게 함",
             (f"🧭 시황 테마 {tp:g}%는 매일 아침 리포트가 「돈이 몰리는 곳」으로 고른 {len(th)}개 테마를 ETF로 담음 — 리포트 의견이 바뀌면 비중도 같이 바뀜") if th else "오늘은 시황 테마 칸이 비어 있음",
             f"한국은 {'추세가 살아 있어' if KR_UP else '추세 회복 전이라'} {kr:g}%만 · 금 {gold:g}%로 큰 하락에 대비함",
             ("💵 환전해서 미국 상장 ETF로 직접 — 달러로 보유 · 매매차익은 양도소득세 22%(연 250만원 공제 · 분리과세)라 금융소득종합과세에 안 잡힘" if usd else
@@ -380,8 +418,8 @@ def f_gl_stock(usd=False):
         "risks": ["해외 자산은 환율이 오르내리면 원화 수익도 같이 변함 (원화가 강해지면 손해) — 원화 투자도 똑같음",
                   "주식 비중 " + f"{eq:g}%" + "는 공격적인 편임 — 1년에 −20% 이상도 가능",
                   "테마 칸은 업종이 몰려 있어 지수보다 크게 출렁임 · 8주마다 지수보다 나았는지 점검해 늘리거나 줄임",
-                  "배분은 매일 시황 규칙으로 바뀔 수 있음 (S&P500 200일선 아래 3일이면 현금 확대)"],
-        "tags": ["💵 환전 · 미국 상장" if usd else "💴 원화 · 국내 상장", "코어 80 + 테마 20", "🟢 상승장" if US_UP else "🔴 조심"],
+                  "배분은 매일 시황 규칙으로 바뀜 — " + (SAY_USM.get("cond") or "S&P500 200일선 기준") + (" · " + SAY_USM.get("cond2") if SAY_USM.get("cond2") else "")],
+        "tags": ["💵 환전 · 미국 상장" if usd else "💴 원화 · 국내 상장", f"주식 {eq:g} · 현금 {cash:g}" if cash else "주식 꽉 채움", "🟢 상승장" if US_UP else "🔴 조심"],
         "mode": "usd" if usd else "krw",
         "taxbox": (["매매차익: 양도소득세 22% · 해마다 이익−손실 합산 250만원까지 공제 · 분리과세(금융소득종합과세 안 됨)", "배당: 미국에서 15% 떼고 들어옴", "환전 수수료가 들고, 미국 장 시간(한국 밤)에 거래", "달러로 들고 있어 원화로 바꿀 때를 고를 수 있음"] if usd else
                    ["매매차익·분배금: 배당소득세 15.4% · 금융소득 연 2,000만원 넘으면 종합과세", "환전 없이 원화로 낮(한국 장)에 바로 거래", "연금저축·IRP에도 같은 상품을 담을 수 있음", "환율 영향은 똑같이 받음(환노출)"]),
@@ -446,7 +484,7 @@ def f_dc():
         "points": [
             "DC형은 운용 결과가 내 퇴직금이 됨 — 예금만 두면 물가를 못 따라갈 수 있음",
             "법으로 주식형(위험자산)은 70%까지 · 나머지 30%는 채권·현금성(안전자산)으로 채움",
-            ("미국 시장이 상승 추세라 한도(70%)까지 채움" if US_UP else f"미국 시장이 조심 구간이라 위험자산을 {cap}%로 낮춤"),
+            ("미국 시장이 상승 추세라 한도(70%)까지 채움" if US_UP and risky >= 69.5 else f"미국 S&P500이 200일선 아래라 규칙대로 위험자산을 {risky:g}%로 낮춤 (한도 70%)"),
             "회사가 넣는 돈과 별개로 내가 더 넣으면 IRP처럼 세액공제됨",
         ],
         "alloc": al, "themes": th, "table": theme_table(th) if th else None,
@@ -470,7 +508,7 @@ def f_irp():
             "연금저축과 합쳐 연 900만원까지 세액공제 — 연금저축 600만 + IRP 300만 조합이 흔함",
             "퇴직금을 IRP로 받으면 퇴직소득세를 바로 안 내고 연금으로 받을 때 30~40% 덜 냄",
             "주식형은 70%까지 · 나머지는 채권·현금성 · 예금·ELB 같은 원리금보장 상품도 안전 칸에 넣을 수 있음",
-            ("미국 상승 추세라 한도까지 채움" if US_UP else f"미국 조심 구간이라 위험자산 {cap}%로 낮춤"),
+            ("미국 상승 추세라 한도까지 채움" if US_UP and risky >= 69.5 else f"미국 S&P500이 200일선 아래라 규칙대로 위험자산 {risky:g}%로 낮춤 (한도 70%)"),
         ],
         "alloc": al, "themes": th, "table": theme_table(th) if th else None,
         "tax": {"kind": "irp", "limit": 900, "rates": [[16.5, "총급여 5,500만원 이하"], [13.2, "총급여 5,500만원 초과"]],
@@ -807,6 +845,12 @@ def main():
         import traceback
         traceback.print_exc()
         print("시장·계산서 붙이기 실패", repr(e))
+    # 🩹 11/29 💵 환전 투자 모드는 테마가 다름(미국 상장 ETF 포함) → 「돈이 몰리는 곳」 줄도 그 모드 테마로 (앱은 alt.usd 키를 덮어씀)
+    for x in forms:
+        u = (x.get("alt") or {}).get("usd")
+        if u and x.get("mkt") and u.get("themes"):
+            names = [t["name"] for t in sorted(u["themes"], key=lambda t: -(t.get("pct") or 0))][:4]
+            u["mkt"] = dict(x["mkt"], view=[("요즘 돈이 몰리는 곳: " + " · ".join(names) + " — 아래 🧭 시황 테마 칸에 ETF로 담은 테마임") if str(v).startswith("요즘 돈이 몰리는 곳") else v for v in x["mkt"]["view"]])
     out = {
         "at": NOW.strftime("%Y-%m-%d %H:%M"),
         "macro": macro,

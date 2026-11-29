@@ -284,7 +284,7 @@ def enrich(forms, P, old_macro):
             print("시나리오·용어 실패", k, repr(e))
         try:
             if k in ("gl_stock", "pension", "dc", "irp"):
-                f["mkt"] = mkt_global(P, spy, qqq, gld, fx_us, k)
+                f["mkt"] = mkt_global(P, spy, qqq, gld, fx_us, k, f)
                 f["sim"] = sim_equity(f, k, P)
             elif k == "kr_stock":
                 f["mkt"] = mkt_korea(P, kospi)
@@ -363,7 +363,7 @@ def els_ua_block(C):
 
 
 # ── 주식·연금 (미국 중심) ──
-def mkt_global(P, spy, qqq, gld, fx, k):
+def mkt_global(P, spy, qqq, gld, fx, k, f=None):
     sv = [c for _, c in spy]
     m200 = ma(sv, 200)[-1]
     gap = (sv[-1] / m200 - 1) * 100 if m200 else None
@@ -376,18 +376,20 @@ def mkt_global(P, spy, qqq, gld, fx, k):
         {"label": "달러·원", "value": f"{fx_l:,.1f}원" if fx_l else "–", "sub": f"1년 {sg(fx_1y)} · 환노출 ETF 원화 수익에 더해짐", "tone": 0},
     ]
     scen = P.SCEN or []
+    # 🩹 11/29 사용자 「이것도 다른 얘기 하네」 — 미국 줄은 앱 오늘 화면(say.json)과 같은 숫자·같은 말로(SPY 로 따로 재던 −1.5% ↔ 지수 −0.8% 엇갈림 · 주식 100% 제안인데 「현금 늘린 상태」)
     view = [
-        f"미국 S&P500이 200일 평균선보다 {sg(gap)} 위에 있음 → 큰 흐름은 상승 추세임 (이 선 아래로 3일 내려가면 현금을 늘리는 규칙)" if (gap or 0) > 0 else f"미국 S&P500이 200일 평균선보다 {sg(gap)} 아래임 → 조심 구간이라 현금을 늘린 상태임",
+        P.us_rule_line(),
         f"나스닥100은 최근 1달 {sg(chg(qqq, 21))} — 기술주가 " + ("시장보다 강함" if (chg(qqq, 21) or 0) > (chg(spy, 21) or 0) else "시장보다 약해 흔들리는 중") + "임",
     ]
-    lead = P.strip((P.D.get("leaders") or {}).get("short"))
-    if lead:
-        view.append("요즘 돈이 몰리는 곳: " + lead)
+    # 「돈이 몰리는 곳」은 이 제안서의 🧭 시황 테마 칸과 같은 목록으로(주간판 「다음 주 볼 테마 ITB·XBI — 연속 0일」이 그대로 새던 것 막음)
+    tl = [t for t in sorted(((f or {}).get("themes") or P.sleeve()), key=lambda t: -(t.get("pct") or 0)) if t.get("pct")]
+    if tl:
+        view.append("요즘 돈이 몰리는 곳: " + " · ".join(t["name"] for t in tl[:4]) + " — 아래 🧭 시황 테마 칸에 ETF로 담은 테마임")
     if scen:
         top = max(scen, key=lambda s: s.get("pct") or 0)
         view.append(f"앞으로 가장 가능성 높게 보는 그림: 「{top.get('label')}」 {top.get('pct')}% (매일 아침 시황 리포트 기준)")
     if k in ("dc", "irp"):
-        view.append("퇴직연금은 위험자산 70% 한도가 있어 같은 배분을 70%로 줄이고 나머지는 채권·현금성으로 채움")
+        view.append("퇴직연금은 위험자산 70% 한도 안에서 같은 배분을 담고, 나머지는 우량 회사채·현금성으로 채움")
     return {"title": "미국·글로벌 주식 시장 지금", "kpis": kp,
             "charts": [chart_of(spy, "S&P500 (SPY) · 1년과 200일 평균선", "", "#2f6fdf", 260, 200), chart_of(qqq, "나스닥100 (QQQ) · 1년", "", "#7b5cff", 260)],
             "view": view,
