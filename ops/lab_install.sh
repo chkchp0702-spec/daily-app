@@ -11,19 +11,32 @@ ORIGIN=$(find /home /srv /opt /var -maxdepth 5 -type d -name 'origin.git' 2>/dev
 BR=$(git -C "$ORIGIN" symbolic-ref --short HEAD 2>/dev/null || echo main)
 say "✅ 저장소: $ORIGIN (가지 $BR)"
 PY=""
-for c in $(command -v python3) $(ls -d /home/*/*/venv*/bin/python3 /home/*/venv*/bin/python3 /opt/*/bin/python3 /home/*/.venv/bin/python3 2>/dev/null); do
-  if "$c" -c 'import pandas, numpy, yfinance' 2>/dev/null; then PY="$c"; break; fi
+BASE=$(dirname "$ORIGIN")
+OWNER=$(stat -c %U "$ORIGIN")
+CANDS="$(command -v python3) $(grep -rhoE '/[A-Za-z0-9_./-]+/bin/python3?' "$BASE"/*.sh "$BASE"/jobs "$BASE"/crontab* 2>/dev/null | sort -u) $(find /srv /opt /usr/local /home /var/lib -maxdepth 6 -type f -path '*bin/python3*' 2>/dev/null | grep -v -- '-config' | head -40)"
+for c in $CANDS; do
+  [ -x "$c" ] || continue
+  if "$c" -c 'import pandas, numpy, yfinance' 2>/dev/null || sudo -u "$OWNER" "$c" -c 'import pandas, numpy, yfinance' 2>/dev/null; then PY="$c"; break; fi
 done
-[ -n "$PY" ] || { say "❌ pandas·yfinance 가 있는 파이썬을 못 찾음 — 이 화면 사진을 Claude 에게"; exit 1; }
+if [ -z "$PY" ]; then
+  say "… 실험용 파이썬이 없어서 새로 만드는 중(3~5분 · 그대로 두세요)"
+  sudo apt-get -qq update >/dev/null 2>&1; sudo DEBIAN_FRONTEND=noninteractive apt-get -qq install -y python3-venv python3-pip >/dev/null 2>&1
+  sudo python3 -m venv /opt/msrlab-venv && sudo /opt/msrlab-venv/bin/pip install -q --upgrade pip >/dev/null 2>&1
+  REQ=$(git -C "$ORIGIN" show HEAD:requirements.txt 2>/dev/null | grep -v -E '^\s*(#|$)' | tr '\n' ' ')
+  sudo /opt/msrlab-venv/bin/pip install -q pandas numpy yfinance scipy $REQ >/dev/null 2>&1 || sudo /opt/msrlab-venv/bin/pip install -q pandas numpy yfinance scipy >/dev/null 2>&1
+  sudo chmod -R a+rX /opt/msrlab-venv
+  /opt/msrlab-venv/bin/python3 -c 'import pandas, numpy, yfinance' 2>/dev/null && PY=/opt/msrlab-venv/bin/python3
+fi
+[ -n "$PY" ] || { say "❌ 실험용 파이썬을 만들지 못함 — 이 화면 사진을 Claude 에게"; exit 1; }
 say "✅ 파이썬: $PY"
 id msrlab >/dev/null 2>&1 || sudo useradd -r -m -d /var/lib/msrlab -s /usr/sbin/nologin msrlab
 RUNAS=msrlab
-if ! sudo -u msrlab env -i HOME=/var/lib/msrlab PATH=/usr/bin:/bin "$PY" -c 'import pandas, numpy, yfinance' 2>/dev/null; then
-  RUNAS=$(whoami); say "⚠ msrlab 사용자로는 패키지를 못 읽음 → $RUNAS 로 실행(환경 변수 비밀 값은 그래도 지움)"
-else say "✅ 실행 전용 사용자: msrlab"; fi
+if sudo -u msrlab env -i HOME=/var/lib/msrlab PATH=/usr/bin:/bin "$PY" -c 'import pandas, numpy, yfinance' 2>/dev/null; then say "✅ 실행 전용 사용자: msrlab"
+elif env -i HOME="$HOME" PATH=/usr/bin:/bin "$PY" -c 'import pandas, numpy, yfinance' 2>/dev/null; then RUNAS=$(whoami); say "⚠ msrlab 으로는 패키지를 못 읽음 → $RUNAS 로 실행(환경 변수 비밀 값은 지움)"
+else RUNAS="$OWNER"; say "⚠ 패키지가 $OWNER 쪽에만 있음 → $OWNER 로 실행(환경 변수 비밀 값은 지움)"; fi
 mkdir -p ~/lab
 cat > ~/lab/conf.sh <<C
-ORIGIN="$ORIGIN"; BR="$BR"; PY="$PY"; RUNAS="$RUNAS"
+ORIGIN="$ORIGIN"; BR="$BR"; PY="$PY"; RUNAS="$RUNAS"; OWNER="$OWNER"
 C
 cat > ~/lab/lab_run.sh <<'R'
 #!/usr/bin/env bash
@@ -68,9 +81,9 @@ if [ "${1:-}" != "--api" ]; then
   done
   for S in "${RAN[@]}"; do
     echo "=== $S $(date '+%F %T KST')" >> market/lab/_last_log.txt.new
-    [ "$RUNAS" = "msrlab" ] && sudo chown -R msrlab "$T/r"
-    if [ "$RUNAS" = "msrlab" ]; then
-      sudo -u msrlab env -i HOME=/var/lib/msrlab PATH=/usr/bin:/bin PYTHONPATH="$T/r" timeout 1800 "$PY" "$S" >> market/lab/_last_log.txt.new 2>&1; c=$?
+    if [ "$RUNAS" != "$(whoami)" ]; then
+      RH=$(getent passwd "$RUNAS" | cut -d: -f6); sudo chown -R "$RUNAS" "$T/r"
+      sudo -u "$RUNAS" env -i HOME="$RH" PATH=/usr/bin:/bin PYTHONPATH="$T/r" timeout 1800 "$PY" "$S" >> market/lab/_last_log.txt.new 2>&1; c=$?
       sudo chown -R "$(whoami)" "$T/r"
     else
       env -i HOME="$T" PATH=/usr/bin:/bin PYTHONPATH="$T/r" timeout 1800 "$PY" "$S" >> market/lab/_last_log.txt.new 2>&1; c=$?
@@ -89,7 +102,8 @@ print(json.dumps({"id":sys.argv[1],"at":k.strftime("%Y-%m-%d %H:%M KST"),"code":
 P
 git add inbox_status_lab.json
 git -c user.name=lab -c user.email=lab@localhost commit -q -m "🧪 lab $ID (코드 $CODE)" || true
-for i in 1 2 3 4 5; do git push -q origin "HEAD:$BR" && break; git pull -q --rebase origin "$BR" || { git rebase --abort; sleep 5; }; done
+G="git"; if [ "${OWNER:-$(whoami)}" != "$(whoami)" ]; then chmod -R a+rwX "$T"; G="sudo -u $OWNER git -c safe.directory=*"; fi
+for i in 1 2 3 4 5; do $G push -q origin "HEAD:$BR" && break; git pull -q --rebase origin "$BR" || { git rebase --abort; sleep 5; }; done
 [ "${1:-}" != "--api" ] && echo "$ID" > ~/lab/last_id
 echo "lab $ID 끝 코드=$CODE 결과 ${#OUTS[@]}개"
 R
