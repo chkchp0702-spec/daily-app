@@ -311,6 +311,36 @@ def anchor_check(lints):
     return probs
 
 
+PAUSED = {("daily-app", "mirror")}   # 🔧 11/30 mirror 는 11/25 예약을 꺼 둠(mbpull 이 대신) — 11/25 마지막 실패가 날마다 「작업 실패」로 올라옴
+
+
+def server_jobs(path=None, now=None):
+    """오라클 서버 작업 기록 — 줄 꼴 「2026-11-30T07:03:15Z fetch 코드=0 194초 …log」. 작업마다 마지막 실행이 코드≠0 이면 문제(최근 24시간), 기록이 3시간 넘게 멈췄으면 문제"""
+    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "archive", "mb", "jobs_history.txt")
+    now = now or dt.datetime.now(dt.timezone.utc)
+    last = {}
+    try:
+        for ln in open(path, encoding="utf-8"):
+            m = re.match(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)Z\s+(\S+)\s+코드=(-?\d+)", ln.strip())
+            if m:
+                last[m.group(2)] = (dt.datetime.strptime(m.group(1), "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc), int(m.group(3)))
+    except Exception:
+        return [], ["서버 작업 기록(archive/mb/jobs_history.txt)을 못 읽음"]
+    if not last:
+        return [], ["서버 작업 기록이 비어 있음"]
+    out, probs = [], []
+    newest = max(t for t, _ in last.values())
+    if (now - newest).total_seconds() > 3 * 3600:
+        probs.append(f"서버 작업 기록이 {(now - newest).total_seconds() / 3600:.1f}시간째 멈춤(마지막 {newest.strftime('%m-%d %H:%M')}Z)")
+    for job, (t, code) in sorted(last.items()):
+        if (now - t).total_seconds() > 24 * 3600:
+            continue
+        out.append({"repo": "서버", "job": job, "ok": code == 0, "when": t.strftime("%Y-%m-%dT%H:%M")})
+        if code != 0:
+            probs.append(f"서버 작업 실패: {job} ({t.strftime('%m-%dT%H:%M')}Z 코드={code})")
+    return out, probs
+
+
 def job_checks():
     """⚙️ 자동 작업이 조용히 실패하고 있지 않나 (10/10: 종목 사진 작업이 4일째 「실패」였는데 아무도 몰랐음)"""
     out, probs = [], []
@@ -323,8 +353,14 @@ def job_checks():
         try:
             wfs = [w for w in api(f"{repo}/actions/workflows?per_page=100")["workflows"] if w.get("state") == "active"]
         except Exception:
-            probs.append(f"{repo} 작업 목록을 못 읽음"); continue
-        for w in wfs:                                            # 작업마다 마지막으로 끝난 실행 1개 (자주 도는 작업에 묻히지 않게)
+            if repo == "market-strategy-report":   # 🔧 11/30 이 저장소는 11/24부터 GitHub 에 막혀 오라클 서버에서 돎 — 날마다 「못 읽음」 가짜 경보 대신 서버 작업 기록(archive/mb/jobs_history.txt)을 봄
+                o2, p2 = server_jobs(); out += o2; probs += p2
+            else:
+                probs.append(f"{repo} 작업 목록을 못 읽음")
+            continue
+        for w in wfs:
+            if (repo, w.get("name")) in PAUSED:                  # 일부러 꺼 둔 작업의 옛 실패는 안 셈
+                continue                                            # 작업마다 마지막으로 끝난 실행 1개 (자주 도는 작업에 묻히지 않게)
             try:
                 rs = api(f"{repo}/actions/workflows/{w['id']}/runs?status=completed&per_page=1")["workflow_runs"]
             except Exception:

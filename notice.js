@@ -49,16 +49,24 @@
     var t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5]);   /* KST → UTC */
     return (Date.now() - t) < 36 * 3600 * 1000;
   }
+  /* 🔧 11/30 서버(sslip.io)에 직접 못 닿는 곳(회사망·느린 통신 8초 넘김)에서도 앱은 같은 주소의 사본(archive/m — 10~20분마다 받아 둠)으로 새 자료를 보여 주는데
+     공지만 「자료 멈춤」이라고 뜨던 것 → 서버를 못 읽으면 앱 사본의 계산 시각을 한 번 더 보고, 그것도 36시간 넘게 묵었거나 못 읽을 때만 띄움 */
+  var COPY = "archive/m/market/bear.json?";
+  function copyCheck(){
+    fetch(COPY + Math.floor(Date.now() / 300000), {cache: "no-store"}).then(function(r){
+      if (!r.ok) throw 0; return r.json();
+    }).then(function(j){ if (!fresh(j && j.at)) show(); }).catch(function(){ show(); });
+  }
   function go(){
     var done = false;
-    var t = setTimeout(function(){ if (!done){ done = true; show(); } }, 8000);
+    var t = setTimeout(function(){ if (!done){ done = true; copyCheck(); } }, 8000);
     fetch(SRVP + Math.floor(Date.now() / 300000), {cache: "no-store"}).then(function(r){
       if (!r.ok || r.headers.get("X-From-Cache")) throw 0;
       return r.json();
     }).then(function(j){
       if (done) return; done = true; clearTimeout(t);
-      if (!fresh(j && j.at)) show();
-    }).catch(function(){ if (!done){ done = true; clearTimeout(t); show(); } });
+      if (!fresh(j && j.at)) copyCheck();
+    }).catch(function(){ if (!done){ done = true; clearTimeout(t); copyCheck(); } });
   }
 
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", go); else go();
