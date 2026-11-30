@@ -7,7 +7,7 @@
    say.json 을 못 받으면 아무것도 안 바꿈 → 예전 첫 화면 그대로 */
 (function(){
   var RM = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/";
-  var S = null, K = null, FU = null, FL = "", T0 = 0, OPEN = {}, PT = null, BR = null, FB = null, BN = null, LX = null, LJ = null, LU = null;
+  var S = null, K = null, FU = null, FL = "", T0 = 0, OPEN = {}, PT = null, BR = null, FB = null, BN = null, LX = null, LJ = null, LU = null, NW = null;
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function gj(u, ttl){ if (!window.getJSON) return Promise.resolve(null); return getJSON(u + (u.indexOf("?") < 0 ? "?" : "&") + Math.floor(Date.now() / (ttl || 300000)), {ttl: ttl || 300000}).catch(function(){ return null; }); }
   function kst(){ return new Date(Date.now() + 9 * 3600e3); }
@@ -23,8 +23,9 @@
     if (S && Date.now() - T0 < 120000) return Promise.resolve(S);
     return Promise.all([gj(RM + "say.json", 120000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us_pre.json", 120000), window.__flowLine ? window.__flowLine().catch(function(){ return ""; }) : "",
       gj(RM + "port.json", 600000), gj(RM + "bear.json", 300000), gj(RM + "floor_bt.json", 3600000), gj(RM.replace(/market\/$/, "brain/") + "state.json", 600000),
-      gj("archive/x/live_ix.json", 300000), gj("archive/x/live_jp.json", 300000), gj("archive/x/live_us.json", 300000)])
-      .then(function(r){ if (r[0] && r[0].markets){ var first = !S; S = r[0]; T0 = Date.now(); if (first) setTimeout(function(){ try { if (window.__h2apply) __h2apply(true); } catch(x) {} }, 60); } K = r[1] || K; FU = r[2] || FU; FL = r[3] || FL; PT = r[4] || PT; BR = r[5] || BR; FB = r[6] || FB; BN = r[7] || BN; LX = r[8] || LX; LJ = r[9] || LJ; LU = r[10] || LU; return S; });
+      gj("archive/x/live_ix.json", 300000), gj("archive/x/live_jp.json", 300000), gj("archive/x/live_us.json", 300000),
+      gj(RM + "lab/k1130_now_vs_wait.json", 3600000).catch(function(){ return null; })])
+      .then(function(r){ if (r[0] && r[0].markets){ var first = !S; S = r[0]; T0 = Date.now(); if (first) setTimeout(function(){ try { if (window.__h2apply) __h2apply(true); } catch(x) {} }, 60); } K = r[1] || K; FU = r[2] || FU; FL = r[3] || FL; PT = r[4] || PT; BR = r[5] || BR; FB = r[6] || FB; BN = r[7] || BN; LX = r[8] || LX; LJ = r[9] || LJ; LU = r[10] || LU; NW = (r[11] && r[11].markets) ? r[11] : NW; return S; });
   }
   window.__sayNow = function(){ return S; };
   window.__bearNow = function(){ return BR; };   // 🗣 11/29 사용자 「왜 또 다른 얘기하냐 · 통일성!!!!」 — 닮은 장 카드도 오늘 표와 같은 bear.json 을 읽게
@@ -171,12 +172,23 @@
     bot.concat(bot2).forEach(function(b){ if (b.key) gb[b.key] = b; });
     rows.forEach(function(r){ if (r.key === "us"){ gs.sp500 = r; gs.nasdaq = r; } else gs[r.key] = r; });
     rows2.forEach(function(r){ gs[r.key] = r; });
+    /* 🥊💰 11/30 사용자 「주식 비중은 다른데 이 확률이 맞다고 보니???」→「1,2번 진행」
+       🥊 지금 사기 vs 규칙대로 기다리기: 실험 칸 k1130_now_vs_wait.json(시장마다 · 지금처럼 1년 고점보다 크게 빠져 있고 선 아래였던 날 · 같은 6개월 창) 그대로 — 여기서 새로 계산하지 않음.
+          지금 낙폭(bear.json dd)에 맞는 칸(−30%↓ · −20%↓ · −10%↓)을 고르고, 사례가 8번 아래면 한 단계 얕은 칸. 주식 몫이 이미 100%인 시장은 안 보임(기다릴 게 없음).
+       💰 % 대신 「100만원 넣었다면」: 1% = 1만원 (floor_bt r6·m6 · 실험 칸 avg·dip 그대로) */
+    function duelOf(m, share){
+      var M = NW && NW.markets && NW.markets[m.key]; if (!M || !M.c || (share != null && share >= 100) || m.dd == null) return null;
+      var ks = m.dd <= -30 ? ["d30", "d20", "d10"] : m.dd <= -20 ? ["d20", "d10"] : m.dd <= -10 ? ["d10"] : [];
+      for (var i = 0; i < ks.length; i++){ var c = M.c[ks[i]]; if (c && c.n >= 8 && c.now && c.wait) return {c: c, th: {d10: 10, d20: 20, d30: 30}[ks[i]], line: M.line}; }
+      return null;
+    }
     var grid = ALL.map(function(m, i){
       var x = ix[i] || {}, b = gb[m.key], s = gs[m.key], p = null;
       try { if (KIT && KIT.pick && b) p = KIT.pick(m.key, lvKey(b.lv)); } catch(_) {}
       return {key: m.key, i: i, name: m.key === "sp500" ? "S&P500" : m.key === "nasdaq" ? "나스닥100" : (b && b.name) || x.name || m.name, chg: x.chg, day: x.day,
         share: s ? s.share : null, lab: s ? s.lab : "", when: s ? s.when : "", far: s ? s.far : "", avg: s && s.avg || "", us: m.key === "sp500" || m.key === "nasdaq",
-        lv: b ? b.lv : null, up6: p && p.s ? p.s.up6 : null, broke: p && p.s ? p.s.broke : null, pool: p ? p.pool : 0, big: /^(kospi|kosdaq|sp500)$/.test(m.key)};
+        lv: b ? b.lv : null, up6: p && p.s ? p.s.up6 : null, broke: p && p.s ? p.s.broke : null, pool: p ? p.pool : 0,
+        r6: p && p.s ? p.s.r6 : null, m6: p && p.s ? p.s.m6 : null, n6: p && p.s ? p.s.n6 : null, yrs: p && p.s && p.s.years ? p.s.years.length : null, duel: duelOf(m, s ? s.share : null), big: /^(kospi|kosdaq|sp500)$/.test(m.key)};
     });
     return {icon: wk === "up" ? "☀️" : wk === "down" ? "🌧" : "⛅", h1: BE.say || h1 + (mv && t0 ? " (" + sg(t0.chg) + ")" : ""), h2: BE.sub || but + h2, why: M.why_word, num: num, todo: BE.todo || "", mix: mix, rows: rows, bot: bot, cav: cav, ix: ix, rows2: rows2, bot2: bot2, grid: grid, brain: !!(BE.say || BE.sub)};
   }
@@ -195,6 +207,25 @@
     });
   }
   window.__sayGrid = function(G){ return {rows: gridSorted(G), sort: GSN[GS]}; };   // 📨 고객 한 장도 같은 순서
+  function won(v){ if (v == null || isNaN(v)) return "–"; var a = Math.round(Math.abs(v)); return (v > 0.5 ? "+" : v < -0.5 ? "−" : "") + a + "만원"; }
+  function duelOne(r){   // 큰 3줄에 늘 보이는 한 줄
+    var d = r.duel; if (!d) return "";
+    return '<span class="ezg-d1">🥊 과거 이 자리에서 100만원 — 바로 산 쪽 평균 <b>' + won(d.c.now.avg) + '</b>(도중 ' + won(d.c.now.dip) + ') · 선 넘길 기다린 쪽 <b>' + won(d.c.wait.avg) + '</b>(도중 ' + won(d.c.wait.dip) + ') <small>눌러서 맞대결 ›</small></span>';
+  }
+  function duelHtml(r){
+    var d = r.duel; if (!d) return ""; var a = d.c.now, b = d.c.wait, ww = d.c.wait_wins;
+    var df = b.avg - a.avg, dd_ = b.dip - a.dip;
+    var say = (Math.abs(df) < 2 ? "6개월 뒤 평균은 비슷했고" : df > 0 ? "6개월 뒤 평균도 기다린 쪽이 높았고" : "6개월 뒤 평균은 바로 산 쪽이 높았지만") + ", " +
+      (dd_ > 2 ? "도중에 견딘 손실은 기다린 쪽이 " + Math.round(dd_) + "만원 작았어요" : dd_ < -2 ? "도중 손실은 기다린 쪽이 더 컸어요" : "도중 손실은 비슷했어요");
+    var row = function(l, x, y, bad){ return '<span class="ezd-r"><em>' + l + '</em><b' + (bad ? ' class="dn"' : '') + '>' + x + '</b><b' + (bad ? ' class="dn"' : '') + '>' + y + '</b></span>'; };
+    return '<div class="ezd"><div class="ezd-h">🥊 100만원을 넣었다면 · 6개월 뒤 <small>지금처럼 1년 고점보다 ' + d.th + '% 넘게 빠지고 ' + d.line + '일선 아래였던 ' + d.c.n + '번(서로 다른 해 ' + d.c.years + '번)</small></div>' +
+      '<span class="ezd-r ezd-t"><em></em><b>바로 사기</b><b>선 넘으면 사기</b></span>' +
+      row("평균", won(a.avg), won(b.avg)) + row("이익 본 비율", a.up + "%", b.up + "%") +
+      row("도중에 견딘 손실", won(a.dip), won(b.dip), 1) + row("나쁜 경우(10번 중 1번)", won(a.p10), won(b.p10), 1) +
+      '<span class="ezd-r"><em>끝이 더 좋았던 쪽</em><b>' + (100 - ww) + '%</b><b>' + ww + '%</b></span>' +
+      '<span class="ezd-s">→ ' + say + '</span>' +
+      '<span class="ez-nt">기다린 쪽 = 현금으로 있다가 ' + d.line + '일선 위로 올라온 다음 날 사고, 다시 내려가면 파는 규칙 그대로' + (d.c.wait_days ? ' · 보통 ' + d.c.wait_days + '거래일 기다림' : '') + (d.c.never ? ' · ' + d.c.never + '%는 6개월 안에 살 기회가 없었음' : '') + ' · 같은 하락장의 여러 주가 따로 세어진 숫자 · 과거 결과이며 앞날 보장 아님</span></div>';
+  }
   function gridHtml(E){
     var G = gridSorted(E.grid); if (!G.length) return "";
     var h = '<div class="say-sh ez-g"><div class="say-shh"><b>🧮 13곳 한 판</b><span>칸 머리를 누르면 줄 세움</span></div>' +
@@ -212,8 +243,8 @@
       var more = "";
       if (sub){
         more = '<div class="ezg-x">' + (r.when ? '<span class="ez-wh"><em>🔓 ' + (r.share != null && r.share >= 100 ? "줄이는 때" : "다시 사는 때") + '</em> ' + e(r.when) + (r.avg ? ' <small>(' + e(r.avg) + ')</small>' : '') + '</span>' : '') +
-          (r.far ? '<span class="ez-far">' + e(r.far) + (r.us ? ' · S&P500·나스닥100 한 묶음 규칙' : '') + '</span>' : '');
-        if (open) more += (r.up6 != null ? '<span class="ez-far">🎲 과거 같은 판정이던 날 사서 6개월 — 이익 ' + Math.round(r.up6) + '%' + (r.broke != null ? ' · 저점 또 깸 ' + Math.round(r.broke) + '%' : '') + (r.pool ? ' <small>(13곳 합침)</small>' : '') + '</span>' : '') +
+          (r.far ? '<span class="ez-far">' + e(r.far) + (r.us ? ' · S&P500·나스닥100 한 묶음 규칙' : '') + '</span>' : '') + (r.big && !open ? duelOne(r) : '');
+        if (open) more += (r.up6 != null ? '<span class="ez-far">🎲 같은 바닥 판정이던 날 100만원 넣고 6개월' + (r.r6 != null ? ' — 평균 <b>' + won(r.r6) + '</b>' : '') + (r.m6 != null ? ' · 도중에 ' + won(r.m6) + '까지 견딤' : '') + ' · 10번 중 ' + Math.round(r.up6 / 10) + '번 이익' + (r.broke != null ? ' · ' + Math.round(r.broke / 10) + '번은 저점을 또 깸' : '') + (r.n6 ? ' <small>(' + r.n6 + '번' + (r.yrs ? ' · 서로 다른 해 ' + r.yrs + '번' : '') + (r.pool ? ' · 13곳 합침' : '') + ')</small>' : (r.pool ? ' <small>(13곳 합침)</small>' : '')) + '</span>' : '') + duelHtml(r) +
           '<span class="ezg-go" data-saygo="rule" role="button">판정 자세히 ›</span>';
         more += '</div>';
       }
@@ -388,6 +419,10 @@
     ".ezg-sh b{display:block;font-size:13.5px;font-weight:900}.ezg-sh u{display:block;height:4px;border-radius:9px;background:var(--panel2);margin-top:3px;overflow:hidden}.ezg-sh u i{display:block;height:4px;background:var(--acc);border-radius:9px}" +
     ".ezg-lv{display:flex;gap:2px;justify-content:flex-end}.ezg-lv i{display:block;width:9px;height:9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}.ezg-lv i.past{background:var(--sub);border-color:var(--sub);opacity:.45}.ezg-lv i.now{border-color:transparent}.ezg-lv i.l0{background:var(--sub)}.ezg-lv i.l1{background:#f08c2e}.ezg-lv i.l2{background:#e3b400}.ezg-lv i.l3{background:#22a05a}.ezg-na{font-style:normal;color:var(--sub)}" +
     ".ezg-p{font-size:14px;font-weight:900;white-space:nowrap}.ezg-x{padding:0 0 8px;margin-top:-3px}.ezg-x .ez-wh{font-size:12.5px}.ezg-go{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:800;color:var(--acc);cursor:pointer;padding:4px 0}" +
+    ".ezg-d1{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--sub);word-break:keep-all}.ezg-d1 b{color:var(--text);font-weight:800}.ezg-d1 small{font-size:11px;white-space:nowrap}" +
+    ".ezd{margin:8px 0 2px;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}.ezd-h{font-size:13.5px;font-weight:800;line-height:1.45;word-break:keep-all}.ezd-h small{display:block;font-size:11.5px;font-weight:500;color:var(--sub);margin-top:2px}" +
+    ".ezd-r{display:grid;grid-template-columns:minmax(0,1fr) 84px 96px;column-gap:6px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.ezd-r em{font-style:normal;color:var(--sub);word-break:keep-all}.ezd-r b{text-align:right;font-size:14.5px;font-weight:900;white-space:nowrap}.ezd-r b.dn{color:var(--down)}" +
+    ".ezd-t{border-top:0;padding:8px 0 2px}.ezd-t b{font-size:11.5px;font-weight:700;color:var(--sub)}.ezd-s{display:block;margin-top:6px;font-size:13.5px;font-weight:800;line-height:1.5;word-break:keep-all}" +
     ".ezg-r.open{border-bottom:0}.ezg-old{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.ezg-oldb[hidden]{display:none}.ezg-oldb{display:flex;flex-direction:column;gap:8px}";
   document.head.appendChild(st);
 })();
