@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1105_concport.json
 - market/lab/k1105_ctadn.json
 - market/lab/k1105_ctaflow.json
 - market/lab/k1105_mvo.json
@@ -195,4 +194,5 @@
 - market/lab/k1123_midmom.json
 - market/lab/k1124_flowstock.json
 - market/lab/k1124_longbond.json
+- market/lab/k1129_line_confirm.json
 - market/lab/kr_flow_hist.json
