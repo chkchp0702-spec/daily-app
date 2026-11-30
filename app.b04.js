@@ -1,4 +1,4 @@
-/* 📦 app.b04.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 4/8 (push.js … nav2.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
+/* 📦 app.b04.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 4/9 (push.js … nav2.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
 __bs(4,28,["push.js", "port.js", "simple.js", "pdfx.js", "honest.js", "up10.js", "nav2.js"],[4, 164, 1327, 1582, 1783, 1848, 2396]);
 /* ======== push.js ======== */

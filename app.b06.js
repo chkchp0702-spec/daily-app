@@ -1,4 +1,4 @@
-/* 📦 app.b06.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 6/8 (ux1023.js … home2.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
+/* 📦 app.b06.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 6/9 (ux1023.js … home2.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
 __bs(6,55,["ux1023.js", "ux1026.js", "voices.js", "ux1104.js", "mc.js", "iconz.js", "today.js", "vidmap.js", "guide.js", "easy.js", "habit.js", "home2.js"],[4, 387, 675, 875, 1372, 1531, 1710, 2105, 2173, 2488, 2602, 2960]);
 /* ======== ux1023.js ======== */
