@@ -43,6 +43,10 @@ JOBS += [("07:42", "prob.yml", True, None, 25), ("08:38", "prob.yml", True, None
 JOBS += [(f"{h:02d}:14", "prob.yml", False, None, 45) for h in range(24)] + [("09:06", "prob.yml", True, None, 20)]
 JOBS += [("06:42", "prob_sec.yml", True, None, 40), ("09:52", "prob_sec.yml", True, None, 40), ("16:22", "prob_sec.yml", True, None, 40), ("17:42", "prob_sec.yml", True, None, 40)]
 JOBS += [("07:43", "products.yml", True, None, 30), ("09:49", "products.yml", True, None, 30), ("12:19", "products.yml", True, None, 30)]
+# 🧠 11/30 서버 자료 받기(mbpull) — GitHub 예약이 주말에 6번만 떠서(11/28~29) 지킴이가 직접 켬
+#   매일 07~09시·18~22시(live 공백) + 주말은 09~18시도 · 최근 25분 안에 돌았으면 건너뜀
+JOBS += [(f"{h:02d}:{m:02d}", "mbpull.yml", False, None, 25) for h in (7, 8, 18, 19, 20, 21) for m in (13, 43)]
+JOBS += [(f"{h:02d}:{m:02d}", "mbpull.yml", False, "주말만", 25) for h in range(9, 18) for m in (13, 43)]
 # 교대: [시작, 끝) KST 시
 SHIFTS = [(4, 10), (10, 16), (16, 22), (22, 28)]
 
@@ -109,6 +113,10 @@ def main():
         at = base + dt.timedelta(hours=hx, minutes=mm)
         if wk and at.weekday() >= 5:
             continue
+        if inp == "주말만":
+            if at.weekday() < 5:
+                continue
+            inp = None
         if at < now - dt.timedelta(minutes=20):        # 20분 넘게 지난 건 건너뜀 (늦게 켜진 경우)
             continue
         todo.append((at, wf, inp, skip))
