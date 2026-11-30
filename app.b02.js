@@ -3636,6 +3636,7 @@ __bk(15);
         stats: [t1 ? {l: "코스닥 " + t1.v, v: sg1(t1.chg), c: cOf(t1.chg)} : null].filter(Boolean),
         blocks: [["note", {h: "🗣 오늘 한 문장 · " + M.word, t: E ? E.h1 + ". " + E.h2 + "." + (E.num ? " " + E.num : "") : (M.lead ? M.lead + ", " : "") + M.tail + (M.num ? " — " + M.num : ""), tone: M.word_key === "up" ? "info" : "warn", max: 5}],
           ["line", line],
+          ["note", E && E.pick ? {h: "🎯 오늘의 한 수 · 규칙상", t: E.pick.h + ". " + E.pick.s + (E.pick.pace ? " · " + E.pick.pace : "") + ".", tone: "info", max: 4} : null],
           ["list", grows.length ? {title: "🧮 13곳 한 판 · " + GR.sort + " · 🎲 과거 비율이며 앞날 보장 아님", items: grows, rank: false, wrap2: true} : null],
           ["list", {title: E ? "📏 시장마다 주식을 얼마나 · 다시 사는 때" : "📏 지금 주식 몫 · 다시 늘리는 선까지 남은 거리", items: rows, rank: false, wrap2: true}],
           ["list", bots.length ? {title: "🔦 바닥인가요?", items: bots, rank: false, wrap2: true} : null],

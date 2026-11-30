@@ -43,7 +43,7 @@
     var rows = S.markets.map(function(r){
       var px = isT && r.key === "kospi" && kp ? kp.last : isT && r.key === "kosdaq" && kq ? kq.last : null;
       var d = px && r.line ? (r.line / px - 1) * 100 : r.dist, live = px != null;
-      var o = {key: r.key, name: r.name, share: r.share, share_txt: r.share_txt, cond: r.cond, line_txt: r.line_txt || r.cond, line: r.line, line_name: r.line_name || "", px: px || r.close, cond2: r.cond2 || "", dist: d, live: live,
+      var o = {key: r.key, name: r.name, share: r.share, share_txt: r.share_txt, cond: r.cond, line_txt: r.line_txt || r.cond, line: r.line, line_name: r.line_name || "", px: px || r.close, cond2: r.cond2 || "", dist: d, dist0: r.dist, live: live,
         dist_txt: d == null ? "" : dtxt(d), prev_txt: live && r.dist != null && Math.abs(r.dist - d) >= 0.3 ? "어제 " + (r.dist > 0 ? "+" : "−") + Math.abs(r.dist).toFixed(1) + "%" : "",
         fill: d == null ? 0 : Math.max(3, Math.min(100, 100 - d * 3.3)), prev_fill: r.dist == null ? null : Math.max(3, Math.min(100, 100 - r.dist * 3.3)), move: r.move};
       if (r.key === "us" && fut && fut.chg != null && r.close && r.line){ o.fut = fut.chg; o.fut_over = r.close * (1 + fut.chg / 100) > r.line; }
@@ -118,7 +118,8 @@
         if (r.dist != null) far = r.dist > 0.05 ? "지금 " + n0(r.px) + " · " + r.dist.toFixed(1) + "% 더 올라야 해요" : "지금 " + n0(r.px) + " · 선을 넘었어요";
         if (r.prev_txt && r.dist > 0.05) far += " (" + r.prev_txt.replace("어제 +", "어제는 ") + ")"; }
       else if (full && r.line) when = n0(r.line) + " 아래로 내려가면 줄여요";
-      return {key: r.key, name: (NM[r.key] || [r.name])[0], gloss: (NM[r.key] || ["", ""])[1], share: sh, lab: lab, when: when, far: far, avg: AVG[r.line_name] || "", fut: r.fut};
+      return {key: r.key, name: (NM[r.key] || [r.name])[0], gloss: (NM[r.key] || ["", ""])[1], share: sh, lab: lab, when: when, far: far, avg: AVG[r.line_name] || "", fut: r.fut,
+        dist: full ? null : r.dist, d0: full ? null : (r.live ? r.dist0 : null), line: r.line, nxt: full ? null : (nx && nx.share != null ? nx.share : 100)};
     });
     // ④ 바닥인가요?
     var bm = {}; ((BR && BR.markets) || []).forEach(function(m){ bm[m.key] = m; });
@@ -159,7 +160,10 @@
         if (sh >= 100){ when = n0(L) + " 아래로 내려가면 줄여요"; far = d < 0 ? "지금 " + Math.abs(d).toFixed(1) + "% 위" : "지금 선보다 " + d.toFixed(1) + "% 아래 · 종가로 확인되면 줄여요"; }
         else { when = n0(L) + " 위로 올라오면 " + (k === "half5020" && L === m.m50 ? "더 사요" : "다시 다 사요"); far = d > 0.05 ? d.toFixed(1) + "% 더 올라야 해요" : "선을 넘었어요 · 종가로 확인되면 늘려요"; }
       }
-      return {key: m0.key, name: m0.name, flag: FLG[m0.nat] || "", share: sh, lab: sh <= 0 ? "전부 현금" : sh >= 100 ? "전부 주식" : sh === 50 ? "절반만 주식" : "주식 " + sh + "%", when: when, far: far};
+      var xi = ix[ALL.indexOf(m0)] || {}, d0 = null;
+      if (sh < 100 && d != null && xi.chg != null && !xi.day) d0 = (L / (c / (1 + xi.chg / 100)) - 1) * 100;   // 오늘 움직이기 전 거리(선은 하루에 거의 안 움직여 그대로 둠)
+      return {key: m0.key, name: m0.name, flag: FLG[m0.nat] || "", share: sh, lab: sh <= 0 ? "전부 현금" : sh >= 100 ? "전부 주식" : sh === 50 ? "절반만 주식" : "주식 " + sh + "%", when: when, far: far,
+        dist: sh >= 100 ? null : d, d0: d0, line: L, nxt: sh >= 100 ? null : (k === "half5020" && L === m.m50 ? Math.min(100, sh + 50) : 100)};
     });
     bot.forEach(function(b, i){ b.key = ["kospi", "kosdaq", "sp500"][["코스피", "코스닥", "미국"].indexOf(b.name)]; b.prob = chip(b.key, lvKey(b.lv)); });
     var bot2 = ALL.filter(function(m){ return !/^(kospi|kosdaq|sp500)$/.test(m.key) && m.floor && m.floor.cells && m.floor.cells.length; }).map(function(m){
@@ -188,9 +192,32 @@
       return {key: m.key, i: i, name: m.key === "sp500" ? "S&P500" : m.key === "nasdaq" ? "나스닥100" : (b && b.name) || x.name || m.name, chg: x.chg, day: x.day,
         share: s ? s.share : null, lab: s ? s.lab : "", when: s ? s.when : "", far: s ? s.far : "", avg: s && s.avg || "", us: m.key === "sp500" || m.key === "nasdaq",
         lv: b ? b.lv : null, up6: p && p.s ? p.s.up6 : null, broke: p && p.s ? p.s.broke : null, pool: p ? p.pool : 0,
+        dist: s ? s.dist : null, d0: s ? s.d0 : null, nxt: s ? s.nxt : null, line: s ? s.line : null,
         r6: p && p.s ? p.s.r6 : null, m6: p && p.s ? p.s.m6 : null, n6: p && p.s ? p.s.n6 : null, yrs: p && p.s && p.s.years ? p.s.years.length : null, duel: duelOf(m, s ? s.share : null), big: /^(kospi|kosdaq|sp500)$/.test(m.key)};
     });
-    return {icon: wk === "up" ? "☀️" : wk === "down" ? "🌧" : "⛅", h1: BE.say || h1 + (mv && t0 ? " (" + sg(t0.chg) + ")" : ""), h2: BE.sub || but + h2, why: M.why_word, num: num, todo: BE.todo || "", mix: mix, rows: rows, bot: bot, cav: cav, ix: ix, rows2: rows2, bot2: bot2, grid: grid, brain: !!(BE.say || BE.sub)};
+    /* 🎯🏁 11/30 사용자 「다 비슷해 보이고 결정을 내리기가 쉽지가 않아」→「1,2번 ㄱㄱ」
+       🏁 선까지 경주: 시장마다 「다시 사는 선」까지 남은 거리(위 rows·rows2 의 같은 숫자)로 줄 세움 · 꼬리 = 오늘 움직이기 전 자리
+       🎯 오늘의 한 수: 그 줄의 1등 하나만 말함 — 새 예측·새 판정 아님(규칙의 선까지 거리 순서일 뿐) · 「사세요」가 아니라 「규칙상 가장 가까운 곳」 */
+    var race = grid.filter(function(g){ return g.key !== "nasdaq"; }).map(function(g){
+      var x = {key: g.key, name: g.key === "sp500" ? "미국" : g.name, sub: g.key === "sp500" ? "S&P500·나스닥100" : "", share: g.share, nxt: g.nxt, line: g.line, dist: g.dist, d0: g.d0, lv: g.lv, duel: g.duel};
+      x.full = g.share != null && g.share >= 100; x.over = !x.full && x.dist != null && x.dist <= 0.05;
+      x.step = x.dist != null && x.d0 != null ? x.d0 - x.dist : null;   // + 면 오늘 다가옴
+      x.days = x.step != null && x.step > 0.05 && !x.over ? Math.ceil(x.dist / x.step) : null;
+      if (x.days != null && x.days > 20) x.days = null;   // 하루 움직임이 작으면 「~42일」 같은 숫자는 뜻이 없어 안 보임
+      return x;
+    }).filter(function(x){ return x.full || x.dist != null; });
+    race.sort(function(a, b){ if (a.full !== b.full) return a.full ? -1 : 1; if (a.over !== b.over) return a.over ? -1 : 1; return (a.dist - b.dist) || ((b.lv || 0) - (a.lv || 0)); });
+    var act = race.filter(function(x){ return !x.full; }), top = act[0] || null, nxt2 = act[1] || null, pick = null;
+    if (top){
+      var nm = top.name + (top.sub ? "(" + top.sub + ")" : ""), to = top.nxt != null ? top.nxt : 100, fr = top.share == null ? 0 : top.share;
+      pick = top.over ? {h: nm + " — 다시 사는 선을 넘었어요", s: "오늘 종가가 " + n0(top.line) + " 위로 확인되면 주식 몫을 " + fr + "% → " + to + "%로 늘리는 날이에요", go: top.key}
+        : {h: "오늘 새로 살 곳은 없어요 · 가장 가까운 곳은 " + nm, s: n0(top.line) + "까지 " + top.dist.toFixed(1) + "% 남음 · 넘으면 주식 몫 " + fr + "% → " + to + "%", go: top.key};
+      pick.pace = top.over ? "" : top.days != null ? "오늘처럼 다가오면 약 " + top.days + "거래일" : top.step != null && top.step < -0.05 ? "오늘은 선에서 " + Math.abs(top.step).toFixed(1) + "%p 멀어졌어요" : "";
+      pick.flip = nxt2 ? (top.over ? "다음으로 가까운 곳: " : "순서가 바뀌는 때: ") + nxt2.name + "(" + nxt2.dist.toFixed(1) + "% 남음)" + (top.over ? "" : "이 먼저 넘으면 그쪽이 첫 자리") : "";
+      if (top.duel && top.duel.c){ var dn = top.duel.c.now, dw = top.duel.c.wait; pick.duel = "과거 이 자리 100만원 · 바로 산 쪽 평균 " + won(dn.avg) + "(도중 " + won(dn.dip) + ") · 선 넘길 기다린 쪽 " + won(dw.avg) + "(도중 " + won(dw.dip) + ")"; }
+      pick.wait = act.filter(function(x){ return !x.over; }).length; pick.n = race.length; pick.full = race.filter(function(x){ return x.full; }).length;
+    }
+    return {icon: wk === "up" ? "☀️" : wk === "down" ? "🌧" : "⛅", h1: BE.say || h1 + (mv && t0 ? " (" + sg(t0.chg) + ")" : ""), h2: BE.sub || but + h2, why: M.why_word, num: num, todo: BE.todo || "", mix: mix, rows: rows, bot: bot, cav: cav, ix: ix, rows2: rows2, bot2: bot2, grid: grid, race: race, pick: pick, brain: !!(BE.say || BE.sub)};
   }
   /* 🧮 13곳 한 판 — 정렬은 이 휴대폰에만 기억 · 줄 펼침·예전 두 카드는 화면 상태로만 */
   var GS = 0, GX = {}, GOLD = false, GSN = ["기본순", "등락", "주식 몫", "바닥", "🎲 이익%"];
@@ -225,6 +252,31 @@
       '<span class="ezd-r"><em>끝이 더 좋았던 쪽</em><b>' + (100 - ww) + '%</b><b>' + ww + '%</b></span>' +
       '<span class="ezd-s">→ ' + say + '</span>' +
       '<span class="ez-nt">기다린 쪽 = 현금으로 있다가 ' + d.line + '일선 위로 올라온 다음 날 사고, 다시 내려가면 파는 규칙 그대로' + (d.c.wait_days ? ' · 보통 ' + d.c.wait_days + '거래일 기다림' : '') + (d.c.never ? ' · ' + d.c.never + '%는 6개월 안에 살 기회가 없었음' : '') + ' · 같은 하락장의 여러 주가 따로 세어진 숫자 · 과거 결과이며 앞날 보장 아님</span></div>';
+  }
+  var GOPEN = false; try { GOPEN = localStorage.getItem("ez_gopen") === "1"; } catch(_) {}
+  function pickHtml(E){
+    var P = E.pick; if (!P) return "";
+    return '<div class="say-sh ezp no-clp" role="button" data-ezrace="' + e(P.go) + '"><div class="ezp-k">🎯 오늘의 한 수 <small>규칙상 · 사라는 뜻 아님</small></div>' +
+      '<p class="ezp-h">' + e(P.h) + '</p><p class="ezp-s">' + e(P.s) + (P.pace ? ' · <b>' + e(P.pace) + '</b>' : '') + '</p>' +
+      (P.flip ? '<p class="ezp-f">↔ ' + e(P.flip) + '</p>' : '') + (P.duel ? '<p class="ezp-f">🥊 ' + e(P.duel) + '</p>' : '') +
+      '<span class="ez-nt">' + (P.wait === P.n ? P.n + '곳 모두 아직 선 아래' : P.n + '곳 중 ' + P.wait + '곳 선 아래') + '(미국은 S&P500·나스닥100 한 묶음)' + (P.full ? ' · ' + P.full + '곳 다 담음' : '') + ' · 순서 = 다시 사는 선까지 남은 거리(오늘 규칙) · 예측·확률 아님</span></div>';
+  }
+  function raceHtml(E){
+    var R = E.race || []; if (!R.length) return "";
+    var mx = Math.max(10, Math.min(45, Math.max.apply(null, R.map(function(x){ return Math.max(x.dist || 0, x.d0 || 0); })) * 1.05));
+    var X = function(d){ return Math.max(1.5, Math.min(100, 100 - Math.max(0, d) / mx * 100)); };
+    var h = '<div class="say-sh ezr no-clp"><div class="say-shh"><b>🏁 선까지 경주</b><span>꼬리 = 오늘 아침 자리</span></div>';
+    h += R.map(function(x, i){
+      var cur = x.full ? 100 : X(x.dist), pv = x.d0 != null && !x.full ? X(x.d0) : null, a = pv == null ? cur : Math.min(cur, pv), b = pv == null ? cur : Math.max(cur, pv);
+      var tag = x.full ? "✓ 다 담음" : x.over ? "선 넘음" : x.dist.toFixed(1) + "%";
+      return '<button type="button" class="ezr-r' + (i === 0 || (x.over) ? " top" : "") + (x.full ? " full" : "") + '" data-ezrace="' + e(x.key) + '">' +
+        '<span class="ezr-n"><b>' + e(x.name) + '</b><small>' + (x.share == null ? "–" : "주식 " + x.share + "%") + '</small></span>' +
+        '<span class="ezr-t"><i class="ezr-fin"></i>' + (pv != null && Math.abs(cur - pv) > 0.4 ? '<i class="ezr-tl ' + (pv < cur ? "up" : "dn") + '" style="left:' + a + '%;width:' + (b - a) + '%"></i><i class="ezr-ghost" style="left:' + pv + '%"></i>' : '') +
+        '<i class="ezr-dot l' + (x.lv == null ? 0 : x.lv) + '" style="left:' + cur + '%"></i></span>' +
+        '<span class="ezr-v">' + tag + (x.days != null ? '<small>~' + x.days + '일</small>' : '') + '</span></button>';
+    }).join("");
+    h += '<span class="ez-nt">오른쪽 끝 🏁 = 그 시장의 다시 사는 선(50일선·200일선) · 점 색 = 바닥 단계 · 「~n일」= 오늘처럼 다가오면 · 줄을 누르면 13곳 한 판에서 자세히</span></div>';
+    return h;
   }
   function gridHtml(E){
     var G = gridSorted(E.grid); if (!G.length) return "";
@@ -262,12 +314,15 @@
     if (M.tiles.length) h += '<div class="say-ts">' + M.tiles.map(function(t){ return '<div><small>' + e(t.n) + (M.isT ? '' : ' · 지난 장') + '</small><p><b class="' + cl(t.chg) + '">' + sg(t.chg) + '</b><em>' + e(t.v) + '</em></p></div>'; }).join("") + '</div>';
     var IXO = (E.ix || []).filter(function(x){ return !(M.tiles.length && (x.key === "kospi" || x.key === "kosdaq")); });
     if (IXO.length) h += '<div class="say-ix" data-saygo="rule">' + IXO.map(function(x){ return '<span><small>' + e(x.name) + '</small><b class="' + (Math.abs(x.chg || 0) < 0.05 ? "" : cl(x.chg)) + '">' + (x.chg == null ? "–" : sg(x.chg)) + (x.day ? '<i>' + e(x.day) + '</i>' : '') + '</b></span>'; }).join("") + '</div>';
+    h += pickHtml(E);
     if (E.mix){ var m = E.mix;
       h += '<button type="button" class="say-sh ez-mix" data-saynav="port" data-j="1"><span class="say-shh"><b>💰 100만원이 있다면</b><span>' + e(m.src) + '</span></span>' +
         '<span class="ez-bar" role="img" aria-label="주식 ' + m.stock + ' 금 ' + m.gold + ' 현금 ' + m.cash + '">' + (m.stock > 0 ? '<i class="zs" style="flex:' + m.stock + '"></i>' : '') + (m.gold > 0 ? '<i class="zg" style="flex:' + m.gold + '"></i>' : '') + (m.cash > 0 ? '<i class="zc" style="flex:' + m.cash + '"></i>' : '') + '</span>' +
         '<span class="ez-lg"><span><i class="zs"></i>주식 <b>' + m.stock + '만원</b></span>' + (m.gold > 0 ? '<span><i class="zg"></i>금 <b>' + m.gold + '만원</b></span>' : '') + '<span><i class="zc"></i>현금 <b>' + m.cash + '만원</b></span></span>' +
         '<span class="ez-nt">' + (m.cash >= 50 ? "절반 넘게 현금으로 쉬고 있어요 — 오르는 장일 때보다 주식을 많이 줄여 둔 상태예요" : m.stock >= 70 ? "대부분 주식에 들어가 있어요" : "주식과 현금을 나눠 들고 있어요") + '</span></button>'; }
-    var GH = gridHtml(E);
+    h += raceHtml(E);
+    var GH = gridHtml(E), FO = !!GH && !!(E.pick || (E.race && E.race.length));
+    if (FO) h += '<button type="button" class="say-l ezg-old' + (GOPEN ? " on" : "") + '" data-ezgopen="1" aria-expanded="' + GOPEN + '"><b>🧮 13곳 한 판</b><span>등락·주식 몫·바닥·🎲 이익 · 100만원 맞대결</span><i>' + (GOPEN ? "▴" : "▾") + '</i></button><div class="ezg-fold"' + (GOPEN ? '' : ' hidden') + '>';
     if (GH) h += GH + '<button type="button" class="say-l ezg-old' + (GOLD ? " on" : "") + '" data-ezgold="1" aria-expanded="' + GOLD + '"><b>시장별 자세히</b><span>주식 10칸 · 바닥 점검 (예전 화면)</span><i>' + (GOLD ? "▴" : "▾") + '</i></button><div class="ezg-oldb"' + (GOLD ? '' : ' hidden') + '>';
     h += '<div class="say-sh"><div class="say-shh"><b>시장마다 주식을 얼마나?</b><span>■ 한 칸 = 10%</span></div>' + E.rows.map(function(r){
       return '<button type="button" class="say-r ez-r" data-saygo="rule" data-j="1"><span class="say-rn"><b>' + e(r.name) + ' <small>' + e(r.gloss) + '</small></b><strong>' + e(r.lab) + '</strong></span>' +
@@ -285,6 +340,7 @@
           (b.prob ? '<span class="ez-pb">' + b.prob + '</span>' : '') + '</span>'; }).join("") +
       (E.cav ? '<span class="ez-nt">' + e(E.cav) + '</span>' : '') + '</button>';
     if (GH) h += '</div>';
+    if (FO) h += '</div>';
     h += '<button type="button" class="say-cta" data-saysend="1">📨 이 화면 고객에게 한 장</button>';
     if (M.why.length) h += '<div class="say-why"><div class="say-shh"><b>' + e(M.whyTitle) + '</b></div>' + M.why.map(function(w){ return '<div class="say-w"' + (w.go ? ' data-ezgo="' + w.go + '"' : '') + '><small>' + e({"강한 업종": "잘 나간 업종", "약한 업종": "부진한 업종", "돈 몰린 종목": "돈이 몰린 회사"}[w.k] || w.k) + '</small><p>' + w.h + '</p></div>'; }).join("") + '</div>';
     return h;
@@ -337,6 +393,11 @@
       OPEN[k] = !OPEN[k]; var lst = document.getElementById("saylist"); if (lst) lst.__h = ""; draw();
       if (OPEN[k]){ var el = document.getElementById({hero: "ezhero", mo: "mo19", rows: "ezrows"}[k]); if (el) setTimeout(function(){ el.scrollIntoView({block: "nearest", behavior: "smooth"}); }, 60); }
       return; }
+    var gp_ = ev.target.closest("[data-ezgopen]");
+    if (gp_){ ev.stopPropagation(); GOPEN = !GOPEN; try { localStorage.setItem("ez_gopen", GOPEN ? "1" : "0"); } catch(_) {} draw(); return; }
+    var rc_ = ev.target.closest("[data-ezrace]");
+    if (rc_){ ev.stopPropagation(); var rk = rc_.dataset.ezrace; GOPEN = true; GX[rk] = true; draw();
+      setTimeout(function(){ var t = document.querySelector('[data-ezgx="' + rk + '"]'); if (t) t.scrollIntoView({block: "center", behavior: "smooth"}); }, 80); return; }
     var gs_ = ev.target.closest("[data-ezgs]");
     if (gs_){ ev.stopPropagation(); GS = +gs_.dataset.ezgs || 0; try { localStorage.setItem("ez_gsort", String(GS)); } catch(_) {} draw(); return; }
     var go_ = ev.target.closest("[data-ezgold]");
@@ -423,6 +484,14 @@
     ".ezd{margin:8px 0 2px;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}.ezd-h{font-size:13.5px;font-weight:800;line-height:1.45;word-break:keep-all}.ezd-h small{display:block;font-size:11.5px;font-weight:500;color:var(--sub);margin-top:2px}" +
     ".ezd-r{display:grid;grid-template-columns:minmax(0,1fr) 84px 96px;column-gap:6px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.ezd-r em{font-style:normal;color:var(--sub);word-break:keep-all}.ezd-r b{text-align:right;font-size:14.5px;font-weight:900;white-space:nowrap}.ezd-r b.dn{color:var(--down)}" +
     ".ezd-t{border-top:0;padding:8px 0 2px}.ezd-t b{font-size:11.5px;font-weight:700;color:var(--sub)}.ezd-s{display:block;margin-top:6px;font-size:13.5px;font-weight:800;line-height:1.5;word-break:keep-all}" +
+    ".ezp{border:2px solid var(--acc);padding:12px 14px}.ezp-k{font-size:12.5px;font-weight:800;color:var(--acc)}.ezp-k small{font-weight:600;color:var(--sub);margin-left:6px}" +
+    ".ezp-h{margin:6px 0 2px;font-size:17px;font-weight:900;line-height:1.4;word-break:keep-all}.ezp-s{margin:0;font-size:14px;line-height:1.55;word-break:keep-all}.ezp-s b{color:var(--acc)}.ezp-f{margin:5px 0 0;font-size:12.8px;line-height:1.5;color:var(--sub);word-break:keep-all}" +
+    ".ezr-r{display:grid;grid-template-columns:76px minmax(0,1fr) 54px;column-gap:8px;align-items:center;width:100%;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:6px 0;min-height:44px;text-align:left;cursor:pointer}" +
+    ".ezr-n b{display:block;font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ezr-n small{display:block;font-size:10.5px;color:var(--sub)}.ezr-r.top .ezr-n b{color:var(--acc)}" +
+    ".ezr-t{position:relative;height:16px;border-radius:9px;background:var(--panel2);border:1px solid var(--line)}.ezr-fin{position:absolute;right:0;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:repeating-linear-gradient(var(--text) 0 3px,transparent 3px 6px)}" +
+    ".ezr-tl{position:absolute;top:6px;height:4px;border-radius:3px}.ezr-tl.up{background:#22a05a}.ezr-tl.dn{background:#e5484d}.ezr-ghost{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;border:1.5px solid var(--sub);background:var(--panel)}" +
+    ".ezr-dot{position:absolute;top:1px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line)}.ezr-dot.l0{background:var(--sub)}.ezr-dot.l1{background:#f08c2e}.ezr-dot.l2{background:#e3b400}.ezr-dot.l3{background:#22a05a}" +
+    ".ezr-v{text-align:right;font-size:13.5px;font-weight:900;white-space:nowrap}.ezr-v small{display:block;font-size:10.5px;font-weight:600;color:var(--sub)}.ezr-r.full .ezr-v{color:#22a05a}.ezg-fold[hidden]{display:none}.ezg-fold{display:flex;flex-direction:column;gap:8px}" +
     ".ezg-r.open{border-bottom:0}.ezg-old{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.ezg-oldb[hidden]{display:none}.ezg-oldb{display:flex;flex-direction:column;gap:8px}";
   document.head.appendChild(st);
 })();
