@@ -51,6 +51,17 @@ def main():
     if "days" in J:   # 처음 한 번: 예전 평문을 통째로 잠가 첫 몫으로
         parts.append(dict(seal({"days": J["days"]}), days=sorted(J["days"]), at=J.get("at")))
     seen = set(J.get("seen") or [])
+    # 🩹 11/30 같은 신호를 최대 13번 겹쳐 세던 고장 — seen 을 「글자순 뒤 3000개」로 잘라 저장해서(ntfy 번호는 시간순이 아님) 새 신호 대부분이 목록에서 빠지고
+    #    ntfy 보관 시간(12시간) 동안 돌 때마다 다시 세어졌음 → 「누른 수 = 누른 사람 수 = 10~13」·「같은 오류 12번」의 원인.
+    #    이제 번호마다 받은 시각을 같이 적고(seen_t) 이틀 지난 것만 지움. 처음 한 번은 지난번 돈 시각 이전 신호를 전부 「이미 셈」으로 침.
+    seen_t = J.get("seen_t")
+    wm = 0
+    if not isinstance(seen_t, dict):
+        seen_t = {}
+        try:
+            wm = int(dt.datetime.strptime(J.get("at") or "", "%Y-%m-%d %H:%M").replace(tzinfo=KST).timestamp())
+        except Exception:
+            wm = 0
     ERR = []
     U = {"days": {}}
     days = U["days"]
@@ -67,8 +78,13 @@ def main():
             if m.get("event") != "message":
                 continue
             mid = m.get("id")
-            if mid in seen:
+            mt = int(m.get("time") or 0)
+            if mid in seen_t:
                 continue
+            if mid in seen or (wm and mt and mt <= wm):
+                seen_t[mid] = mt
+                continue
+            seen_t[mid] = mt   # 아래에서 못 읽어 건너뛰는 신호도 다시 보지 않음
             b = json.loads(m.get("message") or "{}")
             d, day = str(b.get("d") or "")[:12], str(b.get("day") or "")[:10]
             if not d or len(day) != 10:
@@ -109,7 +125,9 @@ def main():
     cut = (dt.datetime.now(KST) - dt.timedelta(days=35)).strftime("%Y-%m-%d")
     parts = [p for p in parts if not p.get("days") or max(p["days"]) >= cut]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({"v": 3, "lock": "운영자 전용 — 휴대폰에서 운영자 비밀번호로만 열림", "at": at, "seen": sorted(seen)[-3000:], "parts": parts}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+    _old = dt.datetime.now(KST).timestamp() - 2 * 86400
+    seen_t = {k: v for k, v in seen_t.items() if k and (not v or v >= _old)}
+    json.dump({"v": 3, "lock": "운영자 전용 — 휴대폰에서 운영자 비밀번호로만 열림", "at": at, "seen": [], "seen_t": seen_t, "parts": parts}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
     # 📊 11/10 #11 화면별 횟수만 공개 집계 (사용자 「모든 걸 허락」) — 기기 번호·이름·관심종목 없음. 날짜별 「몇 명이 열었나(수만)·어느 화면을 몇 번 봤나·무엇을 몇 번 눌렀나」
     #    → 쓰지 않는 화면을 숫자로 가려 정리하기 위해. 잠근 원본(usage.json)은 그대로.
     PP = os.path.join(os.path.dirname(OUT), "usage_pub.json")
@@ -158,6 +176,7 @@ def main():
     cut2 = (dt.datetime.now(KST) - dt.timedelta(days=35)).strftime("%Y-%m-%d")
     PU["days"] = {k: v for k, v in PU["days"].items() if k >= cut2}
     PU["at"] = at
+    PU["dup"] = "11/18 무렵~11/30 11시 집계는 같은 신호가 최대 13번 겹쳐 세어졌음(열림·누름·누른 사람 수가 부풀려짐 · 기기 수 dev 는 맞음) — 11/30 낮부터 정상"
     PU["note"] = "화면별·누른 것별 횟수만 (기기 번호·이름 없음) · tabs = 처음 연 화면 · views = 본 화면 · taps = 누른 것 · tapdev = 그걸 누른 사람 수(대략) · 11/10부터 · weeks = 주별 재방문(dev 온 기기 · d2 2일 이상 · d3 3일 이상 · 번호는 주마다 바뀜) · 11/18부터"
     json.dump(PU, open(PP, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     errors(ERR, at)

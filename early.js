@@ -97,6 +97,8 @@
   function file(s){ s = String(s || ""); var m = /([^\/?#]+\.js)/.exec(s); return m ? m[1] : (s ? "inline" : ""); }
   function flush(){
     T = null; var ks = Object.keys(BUF); if (!ks.length || SENT >= 4) return;
+    // 🩹 11/30 자동 검진(로봇 브라우저)은 실사용 오류로 안 셈 — 검진이 화면을 내린 뒤 다시 여는 것이 날마다 「읽던 중 다시 열림」으로 찍혔음(같은 자리 y824·y1361 반복)
+    try { if (navigator.webdriver || /HeadlessChrome|Playwright|puppeteer/i.test(navigator.userAgent)){ BUF = {}; return; } } catch(x) {}
     var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
     var body = JSON.stringify({k: "err", d: DEV(), day: day, v: (typeof APPV !== "undefined" ? APPV : ""), e: ks.slice(0, 12).map(function(k){ return BUF[k]; })});
     BUF = {}; SENT++;
