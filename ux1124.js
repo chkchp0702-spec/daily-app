@@ -264,6 +264,7 @@
         '<span class="fa-pb" data-fbc="' + e(m.key || "") + '" data-lv="' + e(f.lv || "") + '">' + probChip(m.key, f.lv) + '</span>' + diffHtml(m, CX) + '</summary>' + floorHtml(m) + '</details>';
   }
   window.__floorAll = floorAll;
+  window.__floorKit = {real: withReal, gate: gateOf, pick: pickP, chip: probChip};   // 🧩 11/30 오늘 첫 화면(say.js)이 같은 숫자·같은 말을 쓰게 — 다시 계산하지 않음
   var lastM = null, lastT = 0;
   var prevMeet = window.__meetLine;
   window.__meetLine = function(m, cls){ var a = ""; try { a = floorHtml(m); if (a){ lastM = m; lastT = Date.now(); } } catch (_) {} return a + (prevMeet ? prevMeet(m, cls) : ""); };

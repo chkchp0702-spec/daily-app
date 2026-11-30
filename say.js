@@ -7,7 +7,7 @@
    say.json 을 못 받으면 아무것도 안 바꿈 → 예전 첫 화면 그대로 */
 (function(){
   var RM = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/";
-  var S = null, K = null, FU = null, FL = "", T0 = 0, OPEN = {}, PT = null, BR = null, FB = null, BN = null;
+  var S = null, K = null, FU = null, FL = "", T0 = 0, OPEN = {}, PT = null, BR = null, FB = null, BN = null, LX = null, LJ = null, LU = null;
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function gj(u, ttl){ if (!window.getJSON) return Promise.resolve(null); return getJSON(u + (u.indexOf("?") < 0 ? "?" : "&") + Math.floor(Date.now() / (ttl || 300000)), {ttl: ttl || 300000}).catch(function(){ return null; }); }
   function kst(){ return new Date(Date.now() + 9 * 3600e3); }
@@ -22,8 +22,9 @@
   function load(){
     if (S && Date.now() - T0 < 120000) return Promise.resolve(S);
     return Promise.all([gj(RM + "say.json", 120000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us_pre.json", 120000), window.__flowLine ? window.__flowLine().catch(function(){ return ""; }) : "",
-      gj(RM + "port.json", 600000), gj(RM + "bear.json", 300000), gj(RM + "floor_bt.json", 3600000), gj(RM.replace(/market\/$/, "brain/") + "state.json", 600000)])
-      .then(function(r){ if (r[0] && r[0].markets){ var first = !S; S = r[0]; T0 = Date.now(); if (first) setTimeout(function(){ try { if (window.__h2apply) __h2apply(true); } catch(x) {} }, 60); } K = r[1] || K; FU = r[2] || FU; FL = r[3] || FL; PT = r[4] || PT; BR = r[5] || BR; FB = r[6] || FB; BN = r[7] || BN; return S; });
+      gj(RM + "port.json", 600000), gj(RM + "bear.json", 300000), gj(RM + "floor_bt.json", 3600000), gj(RM.replace(/market\/$/, "brain/") + "state.json", 600000),
+      gj("archive/x/live_ix.json", 300000), gj("archive/x/live_jp.json", 300000), gj("archive/x/live_us.json", 300000)])
+      .then(function(r){ if (r[0] && r[0].markets){ var first = !S; S = r[0]; T0 = Date.now(); if (first) setTimeout(function(){ try { if (window.__h2apply) __h2apply(true); } catch(x) {} }, 60); } K = r[1] || K; FU = r[2] || FU; FL = r[3] || FL; PT = r[4] || PT; BR = r[5] || BR; FB = r[6] || FB; BN = r[7] || BN; LX = r[8] || LX; LJ = r[9] || LJ; LU = r[10] || LU; return S; });
   }
   window.__sayNow = function(){ return S; };
   window.__bearNow = function(){ return BR; };   // 🗣 11/29 사용자 「왜 또 다른 얘기하냐 · 통일성!!!!」 — 닮은 장 카드도 오늘 표와 같은 bear.json 을 읽게
@@ -107,7 +108,7 @@
     else if (PT && PT.rule && PT.rule.now){ var N = PT.rule.now, g = 0, c = 0, st = 0; Object.keys(N).forEach(function(k){ var v = +N[k] || 0; if (/^금/.test(k)) g += v; else if (/현금|단기채|채권/.test(k)) c += v; else st += v; }); mix = {stock: st, gold: g, cash: c}; src = "💼 기본 포트 기준"; }
     if (mix){ var tt = mix.stock + mix.gold + mix.cash || 100; mix.stock = Math.round(mix.stock / tt * 100); mix.gold = Math.round(mix.gold / tt * 100); mix.cash = 100 - mix.stock - mix.gold; mix.src = src; }
     // ③ 시장마다 10칸
-    var NM = {kospi: ["코스피", "한국 큰 회사들"], kosdaq: ["코스닥", "한국 작은·기술 회사들"], us: ["미국", "미국 큰 회사들"]}, AVG = {"50일선": "최근 50일 평균값", "200일선": "최근 열 달 평균값", "20일선": "최근 한 달 평균값"};
+    var NM = {kospi: ["코스피", "한국 큰 회사들"], kosdaq: ["코스닥", "한국 작은·기술 회사들"], us: ["미국", "S&P500 · 나스닥100"]}, AVG = {"50일선": "최근 50일 평균값", "200일선": "최근 열 달 평균값", "20일선": "최근 한 달 평균값"};
     var rows = M.rows.map(function(r){
       var sh = r.share == null ? null : r.share, full = sh != null && sh >= 100, nx = (r.steps || []).filter(function(t){ return !t.now && t.dir === "up" && t.dist != null; })[0];
       var lab = sh == null ? r.share_txt : sh <= 0 ? "주식 없음 · 전부 현금" : sh >= 100 ? "전부 주식" : sh === 50 ? "절반만 주식" : "주식 " + sh + "%";
@@ -128,9 +129,43 @@
       var a = S_ ? f.sell_on / S_ : 0, b = C_ ? f.conf_on / C_ : 0;
       return {name: x[1], lv: LVN[f.lv] || 0, t: (a >= 0.75 ? "팔 사람은 거의 다 팔았어요" : a >= 0.5 ? "팔 사람이 꽤 팔았어요" : "아직 덜 팔았어요") + " · " + (b >= 0.6 ? "사는 사람이 돌아왔어요" : b >= 0.3 ? "사는 사람이 조금 보여요" : "사는 사람은 아직이에요")};
     }).filter(Boolean);
+    /* 🌏 11/30 사용자 「오늘에서 각 파트마다 우리가 관찰하는 모든 시장을 다 넣어 · 통일성 있게 · 확률도 모든 시장」
+       지수 등락 · 주식 몫 · 바닥(+이익 확률) 세 칸 모두 같은 13곳 · 같은 순서(하락장 계기판 bear.json 순서). 판정·주식 몫·확률은 서버 값 그대로(여기서 새로 판정하지 않음).
+       주식 몫: 코스피·코스닥·미국(S&P500·나스닥100 한 묶음 = 💼 포트 규칙)은 위 3줄 그대로, 나머지 9곳은 계기판의 장 꼴 규칙 몫. 선까지 거리는 바닥 점검표와 같은 값(__floorKit). */
+    var KIT = window.__floorKit || null, ALL = ((BR && BR.markets) || []).concat((BR && BR.more) || []), FLG = {kr: "🇰🇷", us: "🇺🇸", jp: "🇯🇵", cn: "🇨🇳", hk: "🇭🇰"}, SHT = ["아직 아님", "바닥 근처일 수 있음", "바닥 가능성 높아짐", "바닥 다지는 중"];
+    function lvKey(i){ return ["gray", "orange", "yellow", "green"][i] || "gray"; }
+    function chip(key, lv){ try { return KIT ? KIT.chip(key, lv) : ""; } catch(x) { return ""; } }
+    function ixOf(m){   // 최근 등락 — 실시간 자료가 계기판 종가보다 옛것이면 안 씀
+      var by = function(L, re){ var a = (L && L.index) || []; for (var i = 0; i < a.length; i++) if (re.test(a[i].name)) return {chg: a[i].chg, d: a[i].date || L.date, v: a[i].last}; return null; }, r = null;
+      if (m.key === "kospi" || m.key === "kosdaq"){ r = by(K, m.key === "kospi" ? /^코스피$/ : /^코스닥$/); if (r) r.d = K.date; }
+      else if (m.key === "nikkei") r = by(LJ, /닛케이/);
+      else if (m.key === "sp500") r = by(LU, /S&P/);
+      else if (m.key === "nasdaq") r = by(LU, /나스닥/);
+      else if (LX && LX.ix && LX.ix[m.key]){ var x = LX.ix[m.key]; r = {chg: x.chg, d: x.asof, v: x.close}; }
+      if (r && r.chg != null && r.d && (!m.asof || String(r.d) >= String(m.asof))) return r;
+      try { var h = m.meet.lines[0].hist, n = h.length; if (n > 1 && h[n - 2][0] > 0) return {chg: (h[n - 1][0] / h[n - 2][0] - 1) * 100, d: m.meet.asof || m.asof, v: h[n - 1][0]}; } catch(x) {}
+      return {chg: null, d: m.asof, v: m.close};
+    }
+    var td = today(), ix = ALL.map(function(m){ var r = ixOf(m); return {key: m.key, name: m.name, flag: FLG[m.nat] || "", chg: r.chg, v: r.v, day: r.d === td ? "" : md(r.d)}; });
+    var rows2 = ALL.filter(function(m){ return !/^(kospi|kosdaq|sp500|nasdaq)$/.test(m.key) && m.cash != null; }).map(function(m0){
+      var m = m0; try { if (KIT) m = KIT.real(m0); } catch(x) {}
+      var sh = Math.max(0, Math.min(100, 100 - (+m0.cash || 0))), k = (m0.analog && m0.analog.k) || "a50", c = m.close, L = null;
+      if (sh >= 100) L = /200/.test(k) && k !== "half5020" ? m.m200 : m.m50;
+      else L = k === "a200" || k === "half200" ? m.m200 : k === "half5020" ? (c < m.m50 ? m.m50 : m.m200) : m.m50;
+      var d = L > 0 && c > 0 ? (L / c - 1) * 100 : null, when = "", far = "";
+      if (d != null){
+        if (sh >= 100){ when = n0(L) + " 아래로 내려가면 줄여요"; far = d < 0 ? "지금 " + Math.abs(d).toFixed(1) + "% 위" : "지금 선보다 " + d.toFixed(1) + "% 아래 · 종가로 확인되면 줄여요"; }
+        else { when = n0(L) + " 위로 올라오면 " + (k === "half5020" && L === m.m50 ? "더 사요" : "다시 다 사요"); far = d > 0.05 ? d.toFixed(1) + "% 더 올라야 해요" : "선을 넘었어요 · 종가로 확인되면 늘려요"; }
+      }
+      return {key: m0.key, name: m0.name, flag: FLG[m0.nat] || "", share: sh, lab: sh <= 0 ? "전부 현금" : sh >= 100 ? "전부 주식" : sh === 50 ? "절반만 주식" : "주식 " + sh + "%", when: when, far: far};
+    });
+    bot.forEach(function(b, i){ b.key = ["kospi", "kosdaq", "sp500"][["코스피", "코스닥", "미국"].indexOf(b.name)]; b.prob = chip(b.key, lvKey(b.lv)); });
+    var bot2 = ALL.filter(function(m){ return !/^(kospi|kosdaq|sp500)$/.test(m.key) && m.floor && m.floor.cells && m.floor.cells.length; }).map(function(m){
+      var lv = LVN[m.floor.lv] || 0; return {key: m.key, name: m.floor.name || m.name, flag: FLG[m.nat] || "", lv: lv, t: SHT[lv], prob: chip(m.key, m.floor.lv)}; });
     var pf = FB && FB.pooled && FB.pooled.first, cav = "";
     if (pf && pf.orange && pf.yellow && bot.some(function(x){ return x.lv === 1; })) cav = "과거에 🟠 신호 뒤에는 10번 중 " + Math.round(pf.orange.broke / 10) + "번 한 번 더 내려갔어요. 🟡·🟢이 되면 그 위험이 절반쯤으로 줄었어요.";
-    return {icon: wk === "up" ? "☀️" : wk === "down" ? "🌧" : "⛅", h1: BE.say || h1 + (mv && t0 ? " (" + sg(t0.chg) + ")" : ""), h2: BE.sub || but + h2, why: M.why_word, num: num, todo: BE.todo || "", mix: mix, rows: rows, bot: bot, cav: cav, brain: !!(BE.say || BE.sub)};
+    if (bot.concat(bot2).some(function(b){ return b.prob; })) cav = "🎲 과거에 같은 판정이던 날 사서 6개월 들고 갔을 때 이익 본 비율 · 「저점 또 깸」은 그 사이 한 번 더 내려간 비율이에요 (눌러서 자세히)";
+    return {icon: wk === "up" ? "☀️" : wk === "down" ? "🌧" : "⛅", h1: BE.say || h1 + (mv && t0 ? " (" + sg(t0.chg) + ")" : ""), h2: BE.sub || but + h2, why: M.why_word, num: num, todo: BE.todo || "", mix: mix, rows: rows, bot: bot, cav: cav, ix: ix, rows2: rows2, bot2: bot2, brain: !!(BE.say || BE.sub)};
   }
   function cells10(sh){ var h = ""; for (var i = 0; i < 10; i++){ var f = sh == null ? 0 : Math.max(0, Math.min(1, (sh - i * 10) / 10)); h += '<i' + (f >= 1 ? ' class="on"' : f > 0 ? ' class="hf"' : '') + '></i>'; } return h; }
   function heroHtml(M){
@@ -139,6 +174,8 @@
       '<div class="say-head ez w-' + M.word_key + '"><div class="ez-hd"><span class="ez-ic" aria-hidden="true">' + E.icon + '</span><div><p class="say-h1">' + e(E.h1) + '</p><p class="ez-h2">' + e(E.h2) + '</p></div></div>' +
       '<div class="say-bd"><b>' + e(M.word) + '</b><span>' + e(E.why || "") + (E.brain ? ' · 🧠 두뇌' : '') + '</span></div>' + (E.num ? '<p class="say-num">' + e(E.num) + '</p>' : '') + (E.todo ? '<p class="say-num">👉 ' + e(E.todo) + '</p>' : '') + '</div>';
     if (M.tiles.length) h += '<div class="say-ts">' + M.tiles.map(function(t){ return '<div><small>' + e(t.n) + (M.isT ? '' : ' · 지난 장') + '</small><p><b class="' + cl(t.chg) + '">' + sg(t.chg) + '</b><em>' + e(t.v) + '</em></p></div>'; }).join("") + '</div>';
+    var IXO = (E.ix || []).filter(function(x){ return !(M.tiles.length && (x.key === "kospi" || x.key === "kosdaq")); });
+    if (IXO.length) h += '<div class="say-ix" data-saygo="rule">' + IXO.map(function(x){ return '<span><small>' + e(x.name) + '</small><b class="' + (Math.abs(x.chg || 0) < 0.05 ? "" : cl(x.chg)) + '">' + (x.chg == null ? "–" : sg(x.chg)) + (x.day ? '<i>' + e(x.day) + '</i>' : '') + '</b></span>'; }).join("") + '</div>';
     if (E.mix){ var m = E.mix;
       h += '<button type="button" class="say-sh ez-mix" data-saynav="port" data-j="1"><span class="say-shh"><b>💰 100만원이 있다면</b><span>' + e(m.src) + '</span></span>' +
         '<span class="ez-bar" role="img" aria-label="주식 ' + m.stock + ' 금 ' + m.gold + ' 현금 ' + m.cash + '">' + (m.stock > 0 ? '<i class="zs" style="flex:' + m.stock + '"></i>' : '') + (m.gold > 0 ? '<i class="zg" style="flex:' + m.gold + '"></i>' : '') + (m.cash > 0 ? '<i class="zc" style="flex:' + m.cash + '"></i>' : '') + '</span>' +
@@ -148,10 +185,16 @@
       return '<button type="button" class="say-r ez-r" data-saygo="rule" data-j="1"><span class="say-rn"><b>' + e(r.name) + ' <small>' + e(r.gloss) + '</small></b><strong>' + e(r.lab) + '</strong></span>' +
         '<span class="ez-c10">' + cells10(r.share) + '</span>' +
         (r.when ? '<span class="ez-wh"><em>🔓 다시 사는 때</em> ' + e(r.when) + (r.avg ? ' <small>(' + e(r.avg) + ')</small>' : '') + '</span>' : '') +
-        (r.far ? '<span class="ez-far">' + e(r.far) + (r.fut != null ? ' · 밤사이 선물 ' + sg(r.fut) : '') + '</span>' : '') + '</button>'; }).join("") + '</div>';
-    if (E.bot.length) h += '<button type="button" class="say-sh ez-bt" data-saygo="rule" data-j="1"><span class="say-shh"><b>🔦 바닥인가요?</b><span>4단계 중 지금</span></span>' + E.bot.map(function(b){
+        (r.far ? '<span class="ez-far">' + e(r.far) + (r.fut != null ? ' · 밤사이 선물 ' + sg(r.fut) : '') + '</span>' : '') + '</button>'; }).join("") +
+      ((E.rows2 || []).length ? '<div class="ez-sub">일본 · 중국 · 홍콩 · 기술 지수 <small>그 시장만 본다면</small></div>' + E.rows2.map(function(r){
+        return '<button type="button" class="say-r ez-r ez-rs" data-saygo="rule" data-j="1"><span class="say-rn"><b>' + e(r.name) + '</b><span class="ez-c10">' + cells10(r.share) + '</span><strong>' + e(r.lab) + '</strong></span>' +
+          (r.when ? '<span class="ez-far">🔓 ' + e(r.when) + (r.far ? ' · ' + e(r.far) : '') + '</span>' : '') + '</button>'; }).join("") : '') + '</div>';
+    if (E.bot.length) h += '<button type="button" class="say-sh ez-bt" data-saygo="rule" data-j="1"><span class="say-shh"><b>🔦 바닥인가요?</b><span>4단계 중 지금 · 🎲 과거 확률</span></span>' + E.bot.map(function(b){
       return '<span class="ez-b"><span class="ez-bn"><b>' + e(b.name) + '</b><span class="ez-st">' + [0, 1, 2, 3].map(function(i){ return '<i class="' + (i === b.lv ? "now l" + i : i < b.lv ? "past" : "") + '"></i>'; }).join("") + '</span></span>' +
-        '<span class="ez-bv">' + LVI[b.lv] + ' ' + LVT[b.lv] + '</span><span class="ez-bs">' + e(b.t) + (b.brain ? ' · 🧠' : '') + '</span></span>'; }).join("") +
+        '<span class="ez-bv">' + LVI[b.lv] + ' ' + LVT[b.lv] + '</span><span class="ez-bs">' + e(b.t) + (b.brain ? ' · 🧠' : '') + '</span>' + (b.prob ? '<span class="ez-pb">' + b.prob + '</span>' : '') + '</span>'; }).join("") +
+      (E.bot2 || []).map(function(b){
+        return '<span class="ez-b ez-bc"><span class="ez-bn"><b>' + e(b.name) + ' <small>' + LVI[b.lv] + ' ' + e(b.t) + '</small></b><span class="ez-st">' + [0, 1, 2, 3].map(function(i){ return '<i class="' + (i === b.lv ? "now l" + i : i < b.lv ? "past" : "") + '"></i>'; }).join("") + '</span></span>' +
+          (b.prob ? '<span class="ez-pb">' + b.prob + '</span>' : '') + '</span>'; }).join("") +
       (E.cav ? '<span class="ez-nt">' + e(E.cav) + '</span>' : '') + '</button>';
     h += '<button type="button" class="say-cta" data-saysend="1">📨 이 화면 고객에게 한 장</button>';
     if (M.why.length) h += '<div class="say-why"><div class="say-shh"><b>' + e(M.whyTitle) + '</b></div>' + M.why.map(function(w){ return '<div class="say-w"' + (w.go ? ' data-ezgo="' + w.go + '"' : '') + '><small>' + e({"강한 업종": "잘 나간 업종", "약한 업종": "부진한 업종", "돈 몰린 종목": "돈이 몰린 회사"}[w.k] || w.k) + '</small><p>' + w.h + '</p></div>'; }).join("") + '</div>';
@@ -255,6 +298,13 @@
     "button.say-sh{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding-bottom:11px}.say-sh .say-shh{display:flex}" +
     ".ez-bar{display:flex;height:26px;border-radius:9px;overflow:hidden;margin:8px 0 9px;gap:2px}.ez-bar i{display:block;min-width:6px}.ez-bar .zs,.ez-lg i.zs{background:var(--acc)}.ez-bar .zg,.ez-lg i.zg{background:#d9a520}.ez-bar .zc,.ez-lg i.zc{background:var(--line)}" +
     ".ez-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--text)}.ez-lg>span{white-space:nowrap}.ez-lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}.ez-lg b{font-weight:900}" +
+    ".say-ix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.say-ix>span{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:5px 7px;min-width:0}.say-ix small{display:block;font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.say-ix b i{font-style:normal;font-size:10.5px;font-weight:500;color:var(--sub);margin-left:4px}" +
+    ".say-ix b{display:block;font-size:14px;font-weight:800;white-space:nowrap}.say-ix b.up{color:var(--up)}.say-ix b.dn{color:var(--down)}" +
+    ".ez-sub{margin:10px 0 2px;padding-top:9px;border-top:1px solid var(--line);font-size:12.5px;font-weight:800;color:var(--sub)}.ez-sub small{font-weight:500;margin-left:4px}" +
+    ".ez-rs{padding-top:7px!important;padding-bottom:7px!important}.ez-rs .say-rn{display:grid;grid-template-columns:minmax(0,1fr) 84px auto;align-items:center;column-gap:8px}.ez-rs .say-rn b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ez-rs .say-rn strong{font-size:13px!important;white-space:nowrap;min-width:74px;text-align:right}" +
+    ".ez-rs .ez-c10{margin:0;gap:2px}.ez-rs .ez-c10 i{height:10px;border-radius:3px}.ez-rs .ez-far{margin-top:3px;font-size:12px}" +
+    ".ez-pb{display:block;margin-top:3px;font-size:12.5px;line-height:1.5;color:var(--text);word-break:keep-all}.ez-pb b{font-weight:900}.ez-pb i{font-style:normal;font-size:11px;color:var(--sub)}" +
+    ".ez-bc{padding:7px 0 6px}.ez-bc .ez-bn b{font-size:14px;min-width:0;word-break:keep-all}.ez-bc .ez-bn b small{font-size:12px;font-weight:600;color:var(--sub);margin-left:3px;white-space:nowrap}.ez-bc .ez-st i{width:18px;height:8px}.ez-bc .ez-bn{gap:8px}.ez-bc .ez-st{flex:none}" +
     ".ez-nt{display:block;margin-top:7px;font-size:12.5px;line-height:1.5;color:var(--sub);word-break:keep-all}" +
     ".ez-r .say-rn b small{font-size:11.5px;font-weight:500;color:var(--sub);margin-left:4px}.ez-r .say-rn strong{font-size:15px}" +
     ".ez-c10{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:7px 0 7px}.ez-c10 i{display:block;height:16px;border-radius:5px;background:var(--panel2);border:1px solid var(--line)}.ez-c10 i.on{background:var(--acc);border-color:var(--acc)}.ez-c10 i.hf{background:linear-gradient(90deg,var(--acc) 50%,var(--panel2) 50%)}" +
