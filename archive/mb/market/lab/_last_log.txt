@@ -1,4 +1,36 @@
-=== src/lab/k1130_now_vs_wait.py 2026-11-30 02:36:12 KST
-{"kospi": {"d10": [376, 54, 59, 51], "d20": [192, 55, 57, 48], "d30": [104, 58, 66, 44]}, "kosdaq": {"d10": [447, 56, 62, 50], "d20": [195, 61, 77, 49], "d30": [87, 61, 97, 54]}, "nikkei": {"d10": [600, 54, 55, 46], "d20": [312, 47, 61, 55], "d30": [116, 62, 67, 46]}, "shanghai": {"d10": [588, 56, 65, 42], "d20": [303, 53, 68, 46], "d30": [118, 53, 69, 44]}, "shenzhen": {"d10": [589, 51, 53, 53], "d20": [359, 57, 55, 45], "d30": [136, 62, 61, 41]}, "hsi": {"d10": [576, 57, 61, 46], "d20": [326, 58, 69, 50], "d30": [139, 68, 78, 42]}, "hscei": {"d10": [682, 52, 53, 49], "d20": [430, 52, 58, 55], "d30": [257, 47, 58, 63]}, "sox": {"d10": [491, 58, 51, 34], "d20": [296, 54, 46, 35], "d30": [192, 56, 42, 27]}, "sp500": {"d10": [342, 59, 73, 38], "d20": [148, 73, 67, 24], "d30": [40, 85, 78, 12]}, "nasdaq": {"d10": [414, 63, 68, 29], "d20": [233, 53, 66, 37], "d30": [159, 51, 61, 35]}}
-skip {'star50': '자료 1일', 'chinext': '자료 1일', 'hstech': '자료 1일'}
+=== src/lab/k1130_graded.py 2026-11-30 05:18:12 KST
+000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
+399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
+skip {}
+model {"all": {"n": 16397, "base": 60, "auc": 0.459, "brier": 0.2715, "brier_base": 0.2408}, "front": {"n": 9771, "base": 60, "auc": 0.427, "brier": 0.2874, "brier_base": 0.2398}, "back": {"n": 6626, "base": 59, "auc": 0.517, "brier": 0.2482, "brier_base": 0.2423}, "deep_all": {"n": 4073, "base": 53, "auc": 0.387, "brier": 0.3178, "brier_base": 0.2492}, "deep_back": {"n": 1347, "base": 54, "auc": 0.557, "brier": 0.2486, "brier_base": 0.2486}}
+verdict {"pick_front": "lad", "back_sharpe_wins": 6, "back_n": 13, "back_cagr": [4.3, 4.5], "back_mdd": [-34.96, -37.09], "back_sw": [43.54, 15.62], "pass": false, "each_back": {"now": {"wins": 0, "cagr": 4.5, "mdd": -37.09, "sharpe": 0.32, "sw": 15.62}, "lad": {"wins": 6, "cagr": 4.3, "mdd": -34.96, "sharpe": 0.33, "sw": 43.54}, "tm": {"wins": 8, "cagr": 5.26, "mdd": -33.39, "sharpe": 0.38, "sw": 32.64}, "p": {"wins": 10, "cagr": 4.81, "mdd": -29.92, "sharpe": 0.42, "sw": 10.52}, "mix": {"wins": 8, "cagr": 4.77, "mdd": -30.69, "sharpe": 0.39, "sw": 16.03}, "mixv": {"wins": 10, "cagr": 3.92, "mdd": -26.16, "sharpe": 0.39, "sw": 14.94}, "hold": {"wins": 6, "cagr": 5.1, "mdd": -51.58, "sharpe": 0.34, "sw": 0.0}}}
+today {"kospi": [41, {"now": 0, "lad": 20, "tm": 20, "p": 0, "mix": 0, "mixv": 0}], "kosdaq": [50, {"now": 0, "lad": 20, "tm": 20, "p": 20, "mix": 20, "mixv": 0}], "nikkei": [63, {"now": 0, "lad": 30, "tm": 30, "p": 60, "mix": 30, "mixv": 20}], "shanghai": [64, {"now": 0, "lad": 20, "tm": 20, "p": 60, "mix": 30, "mixv": 30}], "shenzhen": [54, {"now": 0, "lad": 20, "tm": 20, "p": 20, "mix": 30, "mixv": 0}], "hsi": [62, {"now": 0, "lad": 0, "tm": 0, "p": 60, "mix": 30, "mixv": 30}], "hscei": [63, {"now": 0, "lad": 0, "tm": 0, "p": 60, "mix": 30, "mixv": 20}], "star50": [43, {"now": 100, "lad": 30, "tm": 30, "p": 0, "mix": 20, "mixv": 0}], "chinext": [49, {"now": 0, "lad": 20, "tm": 20, "p": 20, "mix": 20, "mixv": 0}], "hstech": [57, {"now": 0, "lad": 0, "tm": 0, "p": 40, "mix": 20, "mixv": 0}], "sox": [40, {"now": 0, "lad": 20, "tm": 30, "p": 0, "mix": 20, "mixv": 0}], "sp500": [64, {"now": 0, "lad": 30, "tm": 30, "p": 60, "mix": 30, "mixv": 30}], "nasdaq": [61, {"now": 0, "lad": 20, "tm": 20, "p": 40, "mix": 30, "mixv": 20}]}
 === 끝 코드=0
