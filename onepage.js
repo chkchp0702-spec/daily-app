@@ -1541,11 +1541,16 @@
         : M.rows.map(function(x){ return {n: x.name, v: x.share_txt, v2: x.dist_txt + (x.prev_txt ? " · " + x.prev_txt : ""), s: x.cond}; });
       var bots = E && E.bot.length ? E.bot.map(function(b){ return {n: b.name + " — " + ["아직 바닥 신호 아님", "바닥 근처일 수 있음", "바닥 가능성 높아짐", "바닥 다지는 중"][b.lv], s: b.t}; }) : [];
       var why = M.why.map(function(w){ return {n: w.k + " — " + w.t}; });
+      // 🧮 11/30 A11/30-1 — 홈 「13곳 한 판」을 앱에서 고른 순서 그대로 (바닥 줄은 이 표에 들어가므로 따로 안 그림)
+      var GR = E && E.grid && window.__sayGrid ? window.__sayGrid(E.grid) : null, LVS = ["아직 아님", "바닥 근처일 수 있음", "바닥 가능성 높아짐", "바닥 다지는 중"];
+      var grows = GR ? GR.rows.map(function(x){ return {n: x.name + (x.lv != null ? " — " + LVS[x.lv] : ""), v: x.share == null ? "–" : "주식 " + x.share + "%", s: "오늘 " + (x.chg == null ? "–" : sg1(x.chg)) + (x.up6 != null ? " · 🎲 6개월 뒤 이익 " + Math.round(x.up6) + "%" : "") + (x.broke != null ? " · 저점 또 깸 " + Math.round(x.broke) + "%" : "")}; }) : [];
+      if (grows.length){ bots = []; rows = rows.slice(0, 3); }
       return {kind: "screen", scene: "city_" + mood, mood: mood, title: "오늘 시장 한 장", sub: M.when,
         hero: t0 ? {l: "🇰🇷 코스피 " + t0.v, v: sg1(t0.chg), c: cOf(t0.chg), s: M.one.slice(0, 2).join(" · ")} : null,
         stats: [t1 ? {l: "코스닥 " + t1.v, v: sg1(t1.chg), c: cOf(t1.chg)} : null].filter(Boolean),
         blocks: [["note", {h: "🗣 오늘 한 문장 · " + M.word, t: E ? E.h1 + ". " + E.h2 + "." + (E.num ? " " + E.num : "") : (M.lead ? M.lead + ", " : "") + M.tail + (M.num ? " — " + M.num : ""), tone: M.word_key === "up" ? "info" : "warn", max: 5}],
           ["line", line],
+          ["list", grows.length ? {title: "🧮 13곳 한 판 · " + GR.sort + " · 🎲 과거 비율이며 앞날 보장 아님", items: grows, rank: false, wrap2: true} : null],
           ["list", {title: E ? "📏 시장마다 주식을 얼마나 · 다시 사는 때" : "📏 지금 주식 몫 · 다시 늘리는 선까지 남은 거리", items: rows, rank: false, wrap2: true}],
           ["list", bots.length ? {title: "🔦 바닥인가요?", items: bots, rank: false, wrap2: true} : null],
           ["list", why.length ? {title: "🔎 " + (M.whyTitle || "오늘 장"), items: why, rank: false, wrap2: true} : null]],
