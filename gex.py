@@ -125,6 +125,22 @@ def slot_of(now):
     return "close", day
 
 
+def fix_holiday(slot, day, last):
+    """11/30: 미국 휴장일(11/26 추수감사절)에도 날짜만 보고 am·pm·close 를 붙여 전날 값이 「11/26」으로 두 줄 더 쌓였음
+    → SPY 일봉의 마지막 거래일(last)보다 늦은 날짜: close 는 그 거래일의 close 로 돌리고,
+      am·pm 은 기록하지 않음(None — 휴장이거나 오늘 봉이 아직 안 보이는 때라 전날 close 를 덮어쓰지 않게)."""
+    if last is None or day <= last:
+        return slot, day
+    return ("close", last) if slot == "close" else (None, day)
+
+
+def last_trade_day():
+    try:
+        return yf.Ticker("SPY").history(period="10d")["Close"].dropna().index[-1].date()
+    except Exception:
+        return None
+
+
 def _eok(x):
     """10억$ → 「95억$」「1,230억$」"""
     return f"{abs(x) * 10:,.0f}억$"
@@ -203,6 +219,10 @@ def main():
     kst = now + dt.timedelta(hours=9)
     # 실제 실행 시각으로 slot 을 정함(11/24) — am·pm = 미국 장중, close = 마감 뒤(다음 개장 전까지 · 주말 실행은 금요일 값으로 덮어씀)
     slot, day = slot_of(now)
+    slot, day = fix_holiday(slot, day, last_trade_day())
+    if slot is None:
+        print("미국 휴장(또는 오늘 봉 아직 없음) — 장중 기록 건너뜀", flush=True)
+        return
     r = rate()
     try:
         vix = round(float(yf.Ticker("^VIX").history(period="5d")["Close"].dropna().iloc[-1]), 2)
