@@ -13,6 +13,82 @@
       return '<li class="fc-' + c.st + '"><span class="fc-i" aria-label="' + NM[c.st] + '">' + IC[c.st] + '</span><b>' + e(c.k) + '</b><small>' + e(c.d) + (c.asof ? ' <em>' + e(c.asof) + ' 기준</em>' : '') + (c.bad ? ' <em class="fc-bad">자료 확인 중 · ' + e(c.bad) + ' — 셈에서 뺌</em>' : '') + '</small></li>';
     }).join("");
   }
+  /* 🎲 11/30 사용자 「바닥점검표에 좀 더 구체적으로 직관적이게 확률을 넣자」
+     「지금 사서 들고 가면 이익 볼 확률 몇 %」를 판정 바로 아래에 — 10칸 점(10번 중 몇 번) + 평소와 비교 + 판정이 한 단계 오르면 어떻게 달라졌나.
+     숫자는 전부 floor_bt.json(점검표를 그날까지 자료로 과거에 다시 돌린 채점 · 1년 고점 −10% 넘게 빠진 날만) 그대로 — 여기서 새로 계산·판정하지 않음.
+     머리 숫자 = 「같은 판정이던 모든 날」(level). 그 시장 사례가 8번 아래면 13곳 합친 숫자를 쓰고 그렇게 적음. 「처음 켜진 날」(first)은 아래 작은 글씨로 같이.
+     규칙(주식 몫)은 그대로 · 과거 빈도는 앞날 보장 아님 · 새 화면 아님(같은 카드 안) */
+  var FBT = null, LVN = {gray: "⚪", orange: "🟠", yellow: "🟡", green: "🟢"}, LVO = ["gray", "orange", "yellow", "green"], MINN = 8;
+  try { FBT = JSON.parse(localStorage.getItem("ch-fbt") || "null"); } catch (_) {}
+  function okS(s){ return !!(s && s.n6 > 0 && s.up6 != null); }
+  function pickP(key, lv){   // {s: 쓸 숫자, pool: 13곳 합친 것인지, own: 그 시장 것(적어도), base: 평소}
+    if (!FBT || !FBT.markets || !lv) return null;
+    var M = FBT.markets[key] || {}, P = FBT.pooled || {}, own = M.level && M.level[lv], pl = P.level && P.level[lv];
+    if (okS(own) && own.n6 >= MINN) return {s: own, pool: 0, own: own, base: M.base, first: M.first && M.first[lv]};
+    if (okS(pl)) return {s: pl, pool: 1, own: okS(own) ? own : null, base: P.base, first: P.first && P.first[lv]};
+    return null;
+  }
+  function pct(v){ return Math.round(v) + "%"; }
+  function ten(v){ return Math.max(0, Math.min(10, Math.round(v / 10))); }
+  function pdots(v, cls){ var n = ten(v), h = ""; for (var i = 0; i < 10; i++) h += '<i class="' + (i < n ? cls : "") + '"></i>'; return '<span class="fp-d" aria-hidden="true">' + h + '</span>'; }
+  function prow(lab, v, cls, base, baseLab){
+    return '<div class="fp-r"><span class="fp-l">' + lab + '</span>' + pdots(v, cls) + '<b class="fp-c' + cls + '">' + pct(v) + '</b>' +
+      '<small>10번 중 ' + ten(v) + '번' + (base != null ? ' · ' + (baseLab || "평소") + ' ' + pct(base) : '') + '</small></div>';
+  }
+  function sayP(s, b){   // 한 줄 풀이 — 과거가 어땠는지만 말함
+    var d = b && b.up6 != null ? s.up6 - b.up6 : 0, br = s.broke;
+    var a = d >= 8 ? "평소보다 이익 본 때가 많았던 자리" : d <= -8 ? "평소보다 이익 본 때가 적었던 자리" : "이익 볼 확률은 평소와 비슷했던 자리";
+    var c = br == null ? "" : br >= 60 ? " · 다만 10번 중 " + ten(br) + "번은 저점을 한 번 더 깼음 — 한 번에보다 나눠 담은 쪽이 편했던 자리" : br <= 40 ? " · 저점을 다시 깬 때는 10번 중 " + ten(br) + "번뿐" : " · 저점을 다시 깬 때는 10번 중 " + ten(br) + "번";
+    return a + c;
+  }
+  function ladder(key, lv){   // 판정 4단계마다 — 지금 줄 강조
+    var M = (FBT.markets || {})[key] || {}, P = FBT.pooled || {}, rows = "", any = 0;
+    LVO.forEach(function(k){
+      var o = M.level && M.level[k], use = okS(o) && o.n6 >= MINN ? o : null, pl = !use && P.level && okS(P.level[k]) ? P.level[k] : null, s = use || pl;
+      if (!s) return; any++;
+      rows += '<tr class="' + (k === lv ? "fp-now" : "") + '"><td>' + LVN[k] + (k === lv ? ' <em>지금</em>' : '') + '</td><td>' + pct(s.up6) + '</td><td>' + (s.up12 != null ? pct(s.up12) : "–") + '</td><td>' + (s.broke != null ? pct(s.broke) : "–") + '</td><td>' + s.n6 + (pl ? '<sup>합</sup>' : '') + '</td></tr>';
+    });
+    return any > 1 ? '<table class="fp-t"><thead><tr><th>판정</th><th>6개월 뒤 이익</th><th>1년 뒤 이익</th><th>저점 다시 깸</th><th>번</th></tr></thead><tbody>' + rows + '</tbody></table>' : "";
+  }
+  function probHtml(key, lv, name){
+    try {
+      var p = pickP(key, lv); if (!p) return "";
+      var s = p.s, b = p.base || {}, nm = e(name || ""), yrs = (s.years || []).length;
+      var h = '<div class="fp"><div class="fp-h">🎲 지금 사서 들고 가면 <small>' + (p.pool ? '13곳 합친 과거' : nm + ' 과거') + ' · ' + LVN[lv] + ' 이던 ' + s.n6 + '번' + (yrs ? '(' + yrs + '개 해)' : '') + '</small></div>' +
+        prow("6개월 뒤 이익", s.up6, "g", b.up6) + (s.up12 != null ? prow("1년 뒤 이익", s.up12, "g", b.up12) : "") +
+        (s.broke != null ? prow("그 사이 저점 또 깸", s.broke, "r", b.broke) : "") +
+        '<p class="fp-m">가운데 수익 6개월 <b>' + sg(s.r6) + '</b>' + (s.r12 != null ? ' · 1년 <b>' + sg(s.r12) + '</b>' : '') + (s.m6 != null ? ' · 가는 길에 가운데 <b>' + sg(s.m6) + '</b> 더 빠졌다가' : '') + '</p>' +
+        '<p class="fp-s">👉 ' + e(sayP(s, b)) + '</p>';
+      if (p.pool) h += '<p class="fp-n">' + nm + '만으로는 ' + LVN[lv] + ' 사례가 ' + (p.own ? p.own.n6 + '번뿐' : '없어서') + ' 13곳을 합친 숫자' + (p.own ? ' · ' + nm + '만 보면 6개월 이익 ' + pct(p.own.up6) + '(참고만)' : '') + '</p>';
+      var f1 = p.first, lad = ladder(key, lv);
+      h += '<details class="fp-x"><summary>판정이 오르면 얼마나 달라졌나 · 세는 법</summary>' + lad +
+        '<p class="fp-n">' + (lad.indexOf("<sup>") > 0 ? '<sup>합</sup> = 그 시장 사례가 ' + MINN + '번 아래라 13곳 합친 숫자 · ' : '') + '「평소」 = 1년 고점보다 10% 넘게 빠져 있던 아무 날' + (b.n6 ? '(' + b.n6 + '번)' : '') + ' · 5거래일마다 세서 같은 하락장이 여러 번 들어감' +
+        (okS(f1) ? ' · ' + LVN[lv] + ' 가 <b>처음 켜진 날</b>에 샀다면 ' + f1.n6 + '번 중 6개월 이익 ' + pct(f1.up6) + ' · 저점 또 깸 ' + (f1.broke != null ? pct(f1.broke) : "–") : '') +
+        ' · 「저점 또 깸」 = 산 날까지의 60일 저점을 6개월 안에 다시 깬 비율 · 과거 빈도일 뿐 앞날 보장 아님 · 주식 몫 규칙은 그대로</p></details></div>';
+      return h;
+    } catch (_) { return ""; }
+  }
+  function probChip(key, lv){
+    try {
+      var p = pickP(key, lv); if (!p) return "";
+      var s = p.s;
+      return '🎲 지금 사서 6개월 뒤 이익 <b>' + pct(s.up6) + '</b>' + (s.broke != null ? ' · 저점 또 깸 <b>' + pct(s.broke) + '</b>' : '') + (p.pool ? ' <i>13곳 합침</i>' : '');
+    } catch (_) { return ""; }
+  }
+  function paintP(){
+    try {
+      [].forEach.call(document.querySelectorAll("[data-fbp]"), function(el){ var open = el.querySelector("details[open]"); if (open && el.innerHTML) return; el.innerHTML = probHtml(el.getAttribute("data-fbp"), el.getAttribute("data-lv"), (FBT && FBT.markets && (FBT.markets[el.getAttribute("data-fbp")] || {}).name) || ""); });
+      [].forEach.call(document.querySelectorAll("[data-fbc]"), function(el){ el.innerHTML = probChip(el.getAttribute("data-fbc"), el.getAttribute("data-lv")); });
+    } catch (_) {}
+  }
+  function fbtGet(){
+    try {
+      var u = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/floor_bt.json?" + Math.floor(Date.now() / 3600000);   // early.js 가 서버·사본으로 돌려 줌(say.js 와 같은 주소)
+      var p = window.getJSON ? getJSON(u, {ttl: 3600000}) : fetch(u).then(function(r){ return r.json(); });
+      Promise.resolve(p).then(function(j){ if (j && j.markets && j.pooled){ var was = FBT && FBT.at; FBT = j; try { localStorage.setItem("ch-fbt", JSON.stringify(j)); } catch (_) {} if (was !== j.at) paintP(); } }).catch(function(){});
+    } catch (_) {}
+  }
+  setTimeout(fbtGet, 700);
   function floorHtml(m){
     var f = m && m.floor; if (!f || !f.cells || !f.cells.length) return "";
     var S = f.cells.filter(function(c){ return c.g === "sell"; }), C = f.cells.filter(function(c){ return c.g === "conf"; });
@@ -21,6 +97,7 @@
     var d = String(f.asof || "").slice(5).replace("-", "/").replace(/^0/, "");
     return '<div class="fc"><div class="fc-h">🔦 ' + e(f.name || m.name || "") + ' 바닥 점검표 <small>' + e(d) + ' 종가 · ' + f.cells.length + '칸</small></div>' +
       '<div class="fc-v fc-' + e(f.lv) + '">' + e(f.head) + '</div>' +
+      '<div class="fp-w" data-fbp="' + e(m.key || f.key || "") + '" data-lv="' + e(f.lv || "") + '">' + probHtml(m.key || f.key, f.lv, f.name || m.name) + '</div>' +
       '<div class="fc-g"><span>팔 사람은 다 팔았나</span><span class="fc-dots">' + dots(S) + '</span><b>' + f.sell_on + '/' + nS + '</b></div>' +
       '<div class="fc-g"><span>살 사람이 들어왔나</span><span class="fc-dots">' + dots(C) + '</span><b>' + f.conf_on + '/' + nC + '</b></div>' +
       (f.chg && f.chg.k && f.chg.k.length ? '<p class="fc-chg">🔄 ' + e(String(f.chg.d || "").slice(5).replace("-", "/")) + ' 바뀐 칸: ' + e(f.chg.k.join(" · ")) + '</p>' : '') +
@@ -183,7 +260,8 @@
       var f = m.floor, ns = f.cells.filter(function(c){ return c.g === "sell" && c.st !== "na"; }).length, nc = f.cells.filter(function(c){ return c.g === "conf" && c.st !== "na"; }).length;
       return '<details class="fa-r fc-' + e(f.lv) + '"><summary><span class="fa-n">' + (FL[m.nat] || "") + ' <b>' + e(f.name || m.name) + '</b></span>' +
         '<span class="fa-v">' + e(String(f.head || "").replace(" · 확인 전", "")) + '</span>' +
-        '<span class="fa-c">팔 사람 <b>' + f.sell_on + '/' + ns + '</b> · 살 사람 <b>' + f.conf_on + '/' + nc + '</b></span>' + diffHtml(m, CX) + '</summary>' + floorHtml(m) + '</details>';
+        '<span class="fa-c">팔 사람 <b>' + f.sell_on + '/' + ns + '</b> · 살 사람 <b>' + f.conf_on + '/' + nc + '</b></span>' +
+        '<span class="fa-pb" data-fbc="' + e(m.key || "") + '" data-lv="' + e(f.lv || "") + '">' + probChip(m.key, f.lv) + '</span>' + diffHtml(m, CX) + '</summary>' + floorHtml(m) + '</details>';
   }
   window.__floorAll = floorAll;
   var lastM = null, lastT = 0;
@@ -211,7 +289,7 @@
     ".fc-ul small em{font-style:normal;opacity:.8;white-space:nowrap}" +
     ".fc-past{margin:2px 0 0;padding-left:16px}.fc-past li{font-size:11.5px;line-height:1.55;color:var(--sub,#888);margin:2px 0;word-break:keep-all;display:list-item}" +
     ".fa-sub{margin:10px 2px 2px;font-size:12px;font-weight:800;color:var(--sub,#888)}.fa{margin:8px 0}.fa-h{font-size:13px;font-weight:800;margin-bottom:4px}.fa-h small{font-size:11.5px;font-weight:600;color:var(--sub,#888);margin-left:4px}" +
-    ".fa-r{border:1px solid var(--line,#e5e7eb);border-radius:11px;margin:5px 0;padding:0 9px;display:block}.fa-r>summary{display:grid;grid-template-columns:1fr auto;grid-template-areas:'n c' 'v v' 'x x';gap:2px 8px;align-items:center;padding:8px 0;cursor:pointer;list-style:none;min-height:44px}" +
+    ".fa-r{border:1px solid var(--line,#e5e7eb);border-radius:11px;margin:5px 0;padding:0 9px;display:block}.fa-r>summary{display:grid;grid-template-columns:1fr auto;grid-template-areas:'n c' 'v v' 'p p' 'x x';gap:2px 8px;align-items:center;padding:8px 0;cursor:pointer;list-style:none;min-height:44px}" +
     ".fa-r>summary::-webkit-details-marker{display:none}.fa-r>summary::after,.fa-r>summary::before{content:none!important;display:none!important}.fa-v::after{content:' ▾';font-weight:600;color:var(--sub,#888)}.fa-r[open] .fa-v::after{content:' ▴'}.fa-n{grid-area:n;font-size:13.5px;white-space:nowrap}.fa-c{grid-area:c;font-size:11.5px;color:var(--sub,#888);white-space:nowrap;text-align:right}.fa-c b{color:var(--text,#111);font-size:12.5px}" +
     ".fa-v{grid-area:v;font-size:12.5px;font-weight:800;word-break:keep-all}.fa-r[open]>summary{border-bottom:1px solid var(--line,rgba(127,127,127,.18))}.fa-r .fc{border:0;padding:8px 0 6px;margin:0}.fa-r .fc-h,.fa-r .fc-v{display:none}" +
     ".fa-x{grid-area:x;display:block;font-size:12px;line-height:1.55;font-weight:600;color:var(--text,#111);word-break:keep-all;margin-top:2px}.fa-x i{font-style:normal;color:var(--sub,#888);font-weight:400}.fa-xi{margin-right:3px}" +
@@ -219,6 +297,16 @@
     ".fa-pc{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:600;color:var(--sub,#888);margin-top:3px}.fa-pc i{font-style:normal;padding:1px 6px;border-radius:8px;border:1px solid rgba(127,127,127,.35);color:var(--sub,#888);font-weight:600}.fa-pc i.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff;font-weight:800}.fa-pc u{text-decoration:none;opacity:.6}" +
     ".fa-top{margin:4px 0 8px;padding:8px 10px;border-radius:11px;background:rgba(29,78,216,.07)}.fa-top p{margin:3px 0;font-size:12.5px;line-height:1.5;word-break:keep-all;color:var(--text,#111)}.fa-top p span{display:block;font-size:11.5px;font-weight:700;color:var(--sub,#888)}.fa-top p.fa-topn{font-size:11px;color:var(--sub,#888);margin-top:6px}" +
     ".fc-pol:empty{display:none}.fc-pd{margin:2px 0 0;font-size:11.5px;line-height:1.6;color:var(--text,#111);word-break:keep-all}.fc-pd em{font-style:normal;color:var(--sub,#888);white-space:nowrap}.fc-t small{font-weight:600;color:var(--sub,#888)}" +
-    ".fc-n{margin:8px 0 0;font-size:11px;line-height:1.5;color:var(--sub,#888);word-break:keep-all}";
+    ".fc-n{margin:8px 0 0;font-size:11px;line-height:1.5;color:var(--sub,#888);word-break:keep-all}" +
+    ".fp-w:empty,.fa-pb:empty{display:none}.fa-pb{grid-area:p;display:block;font-size:12.5px;line-height:1.5;font-weight:600;color:var(--text,#111);word-break:keep-all;margin-top:2px}.fa-pb b{font-size:14px;font-weight:900}.fa-pb i{font-style:normal;font-size:11px;font-weight:500;color:var(--sub,#888)}" +
+    ".fp{margin:0 0 10px;padding:10px 10px 6px;border-radius:11px;background:rgba(29,78,216,.07);text-align:left}.fp-h{font-size:13.5px;font-weight:900;margin-bottom:6px;word-break:keep-all}.fp-h small{display:block;font-size:11.5px;font-weight:600;color:var(--sub,#888);margin-top:1px}" +
+    ".fp-r{display:grid;grid-template-columns:104px 1fr 46px;grid-template-areas:'l d b' 'l s s';column-gap:8px;align-items:center;margin:7px 0}.fp-l{grid-area:l;font-size:12.5px;font-weight:700;word-break:keep-all;line-height:1.35}" +
+    ".fp-d{grid-area:d;display:flex;gap:3px;min-width:0}.fp-d i{flex:1 1 0;max-width:18px;aspect-ratio:1;border-radius:50%;background:rgba(127,127,127,.22);display:block}.fp-d i.g{background:#22a05a}.fp-d i.r{background:#e2574c}" +
+    ".fp-r>b{grid-area:b;font-size:19px;font-weight:900;text-align:right;white-space:nowrap;line-height:1}.fp-r>b.fp-cg{color:#22a05a}.fp-r>b.fp-cr{color:#e2574c}.fp-r small{grid-area:s;font-size:11.5px;color:var(--sub,#888);line-height:1.4;margin-top:2px}" +
+    ".fp-m{margin:8px 0 0;font-size:12px;line-height:1.55;color:var(--text,#111);word-break:keep-all}.fp-s{margin:6px 0 0;font-size:12.5px;line-height:1.55;font-weight:700;color:var(--text,#111);word-break:keep-all}" +
+    ".fp-n{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--sub,#888);word-break:keep-all}.fp-x{margin-top:4px}.fp-x summary{font-size:12px;color:var(--sub,#888);cursor:pointer;padding:6px 0;min-height:24px}" +
+    ".fp-t{width:100%;border-collapse:collapse;font-size:12px;margin:2px 0 4px}.fp-t th{font-size:11px;font-weight:600;color:var(--sub,#888);text-align:right;padding:3px 2px;word-break:keep-all;line-height:1.3}.fp-t th:first-child,.fp-t td:first-child{text-align:left;white-space:nowrap}" +
+    ".fp-t td{text-align:right;padding:5px 2px;border-top:1px solid var(--line,rgba(127,127,127,.18));font-weight:600}.fp-t tr.fp-now td{font-weight:900;background:rgba(29,78,216,.10)}.fp-t em{font-style:normal;font-size:10.5px;color:#1d4ed8;font-weight:800}.fp-t sup{font-size:9px;color:var(--sub,#888);margin-left:1px}" +
+    "html:not([data-ui=light]) .fp-t em{color:#93c5fd}";
   document.head.appendChild(css);
 })();
