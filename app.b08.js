@@ -1,6 +1,6 @@
 /* 📦 app.b08.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 8/8 (ux1113.js … stab.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(8,83,["ux1113.js", "ux1122.js", "ux1116.js", "tax.js", "ux1118.js", "ux1119.js", "ux1123.js", "ux1124.js", "ux1124b.js", "say.js", "notice.js", "stab.js"],[4, 98, 142, 527, 985, 1363, 1556, 1685, 2001, 2096, 2417, 2485]);
+__bs(8,83,["ux1113.js", "ux1122.js", "ux1116.js", "tax.js", "ux1118.js", "ux1119.js", "ux1123.js", "ux1124.js", "ux1124b.js", "say.js", "notice.js", "stab.js"],[4, 98, 142, 527, 985, 1363, 1556, 1685, 2001, 2096, 2418, 2486]);
 /* ======== ux1113.js ======== */
 /* 📏 11/13 A11/13-1 「선이 내려오는 날 — 가격이 가만히 있어도 50일선·장기선이 지금 값에 닿는 날짜」 (사용자 「진행」)
    규칙의 기준선(50일선·200일선)은 지난 n개 종가의 평균이라 옛 종가가 하루씩 빠지며 스스로 움직임 →
@@ -2233,7 +2233,8 @@ __bk(91);
     function chip(key, lv){ try { return KIT ? KIT.chip(key, lv) : ""; } catch(x) { return ""; } }
     function ixOf(m){   // 최근 등락 — 실시간 자료가 계기판 종가보다 옛것이면 안 씀
       var by = function(L, re){ var a = (L && L.index) || []; for (var i = 0; i < a.length; i++) if (re.test(a[i].name)) return {chg: a[i].chg, d: a[i].date || L.date, v: a[i].last}; return null; }, r = null;
-      if (m.key === "kospi" || m.key === "kosdaq"){ r = by(K, m.key === "kospi" ? /^코스피$/ : /^코스닥$/); if (r) r.d = K.date; }
+      if (LX && LX.ix && LX.ix[m.key] && m._real){ var x0 = LX.ix[m.key]; r = {chg: x0.chg, d: x0.asof, v: x0.close}; }   // 📏 11/30 계기판이 실제 지수로 바뀐 시장(과창판·나스닥100 등)은 같은 값으로
+      else if (m.key === "kospi" || m.key === "kosdaq"){ r = by(K, m.key === "kospi" ? /^코스피$/ : /^코스닥$/); if (r) r.d = K.date; }
       else if (m.key === "nikkei") r = by(LJ, /닛케이/);
       else if (m.key === "sp500") r = by(LU, /S&P/);
       else if (m.key === "nasdaq") r = by(LU, /나스닥/);

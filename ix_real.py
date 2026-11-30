@@ -11,6 +11,8 @@ OUT = "archive/x/live_ix.json"
 KST = datetime.timezone(datetime.timedelta(hours=9))
 IX = {"shanghai": ("sh000001", "상해종합"), "shenzhen": ("sz399001", "심천성분"), "star50": ("sh000688", "과창판50"),
       "chinext": ("sz399006", "창업판"), "hsi": ("hkHSI", "항셍"), "hscei": ("hkHSCEI", "항셍 H주"), "hstech": ("hkHSTECH", "항셍테크")}
+# 🌏 11/30 사용자 「나스닥도 이름 통일」 — 서버 계기판 「나스닥」은 나스닥 종합, 바닥 점검표는 나스닥100이라 앱 전체를 나스닥100 으로 맞춤(야후 ^NDX · 안 되면 텐센트)
+YH = {"nasdaq": ("^NDX", "나스닥100", ["us.NDX", "usNDX"])}
 URL = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=%s,day,,,320,qfq"
 
 
@@ -47,6 +49,28 @@ def one(code, name):
             "low60": {"v": round(lo, 2), "d": ds[li], "days": len(v) - 1 - li}, "hi250": round(hi, 2), "dd": round((v[-1] / hi - 1) * 100, 1), "n": len(v)}
 
 
+def rows_yh(sym):
+    import yfinance as yf
+    df = yf.download(sym, period="2y", interval="1d", auto_adjust=False, progress=False, threads=False)
+    if df is None or not len(df):
+        return []
+    c = df["Close"]
+    if hasattr(c, "columns"):
+        c = c.iloc[:, 0]
+    return [(str(i)[:10], float(v)) for i, v in c.dropna().items() if float(v) > 0][-320:]
+
+
+def one_rows(r, code, name):
+    if len(r) < 200:
+        raise ValueError("일봉 %d개뿐" % len(r))
+    ds = [a for a, _ in r]; v = [b for _, b in r]
+    w = v[-60:]; lo = min(w); li = len(v) - 60 + max(i for i, x in enumerate(w) if x == lo)
+    hi = max(v[-250:])
+    return {"name": name, "code": code, "asof": ds[-1], "close": round(v[-1], 2), "prev": round(v[-2], 2),
+            "chg": round((v[-1] / v[-2] - 1) * 100, 2), "m20": ma(v, 20), "m50": ma(v, 50), "m200": ma(v, 200),
+            "low60": {"v": round(lo, 2), "d": ds[li], "days": len(v) - 1 - li}, "hi250": round(hi, 2), "dd": round((v[-1] / hi - 1) * 100, 1), "n": len(v)}
+
+
 def main():
     old = {}
     try:
@@ -61,10 +85,25 @@ def main():
             bad.append("%s: %s" % (name, str(ex)[:80]))
             if key in old:
                 ix[key] = old[key]          # 못 받으면 지난 값 그대로(asof 가 낡으면 앱이 안 씀)
+    for key, (sym, name, alts) in YH.items():
+        got = None
+        try:
+            got = one_rows(rows_yh(sym), sym, name)
+        except Exception as ex:
+            bad.append("%s 야후: %s" % (name, str(ex)[:60]))
+            for code in alts:
+                try:
+                    got = one_rows(rows(code), code, name); break
+                except Exception as ex2:
+                    bad.append("%s %s: %s" % (name, code, str(ex2)[:60]))
+        if got:
+            ix[key] = got
+        elif key in old:
+            ix[key] = old[key]
     if not ix:
         print("📏 실제 지수 — 하나도 못 받음:", bad); return
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({"at": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "src": "텐센트 시세 · 실제 지수 일봉", "ix": ix, "bad": bad},
+    json.dump({"at": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "src": "텐센트 시세 · 야후(나스닥100) · 실제 지수 일봉", "ix": ix, "bad": bad},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("📏 실제 지수 %d개" % len(ix), {k: (x["close"], x["asof"]) for k, x in ix.items()}, "못 받음:", bad)
 

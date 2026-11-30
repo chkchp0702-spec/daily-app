@@ -137,7 +137,8 @@
     function chip(key, lv){ try { return KIT ? KIT.chip(key, lv) : ""; } catch(x) { return ""; } }
     function ixOf(m){   // 최근 등락 — 실시간 자료가 계기판 종가보다 옛것이면 안 씀
       var by = function(L, re){ var a = (L && L.index) || []; for (var i = 0; i < a.length; i++) if (re.test(a[i].name)) return {chg: a[i].chg, d: a[i].date || L.date, v: a[i].last}; return null; }, r = null;
-      if (m.key === "kospi" || m.key === "kosdaq"){ r = by(K, m.key === "kospi" ? /^코스피$/ : /^코스닥$/); if (r) r.d = K.date; }
+      if (LX && LX.ix && LX.ix[m.key] && m._real){ var x0 = LX.ix[m.key]; r = {chg: x0.chg, d: x0.asof, v: x0.close}; }   // 📏 11/30 계기판이 실제 지수로 바뀐 시장(과창판·나스닥100 등)은 같은 값으로
+      else if (m.key === "kospi" || m.key === "kosdaq"){ r = by(K, m.key === "kospi" ? /^코스피$/ : /^코스닥$/); if (r) r.d = K.date; }
       else if (m.key === "nikkei") r = by(LJ, /닛케이/);
       else if (m.key === "sp500") r = by(LU, /S&P/);
       else if (m.key === "nasdaq") r = by(LU, /나스닥/);

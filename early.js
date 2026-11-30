@@ -230,3 +230,104 @@
   };
   ff.__fresh = 1; ff.__mir = F.__mir; ff.__to = F.__to; window.fetch = ff;
 })();
+
+/* 📏 11/30 사용자 「과창판 실제 지수로 · 나스닥도 이름 통일」
+   서버 계기판(bear.json)·바닥 점검표(floor_check.json)의 과창판50 등 중국·홍콩 7곳은 대신 쓰는 시세라 실제 지수와 달랐고(11/27 서버 1,447 · 실제 1,346),
+   「나스닥」은 계기판이 나스닥 종합 · 점검표가 나스닥100 으로 서로 다른 지수였음. 서버 프로그램은 받은편지함으로 못 바꾸니(자료 파일만 받음)
+   → 앱이 두 파일을 받는 순간 한 곳에서 archive/x/live_ix.json(ix_real.py · 텐센트·야후 실제 지수 일봉)으로 바꿔 끼움 — 계기판·바닥 점검표·오늘·닮은 장이 모두 같은 값.
+   바꾸는 것: 종가·20/50/200일선·60일 저점·고점 대비 · 선 넘김 규칙 몫(중국·홍콩만 — 50일선/200일선 종가 하루 규칙) · 점검표의 가격 칸 4개(깊이 글자·저점 다지기·20/50일선 회복·200일선 회복) → 칸 수·판정 다시 셈.
+   그대로 두는 것: RSI·급락일·신용·자금 같은 나머지 칸 · 미국 규칙 몫(💼 포트 규칙). 실제 지수가 서버 날짜보다 옛것이거나 5일 넘게 묵으면 손대지 않음. */
+(function(){
+  var F = window.fetch; if (!F || F.__real) return;
+  var RX = /\/market\/(floor_check|bear)\.json(\?|$)/, CNHK = {shanghai: 1, shenzhen: 1, star50: 1, chinext: 1, hsi: 1, hscei: 1, hstech: 1}, P = null, T = 0;
+  var HEAD = {gray: "⚪ 아직 바닥 신호 아님", orange: "🟠 바닥 구간일 수 있음 · 확인 전", yellow: "🟡 바닥 가능성 높아짐", green: "🟢 바닥 확인 쪽"};
+  function ix(){
+    if (!P || Date.now() - T > 300000){ T = Date.now();
+      P = F.call(window, "archive/x/live_ix.json?" + Math.floor(Date.now() / 300000)).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }
+    return P;
+  }
+  function cm(x){ return x >= 1000 ? Math.round(x).toLocaleString("en-US") : (Math.round(x * 10) / 10).toLocaleString("en-US"); }
+  function pc(a, b){ var v = (a / b - 1) * 100; return (v >= 0 ? "+" : "") + v.toFixed(1) + "%"; }
+  function md(d){ var m = /\d{4}-(\d\d)-(\d\d)/.exec(String(d || "")); return m ? (+m[1]) + "/" + (+m[2]) : ""; }
+  function lines(s, r){ return String(s).replace(/(20|50|200)일선\(([\d,.]+)\)/g, function(a, n){ var v = r["m" + n]; return v > 0 ? n + "일선(" + cm(v) + ")" : a; }); }
+  function share(k, r){ var c = r.close, a50 = c > r.m50, a200 = c > r.m200;
+    return k === "a50" ? (a50 ? 100 : 0) : k === "a200" ? (a200 ? 100 : 0) : k === "half200" ? 50 + (a200 ? 50 : 0) : k === "half5020" ? 50 + (a50 ? 25 : 0) + (a200 ? 25 : 0) : null; }
+  function nextTxt(k, st, r){
+    if (k === "a50") return st >= 100 ? "50일선(" + cm(r.m50) + ") 아래로 내려가면 현금" : "50일선(" + cm(r.m50) + ") 위로 올라오면 주식";
+    if (k === "a200") return st >= 100 ? "200일선(" + cm(r.m200) + ") 아래로 내려가면 현금" : "200일선(" + cm(r.m200) + ") 위로 올라오면 주식";
+    if (k === "half200") return st >= 100 ? "200일선(" + cm(r.m200) + ") 아래로 내려가면 절반 현금" : "200일선(" + cm(r.m200) + ") 위로 올라오면 나머지 절반도 주식";
+    if (k === "half5020") return "50일선(" + cm(r.m50) + ") · 200일선(" + cm(r.m200) + ") 위로 올라올 때마다 4분의 1씩 더";
+    return "";
+  }
+  function fixMarket(m, r){
+    var old = m.close, k0 = m.close > 0 ? r.close / m.close : 1;
+    m._srv = old; m._real = r.asof; m.close = r.close; m.asof = r.asof;
+    ["m20", "m50", "m200"].forEach(function(f){ if (r[f] > 0) m[f] = r[f]; });
+    if (typeof m.low60 === "number" && r.low60) m.low60 = r.low60.v;
+    if (m.hi != null && r.hi250) m.hi = r.hi250;
+    if (m.dd != null && r.dd != null) m.dd = r.dd;
+    if (m.key === "nasdaq"){ m.name = "나스닥100"; if (m.analog) m.analog.name = "나스닥100"; if (typeof m.advice === "string") m.advice = m.advice.replace(/^나스닥(?!100)/, "나스닥100"); }
+    var a = m.analog, k = a && a.k;
+    if (CNHK[m.key] && k && m.cash != null){
+      var st = share(k, r);
+      if (st != null){
+        var was = 100 - (+m.cash || 0);
+        m.cash = 100 - st; if (a){ a.stock = st; a.cash = 100 - st; a.next = nextTxt(k, st, r); }
+        if (typeof m.advice === "string") m.advice = m.advice.replace(/지금 주식 \d+% · 현금 \d+%/, "지금 주식 " + st + "% · 현금 " + (100 - st) + "%").replace(/다음: .*$/, "다음: " + (a ? a.next : ""));
+        if (was !== st) m._realMove = {from: was, to: st};
+      }
+    }
+    if (typeof m.advice === "string") m.advice = lines(m.advice, r);
+    if (a && typeof a.next === "string") a.next = lines(a.next, r);
+    try {   // 남은 거리 그림(meet) — 선 높이·거리·위/아래
+      (m.meet && m.meet.lines || []).forEach(function(L){
+        var lv = r[L.k]; if (!(lv > 0)) return;
+        var above = r.close > lv; if (above !== L.above){ L.days = null; L.date = null; }
+        L.lv = Math.round(lv * 10) / 10; L.px = r.close; L.need = Math.round((lv / r.close - 1) * 1000) / 10; L.above = above;
+        if (L.hist && k0 !== 1) L.hist = L.hist.map(function(p){ return [Math.round(p[0] * k0 * 10) / 10, Math.round(p[1] * k0 * 10) / 10]; });
+      });
+      if (m.meet) m.meet.asof = r.asof;
+    } catch(e) {}
+  }
+  function fixFloor(f, r){
+    var c = r.close; f._srv = f.close; f.close = c; f.asof = r.asof; if (f.key === "nasdaq") f.name = "나스닥100";
+    if (r.low60){ f.low = r.low60.v; f.low_d = r.low60.d; }
+    (f.cells || []).forEach(function(x){
+      if (x.st === "na") return;
+      if (x.k === "깊이" && r.m200 > 0) x.d = String(x.d).replace(/200일선보다\s*[-−+]?\d+(?:\.\d+)?%/, "200일선보다 " + pc(c, r.m200));
+      else if (x.k === "저점 다지기" && r.low60){ var n = r.low60.days; x.st = n >= 10 ? "on" : n >= 5 ? "half" : "off"; x.d = "종가 저점 " + cm(r.low60.v) + "(" + md(r.low60.d) + ") 뒤 " + n + "거래일째 안 깨짐 · 10거래일 필요"; }
+      else if (x.k === "20일선·50일선 회복" && r.m20 > 0 && r.m50 > 0){ x.st = c > r.m20 && c > r.m50 ? "on" : c > r.m20 ? "half" : "off"; x.d = "20일선 " + cm(r.m20) + "(" + pc(c, r.m20) + ") · 50일선 " + cm(r.m50) + "(" + pc(c, r.m50) + ")"; }
+      else if (x.k === "200일선 회복" && r.m200 > 0){ x.st = c > r.m200 ? (x.st === "on" ? "on" : "half") : "off"; x.d = String(x.d).replace(/^200일선 [\d,.]+\([^)]*\)/, "200일선 " + cm(r.m200) + "(" + pc(c, r.m200) + ")"); }
+      else return;
+      x.src = "앱 실제 지수 " + md(r.asof);
+    });
+    var cnt = {on: 0, half: 0, off: 0}, sell = 0, conf = 0, ns = 0, nc = 0;
+    (f.cells || []).forEach(function(x){ if (cnt[x.st] != null) cnt[x.st]++; if (x.st === "na") return; if (x.g === "sell"){ ns++; if (x.st === "on") sell++; } if (x.g === "conf"){ nc++; if (x.st === "on") conf++; } });
+    f.on = cnt.on; f.half = cnt.half; f.off = cnt.off; f.sell_on = sell; f.conf_on = conf;
+    var lv = conf >= 5 ? "green" : conf >= 3 && sell >= 4 ? "yellow" : sell >= 4 ? "orange" : "gray";
+    if (lv !== f.lv){ f._realLv = f.lv; f.lv = lv; f.head = HEAD[lv]; }
+    f.line = "팔 사람은 다 팔았나 " + sell + "/" + ns + " · 살 사람이 들어왔나 " + conf + "/" + nc;
+  }
+  function ok(r, asof){ return r && r.close > 0 && (!asof || String(r.asof) >= String(asof).slice(0, 10)); }
+  function walk(o, X, d){
+    if (!o || typeof o !== "object" || d > 6) return 0; var n = 0, r = o.key && X[o.key];
+    if (r && o.cells && ok(r, o.asof)){ fixFloor(o, r); n++; }
+    else if (r && o.m50 != null && o.close > 0 && ok(r, o.asof)){ fixMarket(o, r); n++; }
+    for (var p in o) if (Object.prototype.hasOwnProperty.call(o, p) && o[p] && typeof o[p] === "object") n += walk(o[p], X, d + 1);
+    return n;
+  }
+  function fresh(L){ if (!L || !L.ix || !L.at) return null; var t = Date.parse(String(L.at).replace(" ", "T") + ":00+09:00"); return t > 0 && Date.now() - t > 5 * 864e5 ? null : L.ix; }
+  var rf = function(input, init){
+    var u = typeof input === "string" ? input : (input && input.url) || "";
+    if (!RX.test(u) || /_log|_bt/.test(u)) return F.apply(this, arguments);
+    return Promise.all([F.apply(this, arguments), ix()]).then(function(a){
+      var r = a[0], X = fresh(a[1]); if (!r || !r.ok || !X) return r;
+      return r.clone().json().then(function(j){
+        try { if (!walk(j, X, 0)) return r; } catch(e){ return r; }
+        return new Response(JSON.stringify(j), {status: 200, headers: {"Content-Type": "application/json"}});
+      }).catch(function(){ return r; });
+    });
+  };
+  rf.__real = 1; rf.__fresh = F.__fresh; rf.__mir = F.__mir; rf.__to = F.__to; window.fetch = rf;
+  window.__realIx = ix;
+})();
