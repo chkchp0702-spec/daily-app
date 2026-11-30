@@ -1,18 +1,58 @@
 {
- "id": "20261130-0701-4",
- "at": "2026-11-30 07:01",
- "files": [
-  "data/2026-11-30.json",
-  "feeds/used.json"
- ],
+ "id": "20261201-0652-1",
+ "at": "2026-12-01 06:52",
+ "files": [],
  "jobs": [
   {
-   "name": "morning-build",
+   "name": "review",
    "args": {
-    "day": "data/2026-11-30.json"
+    "only": "monthly"
    }
   }
  ],
- "fcbase": [],
- "note": "11/30 아침판 — 3쪽 넘침(-55px) 줄여 다시"
+ "fcbase": [
+  [
+   "CIBR",
+   "beat",
+   "SPY"
+  ],
+  [
+   "SPY",
+   "beat",
+   "XLE"
+  ],
+  [
+   "^GSPC",
+   "above",
+   "7356.83"
+  ],
+  [
+   "^GSPC",
+   "up"
+  ],
+  [
+   "SMH",
+   "beat",
+   "SPY"
+  ],
+  [
+   "^KQ11",
+   "above",
+   "759.25"
+  ],
+  [
+   "^KS11",
+   "up"
+  ],
+  [
+   "XLC",
+   "beat",
+   "SPY"
+  ],
+  [
+   "000001.SS",
+   "up"
+  ]
+ ],
+ "note": "12/1 아침판 — 기저율 재기 + 11월 월간 회고 골격"
 }
