@@ -1,4 +1,4 @@
-20261201T233504Z.log
+20261201T234704Z.log
 ▶ 검산 data/2026-12-02.json
 ⚔️ 1:1 대결 새로움 OK — 빌 애크먼 (퍼싱스퀘어) vs 소시에테제네랄 (美 주식전략)
 
@@ -19,23 +19,23 @@ series foreign_kospi 2026-12-01  9571               9,571 (2026-12-01)          
 [Market_Strategy_Report_2026_12_02_AM] pages=8 p1:+188px p2:+169px p3:+71px p4:+107px p5:+44px p6:+85px p7:+57px p8:+47px
 [Market_Strategy_Summary_2026_12_02_AM] pages=1 p1:+178px
 장부 갱신: ledger/ledger.json (2026-12-02)
-완료 → /srv/msr/runs/morning-build.OngO21/repo/reports/2026-12-02_AM
-완료 → /srv/msr/runs/morning-build.OngO21/repo/docs/index.html (2026-12-02 AM)
-/srv/msr/runs/morning-build.OngO21/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+완료 → /srv/msr/runs/morning-build.IQVIr8/repo/reports/2026-12-02_AM
+완료 → /srv/msr/runs/morning-build.IQVIr8/repo/docs/index.html (2026-12-02 AM)
+/srv/msr/runs/morning-build.IQVIr8/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
   rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-/srv/msr/runs/morning-build.OngO21/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+/srv/msr/runs/morning-build.IQVIr8/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
   rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
 포트 -3.55% vs S&P -3.26% · 42거래일 · 빠진 시세 []
+$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-01)
 HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CFLT"}}}
 $CFLT: possibly delisted; no timezone found
-$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-01)
 
 2 Failed downloads:
-['CFLT']: possibly delisted; no timezone found
 ['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-01)
+['CFLT']: possibly delisted; no timezone found
 기본 -3.55% · 킥 -7.36% · 슬리브 -12.07% · 거래 12 · 들고 있는 것 1
 🗓 빈 종가 채움 0칸 · []
-/srv/msr/runs/morning-build.OngO21/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+/srv/msr/runs/morning-build.IQVIr8/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
   x = d + pd.Timedelta(days=1)
 🎯 집중 🔴 아님(S&P 200일선 +0.6%) · -2.91% vs S&P -3.26% · 기본 -3.55 · 킥 -7.36
 홈 · 성적표 7줄 · 신호 색인 325종목 · 단타 오늘 0건
