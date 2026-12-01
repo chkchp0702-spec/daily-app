@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1105_resmom.json
 - market/lab/k1105_riskmenu.json
 - market/lab/k1105_thrflow.json
 - market/lab/k1105_volmeas.json
@@ -195,4 +194,5 @@
 - market/lab/k1130_deep.json
 - market/lab/k1130_graded.json
 - market/lab/k1130_now_vs_wait.json
+- market/lab/k1201_topcap.json
 - market/lab/kr_flow_hist.json
