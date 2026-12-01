@@ -41,7 +41,7 @@
     if (skel === "down_half" || skel === "down_all"){   // ✂️ 11/24 사용자 「2번」 — 미국 주식 몫 나눠 줄이는 중 (src/us_cut.py)
       var CT = LG.skeleton.cut || {};
       o.us.act = (/절반|반등/.test((LG.change_note || {}).why || "") && (LG.change_note || {}).date === new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) ? "오늘 배분표 바뀜 · " : "") +
-        (skel === "down_half" ? "✂️ 미국 주식 몫 절반 현금 · 나머지 절반은 S&P500 20일선" + (CT.ma20 ? "(" + Math.round(CT.ma20).toLocaleString() + ")" : "") + " 위·200일선 아래 반등 날" : "✂️ 미국 주식 몫 전부 현금") +
+        (skel === "down_half" ? "✂️ 미국 주식 몫 절반 현금 · " + (window.__usDead && __usDead() ? "나머지 절반을 줄이는 조건은 지금 해당 없음(20일선이 200일선보다 위)" : "나머지 절반은 S&P500 20일선" + (CT.ma20 ? "(" + Math.round(CT.ma20).toLocaleString() + ")" : "") + " 위·200일선 아래 반등 날") : "✂️ 미국 주식 몫 전부 현금") +
         " → 현금 " + (cash != null ? Math.round(cash) : (skel === "down_half" ? 58 : 89)) + "% · 200일선 위 3일이면 복귀"; o.us.c = "dn"; }
     else if (skel === "down" && (!s.analog || s.analog.stock >= 100)){   // 💼 🔴 기본 틀(S&P 200일선 아래 3일) — 계기판 🟢 이어도 배분표 자체가 줄어든 상태
       o.us.act = (chgToday ? "오늘 배분표 바뀜 · " : "") + "🔴 S&P 200일선 아래 → 현금 " + (cash != null ? Math.round(cash) : 26) + "%"; o.us.c = "dn"; }
@@ -56,7 +56,7 @@
     var one = function(m){ return m ? m.name.replace(" (포트)", "") + " " + m.share_txt + " · " + m.cond : ""; };
     var kr = [one(M.kospi), one(M.kosdaq)].filter(Boolean).join(" / ");
     if (kr) o.kr.act = kr;
-    if (M.us){ o.us.act = M.us.share_txt + " · " + M.us.cond + (M.us.cond2 ? " · " + M.us.cond2 : ""); o.us.c = M.us.share != null && M.us.share < 100 ? "dn" : "up"; }
+    if (M.us){ o.us.act = M.us.share_txt + " · " + M.us.cond + (M.us.cond2 && !(window.__usDead && __usDead()) ? " · " + M.us.cond2 : ""); o.us.c = M.us.share != null && M.us.share < 100 ? "dn" : "up"; }
     o.kr.st = ""; o.us.st = ""; o.word = S.word; o.say = true;
     o.text = "오늘 규칙: " + S.word + "\n🇰🇷 국내 주식: " + o.kr.act + "\n🌏 해외 주식(포트): " + o.us.act;
     return o;

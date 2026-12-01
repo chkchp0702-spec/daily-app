@@ -1565,7 +1565,7 @@ __bk(71);
     var m = document.createElement("div"); m.id = "eztour"; document.body.appendChild(m);
     function end(){ ls("ez_tour", 1); m.remove(); TOURON = false; window.scrollTo({top: 0, behavior: "smooth"}); }
     function draw(){
-      var t = T[k], el = document.querySelector(t[0]); if (!el){ if (++k < T.length) return draw(); return end(); }
+      var t = T[k], el = document.querySelector(t[0]); if (el && !el.getClientRects().length) el = null;   /* 12/1 접혀서 안 보이는 칸(할 수 있는 일)은 건너뜀 */ if (!el){ if (++k < T.length) return draw(); return end(); }
       if (t[0] !== "#ezask") el.scrollIntoView({block: "center"});
       setTimeout(function(){
         var r = el.getBoundingClientRect(), below = r.top < innerHeight / 2;

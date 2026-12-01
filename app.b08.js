@@ -1,6 +1,6 @@
-/* 📦 app.b08.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 8/9 (ux1113.js … notice.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
+/* 📦 app.b08.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 8/9 (ux1113.js … say.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(8,83,["ux1113.js", "ux1122.js", "ux1116.js", "tax.js", "ux1118.js", "ux1119.js", "ux1123.js", "ux1124.js", "ux1124b.js", "say.js", "notice.js"],[4, 98, 142, 527, 985, 1363, 1556, 1685, 2001, 2096, 2597]);
+__bs(8,83,["ux1113.js", "ux1122.js", "ux1116.js", "tax.js", "ux1118.js", "ux1119.js", "ux1123.js", "ux1124.js", "ux1124b.js", "say.js"],[4, 98, 142, 527, 985, 1363, 1556, 1685, 2001, 2096]);
 /* ======== ux1113.js ======== */
 /* 📏 11/13 A11/13-1 「선이 내려오는 날 — 가격이 가만히 있어도 50일선·장기선이 지금 값에 닿는 날짜」 (사용자 「진행」)
    규칙의 기준선(50일선·200일선)은 지난 n개 종가의 평균이라 옛 종가가 하루씩 빠지며 스스로 움직임 →
@@ -2103,7 +2103,7 @@ __bk(91);
    say.json 을 못 받으면 아무것도 안 바꿈 → 예전 첫 화면 그대로 */
 (function(){
   var RM = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/";
-  var S = null, K = null, FU = null, FL = "", T0 = 0, OPEN = {}, PT = null, BR = null, FB = null, BN = null, LX = null, LJ = null, LU = null, NW = null;
+  var S = null, K = null, FU = null, FL = "", T0 = 0, OPEN = {}, PT = null, BR = null, FB = null, BN = null, LX = null, LJ = null, LU = null, NW = null, BL = null;
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function gj(u, ttl){ if (!window.getJSON) return Promise.resolve(null); return getJSON(u + (u.indexOf("?") < 0 ? "?" : "&") + Math.floor(Date.now() / (ttl || 300000)), {ttl: ttl || 300000}).catch(function(){ return null; }); }
   function kst(){ return new Date(Date.now() + 9 * 3600e3); }
@@ -2120,8 +2120,8 @@ __bk(91);
     return Promise.all([gj(RM + "say.json", 120000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us_pre.json", 120000), window.__flowLine ? window.__flowLine().catch(function(){ return ""; }) : "",
       gj(RM + "port.json", 600000), gj(RM + "bear.json", 300000), gj(RM + "floor_bt.json", 3600000), gj(RM.replace(/market\/$/, "brain/") + "state.json", 600000),
       gj("archive/x/live_ix.json", 300000), gj("archive/x/live_jp.json", 300000), gj("archive/x/live_us.json", 300000),
-      gj(RM + "lab/k1130_now_vs_wait.json", 3600000).catch(function(){ return null; })])
-      .then(function(r){ if (r[0] && r[0].markets){ var first = !S; S = r[0]; T0 = Date.now(); if (first) setTimeout(function(){ try { if (window.__h2apply) __h2apply(true); } catch(x) {} }, 60); } K = r[1] || K; FU = r[2] || FU; FL = r[3] || FL; PT = r[4] || PT; BR = r[5] || BR; FB = r[6] || FB; BN = r[7] || BN; LX = r[8] || LX; LJ = r[9] || LJ; LU = r[10] || LU; NW = (r[11] && r[11].markets) ? r[11] : NW; return S; });
+      gj(RM + "lab/k1130_now_vs_wait.json", 3600000).catch(function(){ return null; }), gj(RM + "bear_log.json", 1800000).catch(function(){ return null; })])
+      .then(function(r){ if (r[0] && r[0].markets){ var first = !S; S = r[0]; T0 = Date.now(); if (first) setTimeout(function(){ try { if (window.__h2apply) __h2apply(true); } catch(x) {} }, 60); } K = r[1] || K; FU = r[2] || FU; FL = r[3] || FL; PT = r[4] || PT; BR = r[5] || BR; FB = r[6] || FB; BN = r[7] || BN; LX = r[8] || LX; LJ = r[9] || LJ; LU = r[10] || LU; NW = (r[11] && r[11].markets) ? r[11] : NW; BL = Array.isArray(r[12]) ? r[12] : BL; return S; });
   }
   window.__sayNow = function(){ return S; };
   window.__bearNow = function(){ return BR; };   // 🗣 11/29 사용자 「왜 또 다른 얘기하냐 · 통일성!!!!」 — 닮은 장 카드도 오늘 표와 같은 bear.json 을 읽게
@@ -2145,6 +2145,9 @@ __bk(91);
       if (r.key === "us" && fut && fut.chg != null && r.close && r.line){ o.fut = fut.chg; o.fut_over = r.close * (1 + fut.chg / 100) > r.line; }
       o.odds = r.odds || null;
       o.steps = (r.steps && r.steps.length > 1 ? r.steps : fallbackSteps(r)).map(function(t){ var dd = t.line && px ? (t.line / px - 1) * 100 : t.dist; return {share: t.share, cond: t.cond, now: !!t.now, dir: t.dir || "", dist: dd, dprev: px && t.dist != null && Math.abs(t.dist - dd) >= 0.3 ? t.dist : null}; });
+      /* 🕳 12/1 냉정 분석 8차 ⑤ — 미국 「20일선 위·200일선 아래 마감이면 나머지 절반도 현금」은 20일선이 200일선보다 위에 있으면 일어날 수 없는 조건 → 규칙은 그대로 두고 화면에서만 「지금은 해당 없음」 */
+      if (r.key === "us" && usDead()){ var F = S.facts.sp500; o.cond2 = ""; o.dead = "나머지 절반을 마저 줄이는 조건(20일선 위·200일선 아래 마감)은 지금 해당 없음 — 20일선 " + n0(F.m20) + "이 200일선 " + n0(F.m200) + "보다 위라 먼저 200일선을 넘게 돼요";
+        o.steps.forEach(function(t){ if (t.dir === "down" && /20일선/.test(t.cond || "")){ t.dead = true; t.dist = null; t.dprev = null; t.cond = "지금은 해당 없음"; } }); }
       return o;
     });
     // 한 문장 = 오늘 사실(코스피) + 오늘 규칙 한 단어
@@ -2185,6 +2188,8 @@ __bk(91);
     if (r.key === "kosdaq" && sh === 50) return [{share: 50, cond: "절반은 지금부터 들고 감", now: true}, Object.assign({share: 75}, up), {share: 100, cond: "200일선 위로", dir: "up"}];
     return [{share: sh, cond: "현금으로 기다림", now: true}, Object.assign({share: 100}, up)];
   }
+  function usDead(){ try { var F = S && S.facts && S.facts.sp500; return !!(F && F.m20 > 0 && F.m200 > 0 && F.m20 >= F.m200 && /20일선/.test((S.us && S.us.cond2) || "")); } catch(x) { return false; } }
+  window.__usDead = usDead;
   window.__sayModel = function(){ return load().then(function(){ var M = model(); if (M) try { M.easy = easy(M); } catch(x) {} return M; }); };
 
   /* ── 그리기 ── */
@@ -2193,7 +2198,7 @@ __bk(91);
      🧠 두뇌 자리: brain/state.json 의 easy 가 있으면 그 말을 먼저 씀 — {at, say, sub, mix:{stock,gold,cash}, bottom:{kospi:{lv:"gray|orange|yellow|green", t}, kosdaq:{…}, us:{…}}, todo}. 없으면 원본(say.json)·포트(port.json)·바닥 점검표(bear.json floor)로 그림 */
   var LVN = {gray: 0, orange: 1, yellow: 2, green: 3}, LVT = ["아직 바닥 신호가 아니에요", "많이 빠져서 바닥 근처일 수 있어요", "바닥일 가능성이 높아졌어요", "바닥을 다지는 중이에요"], LVI = ["⚪", "🟠", "🟡", "🟢"];
   function easy(M){
-    var BE = (BN && BN.easy) || {}, big = M.big, wk = M.word_key, day = M.isT ? "오늘" : (md(M.kdate) || "지난 장");
+    var BE = (BN && BN.easy && String(BN.easy.at || "").slice(0, 10) === today()) ? BN.easy : {}, big = M.big, wk = M.word_key, day = M.isT ? "오늘" : (md(M.kdate) || "지난 장");
     var mv = big == null ? "" : big >= 3 ? "크게 올랐어요" : big >= 0.5 ? "올랐어요" : big > -0.5 ? "거의 그대로예요" : big > -3 ? "내렸어요" : "크게 내렸어요";
     var t0 = M.tiles[0], h1 = mv ? day + " 코스피가 " + mv : (t0 ? day + " 코스피 " + sg(t0.chg) : "오늘의 시장");
     var but = (big != null && ((big >= 3 && wk !== "up") || (big <= -3 && wk === "up"))) ? "하지만 " : "";
@@ -2215,7 +2220,8 @@ __bk(91);
         if (r.prev_txt && r.dist > 0.05) far += " (" + r.prev_txt.replace("어제 +", "어제는 ") + ")"; }
       else if (full && r.line) when = n0(r.line) + " 아래로 내려가면 줄여요";
       return {key: r.key, name: (NM[r.key] || [r.name])[0], gloss: (NM[r.key] || ["", ""])[1], share: sh, lab: lab, when: when, far: far, avg: AVG[r.line_name] || "", fut: r.fut,
-        dist: full ? null : r.dist, d0: full ? null : (r.live ? r.dist0 : null), line: r.line, nxt: full ? null : (nx && nx.share != null ? nx.share : 100)};
+        dist: full ? null : r.dist, d0: full ? null : (r.live ? r.dist0 : null), line: r.line, nxt: full ? null : (nx && nx.share != null ? nx.share : 100),
+        ddn: full && r.line && r.px ? (1 - r.line / r.px) * 100 : null, dnto: null, hold: r.key === "us" ? "3일 버티면" : ""};
     });
     // ④ 바닥인가요?
     var bm = {}; ((BR && BR.markets) || []).forEach(function(m){ bm[m.key] = m; });
@@ -2259,7 +2265,8 @@ __bk(91);
       var xi = ix[ALL.indexOf(m0)] || {}, d0 = null;
       if (sh < 100 && d != null && xi.chg != null && !xi.day) d0 = (L / (c / (1 + xi.chg / 100)) - 1) * 100;   // 오늘 움직이기 전 거리(선은 하루에 거의 안 움직여 그대로 둠)
       return {key: m0.key, name: m0.name, flag: FLG[m0.nat] || "", share: sh, lab: sh <= 0 ? "전부 현금" : sh >= 100 ? "전부 주식" : sh === 50 ? "절반만 주식" : "주식 " + sh + "%", when: when, far: far,
-        dist: sh >= 100 ? null : d, d0: d0, line: L, nxt: sh >= 100 ? null : (k === "half5020" && L === m.m50 ? Math.min(100, sh + 50) : 100)};
+        dist: sh >= 100 ? null : d, d0: d0, line: L, nxt: sh >= 100 ? null : (k === "half5020" && L === m.m50 ? Math.min(100, sh + 50) : 100),
+        ddn: sh >= 100 && d != null ? -d : null, dnto: sh >= 100 && (k === "a50" || k === "a200") ? 0 : null, hold: ""};
     });
     bot.forEach(function(b, i){ b.key = ["kospi", "kosdaq", "sp500"][["코스피", "코스닥", "미국"].indexOf(b.name)]; b.prob = chip(b.key, lvKey(b.lv)); });
     var bot2 = ALL.filter(function(m){ return !/^(kospi|kosdaq|sp500)$/.test(m.key) && m.floor && m.floor.cells && m.floor.cells.length; }).map(function(m){
@@ -2282,13 +2289,14 @@ __bk(91);
       for (var i = 0; i < ks.length; i++){ var c = M.c[ks[i]]; if (c && c.n >= 8 && c.now && c.wait) return {c: c, th: {d10: 10, d20: 20, d30: 30}[ks[i]], line: M.line}; }
       return null;
     }
+    function meetDays(m){ try { var L = (m.meet.lines || []).filter(function(x){ return x.above === false && x.days != null; })[0]; return L ? {n: L.days, d: L.date || ""} : null; } catch(x) { return null; } }
     var grid = ALL.map(function(m, i){
       var x = ix[i] || {}, b = gb[m.key], s = gs[m.key], p = null;
       try { if (KIT && KIT.pick && b) p = KIT.pick(m.key, lvKey(b.lv)); } catch(_) {}
       return {key: m.key, i: i, name: m.key === "sp500" ? "S&P500" : m.key === "nasdaq" ? "나스닥100" : (b && b.name) || x.name || m.name, chg: x.chg, day: x.day,
         share: s ? s.share : null, lab: s ? s.lab : "", when: s ? s.when : "", far: s ? s.far : "", avg: s && s.avg || "", us: m.key === "sp500" || m.key === "nasdaq",
         lv: b ? b.lv : null, up6: p && p.s ? p.s.up6 : null, broke: p && p.s ? p.s.broke : null, pool: p ? p.pool : 0,
-        dist: s ? s.dist : null, d0: s ? s.d0 : null, nxt: s ? s.nxt : null, line: s ? s.line : null,
+        dist: s ? s.dist : null, d0: s ? s.d0 : null, nxt: s ? s.nxt : null, line: s ? s.line : null, ddn: s ? s.ddn : null, dnto: s ? s.dnto : null, hold: s ? s.hold : "", mdays: meetDays(m),
         r6: p && p.s ? p.s.r6 : null, m6: p && p.s ? p.s.m6 : null, n6: p && p.s ? p.s.n6 : null, yrs: p && p.s && p.s.years ? p.s.years.length : null, duel: duelOf(m, s ? s.share : null), big: /^(kospi|kosdaq|sp500)$/.test(m.key)};
     });
     /* 🎯🏁 11/30 사용자 「다 비슷해 보이고 결정을 내리기가 쉽지가 않아」→「1,2번 ㄱㄱ」
@@ -2298,8 +2306,8 @@ __bk(91);
       var x = {key: g.key, name: g.key === "sp500" ? "미국" : g.name, sub: g.key === "sp500" ? "S&P500·나스닥100" : "", share: g.share, nxt: g.nxt, line: g.line, dist: g.dist, d0: g.d0, lv: g.lv, duel: g.duel};
       x.full = g.share != null && g.share >= 100; x.over = !x.full && x.dist != null && x.dist <= 0.05;
       x.step = x.dist != null && x.d0 != null ? x.d0 - x.dist : null;   // + 면 오늘 다가옴
-      x.days = x.step != null && x.step > 0.05 && !x.over ? Math.ceil(x.dist / x.step) : null;
-      if (x.days != null && x.days > 20) x.days = null;   // 하루 움직임이 작으면 「~42일」 같은 숫자는 뜻이 없어 안 보임
+      x.days = !x.over && g.mdays ? g.mdays.n : null;   // 🕳 12/1 ⑤ 「~n일」은 계기판(📏 언제 다시 사나)이 계산한 값 하나로 — 오늘 하루 움직임을 그대로 늘린 값(코스피 ~3일)은 계기판 27일과 달라 뺌
+      x.ddn = g.ddn; x.dnto = g.dnto; x.hold = g.hold;
       return x;
     }).filter(function(x){ return x.full || x.dist != null; });
     race.sort(function(a, b){ if (a.full !== b.full) return a.full ? -1 : 1; if (a.over !== b.over) return a.over ? -1 : 1; return (a.dist - b.dist) || ((b.lv || 0) - (a.lv || 0)); });
@@ -2308,12 +2316,46 @@ __bk(91);
       var nm = top.name + (top.sub ? "(" + top.sub + ")" : ""), to = top.nxt != null ? top.nxt : 100, fr = top.share == null ? 0 : top.share;
       pick = top.over ? {h: nm + " — 다시 사는 선을 넘었어요", s: "오늘 종가가 " + n0(top.line) + " 위로 확인되면 주식 몫을 " + fr + "% → " + to + "%로 늘리는 날이에요", go: top.key}
         : {h: "오늘 새로 살 곳은 없어요 · 가장 가까운 곳은 " + nm, s: n0(top.line) + "까지 " + top.dist.toFixed(1) + "% 남음 · 넘으면 주식 몫 " + fr + "% → " + to + "%", go: top.key};
-      pick.pace = top.over ? "" : top.days != null ? "오늘처럼 다가오면 약 " + top.days + "거래일" : top.step != null && top.step < -0.05 ? "오늘은 선에서 " + Math.abs(top.step).toFixed(1) + "%p 멀어졌어요" : "";
+      pick.pace = top.over ? "" : top.days != null ? "계기판 계산으로 약 " + top.days + "거래일" : top.step != null && top.step < -0.05 ? "오늘은 선에서 " + Math.abs(top.step).toFixed(1) + "%p 멀어졌어요" : "";
       pick.flip = nxt2 ? (top.over ? "다음으로 가까운 곳: " : "순서가 바뀌는 때: ") + nxt2.name + "(" + nxt2.dist.toFixed(1) + "% 남음)" + (top.over ? "" : "이 먼저 넘으면 그쪽이 첫 자리") : "";
       if (top.duel && top.duel.c){ var dn = top.duel.c.now, dw = top.duel.c.wait; pick.duel = "과거 이 자리 100만원 · 바로 산 쪽 평균 " + won(dn.avg) + "(도중 " + won(dn.dip) + ") · 선 넘길 기다린 쪽 " + won(dw.avg) + "(도중 " + won(dw.dip) + ")"; }
       pick.wait = act.filter(function(x){ return !x.over; }).length; pick.n = race.length; pick.full = race.filter(function(x){ return x.full; }).length;
     }
-    return {icon: wk === "up" ? "☀️" : wk === "down" ? "🌧" : "⛅", h1: BE.say || h1 + (mv && t0 ? " (" + sg(t0.chg) + ")" : ""), h2: BE.sub || but + h2, why: M.why_word, num: num, todo: BE.todo || "", mix: mix, rows: rows, bot: bot, cav: cav, ix: ix, rows2: rows2, bot2: bot2, grid: grid, race: race, pick: pick, brain: !!(BE.say || BE.sub)};
+    /* 🚧📒💰 12/1 냉정 분석 8차 「다 진행해 네 추천대로」 — 새 판정·새 예측 없음(위 race·rows·port.json·bear_log.json 숫자 그대로)
+       🚧 양쪽 경계: 사는 선뿐 아니라 「다 담은 시장이 줄이는 선」까지 같이 — 선까지 1.5% 안 = 오늘 바뀔 수 있음 · 5% 안 = 다가옴 · 그 밖 = 멀다
+       📒 규칙 통장: 💼 포트의 실제 성적(port.json stat) + 코스피·코스닥을 현금으로 바꾼 날 종가(bear_log.json)부터 지금까지 「규칙 vs 그냥 보유」 — 뒤진 것도 그대로
+       💰 다음 장면: 미국 「절반」(평소 몫의 절반 × 흔들림 조절)이 어떻게 17만원이 되는지와, 미국이 선을 넘으면 얼마가 되는지 */
+    var edge = race.map(function(x){
+      if (x.full) return x.ddn == null ? null : {key: x.key, name: x.name, dir: "dn", d: x.ddn, fr: x.share, to: x.dnto, line: x.line, hold: ""};
+      return {key: x.key, name: x.name, dir: "up", d: Math.max(0, x.dist), over: x.over, fr: x.share == null ? 0 : x.share, to: x.nxt != null ? x.nxt : 100, line: x.line, hold: x.hold || ""};
+    }).filter(Boolean).sort(function(a, b){ return a.d - b.d; });
+    var edges = {hot: edge.filter(function(x){ return x.d <= 1.5; }), warm: edge.filter(function(x){ return x.d > 1.5 && x.d <= 5; }), far: edge.filter(function(x){ return x.d > 5; })};
+    var book = null;
+    try {
+      var bk = [];
+      [["kospi", "코스피"], ["kosdaq", "코스닥"]].forEach(function(k){
+        var m = bm[k[0]], r = M.rows.filter(function(x){ return x.key === k[0]; })[0]; if (!m || !r || !BL || !m.since) return;
+        var lg = BL.filter(function(x){ return x.key === k[0] && x.date === m.since; }).pop(), sh = r.share;
+        if (!lg || !(lg.close > 0) || !(r.px > 0) || sh == null || sh >= 100 || Math.round(100 - (+m.cash || 0)) !== sh) return;
+        var hold = (r.px / lg.close - 1) * 100, rule = hold * sh / 100;
+        bk.push({name: k[1], since: m.since, c0: lg.close, px: r.px, share: sh, hold: hold, rule: rule, big: r.odds && r.odds.hold_big != null ? {h: r.odds.hold_big, r: r.odds.rule_big} : null});
+      });
+      var st = PT && PT.stat;
+      if (bk.length || (st && st.ret != null)) book = {rows: bk, port: st && st.ret != null ? {ret: st.ret, spy: st.spy, kospi: st.kospi, from: PT.start, to: PT.asof} : null};
+    } catch(x) {}
+    var nextS = null;
+    try {
+      var us_ = S.markets.filter(function(x){ return x.key === "us"; })[0], vr = PT && PT.rule && PT.rule.vol_rule;
+      if (mix && /포트/.test(mix.src) && us_ && us_.stage === "down_half" && us_.alloc && vr && vr.eq_scale){
+        var raw = 0; Object.keys(us_.alloc).forEach(function(k){ if (!/^금|현금|단기채|채권/.test(k)) raw += +us_.alloc[k] || 0; });
+        var sc = vr.active === false ? 1 : vr.eq_scale / 100;
+        if (raw > 0 && Math.abs(Math.round(raw * sc) - mix.stock) <= 2){
+          nextS = {raw: raw, sc: sc, steps: [{t: "지금", v: mix.stock, now: true}, {t: "미국이 선(" + n0(us_.line) + ") 넘고 3일", v: Math.round(raw * 2 * sc)}]};
+          if (sc < 0.97) nextS.steps.push({t: "흔들림도 잦아들면", v: Math.round(raw * 2)});
+        }
+      }
+    } catch(x) {}
+    return {edges: edges, book: book, next: nextS, bwhy: BE.why || "", icon: wk === "up" ? "☀️" : wk === "down" ? "🌧" : "⛅", h1: BE.say || h1 + (mv && t0 ? " (" + sg(t0.chg) + ")" : ""), h2: BE.sub || but + h2, why: M.why_word, num: num, todo: BE.todo || "", mix: mix, rows: rows, bot: bot, cav: cav, ix: ix, rows2: rows2, bot2: bot2, grid: grid, race: race, pick: pick, brain: !!(BE.say || BE.sub)};
   }
   /* 🧮 13곳 한 판 — 정렬은 이 휴대폰에만 기억 · 줄 펼침·예전 두 카드는 화면 상태로만 */
   var GS = 0, GX = {}, GOLD = false, GSN = ["기본순", "등락", "주식 몫", "바닥", "🎲 이익%"];
@@ -2357,6 +2399,44 @@ __bk(91);
       (P.flip ? '<p class="ezp-f">↔ ' + e(P.flip) + '</p>' : '') + (P.duel ? '<p class="ezp-f">🥊 ' + e(P.duel) + '</p>' : '') +
       '<span class="ez-nt">' + (P.wait === P.n ? P.n + '곳 모두 아직 선 아래' : P.n + '곳 중 ' + P.wait + '곳 선 아래') + '(미국은 S&P500·나스닥100 한 묶음)' + (P.full ? ' · ' + P.full + '곳 다 담음' : '') + ' · 순서 = 다시 사는 선까지 남은 거리(오늘 규칙) · 예측·확률 아님</span></div>';
   }
+  function edgeRow(x){
+    var up = x.dir === "up";
+    var t1 = up ? (x.over ? "선을 넘었어요" : n0(x.line) + "까지 " + x.d.toFixed(1) + "% 남음") : (x.d < 0 ? "선 아래로 " + Math.abs(x.d).toFixed(1) + "%" : n0(x.line) + "보다 " + x.d.toFixed(1) + "% 위");
+    var t2 = up ? (x.hold ? "넘어서 " + x.hold : x.over ? "오늘 종가로 확인되면" : "넘으면") + " 주식 " + x.fr + "% → " + x.to + "%" : "종가가 그 아래면 주식 " + x.fr + "%" + (x.to != null ? " → " + x.to + "%" : "를 줄여요");
+    return '<button type="button" class="ezq-r q' + x.dir + '" data-ezrace="' + e(x.key) + '"><i aria-hidden="true">' + (up ? "↑" : "↓") + '</i><span><b>' + e(x.name) + '</b><small>' + e(t2) + '</small></span><em>' + e(t1) + '</em></button>';
+  }
+  function edgeHtml(E){
+    var G = E.edges, all = G ? G.hot.concat(G.warm, G.far) : []; if (!all.length) return pickHtml(E);
+    var ar = function(x){ return (x.dir === "up" ? "↑" : "↓") + Math.abs(x.d).toFixed(1) + "%"; };
+    var head = G.hot.length ? "오늘 종가에 바뀔 수 있는 곳 " + G.hot.length + "곳" : "오늘 바뀔 곳은 없어요 · 가장 가까운 곳은 " + all[0].name + " " + ar(all[0]);
+    return '<div class="say-sh ezp ezq no-clp"><div class="ezp-k">🚧 오늘 바뀔 수 있는 곳 <small>선까지 1.5% 안 · 규칙상</small></div><p class="ezp-h">' + e(head) + '</p>' +
+      G.hot.map(edgeRow).join("") +
+      (G.warm.length ? '<div class="ezq-l"><em>다가옴 <small>5% 안</small></em><span>' + G.warm.map(function(x){ return '<button type="button" class="q' + x.dir + '" data-ezrace="' + e(x.key) + '">' + e(x.name) + ' <b>' + ar(x) + '</b></button>'; }).join("") + '</span></div>' : '') +
+      (G.far.length ? '<div class="ezq-l far"><em>멀다 <small>' + G.far.length + '곳</small></em><span>' + G.far.map(function(x){ return e(x.name) + " " + Math.abs(x.d).toFixed(1); }).join(" · ") + '</span></div>' : '') +
+      '<span class="ez-nt">↑ 넘으면 늘리는 선 · ↓ 내려가면 줄이는 선 · 종가 기준 · 시장마다 규칙이 달라 같은 거리라도 몫은 달라요 · 예측 아님</span></div>';
+  }
+  function man(p){ return Math.round(100 + p) + "만원"; }
+  function bookHtml(E){
+    var B = E.book; if (!B) return "";
+    var h = '<div class="say-sh ezk no-clp"><div class="say-shh"><b>📒 규칙 통장</b><span>100만원으로 · 실제 지나온 숫자</span></div>';
+    if (B.port){ var P = B.port;
+      h += '<div class="ezk-p"><span class="me"><small>💼 기본 포트</small><b>' + man(P.ret) + '</b></span>' + (P.spy != null ? '<span><small>S&P500</small><b>' + man(P.spy) + '</b></span>' : '') + (P.kospi != null ? '<span><small>코스피</small><b>' + man(P.kospi) + '</b></span>' : '') + '</div>' +
+        '<span class="ez-nt">' + e(md(P.from)) + '에 100만원 → ' + e(md(P.to)) + ' 종가 · 포트 탭과 같은 숫자</span>'; }
+    if (B.rows.length){
+      var bad = B.rows.filter(function(r){ return Math.round(100 + r.rule) < Math.round(100 + r.hold); }).length;
+      h += '<button type="button" class="say-l ezk-t' + (BKOPEN ? " on" : "") + '" data-ezbk="1" aria-expanded="' + BKOPEN + '"><b>' + B.rows.map(function(r){ return r.name; }).join("·") + ' 현금 전환 뒤</b><span>' + (bad === B.rows.length ? "지금은 규칙이 뒤져요" : bad ? "규칙이 뒤진 곳 " + bad : "규칙이 앞서요") + '</span><i>' + (BKOPEN ? "▴" : "▾") + '</i></button>';
+      if (BKOPEN) h += B.rows.map(function(r){
+        var a = Math.round(100 + r.rule), b = Math.round(100 + r.hold), df = a - b;
+        return '<div class="ezk-r"><b>' + e(r.name) + '</b> <small>' + e(md(r.since)) + ' ' + (r.share <= 0 ? "전부 현금으로" : "주식 " + r.share + "%로") + ' · 지수 ' + n0(r.c0) + ' → ' + n0(r.px) + ' (' + sg(r.hold) + ')</small>' +
+          '<p>규칙 <b>' + a + '만원</b> · 그냥 보유 <b>' + b + '만원</b> → <b class="' + (df < 0 ? "dn" : df > 0 ? "up" : "") + '">' + (df === 0 ? "같아요" : "규칙이 " + Math.abs(df) + "만원 " + (df < 0 ? "뒤져요" : "앞서요")) + '</b></p>' +
+          (r.big && Math.abs(r.big.h - r.big.r) >= 3 ? '<small>같은 꼴 장에서 2년 안에 크게 잃은 비율 — 그냥 보유 ' + r.big.h + '% · 규칙 ' + r.big.r + '%</small>' : '') + '</div>'; }).join("") +
+        '<span class="ez-nt">뒤진 것도 그대로 적어요 · 규칙은 더 벌기보다 크게 잃지 않으려는 것 · 현금 이자는 뺀 숫자 · 지금까지의 결과이며 앞날 보장 아님 · 다른 시장은 바꾼 날 종가 기록이 쌓이면 추가</span>';
+    }
+    h += '</div>';
+    return h;
+  }
+  var BKOPEN = false;
+  var IXOPEN = false; try { IXOPEN = localStorage.getItem("ez_ixopen") === "1"; } catch(_) {}
   function raceHtml(E){
     var R = E.race || []; if (!R.length) return "";
     var mx = Math.max(10, Math.min(45, Math.max.apply(null, R.map(function(x){ return Math.max(x.dist || 0, x.d0 || 0); })) * 1.05));
@@ -2371,7 +2451,7 @@ __bk(91);
         '<i class="ezr-dot l' + (x.lv == null ? 0 : x.lv) + '" style="left:' + cur + '%"></i></span>' +
         '<span class="ezr-v">' + tag + (x.days != null ? '<small>~' + x.days + '일</small>' : '') + '</span></button>';
     }).join("");
-    h += '<span class="ez-nt">오른쪽 끝 🏁 = 그 시장의 다시 사는 선(50일선·200일선) · 점 색 = 바닥 단계 · 「~n일」= 오늘처럼 다가오면 · 줄을 누르면 13곳 한 판에서 자세히</span></div>';
+    h += '<span class="ez-nt">오른쪽 끝 🏁 = 그 시장의 다시 사는 선(50일선·200일선) · 점 색 = 바닥 단계 · 「~n일」= 계기판이 계산한 선과 만나는 날(📏 언제 다시 사나와 같은 값) · 줄을 누르면 13곳 한 판에서 자세히</span></div>';
     return h;
   }
   function gridHtml(E){
@@ -2409,16 +2489,21 @@ __bk(91);
       '<div class="say-bd"><b>' + e(M.word) + '</b><span>' + e(E.why || "") + (E.brain ? ' · 🧠 두뇌' : '') + '</span></div>' + (E.num ? '<p class="say-num">' + e(E.num) + '</p>' : '') + (E.todo ? '<p class="say-num">👉 ' + e(E.todo) + '</p>' : '') + '</div>';
     if (M.tiles.length) h += '<div class="say-ts">' + M.tiles.map(function(t){ return '<div><small>' + e(t.n) + (M.isT ? '' : ' · 지난 장') + '</small><p><b class="' + cl(t.chg) + '">' + sg(t.chg) + '</b><em>' + e(t.v) + '</em></p></div>'; }).join("") + '</div>';
     var IXO = (E.ix || []).filter(function(x){ return !(M.tiles.length && (x.key === "kospi" || x.key === "kosdaq")); });
-    if (IXO.length) h += '<div class="say-ix" data-saygo="rule">' + IXO.map(function(x){ return '<span><small>' + e(x.name) + '</small><b class="' + (Math.abs(x.chg || 0) < 0.05 ? "" : cl(x.chg)) + '">' + (x.chg == null ? "–" : sg(x.chg)) + (x.day ? '<i>' + e(x.day) + '</i>' : '') + '</b></span>'; }).join("") + '</div>';
-    h += pickHtml(E);
+    if (IXO.length){ var iu = IXO.filter(function(x){ return x.chg > 0.05; }).length, idn = IXO.filter(function(x){ return x.chg < -0.05; }).length;
+      h += '<button type="button" class="say-l say-ixt' + (IXOPEN ? " on" : "") + '" data-ezix="1" aria-expanded="' + IXOPEN + '"><b>나머지 ' + IXO.length + '곳</b><span>오른 곳 ' + iu + ' · 내린 곳 ' + idn + '</span><i>' + (IXOPEN ? "▴" : "▾") + '</i></button>'; }
+    if (IXO.length && IXOPEN) h += '<div class="say-ix" data-saygo="rule">' + IXO.map(function(x){ return '<span><small>' + e(x.name) + '</small><b class="' + (Math.abs(x.chg || 0) < 0.05 ? "" : cl(x.chg)) + '">' + (x.chg == null ? "–" : sg(x.chg)) + (x.day ? '<i>' + e(x.day) + '</i>' : '') + '</b></span>'; }).join("") + '</div>';
+    h += edgeHtml(E);
     if (E.mix){ var m = E.mix;
       h += '<button type="button" class="say-sh ez-mix" data-saynav="port" data-j="1"><span class="say-shh"><b>💰 100만원이 있다면</b><span>' + e(m.src) + '</span></span>' +
         '<span class="ez-bar" role="img" aria-label="주식 ' + m.stock + ' 금 ' + m.gold + ' 현금 ' + m.cash + '">' + (m.stock > 0 ? '<i class="zs" style="flex:' + m.stock + '"></i>' : '') + (m.gold > 0 ? '<i class="zg" style="flex:' + m.gold + '"></i>' : '') + (m.cash > 0 ? '<i class="zc" style="flex:' + m.cash + '"></i>' : '') + '</span>' +
         '<span class="ez-lg"><span><i class="zs"></i>주식 <b>' + m.stock + '만원</b></span>' + (m.gold > 0 ? '<span><i class="zg"></i>금 <b>' + m.gold + '만원</b></span>' : '') + '<span><i class="zc"></i>현금 <b>' + m.cash + '만원</b></span></span>' +
-        '<span class="ez-nt">' + (m.cash >= 50 ? "절반 넘게 현금으로 쉬고 있어요 — 오르는 장일 때보다 주식을 많이 줄여 둔 상태예요" : m.stock >= 70 ? "대부분 주식에 들어가 있어요" : "주식과 현금을 나눠 들고 있어요") + '</span></button>'; }
-    h += raceHtml(E);
+        (E.next ? '<span class="ezn"><span class="ezn-k">주식 몫은 이렇게 늘어나요</span>' + E.next.steps.map(function(t){ return '<span class="ezn-s' + (t.now ? " now" : "") + '"><b>' + t.v + '만원</b><small>' + e(t.t) + '</small></span>'; }).join('<i aria-hidden="true">→</i>') + '</span>' +
+          '<span class="ez-nt">「미국 절반」 = 평소 몫 ' + Math.round(E.next.raw * 2) + '의 절반 ' + (Math.round(E.next.raw * 10) / 10) + (E.next.sc < 0.97 ? ' → 요즘 많이 흔들려 ×' + E.next.sc.toFixed(2) + ' = ' + m.stock : '') + ' · 규칙 그대로 계산(예측 아님)</span>'
+          : '<span class="ez-nt">' + (m.cash >= 50 ? "절반 넘게 현금으로 쉬고 있어요 — 오르는 장일 때보다 주식을 많이 줄여 둔 상태예요" : m.stock >= 70 ? "대부분 주식에 들어가 있어요" : "주식과 현금을 나눠 들고 있어요") + '</span>') + '</button>'; }
+    h += bookHtml(E);
     var GH = gridHtml(E), FO = !!GH && !!(E.pick || (E.race && E.race.length));
-    if (FO) h += '<button type="button" class="say-l ezg-old' + (GOPEN ? " on" : "") + '" data-ezgopen="1" aria-expanded="' + GOPEN + '"><b>🧮 13곳 한 판</b><span>등락·주식 몫·바닥·🎲 이익 · 100만원 맞대결</span><i>' + (GOPEN ? "▴" : "▾") + '</i></button><div class="ezg-fold"' + (GOPEN ? '' : ' hidden') + '>';
+    if (FO) h += '<button type="button" class="say-l ezg-old' + (GOPEN ? " on" : "") + '" data-ezgopen="1" aria-expanded="' + GOPEN + '"><b>🧮 13곳 한 판 · 🏁 경주</b><span>등락·주식 몫·바닥·🎲 이익 · 맞대결</span><i>' + (GOPEN ? "▴" : "▾") + '</i></button><div class="ezg-fold"' + (GOPEN ? '' : ' hidden') + '>' + raceHtml(E);
+    else h += raceHtml(E);
     if (GH) h += GH + '<button type="button" class="say-l ezg-old' + (GOLD ? " on" : "") + '" data-ezgold="1" aria-expanded="' + GOLD + '"><b>시장별 자세히</b><span>주식 10칸 · 바닥 점검 (예전 화면)</span><i>' + (GOLD ? "▴" : "▾") + '</i></button><div class="ezg-oldb"' + (GOLD ? '' : ' hidden') + '>';
     h += '<div class="say-sh"><div class="say-shh"><b>시장마다 주식을 얼마나?</b><span>■ 한 칸 = 10%</span></div>' + E.rows.map(function(r){
       return '<button type="button" class="say-r ez-r" data-saygo="rule" data-j="1"><span class="say-rn"><b>' + e(r.name) + ' <small>' + e(r.gloss) + '</small></b><strong>' + e(r.lab) + '</strong></span>' +
@@ -2438,7 +2523,7 @@ __bk(91);
     if (GH) h += '</div>';
     if (FO) h += '</div>';
     h += '<button type="button" class="say-cta" data-saysend="1">📨 이 화면 고객에게 한 장</button>';
-    if (M.why.length) h += '<div class="say-why"><div class="say-shh"><b>' + e(M.whyTitle) + '</b></div>' + M.why.map(function(w){ return '<div class="say-w"' + (w.go ? ' data-ezgo="' + w.go + '"' : '') + '><small>' + e({"강한 업종": "잘 나간 업종", "약한 업종": "부진한 업종", "돈 몰린 종목": "돈이 몰린 회사"}[w.k] || w.k) + '</small><p>' + w.h + '</p></div>'; }).join("") + '</div>';
+    if (M.why.length) h += '<div class="say-why"><div class="say-shh"><b>' + e(M.whyTitle) + '</b><span>업종은 오늘 하루 기준</span></div>' + (E.bwhy ? '<div class="say-w say-bw"><small>🧠 한 줄 이유</small><p>' + e(E.bwhy) + '</p></div>' : '') + M.why.map(function(w){ return '<div class="say-w"' + (w.go ? ' data-ezgo="' + w.go + '"' : '') + '><small>' + e({"강한 업종": "잘 나간 업종", "약한 업종": "부진한 업종", "돈 몰린 종목": "돈이 몰린 회사"}[w.k] || w.k) + '</small><p>' + w.h + '</p></div>'; }).join("") + '</div>';
     return h;
   }
   /* 🪜 11/24 사용자 「막대그래프보다 좀 더 직관적으로 · 0·50·100% 는 너무 성의 없지 않니」 — 몫 하나만 보여 주던 막대 → 규칙이 밟는 계단 전체(지금 칸 · 다음 칸까지 남은 거리 · 어제보다 얼마나 다가왔나) + 같은 꼴 장의 이익 확률 */
@@ -2449,10 +2534,10 @@ __bk(91);
     var nx = S.filter(function(t, i){ return i > ci && t.dist != null; })[0], dn = S.filter(function(t, i){ return i < ci && t.dir === "down" && t.dist != null; })[0];
     var cells = S.map(function(t, i){
       var cls = i === ci ? "now" : i < ci ? (t.dir === "down" ? "dn" : "past") : "next";
-      return '<span class="sp-c ' + cls + '"><b>' + (t.share == null ? "–" : t.share + "%") + '</b><small>' + (i === ci ? "지금" : t.dist != null ? (t.dist > 0.05 ? "+" + t.dist.toFixed(1) + "%" : "넘음") : "") + '</small></span>' + (i < S.length - 1 ? '<i class="sp-a' + (i + 1 === ci && t.dir === "down" ? " back" : "") + '"></i>' : '');
+      return '<span class="sp-c ' + cls + '"><b>' + (t.share == null ? "–" : t.share + "%") + '</b><small>' + (i === ci ? "지금" : t.dead ? "해당 없음" : t.dist != null ? (t.dist > 0.05 ? "+" + t.dist.toFixed(1) + "%" : "넘음") : "") + '</small></span>' + (i < S.length - 1 ? '<i class="sp-a' + (i + 1 === ci && t.dir === "down" ? " back" : "") + '"></i>' : '');
     }).join("");
     var go = nx ? '<p class="sp-go"><span class="sp-up">↑ 다음</span>' + e(nx.cond) + ' → <b>주식 ' + nx.share + '%</b>' + (nx.dprev != null ? ' <small>어제 +' + nx.dprev.toFixed(1) + '% → 오늘 ' + e(dTxt(nx.dist)) + '</small>' : '') + (r.fut != null && r.key === "us" ? ' <small>밤사이 선물 ' + sg(r.fut) + '</small>' : '') + '</p>' : '';
-    var dw = dn ? '<p class="sp-go dnl"><span class="sp-dn">↓ 반대로</span>' + e(dn.cond) + '</p>' : '';
+    var dw = dn ? '<p class="sp-go dnl"><span class="sp-dn">↓ 반대로</span>' + e(dn.cond) + '</p>' : r.dead ? '<p class="sp-go dnl">🕳 ' + e(r.dead) + '</p>' : '';
     var od = r.odds ? '<p class="sp-od">같은 꼴 장에서 2년 뒤 이익 본 비율 <b>규칙대로 ' + r.odds.rule_up + '%</b> · 그냥 들고 가면 ' + r.odds.hold_up + '%' + (r.odds.n && r.odds.n < 12 ? ' <small>(사례 ' + r.odds.n + '번뿐)</small>' : '') + '</p>' : '';
     return '<button type="button" class="say-r" data-saygo="rule" data-j="1"><span class="say-rn"><b>' + e(r.name) + '</b><strong>' + e(r.share_txt) + '</strong></span>' +
       (S.length < 2 ? '<p class="sp-go">' + e(r.cond || "") + '</p>' : '<span class="sp" style="grid-template-columns:' + S.map(function(){ return "auto"; }).join(" minmax(10px,1fr) ") + '">' + cells + '</span>') + go + dw + od + '</button>';
@@ -2461,7 +2546,7 @@ __bk(91);
     var B = window.__ezBrief ? __ezBrief() : null, kp = S.markets[0] || {}, hit = "", bub = "";
     try { var r = B && B._sc && (B._sc.rows || []).filter(function(x){ return x.k === "report"; })[0]; if (r && r.n) hit = "예고 적중 " + r.rate + "%"; } catch(x) {}
     try { var CK = B && B._bub && window.__bubClock ? __bubClock(B._bub) : null; if (CK) bub = "버블 시계 " + CK.label; } catch(x) {}
-    var R = [["hero", "판정 자세히 · 언제 다시 사나", kp.line ? kp.line_name + " " + n0(kp.line) : ""], ["mo", "오늘 아침 30초", "카드 5장"], ["rows", "오늘 한 줄씩", hit || "뉴스 · 달라진 것"], ["more", "하락장 계기판 · 버블 시계 · 확률판", bub || "자세히"]];
+    var R = [["hero", "판정 자세히 · 언제 다시 사나", kp.line ? kp.line_name + " " + n0(kp.line) : ""], ["mo", "오늘 아침 30초", "카드 5장"], ["rows", "오늘 한 줄씩", hit || "뉴스 · 달라진 것"], ["more", "하락장 계기판 · 버블 시계 · 확률판", bub || "자세히"], ["jm", "할 수 있는 일 · 섹터 지도 · 연구실", "아래 탭과 같아요"]];
     return '<div class="say-shh"><b>근거 더 보기</b><span>누르면 그 자리에서 열려요</span></div>' + R.filter(function(x){ return x[0] !== "mo" || document.getElementById("mo19"); }).map(function(x){
       return '<button type="button" class="say-l' + (OPEN[x[0]] ? " on" : "") + '" data-saytog="' + x[0] + '" aria-expanded="' + (OPEN[x[0]] ? "true" : "false") + '"><b>' + x[1] + '</b><span>' + e(x[2]) + '</span><i>' + (OPEN[x[0]] ? "▴" : "›") + '</i></button>'; }).join("");
   }
@@ -2469,9 +2554,9 @@ __bk(91);
   function draw(){
     var hero = document.getElementById("ezhero"), hb0 = document.getElementById("hmbody"), P = hero ? hero.parentNode : hb0 ? hb0.parentNode : null, box = document.getElementById("sayhero"), lst = document.getElementById("saylist");
     var on = cur() === "home" && EZ() && (!!S || !FAIL) && !!P;   // 자료가 오기 전에도 자리를 먼저 잡음(왔을 때 화면이 밀리지 않게) · 못 받으면 예전 화면으로
-    [].forEach.call(document.querySelectorAll(".say-on"), function(x){ if (!on || x !== P) x.classList.remove("say-on", "say-o-hero", "say-o-mo", "say-o-rows"); });
+    [].forEach.call(document.querySelectorAll(".say-on"), function(x){ if (!on || x !== P) x.classList.remove("say-on", "say-o-hero", "say-o-mo", "say-o-rows", "say-o-jm"); });
     if (!on){ if (box && cur() === "home") box.remove(); if (lst && cur() === "home") lst.remove(); return; }
-    P.classList.add("say-on"); ["hero", "mo", "rows"].forEach(function(k){ P.classList.toggle("say-o-" + k, !!OPEN[k]); });
+    P.classList.add("say-on"); ["hero", "mo", "rows", "jm"].forEach(function(k){ P.classList.toggle("say-o-" + k, !!OPEN[k]); });
     if (!box || box.parentNode !== P){ if (box) box.remove(); box = document.createElement("section"); box.id = "sayhero"; box.setAttribute("data-noemo", "1"); P.insertBefore(box, hero || hb0); LAST = ""; }
     if (!lst || lst.parentNode !== P){ if (lst) lst.remove(); lst = document.createElement("section"); lst.id = "saylist"; lst.setAttribute("data-noemo", "1"); P.insertBefore(lst, hero || hb0); }
     var M = model(); if (!M){ if (!box.firstChild) box.innerHTML = '<div class="say-skel"><i></i><i></i><i></i></div>'; return; }
@@ -2487,8 +2572,12 @@ __bk(91);
     if (t){ ev.stopPropagation(); var k = t.dataset.saytog;
       if (k === "more"){ var hb = document.getElementById("hmbody"), op = document.querySelector("#ezmore .ez-open"); if (op){ if (hb && !hb.classList.contains("ez-open")) op.click(); setTimeout(function(){ op.scrollIntoView({block: "start", behavior: "smooth"}); }, 60); } return; }
       OPEN[k] = !OPEN[k]; var lst = document.getElementById("saylist"); if (lst) lst.__h = ""; draw();
-      if (OPEN[k]){ var el = document.getElementById({hero: "ezhero", mo: "mo19", rows: "ezrows"}[k]); if (el) setTimeout(function(){ el.scrollIntoView({block: "nearest", behavior: "smooth"}); }, 60); }
+      if (OPEN[k]){ var el = document.getElementById({hero: "ezhero", mo: "mo19", rows: "ezrows", jm: "jobmap"}[k]); if (el) setTimeout(function(){ el.scrollIntoView({block: "nearest", behavior: "smooth"}); }, 60); }
       return; }
+    var bk_ = ev.target.closest("[data-ezbk]");
+    if (bk_){ ev.stopPropagation(); BKOPEN = !BKOPEN; draw(); return; }
+    var ix_ = ev.target.closest("[data-ezix]");
+    if (ix_){ ev.stopPropagation(); IXOPEN = !IXOPEN; try { localStorage.setItem("ez_ixopen", IXOPEN ? "1" : "0"); } catch(_) {} draw(); return; }
     var gp_ = ev.target.closest("[data-ezgopen]");
     if (gp_){ ev.stopPropagation(); GOPEN = !GOPEN; try { localStorage.setItem("ez_gopen", GOPEN ? "1" : "0"); } catch(_) {} draw(); return; }
     var rc_ = ev.target.closest("[data-ezrace]");
@@ -2508,11 +2597,25 @@ __bk(91);
     if (s){ ev.stopPropagation(); if (window.__onepage && __onepage.sendSay) __onepage.sendSay(); else if (window.__onepage) (__onepage.chooser || __onepage.go)(null); }
   });
 
+  /* ✂️ 12/1 ⑥ 오늘 첫 화면 맨 위에서는 「← 뒤로」가 갈 곳이 없는데 숫자를 가렸음 → 오늘 화면 위쪽(500px 안)에서만 숨김 · 내려가면 다시 보임(맨 위로) · 다른 화면은 11/12 「언제나 뒤로」 그대로 */
+  function backFix(){ try { var b = document.getElementById("backbtn"); if (!b) return; var sh = document.getElementById("sheet"), so = !!(sh && sh.getBoundingClientRect().height > 40);
+    b.classList.toggle("say-hide", cur() === "home" && EZ() && !!S && !so && (window.scrollY || 0) < 500); } catch(x) {} }
+  addEventListener("scroll", function(){ backFix(); }, {passive: true}); setInterval(backFix, 1500);
   function start(){ tick(); setInterval(tick, 4000); try { var q = 0; new MutationObserver(function(){ if (!q) q = setTimeout(function(){ q = 0; draw(); if (cur() === "home" && !S) tick(); }, 120); }).observe(document.getElementById("main") || document.body, {childList: true}); } catch(x) {} addEventListener("hashchange", function(){ setTimeout(tick, 80); }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 
   var st = document.createElement("style"); st.textContent =
     /* 순서만 바꿈 — 첫 화면 → 한 줄 목록 → 근거 → (열었을 때) 예전 칸 → 나머지는 원래 순서 */
+    "html:root:root:root:root body #backbtn.say-hide{display:none!important}.say-on>#jobmap{display:none}.say-on.say-o-jm>#jobmap{display:block;order:3}" +
+    ".say-ixt{border:1px solid var(--line)!important;border-radius:12px;background:var(--panel)!important;padding:8px 13px!important;min-height:40px!important}" +
+    ".ezq-r{display:flex;width:100%;align-items:center;gap:10px;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:9px 0;cursor:pointer}.ezq-r>i{flex:0 0 30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px;font-weight:900;background:rgba(37,99,235,.12);color:var(--acc)}.ezq-r.qdn>i{background:rgba(240,140,46,.16);color:#c2620a}" +
+    ".ezq-r>span{flex:1;min-width:0}.ezq-r b{display:block;font-size:16px;font-weight:900}.ezq-r small{display:block;font-size:12.5px;line-height:1.4;color:var(--sub)}.ezq-r>em{flex:0 0 auto;max-width:44%;text-align:right;font-style:normal;font-size:13.5px;font-weight:800;line-height:1.35}" +
+    ".ezq-l{display:flex;gap:8px;align-items:baseline;border-top:1px solid var(--line);padding:8px 0;font-size:13px;line-height:1.6}.ezq-l>em{flex:0 0 64px;font-style:normal;font-weight:800;font-size:12.5px;color:var(--sub)}.ezq-l>em small{display:block;font-weight:500;font-size:11px}.ezq-l>span{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px}.ezq-l.far>span{display:block;color:var(--sub);font-size:12.5px}" +
+    ".ezq-l button{font:inherit;font-size:13px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer;white-space:nowrap}.ezq-l button b{font-weight:900;color:var(--acc)}.ezq-l button.qdn b{color:#c2620a}" +
+    ".ezk-p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 2px}.ezk-p>span{display:block;background:var(--panel2);border-radius:12px;padding:7px 10px;min-width:0}.ezk-p small{display:block;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ezk-p b{display:block;font-size:18px;font-weight:900;white-space:nowrap}.ezk-p .me{background:rgba(37,99,235,.12)}.ezk-p .me b{color:var(--acc)}" +
+    ".ezk-t{margin-top:6px}.ezk-r{border-top:1px solid var(--line);margin-top:2px;padding-top:8px;font-size:13px;line-height:1.5}.ezk-r>b{font-size:15px;font-weight:900}.ezk-r small{font-size:12px;color:var(--sub)}.ezk-r p{margin:2px 0}.ezk-r p b{font-weight:900}.ezk-r b.dn{color:var(--down)}.ezk-r b.up{color:var(--up)}" +
+    ".ezn{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px 6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}.ezn-k{flex:0 0 100%;font-size:12px;font-weight:800;color:var(--sub)}.ezn-s{flex:1 1 0;min-width:0;background:var(--panel2);border:1px dashed var(--line);border-radius:11px;padding:6px 8px}.ezn-s.now{border:1.5px solid var(--acc);background:rgba(37,99,235,.10)}.ezn-s b{display:block;font-size:16px;font-weight:900;white-space:nowrap}.ezn-s small{display:block;font-size:11px;line-height:1.35;color:var(--sub)}.ezn>i{align-self:center;font-style:normal;color:var(--sub);font-size:13px}" +
+    ".say-bw p{font-weight:700}" +
     ".say-on{display:flex;flex-direction:column}.say-on>*{order:50;min-width:0}.say-on>#sayhero{order:1}.say-on>#mnbox{order:2}.say-on>#saylist{order:3}.say-on>#ezhero{order:4}.say-on>#mo19{order:5}.say-on>#ezrows{order:6}" +
     /* 🛡 11/24 「불안정」 — 처음 1~2초 동안 내 종목·대형주·이번 주·고객 질문 칸이 펼쳐진 채 그려졌다 접히며 화면이 1,400px 출렁였음 → 접힌 모양으로 먼저 */
     "html[data-ez=easy] #mnbox>section:not(.ez-x)>:not(h3){display:none!important}" +
@@ -2594,80 +2697,4 @@ __bk(91);
 })();
 ;
 __bk(92);
-/* ======== notice.js ======== */
-/* 📢 11/25 안내 공지 — 사용자 「어플 처음에 안내 공지를 띄우자」
-   계산 저장소(market-strategy-report)가 11/24 저녁부터 GitHub 에 막힘 → 11/27 부터 오라클 서버로 옮겨 정상 계산. 서버 자료가 36시간 넘게 묵을 때만 공지.
-   하는 일: 앱을 열 때(탭/창 하나에 한 번) 가운데 안내 창 + 닫은 뒤에도 맨 위에 얇은 띠 한 줄.
-   저절로 사라짐: 막힌 저장소의 자료(raw)를 다시 읽을 수 있으면 = 풀린 것 → 창·띠 모두 안 띄움.
-   끄기: index.html 에서 notice.js 줄을 빼면 끝 (정상화되면 뺄 것) */
-(function(){
-  var D = document;
-  var MSG_T = "📢 안내";
-  var MSG_B = "현재 자료 서버(GitHub) 문제로 <b>시황·두뇌·계기판·포트 등 분석 자료가 한동안 새로 나오지 않고</b> 있음.<br><br>" +
-              "이용에 착오 없으시길 바람.<br><br>" +
-              "<b>이 공지가 사라지면 해결된 것</b>으로 보시면 됨.";
-  var PROBE = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/kick.json?";
-
-  function ss(k, v){ try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch(x){ return null; } }
-
-  function bar(){
-    if (D.getElementById("ntc-bar")) return;
-    var b = D.createElement("div");
-    b.id = "ntc-bar";
-    b.style.cssText = "position:sticky;top:0;z-index:9998;background:#fff4d6;color:#6b4a00;border-bottom:1px solid #f0d58a;font-size:13px;line-height:1.4;padding:calc(env(safe-area-inset-top,0px) + 7px) 12px 7px;text-align:center;cursor:pointer";
-    b.innerHTML = "⚠ 분석 자료가 <b>잠시 멈춤</b> (자료 서버 문제) · 눌러서 보기";
-    b.onclick = pop;
-    D.body.insertBefore(b, D.body.firstChild);
-  }
-
-  function pop(){
-    if (D.getElementById("ntc-pop")) return;
-    var w = D.createElement("div");
-    w.id = "ntc-pop";
-    w.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px";
-    w.innerHTML = '<div style="background:#fff;color:#222;max-width:360px;width:100%;border-radius:16px;padding:22px 20px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px;line-height:1.6">' +
-      '<div style="font-size:18px;font-weight:700;margin-bottom:10px">' + MSG_T + '</div>' +
-      '<div>' + MSG_B + '</div>' +
-      '<button id="ntc-ok" style="margin-top:16px;width:100%;padding:12px;border:0;border-radius:10px;background:#2b6cff;color:#fff;font-size:16px;font-weight:600">확인</button></div>';
-    D.body.appendChild(w);
-    function close(){ ss("ntc1125", "1"); if (w.parentNode) w.parentNode.removeChild(w); }
-    D.getElementById("ntc-ok").onclick = close;
-    w.addEventListener("click", function(ev){ if (ev.target === w) close(); });
-  }
-
-  function show(){ bar(); if (ss("ntc1125") !== "1") pop(); }
-
-  /* 🩹 11/27 정상화 — 자료는 이제 오라클 서버에서 새로 나옴(시황·두뇌·계기판·포트).
-     서버 계기판(market/bear.json)의 계산 시각이 36시간 안이면 「정상」으로 보고 공지를 안 띄움.
-     서버도 못 읽거나 36시간 넘게 묵었을 때만 띄움. */
-  var SRVP = "https://168-110-49-71.sslip.io/market/bear.json?";
-  function fresh(at){
-    var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(at || ""); if (!m) return false;
-    var t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5]);   /* KST → UTC */
-    return (Date.now() - t) < 36 * 3600 * 1000;
-  }
-  /* 🔧 11/30 서버(sslip.io)에 직접 못 닿는 곳(회사망·느린 통신 8초 넘김)에서도 앱은 같은 주소의 사본(archive/m — 10~20분마다 받아 둠)으로 새 자료를 보여 주는데
-     공지만 「자료 멈춤」이라고 뜨던 것 → 서버를 못 읽으면 앱 사본의 계산 시각을 한 번 더 보고, 그것도 36시간 넘게 묵었거나 못 읽을 때만 띄움 */
-  var COPY = "archive/m/market/bear.json?";
-  function copyCheck(){
-    fetch(COPY + Math.floor(Date.now() / 300000), {cache: "no-store"}).then(function(r){
-      if (!r.ok) throw 0; return r.json();
-    }).then(function(j){ if (!fresh(j && j.at)) show(); }).catch(function(){ show(); });
-  }
-  function go(){
-    var done = false;
-    var t = setTimeout(function(){ if (!done){ done = true; copyCheck(); } }, 8000);
-    fetch(SRVP + Math.floor(Date.now() / 300000), {cache: "no-store"}).then(function(r){
-      if (!r.ok || r.headers.get("X-From-Cache")) throw 0;
-      return r.json();
-    }).then(function(j){
-      if (done) return; done = true; clearTimeout(t);
-      if (!fresh(j && j.at)) copyCheck();
-    }).catch(function(){ if (!done){ done = true; clearTimeout(t); copyCheck(); } });
-  }
-
-  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", go); else go();
-})();
-;
-__bk(93);
 __be(8);
