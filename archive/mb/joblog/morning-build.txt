@@ -1,4 +1,4 @@
-20261201T232904Z.log
+20261201T233504Z.log
 ▶ 검산 data/2026-12-02.json
 ⚔️ 1:1 대결 새로움 OK — 빌 애크먼 (퍼싱스퀘어) vs 소시에테제네랄 (美 주식전략)
 
@@ -16,9 +16,33 @@ series foreign_kospi 2026-12-01  9571               9,571 (2026-12-01)          
 어긋남 0건 — 통과
 집중: 통신·미디어 / 바이오 · 나라 1위 한국 · 성적 27/62
 ▶ 리포트 만들기
-[Market_Strategy_Report_2026_12_02_AM] pages=8 p1:+188px p2:+169px p3:-60px p4:+107px p5:+44px p6:+28px p7:+57px p8:+47px
-  !! page 3: content bottom 3381 vs footer 3321 (여유 -60px < 40)
-  !! page 6: content bottom 6661 vs footer 6689 (여유 28px < 40)
-[Market_Strategy_Summary_2026_12_02_AM] pages=1 p1:+163px
-빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
-✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
+[Market_Strategy_Report_2026_12_02_AM] pages=8 p1:+188px p2:+169px p3:+71px p4:+107px p5:+44px p6:+85px p7:+57px p8:+47px
+[Market_Strategy_Summary_2026_12_02_AM] pages=1 p1:+178px
+장부 갱신: ledger/ledger.json (2026-12-02)
+완료 → /srv/msr/runs/morning-build.OngO21/repo/reports/2026-12-02_AM
+완료 → /srv/msr/runs/morning-build.OngO21/repo/docs/index.html (2026-12-02 AM)
+/srv/msr/runs/morning-build.OngO21/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
+/srv/msr/runs/morning-build.OngO21/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
+포트 -3.55% vs S&P -3.26% · 42거래일 · 빠진 시세 []
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CFLT"}}}
+$CFLT: possibly delisted; no timezone found
+$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-01)
+
+2 Failed downloads:
+['CFLT']: possibly delisted; no timezone found
+['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-01)
+기본 -3.55% · 킥 -7.36% · 슬리브 -12.07% · 거래 12 · 들고 있는 것 1
+🗓 빈 종가 채움 0칸 · []
+/srv/msr/runs/morning-build.OngO21/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  x = d + pd.Timedelta(days=1)
+🎯 집중 🔴 아님(S&P 200일선 +0.6%) · -2.91% vs S&P -3.26% · 기본 -3.55 · 킥 -7.36
+홈 · 성적표 7줄 · 신호 색인 325종목 · 단타 오늘 0건
+push.sh: 올림 (1번째)
+보냄 ☕ 12/2 오늘 한 줄 · 아침판 | ⚡ 美 10년 금리 5.07%(+14bp)·유가 +4.7%인데 美 반도체 +4.7% — 끌어올린 건 CTA·콜옵션
+🎯 집중 XLC·XBI 5일 +7.0%·+9.0% · 돈은 미국
+💼 비중 변경: 🧭 섹터 칸: AI 소프트웨어 4→3(섹터 칸 안 실제 약 0.51→0.39%) — 예고…
+🎯 어제 예고 보류 ✗ ✗ — 앱에서 결과 보기
+아침 알림 보냄
+✅ 리포트 올림: reports/2026-12-02_AM
