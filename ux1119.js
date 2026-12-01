@@ -19,10 +19,29 @@
   function goTo(k){ if (typeof window.go === "function"){ go(k); window.scrollTo(0, 0); } }
   var MO = null, MOT = 0;
   function load(){ if (MO && Date.now() - MOT < 300000) return Promise.resolve(MO);
-    return gj(RM + "morning.json?" + Math.floor(Date.now() / 300000)).then(function(j){ if (j && j.changes){ MO = j; MOT = Date.now(); } return MO; }); }
+    return gj(RM + "morning.json?" + Math.floor(Date.now() / 300000)).then(function(j){ if (j && j.changes){ MO = j; MOT = Date.now(); }
+      return gj(RM + "say.json?" + Math.floor(Date.now() / 300000)).then(function(y){ if (y && y.markets) SYJ = y; return MO; }, function(){ return MO; }); }); }   // 🩹 12/1 정본(say.json)도 같이 받음 — 시황 탭에선 say.js 가 안 읽어 둠
+  var SYJ = null;
+  function sayNow(){ var s = null; try { s = window.__sayNow && window.__sayNow(); } catch(x) {} return (s && s.markets) ? s : SYJ; }
   function fresh(M){ if (!M || !M.date) return false; return (kst() - new Date(M.date + "T00:00:00Z")) < 4 * 864e5; }
 
   /* ═════════ ④ 카드 5장 ═════════ */
+  /* 🩹 12/1 「오늘 장 준비」 선 숫자는 정본(say.json)으로 — 아침판(morning.json)이 어제 선(코스피 50일선 5,825 · +11.6%)을 들고 있을 때 첫 화면(5,797 · +9.7%)과 다른 말을 했음.
+     코스피·코스닥 줄에 「N일선 숫자」가 있고 정본의 같은 선과 0.2% 넘게 다를 때만 숫자·남은 거리를 정본 값으로 바꿈. 정본을 못 읽으면 그대로. */
+  function fixT(t){
+    try {
+      var S = sayNow(); if (!S || !S.markets || !t) return t;
+      var m = /(20|50|200)일선\s*\(?\s*([\d,]+(?:\.\d+)?)/.exec(t.signal || ""); if (!m) return t;
+      var tx = (t.claim || "") + " " + (t.signal || ""), key = /코스닥/.test(tx) ? "kosdaq" : /코스피/.test(tx) ? "kospi" : null; if (!key) return t;
+      var k = null; S.markets.forEach(function(x){ if (x.key === key) k = x; });
+      if (!k || !(k.line > 0) || k.line_name !== m[1] + "일선") return t;
+      var old = +m[2].replace(/,/g, ""); if (!(old > 100) || Math.abs(old / k.line - 1) < 0.002) return t;
+      var o = {}, a; for (a in t) o[a] = t[a];
+      o.signal = t.signal.replace(m[2], k.line >= 1000 ? Math.round(k.line).toLocaleString("en-US") : (Math.round(k.line * 10) / 10).toLocaleString("en-US"));
+      if (k.below && k.dist > 0 && /^\+\d+(\.\d+)?%$/.test(t.dist || "")) o.dist = "+" + (+k.dist).toFixed(1) + "%";
+      return o;
+    } catch(x){ return t; }
+  }
   var PK = ["안정추구형", "위험중립형", "성장형"];
   function pIdx(){ var v = +(ls("mo19p") || 1); return v >= 0 && v <= 2 ? v : 1; }
   function acCard(c){
@@ -56,7 +75,7 @@
       '<p class="d">줄일 · 피할 것</p>' + ((A.down || []).map(acCard).join("") || '<p class="m19e">오늘은 없음</p>') +
       '<p class="h">그대로 둘 것</p>' + (A.hold || []).slice(0, 2).map(acCard).join("") + '</div>' +
       '<button type="button" class="m19go" data-mo19go="diag">🩻 내 고객 포트에 대입해 보기 ›</button></div>';
-    var OV = M.overnight || {}, T = (M.triggers || []).slice(0, 4);
+    var OV = M.overnight || {}, T = (M.triggers || []).slice(0, 4).map(fixT);
     var c5 = '<div class="m19c">' + ttl(5, "오늘 장 준비", "") +
       T.map(function(t){ return '<div class="m19t' + (t.near ? " nr" : "") + '"><div><b>' + e(t.signal) + '</b><small>→ ' + e(t.claim) + '</small></div><i><s style="width:' + Math.round((t.fill || 0) * 100) + '%"></s></i><em>' + e(t.dist) + '</em></div>'; }).join("") +
       '<p class="m19s">밤사이 미국 → 오늘 한국</p>' + (OV.up || []).slice(0, 2).concat((OV.down || []).slice(0, 1)).map(function(x){
@@ -83,7 +102,8 @@
       var now = Date.now(); place.mv = (place.mv || []).filter(function(t){ return now - t < 2000; });
       if (place.mv.length < 3 || !box.parentNode){ place.mv.push(now); if (where === "after") anchor.insertAdjacentElement("afterend", box); else anchor.insertAdjacentElement("beforebegin", box); }
     }
-    var key = MO.at + "|" + pIdx();
+    var SY = sayNow();
+    var key = MO.at + "|" + pIdx() + "|" + ((SY && SY.at) || "");   // 🩹 12/1 정본(say.json)이 들어오면 한 번 다시 그림
     if (box._h === key) return; box._h = key;
     var sl = D.getElementById("m19w"), x = sl ? sl.scrollLeft : 0;
     box.innerHTML = deck(MO);

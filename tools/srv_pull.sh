@@ -9,12 +9,12 @@ set -u
 MODE="${1:?mirror|collect|brain}"; OUT="${2:?대상 폴더}"
 SRV="${MSR_SRV:-https://168-110-49-71.sslip.io}"
 mkdir -p "$OUT"
-ok=0; miss=0
+ok=0; miss=0; missed=""
 get(){   # get <경로>  → 성공 0
   local rel="$1" dst="$OUT/$1"
   mkdir -p "$(dirname "$dst")"
   if curl -sf --max-time 30 -o "$dst.part" "$SRV/$rel?$(date +%s)"; then mv "$dst.part" "$dst"; ok=$((ok+1)); return 0; fi
-  rm -f "$dst.part"; miss=$((miss+1)); return 1
+  rm -f "$dst.part"; miss=$((miss+1)); missed="${missed:+$missed, }\"$rel\""; return 1   # 🔧 12/1 못 받은 파일 이름을 남김(_pulled.json missed)
 }
 if [ "$MODE" = "mirror" ]; then
   # 서버 쪽 새 파일도 받도록 이름 목록 = archive/m 에 있던 것 + 꼭 필요한 것
@@ -49,7 +49,7 @@ elif [ "$MODE" = "brain" ]; then
     for rel in $(python3 -c "import json,sys;[print(x) for x in json.load(open(sys.argv[1])).get('outputs',[]) if x.startswith('market/lab/') and x.endswith(('.json','.md','.txt'))]" "$OUT/inbox_status_lab.json" 2>/dev/null); do get "$rel" >/dev/null || true; done
   fi
   if get feeds/my_feed.json; then python3 tools/feed_trim.py "$OUT/feeds/my_feed.json" "$OUT/feeds/my_feed_recent.json" && rm -f "$OUT/feeds/my_feed.json"; fi
-  echo "{\"at\": \"$(TZ=Asia/Seoul date '+%F %H:%M') KST\", \"from\": \"$SRV\", \"ok\": $ok, \"miss\": $miss}" > "$OUT/_pulled.json"
+  echo "{\"at\": \"$(TZ=Asia/Seoul date '+%F %H:%M') KST\", \"from\": \"$SRV\", \"ok\": $ok, \"miss\": $miss, \"missed\": [${missed:-}]}" > "$OUT/_pulled.json"
   echo "srv_pull brain: $ok 개 받음 · 못 받음 $miss"
   curl -sf --max-time 20 -o /dev/null "$SRV/market/bear.json" || { echo "⚠ 서버 응답 없음"; exit 3; }
 elif [ "$MODE" = "collect" ]; then

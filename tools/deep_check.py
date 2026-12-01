@@ -15,7 +15,7 @@ GLITCH = r",\s*,|·\s*·|\(\s*\)|,\s*$|%%|\+\s*[−-]\d|[−-]\s*\+\d"
 LINT_JS = r"""(a) => {
   const KNOWN = new Set(a.ids), main = document.getElementById('main'); if (!main) return {err: 'main 없음'};
   const W = document.documentElement.clientWidth, txt = main.innerText || '', out = {bad: [], ids: [], glitch: [], img: [], empty: [], dup: [], tiny: [], off: [], goto: [], anchors: []};
-  const vis = el => { const r = el.getBoundingClientRect(); if (!r.width || !r.height) return false; const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity !== 0; };
+  const vis = el => { const r = el.getBoundingClientRect(); if (!r.width || !r.height) return false; if (el.checkVisibility && !el.checkVisibility()) return false;   /* 🔧 12/1 접힌 <details>(☀️ 모닝 섹터 브리핑) 안 카드는 크기는 있지만 안 보임 — 「#sector 빈 카드 4개」 가짜 경보였음 */ const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity !== 0; };
   (txt.match(new RegExp(a.bad, 'g')) || []).slice(0, 6).forEach(m => out.bad.push(m));
   // 영어 내부 이름 — 알려진 신호 이름(nh52·cust·earn…) 또는 snake_case 가 한글 화면에 그대로 (피드·검색 결과의 영어 기사 제목은 안 셈)
   if (!a.en) txt.split('\n').forEach(l => {

@@ -118,6 +118,9 @@ def main():
         # 🔧 11/30 「들어온 곳 바이오, 금광, 주택건설 / 빠진 곳 비트코인, 반도체, 모멘텀」처럼 이름만 늘어놓은 줄(쉼표 2개↑ · 끝 두 마디가 14자 이하 · 이음말로 안 끝남)은 다 끝난 말 — 날마다 가짜 경보였음
         segs = [x.strip() for x in tail.split(",")]
         is_list = len(segs) >= 3 and all(0 < len(x) <= 14 for x in segs[-2:]) and not re.search(r"(말고|하고|이고|하며|면서|지만|및|와|과|의|을|를|은|는|에|로)$", segs[-1])
+        # 🔧 12/1 아침판 「행동」 카드 「늘림 없음 · 줄임/피함 비트코인 IBIT 그대로 나스닥100 코어, 전력·인프라」 — 딱지(늘림·줄임·그대로) 뒤 이름 나열로 끝나는 다 끝난 줄
+        if not is_list and re.search(r"(늘림|줄임|피함|그대로|들어온 곳|빠진 곳)\s+[^,]{1,14}(,\s*[^,]{1,14})+$", tail) and not re.search(r"(말고|하고|이고|하며|면서|지만|및|와|과|의|을|를|은|는|에|로)$", tail):
+            is_list = True
         if not is_list and re.search(r"(말고|하고|이고|,|·|—|및|와|과|의|을|를|은|는|에|로|美|日|中)$|[美日中]\s?\d+일선$|[,]\s*\S{1,8}$", tail) and len(tail) > 12 and not re.search(r"[.!?요음임함다)」%]$", tail):
             add("끊긴 문장", where, tail, "마디 끝에서 자르기(pbbrief.py clip)")
     out = {"at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "ok": not probs, "n": len(probs), "problems": probs[:40], "checked": len(T), "src": ats,
