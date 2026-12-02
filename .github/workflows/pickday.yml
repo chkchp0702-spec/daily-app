@@ -4,10 +4,7 @@ name: pickday
 #   남의 실험(두뇌·연구 작업이 올린 것)을 덮지 않게: 서버가 지금 manifest 를 이미 돌렸을 때만(inbox_status_lab.json id 가 같을 때만) 씀 · 아니면 다음 회차에
 #   결과: 서버 market/lab/pick_today.json · pick_shadow.json → live.yml 이 archive/mb/market/lab 으로 받아 옴 · 앱(pick.js)은 서버에서 바로 읽음
 on:
-  schedule:
-    - cron: "20 22 * * 0-4"   # 평일 KST 07:20 (전날 아시아 마감 · 밤사이 미국 마감 뒤)
-    - cron: "50 22 * * 0-4"   # 평일 KST 07:50 (앞 회차에 남의 실험이 밀려 있었으면 다시)
-    - cron: "40 23 * * 0-4"   # 평일 KST 08:40 (마지막 기회)
+  # 12/2 사용자 「GitHub에서 매일 돌려」 → 매일 후보는 pickrun.yml 이 GitHub 에서 직접 돌림 · 이 서버 대기열은 예약을 끄고 손으로만 남김
   workflow_dispatch:
 permissions:
   contents: write
