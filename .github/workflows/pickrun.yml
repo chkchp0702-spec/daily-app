@@ -1,0 +1,29 @@
+name: pickrun
+# 👀 12/2 사용자 「지금 그냥 돌려」 — 눈여겨볼 종목 검증·오늘 후보를 서버 대신 여기서 한 번 바로 돌림 (손으로 누를 때만 · 예약 없음)
+#   결과: archive/x/pick/k1202_pickbt.json · pick_today.json · pick_shadow.json (앱 pick.js 가 서버 결과가 없으면 이걸 읽음)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pickrun
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q yfinance pandas numpy
+      - name: 돌리기
+        run: |
+          mkdir -p /tmp/w/market/lab archive/x/pick
+          cp archive/x/pick/pick_shadow.json /tmp/w/market/lab/ 2>/dev/null || true
+          cd /tmp/w
+          python3 "$GITHUB_WORKSPACE/inbox/msr/_lab/src/lab/k1202_pickday.py" 2>&1 | grep -v "Failed download\|Period\|delisted\|HTTP Error\|^$" | tail -30 || true
+          python3 "$GITHUB_WORKSPACE/inbox/msr/_lab/src/lab/k1202_pickbt.py" 2>&1 | grep -v "Failed download\|Period\|delisted\|HTTP Error\|^$" | tail -60 || true
+          cp market/lab/*.json "$GITHUB_WORKSPACE/archive/x/pick/" || true
+      - name: 저장
+        run: bash scripts/push.sh "👀 pickrun $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/pick

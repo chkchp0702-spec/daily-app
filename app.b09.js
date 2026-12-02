@@ -38,7 +38,7 @@ __bs(9,93,["pick.js", "dial.js", "notice.js", "split.js", "stab.js"],[4, 164, 27
     if (BUSY) return Promise.resolve(D); BUSY = true;
     var cid = null; try { cid = window.M && M.cats && M.cats.cup && M.cats.cup[0] && M.cats.cup[0].id; } catch(x) {}
     return Promise.all([cid ? gj("archive/cup/" + cid + "/cards.json", 600000) : null, gj("archive/x/perf_cup.json", 600000), gj("archive/x/cup_live.json", 120000),
-      gj(RM + "lab/k1202_pickbt.json", 1800000), gj(RM + "lab/pick_today.json", 1800000), window.__sayModel ? window.__sayModel().catch(function(){ return null; }) : null])
+      gj(RM + "lab/k1202_pickbt.json", 1800000).then(function(j){ return j || gj("archive/x/pick/k1202_pickbt.json", 1800000); }), gj(RM + "lab/pick_today.json", 1800000).then(function(j){ return j || gj("archive/x/pick/pick_today.json", 1800000); }), window.__sayModel ? window.__sayModel().catch(function(){ return null; }) : null])
       .then(function(r){ BUSY = false; D = {cid: cid, cards: r[0], perf: r[1], live: r[2], bt: r[3], today: r[4], M: r[5]}; T0 = Date.now(); return D; }, function(){ BUSY = false; return D; });
   }
 
