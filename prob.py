@@ -997,14 +997,17 @@ def score(hist, H, res, vol=None):
         if x["mk"] in cut:
             c = c[c.index < cut[x["mk"]]]
         after = c[c.index > pd.Timestamp(x["base_date"])]
-        if len(after) >= 1:
+        # 🩹 12/2 14시: 장중엔 야후 일봉의 「어제 봉」 종가가 잠깐 틀리게 옴(12/2 오전 일본 12/1 +0.47% → 0.0%, 중국 −0.58% → −0.0%, 홍콩 −0.22% → +0.23%)
+        #   → 아침판 적중이 70~73% 로 잘못 보였음. 그 시장이 장중이면 이미 채점된 행은 건드리지 않고(마감 뒤 실행이 확정 종가로 다시 채점), 새 행만 채점.
+        frz = x["mk"] in cut and x.get("r1") is not None and len(after) >= 1
+        if len(after) >= 1 and not frz:
             x["r1"] = r2((float(after.iloc[0]) / x["c0"] - 1) * 100); x["hit1"] = int((x["r1"] > 0) == (x["p1"] >= 0.5)); x["y1"] = int(x["r1"] > 0)
             if x.get("p1m") is not None:
                 x["hit1m"] = int((x["r1"] > 0) == (x["p1m"] >= 0.5))
         elif x.get("r1") is not None and x["mk"] in cut and x["base_date"] >= str((cut[x["mk"]] - pd.offsets.BDay(1)).date()):
             for k_ in ("r1", "hit1", "y1", "hit1m"):          # 장중 값으로 굳은 어제 기준 행 → 마감 뒤 다시 채점
                 x.pop(k_, None)
-        if len(after) >= 5:
+        if len(after) >= 5 and not (frz and x.get("r5") is not None):
             x["r5"] = r2((float(after.iloc[4]) / x["c0"] - 1) * 100); x["hit5"] = int((x["r5"] > 0) == (x["p5"] >= 0.5)); x["y5"] = int(x["r5"] > 0)
     rows = rows[-2000:]
     hist["rows"] = rows
