@@ -186,10 +186,15 @@ def main():
     U = {m: sum(P.mkt_of(c) == m for c in codes) for m in P.IDX}
     print("종목", len(codes), U, flush=True)
     IX = P.idx_closes(start="2001-01-01")
-    D = P.download(codes, start="2004-01-01", batch=120, deadline=t0 + 900)
-    got = {m: sum(P.mkt_of(c) == m for c in D["C"].columns) for m in P.IDX}
-    print("받은 종목", got, round(time.time() - t0), "초", flush=True)
-    A, B1, B2, B0 = events(D, IX, t0 + 1320)
+    # 🧯 12/2 서버 메모리 아끼기 — 100종목씩 받고 → 신호만 남기고 → 버림 (한꺼번에 받으면 서버가 멈출 수 있음)
+    A, B1, B2, B0 = [], [], [], []; got = {m: 0 for m in P.IDX}
+    for i in range(0, len(codes), 100):
+        if time.time() > t0 + 1250: print("시간 — 여기까지만 검증", i, "/", len(codes), flush=True); break
+        D = P.download(codes[i:i + 100], start="2004-01-01", batch=100)
+        for c in D["C"].columns: got[P.mkt_of(c)] += 1
+        a, b1, b2, b0 = events(D, IX, t0 + 1320)
+        A += a; B1 += b1; B2 += b2; B0 += b0; del D
+        print("검증", min(i + 100, len(codes)), "/", len(codes), "신호", len(A), len(B1), len(B2), len(B0), round(time.time() - t0), "초", flush=True)
     print("신호", len(A), len(B1), len(B2), len(B0), round(time.time() - t0), "초", flush=True)
     TA, TB1, TB2, TB0 = table(A), table(B1), table(B2), table(B0)
     LC = live_cup(IX)
