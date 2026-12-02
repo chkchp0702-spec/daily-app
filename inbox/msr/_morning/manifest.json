@@ -1,19 +1,8 @@
 {
- "id": "20261202-0850-5",
- "at": "2026-12-02 08:50",
- "files": [
-  "data/2026-12-02.json",
-  "ledger/ledger.json",
-  "feeds/used.json"
- ],
- "jobs": [
-  {
-   "name": "morning-build",
-   "args": {
-    "day": "data/2026-12-02.json"
-   }
-  }
- ],
- "fcbase": [],
- "note": "12/2 아침판 다시 만들기 — 킥 그림 줄 글자 겹침 고침"
+ "id": "20261203-0700-1",
+ "at": "2026-12-03 07:00",
+ "files": ["data/2026-12-03.json", "ledger/ledger.json", "feeds/used.json"],
+ "jobs": [],
+ "fcbase": [["XLV","beat","SPY"], ["GDX","beat","SPY"], ["^GSPC","above","7362.46"], ["CIBR","beat","SPY"]],
+ "note": "12/3 아침판 보내기 1 — 검산·기저율"
 }
