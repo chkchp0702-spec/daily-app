@@ -135,10 +135,15 @@ def fix_holiday(slot, day, last):
 
 
 def last_trade_day():
-    try:
-        return yf.Ticker("SPY").history(period="10d")["Close"].dropna().index[-1].date()
-    except Exception:
-        return None
+    """12/2: 미국 마감 4시간 뒤(뉴욕 20:21)에도 야후 일봉 마지막이 전날(11/30)이라 12/1 마감 값이 「11/30」 줄을 덮어씀
+    → 일봉과 1시간봉 중 늦은 날짜를 씀(1시간봉은 장중부터 오늘 날짜가 보임)."""
+    out = []
+    for kw in (dict(period="10d"), dict(period="5d", interval="1h")):
+        try:
+            out.append(yf.Ticker("SPY").history(**kw)["Close"].dropna().index[-1].date())
+        except Exception:
+            pass
+    return max(out) if out else None
 
 
 def _eok(x):

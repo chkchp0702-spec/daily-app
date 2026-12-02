@@ -47,6 +47,9 @@ JOBS += [("07:43", "products.yml", True, None, 30), ("09:49", "products.yml", Tr
 #   매일 07~09시·18~22시(live 공백) + 주말은 09~18시도 · 최근 25분 안에 돌았으면 건너뜀
 JOBS += [(f"{h:02d}:{m:02d}", "mbpull.yml", False, None, 25) for h in (7, 8, 18, 19, 20, 21) for m in (13, 43)]
 JOBS += [(f"{h:02d}:{m:02d}", "mbpull.yml", False, "주말만", 25) for h in range(9, 18) for m in (13, 43)]
+# 📐 12/2 딜러 감마(gex) — GitHub 예약이 12/1 13:07Z~21:33Z 5번 통째로 빠져 12/1 마감 값이 안 잡힘 → 지킴이가 직접 켬
+#   06:40(미국 마감 뒤 close) · 02:40(뉴욕 정오 무렵 장중) · 최근 120분 안에 돌았으면 건너뜀 · 주말은 gex.py 가 금요일 값으로 덮어씀
+JOBS += [("06:40", "gex.yml", False, None, 120), ("02:40", "gex.yml", False, None, 120)]
 # 교대: [시작, 끝) KST 시
 SHIFTS = [(4, 10), (10, 16), (16, 22), (22, 28)]
 
