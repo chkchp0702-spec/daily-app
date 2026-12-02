@@ -8,11 +8,14 @@
     /* 🧊 11/12 냉정 분석 4차 「한 화면 · 할 일 5칸 · 연구실」 — 사용자 「네 의견대로 다 진행해」
        아래 탭 = PB 가 하는 일 5가지. 나머지(포트·성적표·확률·신호·운세)는 지우지 않고 🔬 연구실(#lab) 한곳으로 — 숨은 묶음이라 아래 탭엔 없지만 들어가면 위 작은 탭은 그대로.
        되돌리기: 브랜치 backup-before-job5-1112 */
-    {k: "home",  ic: "🏠", t: "오늘",   tabs: ["home", "market", "sector", "feed"]},
-    {k: "send",  ic: "📨", t: "한 장", tabs: ["send", "diag"]},   // 🩻 11/16 포트 진단 한 장(ux1116.js)
-    {k: "prop",  ic: "📝", t: "제안서", tabs: ["prop"]},
+    /* 🧩 12/02 사용자 「오늘 칸을 심플하게 · 한 장은 어디 합치고 · 시장/종목 카테고리로 오늘 기능 분산」 → 「네 뜻대로 진행」
+       오늘 = 판정 한 문장·100만원·고객에게 한 장만 · 🌐 시장(새로) = 13곳·규칙 통장·왜 올랐나 + 시황·시장 흐름·피드 · 🔍 종목 = 눈여겨볼 종목·내 종목·대형주 + 찾기·수급
+       📨 한 장 탭은 📝 제안서 안으로(고객에게 주는 것끼리). mkt·stk 는 오늘 화면을 같이 쓰는 칸(split.js) */
+    {k: "home",  ic: "🏠", t: "오늘",   tabs: ["home"]},
+    {k: "mkt",   ic: "🌐", t: "시장",   tabs: ["mkt", "market", "sector", "feed"]},
+    {k: "stock", ic: "🔍", t: "종목",   tabs: ["stk", "onepager", "flow"]},
+    {k: "prop",  ic: "📝", t: "제안서", tabs: ["prop", "send", "diag"]},   // 🩻 11/16 포트 진단 한 장(ux1116.js)
     {k: "prod",  ic: "🛍️", t: "상품",   tabs: ["bond", "fund", "els", "divc"]},
-    {k: "stock", ic: "🔍", t: "종목",   tabs: ["onepager", "flow"]},
     {k: "lab",   ic: "🔬", t: "연구실", tabs: ["lab"], hide: true},
     {k: "inv",   ic: "💼", t: "포트",   tabs: ["port", "score"], hide: true, lab: 1},
     /* 🧊 11/16 냉정 분석 5차 — 큰손·컵·갭·오를 확률을 「신호 한눈에」(sigall · ux1116.js) 한 화면으로 합침. 네 화면은 지우지 않고 그 안 「전체 보기」로 */
@@ -21,8 +24,9 @@
     {k: "luck",  ic: "🔮", t: "운세",   tabs: ["luck", "saju", "tarot", "lotto"], hide: true, lab: 1},
     {k: "tax",   ic: "🧾", t: "세무계산기", tabs: ["tax"], hide: true, lab: 1}   // 🧾 11/16 tax.js
   ];
-  var LAB = {tax: "🧾 세무계산기", diag: "🩻 포트 진단", sigall: "🎯 신호 한눈에", send: "📨 고객에게 한 장", lab: "🔬 연구실", onepager: "🔍 종목 찾기", home: "🏠 오늘", feed: "📰 피드", market: "🌐 시황", sector: "🧭 나침반", prob: "🎲 시장확률", flow: "🧲 수급", port: "💼 포트", divc: "💰 배당비교", score: "📊 성적표", whale: "🐋 큰손", cup: "☕ 컵", gap: "📈 갭", accum: "🤫 매집", danta: "⚡ 단타", screen: "🔎 거르기", sigmore: "🗂 더 보기", bond: "🏦 채권", fund: "📦 펀드", els: "🎯 ELS", luck: "🔮 오늘의 운세", saju: "📜 사주 리포트", tarot: "🃏 타로", lotto: "🎱 로또", prop: "📝 제안서"};
+  var LAB = {mkt: "🌐 한눈에", stk: "👀 오늘 종목", tax: "🧾 세무계산기", diag: "🩻 포트 진단", sigall: "🎯 신호 한눈에", send: "📨 고객에게 한 장", lab: "🔬 연구실", onepager: "🔍 종목 찾기", home: "🏠 오늘", feed: "📰 피드", market: "🌐 시황", sector: "🧭 나침반", prob: "🎲 시장확률", flow: "🧲 수급", port: "💼 포트", divc: "💰 배당비교", score: "📊 성적표", whale: "🐋 큰손", cup: "☕ 컵", gap: "📈 갭", accum: "🤫 매집", danta: "⚡ 단타", screen: "🔎 거르기", sigmore: "🗂 더 보기", bond: "🏦 채권", fund: "📦 펀드", els: "🎯 ELS", luck: "🔮 오늘의 운세", saju: "📜 사주 리포트", tarot: "🃏 타로", lotto: "🎱 로또", prop: "📝 제안서"};
   window.__navMap = {groups: GROUPS, lab: LAB};   // 🔎 11/12 메뉴 찾기 — 화면이 바뀌어도 지금 이름·자리로 길 안내
+  function ck(){ return window.curKey ? window.curKey() : cur; }   // 🧩 12/02 오늘 화면 안의 🌐 시장·👀 종목 칸
   function grpOf(k){ for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].tabs.indexOf(k) >= 0) return GROUPS[i]; return null; }
   function last(g){ var m = (window.store && store.gl) || {}; return m[g.k] && g.tabs.indexOf(m[g.k]) >= 0 ? m[g.k] : g.tabs[0]; }
 
@@ -33,25 +37,25 @@
       b.innerHTML = GROUPS.filter(function(g){ return !g.hide; }).map(function(g){ return '<button data-g="' + g.k + '"><span class="i">' + g.ic + '</span><span>' + g.t + '</span></button>'; }).join("");
       document.body.appendChild(b);
       [].forEach.call(b.children, function(x){ x.onclick = function(){
-        var g = GROUPS.filter(function(y){ return y.k === x.dataset.g; })[0], gc = grpOf(cur);
+        var g = GROUPS.filter(function(y){ return y.k === x.dataset.g; })[0], gc = grpOf(ck());
         if (gc === g){ window.scrollTo({top: 0, behavior: "smooth"}); return; }   // 지금 묶음을 또 누르면 맨 위로
         go(last(g)); }; });
     }
-    var gc = grpOf(cur);
+    var gc = grpOf(ck());
     [].forEach.call(b.children, function(x){ x.classList.toggle("on", !!gc && x.dataset.g === gc.k); });
   }
   window.drawTabs = function(){
     var nav = document.getElementById("tabs"); if (!nav) return;
-    var g = grpOf(cur);
-    if (cur && cur !== "onepager"){ store.lastTab = cur; }
+    var K = ck(), g = grpOf(K);
+    if (cur && cur !== "onepager"){ store.lastTab = K; }
     try { updBack(); } catch(x) {}
-    if (g){ store.gl = store.gl || {}; store.gl[g.k] = cur; try { save(); } catch(x) {} }
+    if (g){ store.gl = store.gl || {}; store.gl[g.k] = K; try { save(); } catch(x) {} }
     if (g && (g.tabs.length > 1 || g.lab)){   // 🧾 11/16 연구실 안 화면은 탭이 하나여도 「‹ 연구실」을 보임(세무계산기)
       // 🧊 11/12: 홈에서도 위 작은 탭을 보임(오늘·시황·시장 흐름·피드 — 「뭐가 있는지 모르겠다」)
       nav.className = "tabs sub";
       nav.innerHTML = (g.up ? '<button class="tab tab-lab" data-k="' + g.up + '">‹ ' + g.upt + '</button>' : g.lab ? '<button class="tab tab-lab" data-k="lab">‹ 연구실</button>' : '') + g.tabs.map(function(k){ var c = CATS.filter(function(x){ return x.key === k; })[0] || {};
-        return '<button class="tab' + (k === cur ? " on" : "") + '" style="--c:' + c.color + '" data-k="' + k + '">' + String(LAB[k] || c.name).replace(/^[^\s가-힣A-Za-z]+\s+/, "") + '</button>'; }).join("");   // 🧊 11/12 위 작은 탭은 글자만(이모지 뺌)
-      [].forEach.call(nav.children, function(b){ b.onclick = function(){ if (b.dataset.k !== cur || cur === "onepager") go(b.dataset.k); }; });   // 🧊 11/12 종목리포트를 보다가 「종목 찾기」를 누르면 검색으로
+        return '<button class="tab' + (k === K ? " on" : "") + '" style="--c:' + c.color + '" data-k="' + k + '">' + String(LAB[k] || c.name).replace(/^[^\s가-힣A-Za-z]+\s+/, "") + '</button>'; }).join("");   // 🧊 11/12 위 작은 탭은 글자만(이모지 뺌)
+      [].forEach.call(nav.children, function(b){ b.onclick = function(){ if (b.dataset.k !== ck() || cur === "onepager") go(b.dataset.k); }; });   // 🧊 11/12 종목리포트를 보다가 「종목 찾기」를 누르면 검색으로
       var on = nav.querySelector(".on"); if (on && on.scrollIntoView) try { on.scrollIntoView({inline: "center", block: "nearest"}); } catch(x) {}
       if (window.subBadges) try { subBadges(nav); } catch(x) {}   // 📱 A12-5 신호 탭 숫자 배지
     } else { nav.className = "tabs sub none"; nav.innerHTML = ""; }
@@ -68,7 +72,7 @@
   window.goBack = function(){
     if (document.getElementById("sheet") || navD() > 0) return _goBack();
     var t = (cur === "onepager" && store.lastTab && store.lastTab !== "onepager") ? store.lastTab : "home";
-    if (cur !== t){ go(t); return; }
+    if (ck() !== t){ go(t); return; }
     /* 🛡 11/24 사용자 「더보기 더보기 누르다가 초기 화면으로 돌아가」 — 오른쪽 아래 떠 있는 「← 뒤로」가 오른쪽 끝 「더 보기 ▾」 단추와 겹쳐, 잘못 눌리면 오늘 맨 위로 날아갔음.
        → 돌아갈 화면이 없을 때: ① 지금 보고 있는 펼친 칸이 있으면 그것만 접고 제자리 ② 없으면 「한 번 더 누르면 맨 위로」 안내만 · 2초 안에 다시 누르면 그때 맨 위로 */
     if (window.__foldInner && __foldInner()) return;

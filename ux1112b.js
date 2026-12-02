@@ -120,7 +120,7 @@
     if (k === "@wlbtn" || k === "@uibtn"){ var o = document.getElementById(k.slice(1)); if (o) o.click(); return; }
     if (k === "@help"){ if (window.__ezHelp) __ezHelp(); return; }
     if (k === "@bt40"){ location.href = "bt40.html"; return; }
-    if (k === "@bubble" || k === "@season" || k === "@sigprob" || k === "@analog"){ var tid = k === "@season" ? "season" : k === "@sigprob" ? "sigprob" : k === "@analog" ? "analog" : "bubble"; if (typeof window.go === "function") go("home");
+    if (k === "@bubble" || k === "@season" || k === "@sigprob" || k === "@analog"){ var tid = k === "@season" ? "season" : k === "@sigprob" ? "sigprob" : k === "@analog" ? "analog" : "bubble"; if (typeof window.go === "function") go("mkt");   // 🧩 12/02 자세히 보기는 🌐 시장 칸
       var n = 0; (function seek(){ var hb = document.getElementById("hmbody"), op = document.querySelector("#ezmore .ez-open");
         if (hb && !hb.classList.contains("ez-open") && op) op.click();
         var x = document.getElementById(tid); if (x){ x.scrollIntoView({behavior: "smooth", block: "start"}); return; } if (++n < 30) setTimeout(seek, 300); })(); return; }

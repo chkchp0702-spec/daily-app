@@ -430,7 +430,7 @@ em.tk{font-style:normal;font-size:12.5px;color:var(--dim);margin-left:4px;font-w
 <main id="main"><div class="wow-sk tall" aria-hidden="true"></div><div class="wow-sk" aria-hidden="true"></div><div class="wow-sk" aria-hidden="true"></div><div class="loading" style="display:none">불러오는 중…</div></main>
 <footer>※ 참고용 자료입니다. 투자 판단과 책임은 본인에게 있습니다.</footer>
 
-<script src="early.js?v=9"></script>
+<script src="early.js?v=10"></script>
 <script src="livepx.js?v=1"></script>
 <script src="viz.js?v=13"></script>
 <script>
@@ -441,7 +441,7 @@ em.tk{font-style:normal;font-size:12.5px;color:var(--dim);margin-left:4px;font-w
   function hm(t){ if (!t) return "예전"; var d = new Date(t + 9 * 3600e3); return ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2); }
   function show(html, cls){
     if (!bar){ bar = document.createElement("div"); bar.id = "netbar"; document.body.appendChild(bar);
-      bar.onclick = function(){ if (bar.classList.contains("ok") && typeof go === "function" && typeof cur !== "undefined"){ hide(); go(cur, typeof curDate !== "undefined" && M && M.cats[cur] ? curDate : undefined); } }; }
+      bar.onclick = function(){ if (bar.classList.contains("ok") && typeof go === "function" && typeof cur !== "undefined"){ hide(); go(window.curKey ? curKey() : cur, typeof curDate !== "undefined" && M && M.cats[cur] ? curDate : undefined); } }; }
     clearTimeout(hideT); bar.className = "on " + (cls || ""); bar.innerHTML = html;
   }
   function hide(){ if (bar) bar.className = ""; }
@@ -483,6 +483,9 @@ function mdInto(el, t){
 
 var CATS = [
   {key:"home",   name:"오늘", short:"오늘",     icon:"🏠", color:"#9ad0ff", desc:"아침에 30초 — 포트 · 킥 · 집중 · 알람 · 두뇌 · 성적 한 장"},
+  // 🧩 12/02 사용자 「오늘은 심플하게 · 한 장은 어디 합치고 · 시장/종목 카테고리로 오늘 기능 분산」 — 🌐 시장·👀 오늘 종목은 오늘(home) 화면을 같이 쓰고 보이는 칸만 다름(split.js)
+  {key:"mkt",    name:"시장 한눈에", short:"시장", icon:"🌐", color:"#7c9cff", desc:"13곳 한 판 · 바뀔 수 있는 곳 · 규칙 통장 · 왜 올랐나 · 하락장 계기판"},
+  {key:"stk",    name:"오늘 종목", short:"종목", icon:"👀", color:"#5ac8fa", desc:"눈여겨볼 종목 · 내 종목 · 크게 움직인 대형주"},
   {key:"market", name:"시황", short:"시황",     icon:"🌐", color:"#7c9cff", desc:"오늘의 시장 전략 리포트"},
   {key:"port",   name:"포트", short:"포트",     icon:"💼", color:"#e9c46a", desc:"시황리포트대로 투자했다면 — 지금 담을 비중과 지난 성적"},
   {key:"divc",   name:"배당비교", short:"배당", icon:"💰", color:"#f2c14e", desc:"비슷한 종목·ETF 배당 나란히 — 배당률 · 100만원이면 얼마 · 언제 들어오나"},   // 💰 11/10 배당비교 (divc.js)
@@ -573,14 +576,14 @@ function restoreView(st){
 var NAVKEEP = {};
 function navKeep(){
   var m = $("main"); if (!m || !cur || !m.firstChild) return;
-  var d = navD(); NAVKEEP[d] = {key: cur, id: curDate || null, nodes: [].slice.call(m.childNodes)};
+  var d = navD(); NAVKEEP[d] = {key: curKey(), id: curDate || null, nodes: [].slice.call(m.childNodes)};
   Object.keys(NAVKEEP).forEach(function(k){ if (+k > d || +k < d - 3) delete NAVKEEP[k]; });
 }
 function navReuse(st){
   var K = NAVKEEP[st.d]; if (!K || st.t !== "go" || K.key !== st.key) return false;
   if ((st.id || null) && K.id && st.id !== K.id) return false;
   var c = CATS.filter(function(x){ return x.key === K.key; })[0]; if (!c) return false;
-  cur = K.key; store.tab = cur; save(); curDate = K.id;
+  cur = hpSet(K.key); store.tab = K.key; save(); curDate = K.id;
   document.documentElement.style.setProperty("--c", c.color); $("brandDot").style.color = c.color;
   drawTabs();
   var m = $("main"); m.textContent = ""; K.nodes.forEach(function(n){ m.appendChild(n); });
@@ -650,9 +653,21 @@ function lazyTab(key, h, view, init){
 // 앱이 쉬는 틈에 미리 받아 두기 (첫 화면이 다 그려진 뒤 — 탭을 누를 땐 바로 열리게)
 (window.requestIdleCallback || function(f){ setTimeout(f, 4000); })(function(){ setTimeout(function(){ needMod("luck"); needMod("prop"); }, 6000); });
 
+/* 🧩 12/02 오늘 화면 나누기 — #home·#mkt·#stk 는 같은 오늘 화면(cur = "home")을 그리고 html[data-hp] 로 보이는 칸만 바꿈 (split.js)
+   이미 오늘 화면이 그려져 있으면 다시 그리지 않고 칸만 바꿔서 탭 넘김이 바로 됨 */
+var HPK = {home: "today", mkt: "mkt", stk: "stk"};
+function hpSet(k){ var hp = HPK[k]; if (!hp){ document.documentElement.setAttribute("data-hp", "off"); return k; }   /* 오늘 화면이 아니면 칸 가리기 끔 */ window.__hp = hp; document.documentElement.setAttribute("data-hp", hp); return "home"; }
+function curKey(){ return cur === "home" && window.__hp && window.__hp !== "today" ? window.__hp : cur; }
+window.curKey = curKey; window.hpSet = hpSet;
 function go(key, id){
+  if (HPK[key] && cur === "home" && !id && $("sayhero") && curKey() !== key){   // 같은 오늘 화면 안에서 칸만 바꾸기 (같은 칸을 또 부르면 = 다시 그리기 → 아래 원래 길)
+    navPush({t: "go", key: key, id: null}); hpSet(key); store.tab = key; save(); drawTabs(); window.scrollTo(0, 0);
+    try { if (window.__hpOn) __hpOn(); } catch(e) {}
+    return;
+  }
   navPush({t: "go", key: key, id: id || null});
-  cur = key; store.tab = key; save();
+  key = hpSet(key);
+  cur = key; store.tab = curKey(); save();
   var c = CATS.filter(function(x){ return x.key === key; })[0];
   document.documentElement.style.setProperty("--c", c.color);
   $("brandDot").style.color = c.color;
@@ -1663,7 +1678,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261202a";
+var APPV = "20261202b";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1749,13 +1764,13 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <!-- 📦 JS 묶음 (tools/bundle.py) — 아래 📦list 주석 안 목록 순서대로 합쳐 약 320KB 씩 나눈 조각들. 새 .js 는 목록에 줄을 넣고 python3 tools/bundle.py (push 때 Actions 가 자동으로도 돌림) -->
 <script defer src="app.b01.js?v=552e353b26"></script>
 <script defer src="app.b02.js?v=0e0c36b237"></script>
-<script defer src="app.b03.js?v=753ca9c1a5"></script>
-<script defer src="app.b04.js?v=01cb0c474c"></script>
+<script defer src="app.b03.js?v=e719f89647"></script>
+<script defer src="app.b04.js?v=cd04d5c642"></script>
 <script defer src="app.b05.js?v=bf7cbbe859"></script>
 <script defer src="app.b06.js?v=d7010e6fcc"></script>
-<script defer src="app.b07.js?v=b167945c1e"></script>
+<script defer src="app.b07.js?v=1aaf87721d"></script>
 <script defer src="app.b08.js?v=53a94ce7d9"></script>
-<script defer src="app.b09.js?v=cca96ccccb"></script>
+<script defer src="app.b09.js?v=1e517d8e4f"></script>
 <!--📦list
 <script defer src="views.js?v=37"></script>
 <script defer src="ixchart.js?v=8"></script>
@@ -1854,6 +1869,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="pick.js?v=1"></script>   <!· 👀 12/2 오늘 눈여겨볼 종목 — ☕ 컵 돌파(시장 판정이 문) · 🪃 바닥 반등(검증 통과 시장만) · 접힌 한 줄 (say.js 뒤에 둘 것) ·>
 <script defer src="dial.js?v=1"></script>   <!· 🎚 12/2 A12/2-1 종가 다이얼 — 🚧 카드 안 −5~+5% 를 끌면 13곳이 다시 줄 서고 선 넘는 곳에 불 · 💰 100만원 다시 셈 (say.js 뒤 · window.__ezE) ·>
 <script defer src="notice.js?v=5"></script>   <!· 📢 안내 공지 — 11/27 정상화: 서버 계기판이 36시간 넘게 묵을 때만 뜸 ·>
+<script defer src="split.js?v=1"></script>   <!· 🧩 12/02 오늘 화면 나누기 — 오늘·시장·종목 칸 ·>
 <script defer src="stab.js?v=2"></script>   <!· 🛡 11/18 안정도 — 화면 그리기 보호 · 끝없는 「불러오는 중」 막기 (맨 끝에 둘 것) ·>
 📦list-->
 <!-- 📦/JS -->

@@ -1,6 +1,6 @@
 /* 📦 app.b03.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 3/9 (pbcard.js … feed.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(3,17,["pbcard.js", "plus2.js", "plus3.js", "plus4.js", "plus5.js", "plus6.js", "plus7.js", "plus8.js", "gsearch.js", "brain.js", "feed.js"],[4, 52, 374, 1020, 1340, 1730, 1959, 2135, 2322, 2570, 2635]);
+__bs(3,17,["pbcard.js", "plus2.js", "plus3.js", "plus4.js", "plus5.js", "plus6.js", "plus7.js", "plus8.js", "gsearch.js", "brain.js", "feed.js"],[4, 52, 374, 1020, 1340, 1730, 1959, 2135, 2322, 2572, 2637]);
 /* ======== pbcard.js ======== */
 /* ☀️ 오늘 한 장 카드 (10/28 사용자 「PB 한 장 → 오늘 한 장」으로 이름 바꿈) · 옛 이름 👔 PB 한 장 (10/28 사용자 「1·2번 내용은 장중 한 시간마다 갱신 · 알람은 그대로」)
    pbbrief.py 가 아침 1번 + 장중 매시간 쓰는 archive/x/pbbrief.json → 🏠 오늘 날씨판 바로 아래 카드. 10분마다 새 글이면 바꿔 그림.
@@ -2389,7 +2389,9 @@ __bk(24);
      메뉴 이름·옛 이름(나침반·보내기·고래 …)·하는 일(배당, 풀버전, 나라별 섹터 …)·초성(ㅂㄷ)으로 찾음 → 누르면 그 화면·그 칸으로 바로
      길 안내(「🏠 오늘 › 시장 흐름」)는 nav2.js 의 지금 탭 묶음에서 그때그때 읽어서 — 화면 배치가 또 바뀌어도 맞게 나옴 */
   var MENU = [
-    ["home", "", "🏠 오늘", "홈 첫화면 신호등 오늘한장 pb요약 아침 요약 5개 시장 업종 지도 오늘의 숫자"],
+    ["home", "", "🏠 오늘", "홈 첫화면 신호등 오늘한장 pb요약 아침 요약 판정 100만원 주식 몫"],
+    ["mkt", "", "🌐 시장 한눈에", "시장 13곳 한판 경주 바뀔 수 있는 곳 규칙 통장 왜 올랐나 업종 이번 주 일정 실적 5개 시장 업종 지도 오늘의 숫자 근거 판정 자세히 언제 다시 사나 아침 30초"],
+    ["stk", "", "👀 오늘 종목", "눈여겨볼 종목 주목 컵 돌파 바닥 반등 내 종목 관심 크게 움직인 대형주 급등 이유"],
     ["market", "", "🌐 시황 리포트", "시황 리포트 아침 시황 주도 섹터 테마 돈 몰리는 곳 일정 카톡 요약 전략 대시보드"],
     ["market", "@pdf", "📄 시황 풀버전 PDF", "풀버전 전체 리포트 pdf 요약본 시황 리포트 원문 보고서"],
     ["sector", "", "🧭 시장 흐름 · 나라별 섹터", "나침반 나라별 섹터 업종 섹터 등락 로테이션 한국 미국 일본 중국 홍콩 5개 시장 국면 장 분위기 대장주 히트맵 모닝 섹터 브리핑"],
@@ -2435,8 +2437,8 @@ __bk(24);
   function nz(t){ return String(t || "").toLowerCase().replace(/[\s·›\-_]/g, "").replace(/[^\w가-힣ㄱ-ㅎ]/g, ""); }
   function navName(k){ var N = window.__navMap; return (N && N.lab && N.lab[k]) || null; }
   function menuPath(k){
-    if (k === "@qa") return "📨 고객에게 한 장 › 질문 답";
-    if (/^@(bubble|season|sigprob|analog)$/.test(k)) return "🏠 오늘 › 자세히 보기 안";
+    if (k === "@qa") return "📝 제안서 › 고객에게 한 장 › 질문 답";
+    if (/^@(bubble|season|sigprob|analog)$/.test(k)) return "🌐 시장 › 자세히 보기 안";
     if (k === "@bt40") return "🔬 연구실 › 연구";
     if (/^@(wlbtn|uibtn)$/.test(k)) return "맨 위 오른쪽";
     if (k === "@help") return "꼬마 얼굴 누르기";

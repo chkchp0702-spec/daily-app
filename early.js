@@ -163,7 +163,7 @@
       BK.rt[tb[1]] = 1; chErr("load", "조각 못 받음 → 다시 받기", tsrc, "");
       setTimeout(function(){
         var s = document.createElement("script"); s.src = tsrc;
-        s.onload = function(){ try { var b = document.getElementById("stabbar"); if (b && window.cur && typeof window.go === "function"){ b.remove(); window.go(window.cur); } } catch(z) {} };
+        s.onload = function(){ try { var b = document.getElementById("stabbar"); if (b && window.cur && typeof window.go === "function"){ b.remove(); window.go(window.curKey ? curKey() : window.cur); } } catch(z) {} };
         document.body.appendChild(s);
       }, 1500);
       return;
