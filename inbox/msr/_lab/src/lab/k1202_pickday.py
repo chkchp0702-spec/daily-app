@@ -192,6 +192,8 @@ def today_cands(D, IX, names):
             best = k   # 가장 최근에 터진 날
         if best is None: continue
         k = best; cl = float(f["C"].iloc[-1])
+        jump = float(f["C"].pct_change().iloc[-252:].abs().max())
+        if jump > 0.6: print("자료 이상(하루 ±60%↑ — 분할·티커 바뀜 의심) 뺌", c, round(jump, 2)); continue
         out.append({"code": c, "name": names.get(c) or c, "mkt": m, "key": app_key(c), "asof": str(f.index[-1].date()),
                     "close": round(cl, 2), "dd": round(float(g["dd"].iloc[-1]) * 100, 1), "idd": round(float(g["idd"].iloc[-1]) * 100, 1),
                     "spike_day": str(f.index[k].date()), "spike_x": round(float(g["vx"].iloc[k]), 1), "pos": round(float(g["pos"].iloc[k]), 2),
