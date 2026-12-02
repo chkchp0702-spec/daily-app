@@ -103,7 +103,7 @@ P
 git add inbox_status_lab.json
 git -c user.name=lab -c user.email=lab@localhost commit -q -m "🧪 lab $ID (코드 $CODE)" || true
 G="git"; if [ "${OWNER:-$(whoami)}" != "$(whoami)" ]; then chmod -R a+rwX "$T"; G="sudo -u $OWNER git -c safe.directory=*"; fi
-for i in 1 2 3 4 5; do $G push -q origin "HEAD:$BR" && break; git pull -q --rebase origin "$BR" || { git rebase --abort; sleep 5; }; done
+for i in 1 2 3 4 5; do $G push -q origin "HEAD:$BR" && break; git -c user.name=lab -c user.email=lab@localhost pull -q --rebase origin "$BR" || { git rebase --abort; sleep 5; }; done
 [ "${1:-}" != "--api" ] && echo "$ID" > ~/lab/last_id
 echo "lab $ID 끝 코드=$CODE 결과 ${#OUTS[@]}개"
 R
