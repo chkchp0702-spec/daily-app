@@ -21,7 +21,7 @@ import k1202_pickday as P   # 같은 규칙·같은 종목 목록
 OUT = Path("market/lab/k1202_pickbt.json")
 H = (20, 60, 120)
 SPLIT = "2017-01-01"
-CAP = {"US": 260, "JP": 160}   # 스캐너 종목은 시장별로 이만큼만 (시간)
+CAP = {m: 0 for m in ("KS", "KQ", "US", "JP", "HK", "SS", "SZ")}   # 🧯 12/2 대표 종목(약 600)만 — 짧게 끝내야 서버가 결과를 잃지 않음(오래 걸리면 올리다 실패)
 
 
 def regime(ic: pd.Series) -> pd.DataFrame:
@@ -190,7 +190,7 @@ def main():
     A, B1, B2, B0 = [], [], [], []; got = {m: 0 for m in P.IDX}
     for i in range(0, len(codes), 100):
         if time.time() > t0 + 1250: print("시간 — 여기까지만 검증", i, "/", len(codes), flush=True); break
-        D = P.download(codes[i:i + 100], start="2004-01-01", batch=100)
+        D = P.download(codes[i:i + 100], start="2006-01-01", batch=100)
         for c in D["C"].columns: got[P.mkt_of(c)] += 1
         a, b1, b2, b0 = events(D, IX, t0 + 1320)
         A += a; B1 += b1; B2 += b2; B0 += b0; del D

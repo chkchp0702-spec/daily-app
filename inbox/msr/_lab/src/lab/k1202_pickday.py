@@ -246,13 +246,13 @@ def main():
     try: S = json.load(open(OUT_S))
     except Exception: S = {"start": None, "rows": []}
     old = sorted({r["code"] for r in S["rows"]})
-    D = download(sorted(set(codes) | set(old)), period="2y", batch=200, deadline=t0 + 1200)
+    D = download(sorted(set(codes) | set(old)), period="15mo", batch=250, deadline=t0 + 420)
     cands = today_cands(D, IX, names)
     print("후보", len(cands))
-    for x in cands[:60]:
+    for x in cands[:25]:
         x.update({"earn": earn_check(x["code"])}); x["earn_ok"] = x["earn"]["ok"]
-    for x in cands[60:]:
-        x.update({"earn": {"op": None, "rev_yoy": None, "ok": None, "skip": "60개 넘어 실적 확인 안 함"}}); x["earn_ok"] = None
+    for x in cands[25:]:
+        x.update({"earn": {"op": None, "rev_yoy": None, "ok": None, "skip": "25개 넘어 실적 확인 안 함"}}); x["earn_ok"] = None
     day = now_kst().strftime("%Y-%m-%d")
     T = {"at": now_kst().strftime("%Y-%m-%d %H:%M"), "day": day, "rule": RULE, "rule_txt": RULE_TXT, "n_univ": len(codes),
          "n": len(cands), "n_earn_ok": sum(1 for x in cands if x.get("earn_ok")), "cands": cands,
