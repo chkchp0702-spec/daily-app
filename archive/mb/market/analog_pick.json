@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02 07:49",
+ "at": "2026-12-02 09:30",
  "cash2": 4.1,
  "markets": [
   {
@@ -11,12 +11,12 @@
    "ok": true,
    "staged": false,
    "anchor": "2026-11-12",
-   "asof": "2026-12-01",
+   "asof": "2026-12-02",
    "stock": 0,
    "cash": 100,
-   "next": "50일선(5,797) 위로 올라오면 주식",
+   "next": "50일선(5,770) 위로 올라오면 주식",
    "loo": {
-    "med": 15.1,
+    "med": 12.8,
     "worst": -22.8,
     "beat_cash": 8,
     "n": 12
@@ -25,11 +25,11 @@
    "y2_worst": -22.8,
    "beat_cash": 8,
    "n": 12,
-   "lump_med": -0.4,
+   "lump_med": -1.1,
    "lump_worst": -63.9,
    "fwd": {
     "more10": 10,
-    "more_med": -29.6,
+    "more_med": -31.7,
     "y1_up": 5,
     "n": 12
    },
@@ -48,24 +48,24 @@
    "ok": true,
    "staged": false,
    "anchor": "2026-11-20",
-   "asof": "2026-12-01",
+   "asof": "2026-12-02",
    "stock": 50,
    "cash": 50,
-   "next": "50일선(757.6) · 200일선(935.8) 위로 올라올 때마다 4분의 1씩 더",
+   "next": "50일선(756.0) · 200일선(933.9) 위로 올라올 때마다 4분의 1씩 더",
    "loo": {
-    "med": 39.4,
+    "med": 41.2,
     "worst": -29.3,
     "beat_cash": 10,
     "n": 12
    },
-   "y2_med": 48.6,
-   "y2_worst": -30.2,
+   "y2_med": 52.6,
+   "y2_worst": -29.5,
    "beat_cash": 9,
    "n": 12,
    "lump_med": 52.4,
-   "lump_worst": -33.0,
+   "lump_worst": -32.3,
    "fwd": {
-    "more10": 7,
+    "more10": 8,
     "more_med": -14.2,
     "y1_up": 11,
     "n": 12
@@ -85,33 +85,33 @@
    "ok": true,
    "staged": false,
    "anchor": "2026-11-20",
-   "asof": "2026-11-30",
+   "asof": "2026-12-02",
    "stock": 0,
    "cash": 100,
-   "next": "50일선(63,390) 위로 올라오면 주식",
+   "next": "50일선(63,349) 위로 올라오면 주식",
    "loo": {
-    "med": 28.0,
-    "worst": -24.0,
-    "beat_cash": 9,
+    "med": 25.9,
+    "worst": 2.2,
+    "beat_cash": 11,
     "n": 12
    },
-   "y2_med": 24.5,
-   "y2_worst": -4.1,
+   "y2_med": 27.1,
+   "y2_worst": -4.0,
    "beat_cash": 11,
    "n": 12,
-   "lump_med": 32.1,
-   "lump_worst": -24.0,
+   "lump_med": 31.1,
+   "lump_worst": -24.4,
    "fwd": {
-    "more10": 7,
-    "more_med": -19.2,
-    "y1_up": 7,
+    "more10": 6,
+    "more_med": -11.0,
+    "y1_up": 8,
     "n": 12
    },
    "shape": "mid",
    "shape_name": "중간 하락",
    "why": "고점 −20~−40% 388+166달: 50일선 규칙이 「다 삼」과 평균은 같고 나쁜 경우 손실은 절반",
    "trough": -22.0,
-   "knn": "lump"
+   "knn": "dca12"
   },
   {
    "key": "shanghai",
