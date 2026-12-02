@@ -259,6 +259,10 @@ def main():
     except Exception as e:
         print("요약 실패", e, flush=True)
     if len(errs) == len(SYMS):
+        # 🔧 12/2 자가 업그레이드: 장 밖(새벽·한국 오후) 재실행은 야후 옵션 체인이 비어 오는 일이 잦음 — 같은 날·같은 칸 기록이 이미 있으면 실패로 안 봄(12/1·12/2 실패 3번 모두 이 경우)
+        if any(x.get("date") == str(day) and x.get("slot") == slot for x in hist["rows"]):
+            print(f"체인을 못 받았지만 {day} {slot} 기록이 이미 있음 — 그대로 둠", flush=True)
+            return
         sys.exit(1)
 
 

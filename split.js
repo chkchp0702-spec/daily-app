@@ -11,7 +11,7 @@
   var STK = "#pickbox,#mnwl,#mnwhy";
   var TODAY = ".say-head,.ez-mix,.say-cta,#hpgo,#x18home,#msbar";
   function pre(sel, root){ return sel.split(",").map(function(s){ return root + " " + s; }).join(","); }
-  var R = "html[data-hp=today] #main", RM = "html[data-hp=mkt] #main", RS = "html[data-hp=stk] #main";
+  var R = "html[data-ez=easy][data-hp=today] #main", RM = "html[data-ez=easy][data-hp=mkt] #main", RS = "html[data-ez=easy][data-hp=stk] #main";   // 🔧 12/2 자가 업그레이드: 쉬운 화면에서만 나눔 — ☰ 전체 메뉴(자동 검진 브라우저)는 옛 홈(#hmbody)이 통째로 숨어 #home 50자·#stk 빈 화면이 되던 것
   var st = document.createElement("style");
   st.textContent =
     /* 🏠 오늘: 시장·종목 칸 숨김 */
