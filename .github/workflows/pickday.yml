@@ -1,0 +1,42 @@
+name: pickday
+# 🪃 12/2 「오늘 눈여겨볼 종목」 — 바닥 반등 후보 찾기 + 그림자 채점을 오라클 서버 실험 칸에 하루 한 번 맡김 (사용자 12/2 「세 개 다 진행」)
+#   여기(GitHub)는 시세를 받지 않음 — inbox/msr/_lab/manifest.json 에 「k1202_pickday.py 돌려 줘」 한 줄만 씀. 계산은 서버가 함(3분마다 확인).
+#   남의 실험(두뇌·연구 작업이 올린 것)을 덮지 않게: 서버가 지금 manifest 를 이미 돌렸을 때만(inbox_status_lab.json id 가 같을 때만) 씀 · 아니면 다음 회차에
+#   결과: 서버 market/lab/pick_today.json · pick_shadow.json → live.yml 이 archive/mb/market/lab 으로 받아 옴 · 앱(pick.js)은 서버에서 바로 읽음
+on:
+  schedule:
+    - cron: "20 22 * * 0-4"   # 평일 KST 07:20 (전날 아시아 마감 · 밤사이 미국 마감 뒤)
+    - cron: "50 22 * * 0-4"   # 평일 KST 07:50 (앞 회차에 남의 실험이 밀려 있었으면 다시)
+    - cron: "40 23 * * 0-4"   # 평일 KST 08:40 (마지막 기회)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pickday
+  cancel-in-progress: false
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 서버 실험 칸에 맡기기
+        run: |
+          set -u
+          M=inbox/msr/_lab/manifest.json
+          DAY=$(TZ=Asia/Seoul date +%Y%m%d)
+          CUR=$(python3 -c "import json;print(json.load(open('$M')).get('id',''))")
+          case "$CUR" in pick-$DAY*) echo "오늘 이미 맡김 ($CUR)"; exit 0;; esac
+          DONE=$(curl -sf --max-time 20 "https://168-110-49-71.sslip.io/inbox_status_lab.json?$(date +%s)" | python3 -c "import sys,json;print(json.load(sys.stdin).get('id',''))" 2>/dev/null || echo "")
+          if [ -z "$DONE" ]; then echo "서버 상태를 못 읽음 — 다음 회차에"; exit 0; fi
+          if [ "$DONE" != "$CUR" ]; then echo "서버가 아직 $CUR 를 안 돌림(마지막 $DONE) — 남의 실험을 덮지 않고 다음 회차에"; exit 0; fi
+          python3 - "$M" "$DAY" <<'P'
+          import json, sys, datetime as d
+          k = d.datetime.now(d.timezone(d.timedelta(hours=9)))
+          json.dump({"id": f"pick-{sys.argv[2]}-{k.strftime('%H%M')}", "at": k.strftime("%Y-%m-%d %H:%M KST"),
+                     "scripts": ["src/lab/k1202_pickday.py"], "note": "🪃 바닥 반등 후보 · 그림자 채점 (pickday.yml)"},
+                    open(sys.argv[1], "w"), ensure_ascii=False)
+          P
+          cat "$M"
+      - name: 저장
+        run: bash scripts/push.sh "🪃 pickday $(TZ=Asia/Seoul date '+%F %H:%M')" inbox/msr/_lab/manifest.json
