@@ -1,36 +1,65 @@
-=== src/lab/k1202_dv126.py 2026-12-02 03:27:12 KST
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
-$WBA: possibly delisted; no timezone found
-$BK: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-01)
-
-2 Failed downloads:
-['WBA']: possibly delisted; no timezone found
-['BK']: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-01)
-NEW 앞 17.25 | 뒤 21.9 -21.1 1.21 최악 -17.5
-NEW_c25 앞 14.47 | 뒤 18.77 -23.2 1.06 최악 -19.3
-NEW_s0 앞 12.01 | 뒤 16.26 -21.2 0.94 최악 -17.6
-P_NEW 앞 16.26 | 뒤 20.44 -18.0 1.32 최악 -9.9
-ALL_DV100_T5 앞 20.37 | 뒤 29.66 -26.6 1.34 최악 -21.4
-ALL_DV126_T5 앞 20.09 | 뒤 27.44 -25.8 1.28 최악 -20.6
-ALL_DV151_T5 앞 19.91 | 뒤 26.18 -25.8 1.23 최악 -20.6
-N55_DV126_T5 앞 18.08 | 뒤 27.38 -25.8 1.27 최악 -20.6
-ALL_DV126_T5_h40 앞 19.55 | 뒤 26.35 -24.9 1.27 최악 -20.0
-ALL_DV126_T5_h60 앞 20.61 | 뒤 28.53 -26.7 1.28 최악 -21.2
-ALL_DV126_T5_h100 앞 22.54 | 뒤 32.8 -30.4 1.28 최악 -23.8
-ALL_DV126_T5_h30 앞 19.0 | 뒤 25.24 -23.9 1.26 최악 -19.3
-ALL_DV126_T5_c25 앞 17.14 | 뒤 24.09 -27.7 1.15 최악 -22.4
-ALL_DV126_T5_s0 앞 13.33 | 뒤 20.62 -25.6 1.01 최악 -21.5
-P_ALL_DV126_T5 앞 19.24 | 뒤 25.18 -20.1 1.38 최악 -12.4
-ALL_DV126_T4 앞 19.28 | 뒤 28.06 -25.9 1.27 최악 -21.4
-ALL_DV126_T6 앞 20.3 | 뒤 27.92 -25.8 1.3 최악 -20.9
-ALL_DV126_T3 앞 19.54 | 뒤 29.52 -28.6 1.28 최악 -20.9
-ALL_DV126_T5_noNVDA 앞 20.09 | 뒤 25.17 -24.5 1.22 최악 -20.3
-ALL_DV126_T5_noAAPL 앞 20.23 | 뒤 28.1 -27.7 1.26 최악 -22.0
-ALL_DV126_T5_noTSLA 앞 20.17 | 뒤 25.14 -24.4 1.22 최악 -20.0
-ALL_DV126_T5_noNVDA_TSLA 앞 20.17 | 뒤 24.42 -24.1 1.21 최악 -19.8
-ALL_DV126_T5_noMSTR 앞 20.09 | 뒤 27.44 -25.8 1.28 최악 -20.6
-ALL_DV126_T5_noNVDA_TSLA_AAPL 앞 19.93 | 뒤 23.21 -29.6 1.11 최악 -23.0
-ALL_DV126_T5_M 앞 19.12 | 뒤 28.99 -25.6 1.33 최악 -20.8
-ALL_DV126_T5_Y 앞 20.06 | 뒤 28.36 -24.6 1.29 최악 -20.5
-ALL_DV126_T5_lag22 앞 19.93 | 뒤 26.05 -25.8 1.23 최악 -20.6
+=== src/lab/k1202_pickbt.py 2026-12-02 05:06:12 KST
+종목 617 {'KS': 108, 'KQ': 36, 'US': 123, 'JP': 113, 'HK': 120, 'SS': 70, 'SZ': 47}
+받음 7 / 7
+받음 100 / 100
+검증 100 / 617 신호 453 309 167 3337 21 초
+받음 100 / 100
+검증 200 / 617 신호 886 601 328 6352 37 초
+받음 100 / 100
+검증 300 / 617 신호 1172 805 456 8778 51 초
+받음 100 / 100
+검증 400 / 617 신호 1646 967 559 11349 68 초
+받음 100 / 100
+검증 500 / 617 신호 2212 1113 644 13453 86 초
+받음 100 / 100
+검증 600 / 617 신호 3401 1236 718 15284 104 초
+받음 17 / 17
+검증 617 / 617 신호 3664 1258 728 15481 107 초
+신호 3664 1258 728 15481 107 초
+컵 문: {"up_xavg60": 2.74, "down_xavg60": 1.02, "up_xavg20": 1.09, "down_xavg20": -0.19, "ok": true, "by_mkt": {"HK": {"up": 3.46, "down": 4.24}, "JP": {"up": 1.52, "down": -0.96}, "KQ": {"up": 26.18, "down": 3.58}, "KS": {"up": 4.37, "down": -1.14}, "SS": {"up": 8.32, "down": 1.92}, "SZ": {"up": 8.85, "down": 7.82}, "US": {"up": 1.15, "down": 0.7}}}
+바닥 통과: ['KS', 'US']
+quick ALL {'pass': False, 'why': ['지수 이긴 비율 54%', '거래량 조건 보탬 0.63%p뿐'], 'n': 758, 'xavg60': 4.67, 'train': 5.4, 'test': 4.1, 'xwin60': 54, 'base_xavg60': 4.04}
+quick HK {'pass': False, 'why': ['뒤 구간 지수 대비 1.01%p', '지수 이긴 비율 53%', '거래량 조건 보탬 1.85%p뿐'], 'n': 183, 'xavg60': 4.26, 'train': 10.13, 'test': 1.01, 'xwin60': 53, 'base_xavg60': 2.41}
+quick JP {'pass': False, 'why': ['앞 구간 지수 대비 1.2%p', '뒤 구간 지수 대비 0.18%p', '지수 이긴 비율 46%', '거래량 조건 보탬 -1.53%p뿐'], 'n': 113, 'xavg60': 0.93, 'train': 1.2, 'test': 0.18, 'xwin60': 46, 'base_xavg60': 2.46}
+quick KQ {'pass': False, 'why': ['뒤 구간 지수 대비 2.32%p', '지수 이긴 비율 52%', '거래량 조건 보탬 -1.96%p뿐'], 'n': 67, 'xavg60': 3.49, 'train': 8.58, 'test': 2.32, 'xwin60': 52, 'base_xavg60': 5.45}
+quick KS {'pass': True, 'why': [], 'n': 184, 'xavg60': 6.43, 'train': 9.46, 'test': 4.26, 'xwin60': 60, 'base_xavg60': 3.94}
+quick SS {'pass': False, 'why': ['앞 구간 지수 대비 -3.35%p', '지수 이긴 비율 45%', '거래량 조건 보탬 -3.03%p뿐'], 'n': 77, 'xavg60': -0.1, 'train': -3.35, 'test': 3.62, 'xwin60': 45, 'base_xavg60': 2.93}
+quick SZ {'pass': False, 'why': ['앞 구간 지수 대비 1.76%p', '지수 이긴 비율 54%'], 'n': 65, 'xavg60': 8.56, 'train': 1.76, 'test': 11.49, 'xwin60': 54, 'base_xavg60': 6.46}
+quick US {'pass': True, 'why': [], 'n': 69, 'xavg60': 9.79, 'train': 8.78, 'test': 10.74, 'xwin60': 65, 'base_xavg60': 7.63}
+confirm ALL {'pass': False, 'why': ['지수 이긴 비율 49%', '거래량 조건 보탬 -0.18%p뿐'], 'n': 418, 'xavg60': 3.86, 'train': 4.7, 'test': 3.16, 'xwin60': 49, 'base_xavg60': 4.04}
+confirm HK {'pass': False, 'why': ['뒤 구간 지수 대비 -1.27%p', '지수 이긴 비율 51%', '거래량 조건 보탬 1.81%p뿐'], 'n': 115, 'xavg60': 4.22, 'train': 13.84, 'test': -1.27, 'xwin60': 51, 'base_xavg60': 2.41}
+confirm JP {'pass': False, 'why': ['앞 구간 지수 대비 0.42%p', '뒤 구간 지수 대비 0.93%p', '지수 이긴 비율 46%', '거래량 조건 보탬 -1.9%p뿐'], 'n': 59, 'xavg60': 0.56, 'train': 0.42, 'test': 0.93, 'xwin60': 46, 'base_xavg60': 2.46}
+confirm KQ {'pass': False, 'why': ['사례 부족(28번·22달)', '뒤 구간 지수 대비 -1.51%p', '지수 이긴 비율 35%', '거래량 조건 보탬 -5.33%p뿐'], 'n': 28, 'xavg60': 0.12, 'train': 4.53, 'test': -1.51, 'xwin60': 35, 'base_xavg60': 5.45}
+confirm KS {'pass': False, 'why': ['앞 구간 지수 대비 2.36%p', '지수 이긴 비율 51%', '거래량 조건 보탬 -0.94%p뿐'], 'n': 91, 'xavg60': 3.0, 'train': 2.36, 'test': 3.47, 'xwin60': 51, 'base_xavg60': 3.94}
+confirm SS {'pass': False, 'why': ['앞 구간 지수 대비 -3.13%p', '뒤 구간 지수 대비 1.3%p', '지수 이긴 비율 31%', '거래량 조건 보탬 -4.09%p뿐'], 'n': 46, 'xavg60': -1.16, 'train': -3.13, 'test': 1.3, 'xwin60': 31, 'base_xavg60': 2.93}
+confirm SZ {'pass': False, 'why': ['사례 부족(39번·31달)'], 'n': 39, 'xavg60': 10.83, 'train': 3.68, 'test': 13.13, 'xwin60': 62, 'base_xavg60': 6.46}
+confirm US {'pass': True, 'why': [], 'n': 40, 'xavg60': 11.3, 'train': 9.69, 'test': 13.39, 'xwin60': 64, 'base_xavg60': 7.63}
+실제 컵 신호: {"up": {"n": 212, "r5": {"n": 212, "win": 46, "avg": -1.38}, "r20": {"n": 143, "win": 44, "avg": -2.66}, "now": {"n": 212, "win": 44, "avg": -1.66}, "brk": {"성공": 12, "실패": 58, "진행": 104}}, "down": {"n": 88, "r5": {"n": 64, "win": 61, "avg": 0.71}, "r20": {"n": 16, "win": 44, "avg": -4.01}, "now": {"n": 88, "win": 45, "avg": -1.22}, "brk": {"성공": 2, "실패": 14, "진행": 53}}}
+걸린 시간 110 초
+=== 끝 코드=0
+=== src/lab/k1202_pickday.py 2026-12-02 05:08:02 KST
+종목 2726 {'KS': 142, 'KQ': 112, 'US': 1366, 'JP': 674, 'HK': 200, 'SS': 133, 'SZ': 99}
+받음 7 / 7
+받음 250 / 2726
+받음 500 / 2726
+받음 750 / 2726
+받음 1000 / 2726
+받음 1250 / 2726
+받음 1500 / 2726
+받음 1750 / 2726
+받음 2000 / 2726
+받음 2250 / 2726
+받음 2500 / 2726
+받음 2726 / 2726
+/tmp/tmp.wznN3ZklrY/r/src/lab/k1202_pickday.py:123: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  out[k] = pd.concat(parts[k], axis=1) if parts[k] else pd.DataFrame()
+/tmp/tmp.wznN3ZklrY/r/src/lab/k1202_pickday.py:123: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  out[k] = pd.concat(parts[k], axis=1) if parts[k] else pd.DataFrame()
+/tmp/tmp.wznN3ZklrY/r/src/lab/k1202_pickday.py:123: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  out[k] = pd.concat(parts[k], axis=1) if parts[k] else pd.DataFrame()
+/tmp/tmp.wznN3ZklrY/r/src/lab/k1202_pickday.py:123: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  out[k] = pd.concat(parts[k], axis=1) if parts[k] else pd.DataFrame()
+후보 23
+장부 23 채점 {"all_5": {"n": 0, "win": null, "avg": null, "xavg": null}, "earn_ok_5": {"n": 0, "win": null, "avg": null, "xavg": null}, "all_20": {"n": 0, "win": null, "avg": null, "xavg": null}, "earn_ok_20": {"n": 0, "win": null, "avg": null, "xavg": null}, "all_60": {"n": 0, "win": null, "avg": null, "xavg": null}, "earn_ok_60": {"n": 0, "win": null, "avg": null, "xavg": null}}
+걸린 시간 216 초
 === 끝 코드=0

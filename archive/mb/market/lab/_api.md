@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1106_exectime3.json
 - market/lab/k1106_portexec.json
 - market/lab/k1106_portexec2.json
 - market/lab/k1108_crash.json
@@ -193,6 +192,7 @@
 - market/lab/k1201_topcap.json
 - market/lab/k1201_topcap2.json
 - market/lab/k1201_topcap3.json
+- market/lab/k1202_dv126.json
 - market/lab/k1202_dv63.json
 - market/lab/kr_flow_hist.json
 - market/lab/shadow13.json
