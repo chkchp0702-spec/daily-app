@@ -1,90 +1,87 @@
-=== src/lab/k1130_whyflip.py 2026-12-01 12:24:11 KST
-000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
+=== src/lab/k1201_bigall.py 2026-12-02 03:09:12 KST
+$BK: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-01)
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
+$WBA: possibly delisted; no timezone found
 
-1 Failed download:
-['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
-399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
-$^HSTECH: possibly delisted; no timezone found
-
-1 Failed download:
-['^HSTECH']: possibly delisted; no timezone found
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
-$^HSTECH: possibly delisted; no timezone found
-
-1 Failed download:
-['^HSTECH']: possibly delisted; no timezone found
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
-skip {}
-verdict {"h63": {"pass": [], "half_back_only": ["base", "roll12", "roll15", "roll18", "stable"], "best_front_auc": "roll12"}, "h126": {"pass": [], "half_back_only": ["stable"], "best_front_auc": "price_roll15"}}
-h63 base [0.436, 0.594] [-11, 30] [13, 13] 0.4 
-h63 roll12 [0.452, 0.56] [-13, 22] [8, 13] -3.2 
-h63 roll15 [0.426, 0.568] [-16, 20] [11, 13] -1.5 
-h63 roll18 [0.429, 0.56] [-14, 21] [12, 13] -0.5 
-h63 grp [0.422, 0.532] [-21, 5] [11, 13] -1.1 
-h63 eqw [0.445, 0.535] [-13, 11] [11, 13] -1.1 
-h63 price [0.429, 0.535] [-12, 8] [12, 13] 0.0 
-h63 stable [0.448, 0.629] [-11, 32] [10, 13] -0.1 
-h63 price_roll15 [0.411, 0.478] [-14, -7] [7, 13] -1.3 
-h63 period(base) {"1995~1999": {"n": 426, "years": 4, "base": 53, "auc": 0.539}, "2000~2004": {"n": 1068, "years": 5, "base": 47, "auc": 0.448}, "2005~2009": {"n": 774, "years": 5, "base": 57, "auc": 0.378}, "2010~2014": {"n": 276, "years": 5, "base": 65, "auc": 0.451}, "2015~2019": {"n": 503, "years": 5, "base": 61, "auc": 0.588}, "2020~2024": {"n": 781, "years": 5, "base": 48, "auc": 0.597}, "2025~2026": {"n": 98, "years": 2, "base": 41, "auc": 0.72}}
-h63 uni {"flip": ["50일선·200일선 벌어짐", "다른 시장들 50일선 위 비율", "하이일드÷국채(신용)"], "same": ["최근 12개월 흐름", "1년 고점 대비 낙폭", "VIX(공포)", "원/달러 3개월", "미 10년 금리 3개월 변화"], "empty_front": ["VIX 기간 구조", "하이일드÷국채(신용)", "원/달러 3개월"]}
-h126 base [0.382, 0.542] [-30, 14] [10, 13] -0.6 
-h126 roll12 [0.41, 0.51] [-22, 7] [10, 13] -2.8 
-h126 roll15 [0.394, 0.518] [-27, 5] [10, 13] -1.9 
-h126 roll18 [0.387, 0.488] [-29, -2] [10, 13] -1.5 
-h126 grp [0.409, 0.483] [-25, -2] [6, 13] -1.7 
-h126 eqw [0.387, 0.516] [-18, 5] [9, 13] -1.8 
-h126 price [0.422, 0.547] [-14, 4] [11, 13] -0.6 
-h126 stable [0.415, 0.57] [-22, 15] [11, 13] -0.7 
-h126 price_roll15 [0.466, 0.515] [-8, 7] [10, 13] -2.2 
-h126 period(base) {"1995~1999": {"n": 360, "years": 3, "base": 51, "auc": 0.515}, "2000~2004": {"n": 1067, "years": 5, "base": 44, "auc": 0.448}, "2005~2009": {"n": 775, "years": 5, "base": 59, "auc": 0.267}, "2010~2014": {"n": 276, "years": 5, "base": 70, "auc": 0.343}, "2015~2019": {"n": 502, "years": 5, "base": 59, "auc": 0.645}, "2020~2024": {"n": 781, "years": 5, "base": 49, "auc": 0.52}, "2025~2026": {"n": 56}}
-h126 uni {"flip": ["20일선까지 거리", "다른 시장들 50일선 위 비율", "최근 10일 급반등", "1년 중 가장 깊었던 낙폭", "거래량 급증(20일÷250일)"], "same": ["200일선까지 거리", "최근 12개월 흐름", "1년 고점 대비 낙폭", "저점 뒤 지난 날", "S&P500 200일선 거리", "VIX(공포)", "VIX 기간 구조", "고점 뒤 지난 날", "1년 범위 안 위치"], "empty_front": ["VIX 기간 구조", "하이일드÷국채(신용)", "원/달러 3개월"]}
-=== 끝 코드=0
-=== src/lab/k1130_shadow13.py 2026-12-01 12:26:20 KST
-000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
-399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
-$^HSTECH: possibly delisted; no timezone found
-
-1 Failed download:
-['^HSTECH']: possibly delisted; no timezone found
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
-$^HSTECH: possibly delisted; no timezone found
-
-1 Failed download:
-['^HSTECH']: possibly delisted; no timezone found
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
-rows 1 today {"kospi": {"d": "2026-12-01", "c": 5284.58, "dd": -42.0, "now": 0, "h63": 45, "h126": 24}, "kosdaq": {"d": "2026-12-01", "c": 731.72, "dd": -40.3, "now": 0, "h63": 51, "h126": 44}, "nikkei": {"d": "2026-12-01", "c": 60355.85, "dd": -16.6, "now": 0, "h63": 68, "h126": 49}, "shanghai": {"d": "2026-12-01", "c": 3653.22, "dd": -13.9, "now": 0, "h63": null, "h126": null}, "shenzhen": {"d": "2026-12-01", "c": 11001.46, "dd": -32.8, "now": 0, "h63": 74, "h126": 31}, "hsi": {"d": "2026-12-01", "c": 22800.89, "dd": -18.5, "now": 0, "h63": 54, "h126": 43}, "hscei": {"d": "2026-12-01", "c": 7676.59, "dd": -19.6, "now": 0, "h63": 56, "h126": 46}, "star50": {"d": "2026-12-01", "c": 1.45, "dd": -38.1, "now": 100, "h63": 67, "h126": 26}, "chinext": {"d": "2026-12-01", "c": 2.49, "dd": -43.4, "now": 0, "h63": 77, "h126": 30}, "hstech": {"d": "2026-12-01", "c": 3.51, "dd": -39.1, "now": 0, "h63": 70, "h126": 45}, "sox": {"d": "2026-11-30", "c": 9438.71, "dd": -35.5, "now": 0, "h63": 51, "h126": 20}, "sp500": {"d": "2026-11-30", "c": 7344.73, "dd": -6.1, "now": 0, "h63": null, "h126": null}, "nasdaq": {"d": "2026-11-30", "c": 27065.43, "dd": -13.3, "now": 0, "h63": null, "h126": null}}
-tally {'h63': {'hi': {'up': 0, 'n': 0}, 'lo': {'up': 0, 'n': 0}}, 'h126': {'hi': {'up': 0, 'n': 0}, 'lo': {'up': 0, 'n': 0}}} skip {}
+2 Failed downloads:
+['BK']: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-01)
+['WBA']: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
+$WBA: No data found, symbol may be delisted
+$BK: possibly delisted; no price data found  (period=1y)
+NEW 앞 17.25 | 뒤 21.9 -21.1 1.21 최악 -17.5
+NEW_c25 앞 14.47 | 뒤 18.77 -23.2 1.06 최악 -19.3
+NEW_s0 앞 12.01 | 뒤 16.26 -21.2 0.94 최악 -17.6
+P_NEW 앞 16.26 | 뒤 20.44 -18.0 1.32 최악 -9.9
+N55_CAP_T5 앞 17.95 | 뒤 25.45 -23.2 1.3 최악 -19.3
+ALL_CAP_T5 앞 15.11 | 뒤 24.13 -23.2 1.25 최악 -19.4
+ALL_DV252_T5 앞 19.21 | 뒤 25.46 -25.8 1.21 최악 -20.6
+ALL_DV63_T5 앞 18.29 | 뒤 29.24 -27.4 1.31 최악 -21.4
+N55_DV252_T5 앞 19.37 | 뒤 25.3 -25.8 1.2 최악 -20.6
+N55_CAP_TF200_T5 앞 17.94 | 뒤 23.77 -21.8 1.25 최악 -18.3
+ALL_CAP_TF200_T5 앞 15.69 | 뒤 23.12 -21.8 1.22 최악 -18.3
+ALL_DV252_TF200_T5 앞 18.15 | 뒤 23.42 -24.4 1.17 최악 -19.7
+N55_CAP_TF100_T5 앞 17.18 | 뒤 22.06 -21.8 1.18 최악 -18.2
+N55_CAP_TF160_T5 앞 18.29 | 뒤 23.51 -22.0 1.24 최악 -18.5
+N55_CAP_TF240_T5 앞 17.83 | 뒤 23.83 -21.9 1.25 최악 -17.6
+N55_CAP_T5_h40 앞 17.82 | 뒤 24.75 -22.8 1.29 최악 -19.0
+N55_CAP_T5_h60 앞 18.08 | 뒤 26.15 -23.8 1.31 최악 -19.7
+N55_CAP_T5_h100 앞 18.52 | 뒤 28.9 -26.2 1.33 최악 -21.2
+N55_CAP_T4 앞 18.2 | 뒤 25.03 -21.2 1.3 최악 -17.7
+N55_CAP_T6 앞 17.9 | 뒤 24.09 -25.1 1.23 최악 -21.3
+N55_CAP_T5_c25 앞 15.12 | 뒤 22.2 -25.2 1.16 최악 -21.2
+N55_CAP_T5_s0 앞 12.53 | 뒤 19.01 -23.9 1.02 최악 -19.3
+P_N55_CAP_T5 앞 16.9 | 뒤 23.36 -18.8 1.4 최악 -11.3
+ALL_CAP_T5_h40 앞 15.55 | 뒤 23.7 -22.8 1.25 최악 -19.0
+ALL_CAP_T5_h60 앞 14.66 | 뒤 24.56 -23.8 1.26 최악 -19.7
+ALL_CAP_T5_h100 앞 12.8 | 뒤 26.21 -26.2 1.25 최악 -21.3
+ALL_CAP_T4 앞 14.76 | 뒤 25.03 -21.2 1.3 최악 -17.7
+ALL_CAP_T6 앞 14.56 | 뒤 23.32 -23.5 1.22 최악 -19.7
+ALL_CAP_T5_c25 앞 12.32 | 뒤 20.9 -25.2 1.11 최악 -21.2
+ALL_CAP_T5_s0 앞 9.4 | 뒤 18.05 -23.9 0.98 최악 -19.4
+P_ALL_CAP_T5 앞 14.64 | 뒤 22.35 -18.8 1.36 최악 -11.4
+ALL_CAP_T5_noNVDA 앞 15.11 | 뒤 21.37 -23.2 1.15 최악 -19.4
+ALL_CAP_T5_noAAPL 앞 14.66 | 뒤 22.55 -25.1 1.16 최악 -20.6
+ALL_CAP_T5_noTSLA 앞 15.11 | 뒤 24.67 -21.5 1.29 최악 -18.6
+ALL_DV252_T5_h40 앞 18.85 | 뒤 24.77 -24.9 1.21 최악 -20.0
+ALL_DV252_T5_h60 앞 19.56 | 뒤 26.15 -26.7 1.2 최악 -21.2
+ALL_DV252_T5_h100 앞 20.83 | 뒤 28.77 -30.4 1.16 최악 -23.7
+ALL_DV252_T4 앞 19.34 | 뒤 26.05 -25.9 1.21 최악 -21.4
+ALL_DV252_T6 앞 19.68 | 뒤 25.94 -26.7 1.23 최악 -21.8
+ALL_DV252_T5_c25 앞 16.31 | 뒤 22.17 -27.7 1.08 최악 -22.4
+ALL_DV252_T5_s0 앞 12.51 | 뒤 18.89 -25.8 0.95 최악 -21.5
+P_ALL_DV252_T5 앞 18.47 | 뒤 23.5 -20.2 1.31 최악 -12.4
+ALL_DV252_T5_noNVDA 앞 19.21 | 뒤 22.2 -25.5 1.1 최악 -21.5
+ALL_DV252_T5_noAAPL 앞 19.42 | 뒤 25.7 -28.8 1.18 최악 -23.1
+ALL_DV252_T5_noTSLA 앞 19.22 | 뒤 23.5 -25.5 1.17 최악 -21.2
+N55_CAP_TF200_T5_h40 앞 17.81 | 뒤 23.41 -21.7 1.24 최악 -18.1
+N55_CAP_TF200_T5_h60 앞 18.07 | 뒤 24.13 -22.0 1.25 최악 -18.4
+N55_CAP_TF200_T5_h100 앞 18.53 | 뒤 25.51 -23.3 1.25 최악 -19.1
+N55_CAP_TF200_T4 앞 18.0 | 뒤 24.02 -21.2 1.27 최악 -16.8
+N55_CAP_TF200_T6 앞 17.59 | 뒤 22.35 -22.5 1.18 최악 -18.6
+N55_CAP_TF200_T5_c25 앞 14.33 | 뒤 19.66 -24.5 1.06 최악 -20.8
+N55_CAP_TF200_T5_s0 앞 12.84 | 뒤 17.28 -24.5 0.95 최악 -19.5
+P_N55_CAP_TF200_T5 앞 16.83 | 뒤 22.1 -18.8 1.36 최악 -10.6
+N55_CAP_TF200_T5_noNVDA 앞 17.94 | 뒤 20.95 -22.5 1.13 최악 -18.3
+N55_CAP_TF200_T5_noAAPL 앞 16.91 | 뒤 21.56 -24.3 1.12 최악 -19.6
+ALL_CAP_TF200_T5_h40 앞 16.01 | 뒤 22.89 -21.7 1.22 최악 -18.1
+ALL_CAP_TF200_T5_h60 앞 15.37 | 뒤 23.35 -22.0 1.22 최악 -18.4
+ALL_CAP_TF200_T5_h100 앞 14.07 | 뒤 24.2 -23.3 1.2 최악 -19.1
+ALL_CAP_TF200_T4 앞 15.59 | 뒤 24.02 -21.2 1.27 최악 -16.8
+ALL_CAP_TF200_T6 앞 15.05 | 뒤 21.81 -22.2 1.17 최악 -17.9
+ALL_CAP_TF200_T5_c25 앞 11.97 | 뒤 18.96 -24.5 1.04 최악 -20.8
+ALL_CAP_TF200_T5_s0 앞 10.25 | 뒤 16.73 -24.5 0.93 최악 -19.5
+P_ALL_CAP_TF200_T5 앞 14.8 | 뒤 21.56 -18.8 1.33 최악 -10.6
+ALL_CAP_TF200_T5_noNVDA 앞 15.69 | 뒤 20.31 -22.5 1.11 최악 -18.3
+ALL_CAP_TF200_T5_noAAPL 앞 14.57 | 뒤 20.92 -23.5 1.11 최악 -18.8
+ALL_DV252_TF200_T5_h40 앞 17.99 | 뒤 23.13 -23.7 1.18 최악 -19.3
+ALL_DV252_TF200_T5_h60 앞 18.31 | 뒤 23.69 -25.0 1.16 최악 -20.2
+ALL_DV252_TF200_T5_h100 앞 18.87 | 뒤 24.69 -27.6 1.1 최악 -22.0
+ALL_DV252_TF200_T4 앞 18.32 | 뒤 24.46 -23.8 1.19 최악 -20.0
+ALL_DV252_TF200_T6 앞 18.47 | 뒤 23.64 -24.1 1.18 최악 -19.3
+ALL_DV252_TF200_T5_c25 앞 14.51 | 뒤 19.14 -27.0 0.99 최악 -22.3
+ALL_DV252_TF200_T5_s0 앞 12.12 | 뒤 16.74 -24.9 0.89 최악 -21.1
+P_ALL_DV252_TF200_T5 앞 17.21 | 뒤 21.72 -19.4 1.28 최악 -11.8
+ALL_DV252_TF200_T5_noNVDA 앞 18.15 | 뒤 19.96 -22.3 1.05 최악 -18.2
+ALL_DV252_TF200_T5_noAAPL 앞 17.6 | 뒤 23.09 -26.1 1.13 최악 -20.4
 === 끝 코드=0
