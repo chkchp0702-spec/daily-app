@@ -2503,7 +2503,7 @@ __bk(91);
   }
   function cells10(sh){ var h = ""; for (var i = 0; i < 10; i++){ var f = sh == null ? 0 : Math.max(0, Math.min(1, (sh - i * 10) / 10)); h += '<i' + (f >= 1 ? ' class="on"' : f > 0 ? ' class="hf"' : '') + '></i>'; } return h; }
   function heroHtml(M){
-    var E = easy(M); M.easy = E;
+    var E = easy(M); M.easy = E; window.__ezE = E;   // 🎚 12/2 A12/2-1 종가 다이얼(dial.js)이 같은 숫자를 씀
     var h = '<div class="say-top"><span>' + e(M.when) + '</span></div>' +
       '<div class="say-head ez w-' + M.word_key + '"><div class="ez-hd"><span class="ez-ic" aria-hidden="true">' + E.icon + '</span><div><p class="say-h1">' + e(E.h1) + '</p><p class="ez-h2">' + e(E.h2) + '</p></div></div>' +
       '<div class="say-bd"><b>' + e(M.word) + '</b><span>' + e(E.why || "") + (E.brain ? ' · 🧠 두뇌' : '') + '</span></div>' + (E.num ? '<p class="say-num">' + e(E.num) + '</p>' : '') + (E.todo ? '<p class="say-num">👉 ' + e(E.todo) + '</p>' : '') + '</div>';
