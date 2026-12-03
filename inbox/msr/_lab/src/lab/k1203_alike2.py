@@ -66,13 +66,14 @@ def krx():
     try:
         import pykrx  # noqa
     except Exception:
+        # 12/3 17:36 서버 venv 는 쓰기 금지(Permission denied) · --user 도 막힘 → 쓸 수 있는 폴더(--target)에 받아 sys.path 맨 뒤에 붙임
+        tgt = os.path.abspath("market/lab/_pylib")
         try:
-            r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pykrx"], capture_output=True, text=True, timeout=240)
-            info["pip"] = (r.returncode, (r.stderr or "")[-200:])
-            if r.returncode != 0:
-                r = subprocess.run([sys.executable, "-m", "pip", "install", "--user", "-q", "pykrx"], capture_output=True, text=True, timeout=240)
-                info["pip2"] = (r.returncode, (r.stderr or "")[-200:])
-            import site, importlib; sys.path.insert(0, site.getusersitepackages()); importlib.invalidate_caches()
+            os.makedirs(tgt, exist_ok=True)
+            r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", tgt, "pykrx"], capture_output=True, text=True, timeout=300)
+            info["pip"] = (r.returncode, (r.stderr or "")[-300:])
+            if tgt not in sys.path: sys.path.append(tgt)
+            import importlib; importlib.invalidate_caches()
         except Exception as e:
             info["pip"] = str(e)[:150]
     try:
