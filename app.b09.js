@@ -614,7 +614,7 @@ __bk(97);
     var pk = txt("#pickbox .pk-h span"), ix = txt("#sayhero .say-ixt span");
     var m1 = why ? "🧠 " + why : (ix ? "나머지 11곳 · " + ix : "13곳 한 판 · 규칙 통장 · 왜 올랐나");
     var m2 = pk || "눈여겨볼 종목 · 내 종목 · 크게 움직인 대형주";
-    var h = '<button type="button" data-hpgo="mkt"><span class="hg-i">🌐</span><span class="hg-t"><b>시장 13곳' + (nq && +nq > 0 ? '<em class="hg-n">오늘 바뀔 수 있는 곳 ' + e(nq) + '</em>' : '') + '</b><span>' + e(m1) + '</span></span><span class="hg-a">›</span></button>' +
+    var h = '<button type="button" data-hpgo="mkt"><span class="hg-i">🌐</span><span class="hg-t"><b>시장 13곳' + '' + '</b><span>' + e(m1) + '</span></span><span class="hg-a">›</span></button>' +
             '<button type="button" data-hpgo="stk"><span class="hg-i">👀</span><span class="hg-t"><b>오늘 눈여겨볼 종목</b><span>' + e(m2) + '</span></span><span class="hg-a">›</span></button>';
     if (box.__h !== h){ box.innerHTML = h; box.__h = h; }
   }
