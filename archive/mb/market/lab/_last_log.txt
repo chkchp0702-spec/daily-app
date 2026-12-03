@@ -1,11 +1,28 @@
-=== src/lab/k1130_overnight.py 2026-12-02 14:51:04 KST
-$FI: possibly delisted; no price data found  (1d 2006-06-01 -> 2026-12-02)
-$MMC: possibly delisted; no timezone found
+=== src/lab/k1203_moneyfirst.py 2026-12-03 00:45:04 KST
+000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
 
-2 Failed downloads:
-['FI']: possibly delisted; no price data found  (1d 2006-06-01 -> 2026-12-02)
-['MMC']: possibly delisted; no timezone found
-E S&P {'cagr': 14.62, 'mdd': -33.7, 'sharpe': 0.84, 'yrs': 9.9} | 지금 {'cagr': 14.16, 'mdd': -20.4, 'sharpe': 1.036, 'yrs': 9.9, 'turn': 203} | 고른 tug_126_0 {'cagr': 14.22, 'mdd': -20.1, 'sharpe': 1.047, 'yrs': 9.9, 'turn': 203} | maybe beat 22 all3 0 rho 0.24
-S S&P {'cagr': 14.62, 'mdd': -33.7, 'sharpe': 0.84, 'yrs': 9.9} | 지금 {'cagr': 14.34, 'mdd': -20.0, 'sharpe': 1.067, 'yrs': 9.9, 'turn': 203} | 고른 tug_252_0 {'cagr': 14.59, 'mdd': -20.1, 'sharpe': 1.072, 'yrs': 9.9, 'turn': 203} | maybe beat 14 all3 1 rho -0.17
-secs 40
+1 Failed download:
+['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
+399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
+{"pass_sig": [], "score_pass": false, "third_pass": false, "base": "주 표본(닮은 꼴) 기준"}
+skip {} {'_err': "pykrx 없음 No module named 'pykrx'"} []
+alike 5357 {'s1': (60, 3.5, -2.1), 's2': (19, 36.0, -50.7), 's3': (5, None, 50.7), 's4': (0, None, None), 's5': (47, -8.1, -6.3), 'score': (20, 21.1, None)} {'앞': {'n': 26, 'rule_avg': np.float64(100.0), 'third_avg': np.float64(99.0), 'rule_worst': np.float64(-9.1), 'third_worst': np.float64(-10.5), 'third_wins': 27}, '뒤': {'n': 7, 'rule_avg': np.float64(100.3), 'third_avg': np.float64(101.2), 'rule_worst': np.float64(-9.4), 'third_worst': np.float64(-10.0), 'third_wins': 43}}
+deep 21736 {'s1': (242, 0.0, -4.3), 's2': (52, 25.8, -46.4), 's3': (17, None, 20.8), 's4': (0, None, None), 's5': (174, -4.7, 0.8), 'score': (55, 5.0, -40.6)} {'앞': {'n': 62, 'rule_avg': np.float64(101.0), 'third_avg': np.float64(100.6), 'rule_worst': np.float64(-7.0), 'third_worst': np.float64(-8.0), 'third_wins': 32}, '뒤': {'n': 29, 'rule_avg': np.float64(100.3), 'third_avg': np.float64(100.4), 'rule_worst': np.float64(-7.1), 'third_worst': np.float64(-7.7), 'third_wins': 34}}
 === 끝 코드=0

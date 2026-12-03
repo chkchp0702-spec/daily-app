@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1109_bundle.json
 - market/lab/k1109_fill.json
 - market/lab/k1109_flowsize.json
 - market/lab/k1109_portmenu.json
@@ -184,6 +183,7 @@
 - market/lab/k1130_deep.json
 - market/lab/k1130_graded.json
 - market/lab/k1130_now_vs_wait.json
+- market/lab/k1130_overnight.json
 - market/lab/k1130_whyflip.json
 - market/lab/k1201_bigall.json
 - market/lab/k1201_topcap.json
