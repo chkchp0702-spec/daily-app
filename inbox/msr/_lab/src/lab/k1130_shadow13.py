@@ -53,6 +53,10 @@ def main():
         import k1203_ntshadow; k1203_ntshadow.run()
     except Exception as e:
         print("ntshadow 실패", str(e)[:120])
+    try:  # 👻 12/3 g1·g8 그림자(k1203_gshadow)
+        import k1203_gshadow; k1203_gshadow.run()
+    except Exception as e:
+        print("gshadow 실패", str(e)[:120])
 
 
 if __name__ == "__main__":
