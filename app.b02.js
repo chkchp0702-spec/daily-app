@@ -18,7 +18,7 @@ __bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "
       .then(function(a){ var D = a[0]; if (D && a[1]) D.live = a[1]; return D; });
   }
   function pc(v, d){ return v == null ? "–" : (+v).toFixed(d == null ? 2 : d) + "%"; }
-  function sg(v, d){ return v == null ? "–" : '<b class="' + cls(v) + '">' + (v > 0 ? "+" : "") + (+v).toFixed(d == null ? 1 : d) + "%</b>"; }
+  function sg(v, d){ return v == null ? "–" : '<b class="' + cls(v) + '">' + __sg(v, d == null ? 1 : d, "-") + "%</b>"; }
   function md(d){ return d ? String(d).slice(5).replace("-", "/") : ""; }
   function yrs(r){ return r.yrs + "년" + (r.days ? " " + r.days + "일" : ""); }
   function seg(id, items, on){ return '<div class="seg2" id="' + id + '">' + items.map(function(x){ return '<button' + (x[0] === on ? ' class="on"' : '') + ' data-k="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div>'; }
@@ -2124,7 +2124,7 @@ __bk(15);
     g.fillStyle = cR; font(g, 800, fs); g.fillText(L, MX, y + 2);
     g.textAlign = "right"; g.fillStyle = cN || cL; font(g, 600, fr); g.fillText(Rt, W - MX, y); g.textAlign = "left";
   }
-  function pct(v, d){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(+v).toFixed(d == null ? 1 : d) + "%"; }
+  function pct(v, d){ return v == null || isNaN(v) ? "–" : __sg(v, d == null ? 1 : d, "−") + "%"; }
   function cur(){ return (typeof window.cur !== "undefined" && window.cur) || ""; }
   function latest(cat){ var L = (window.M && M.cats && M.cats[cat]) || []; return L.length ? L[0] : null; }
   function yrs(mat){ var t = (new Date(mat + "T00:00:00Z") - kst()) / 365.25 / 864e5; return t > 0 ? t : 0; }

@@ -2842,7 +2842,7 @@ __bk(26);
      5일 채점 MINN 개 전엔 % 대신 「쌓는 중」 · 매수 추천 아님 */
   var MINN = 10;
   function scOf(src){ return S.sc && S.sc.ch ? S.sc.ch[src] || null : null; }
-  function pct(v, d){ return v == null ? "–" : (v > 0 ? "+" : "") + (+v).toFixed(d == null ? 1 : d) + "%"; }
+  function pct(v, d){ return v == null ? "–" : __sg(v, d == null ? 1 : d, "-") + "%"; }
   function scTag(it){
     if (it.kind !== "tg" && it.kind !== "blog") return "";
     var g = scOf(it.src); if (!g || !g.n5) return "";

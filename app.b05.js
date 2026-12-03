@@ -204,7 +204,7 @@ __bk(37);
 (function(){
   var RAW = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/";
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-  function sg(v, d){ if (v == null || isNaN(v)) return "–"; d = d == null ? 1 : d; return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(+v).toFixed(d) + "%"; }
+  function sg(v, d){ if (v == null || isNaN(v)) return "–"; d = d == null ? 1 : d; return __sg(v, d, "−") + "%"; }
   function cls(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function J(name){ return getJSON(RAW + name + "?" + Math.floor(Date.now() / 600000), {ttl: 600000}); }
   function hh(){ var h = document.querySelector("header"); return h ? h.offsetHeight : 0; }
@@ -978,7 +978,7 @@ __bk(42);
    보고 숫자는 화면에 이미 있는 값만 씀 — 새 계산·매수 권유 없음 */
 (function(){
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-  function sg(v, d){ if (v == null || isNaN(v)) return "–"; return (v > 0 ? "+" : "") + (+v).toFixed(d == null ? 2 : d) + "%"; }
+  function sg(v, d){ if (v == null || isNaN(v)) return "–"; return __sg(v, d == null ? 2 : d, "-") + "%"; }
   function cls(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function kst(s){ var t = Date.parse(String(s || "").trim().replace(" ", "T") + (String(s).length <= 16 ? ":00" : "") + "+09:00"); return isNaN(t) ? null : t; }
   function ago(ms){ var m = Math.round(ms / 60000); if (m < 1) return "방금"; if (m < 60) return m + "분 전"; return Math.floor(m / 60) + "시간 전"; }
@@ -1129,7 +1129,7 @@ __bk(43);
   function curId(){ var b = document.querySelector("#dates .date.on"); return b ? b.dataset.id : ""; }
   function isLatest(){ var b = document.querySelector("#dates .date"); var on = document.querySelector("#dates .date.on"); return !!(b && on && b === on); }
   function fmtN(v){ return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.round(Math.abs(v)).toLocaleString(); }
-  function pct(v){ return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%"; }
+  function pct(v){ return __sg(v, 1, "−") + "%"; }
 
   /* ---------- CSS ---------- */
   var css = document.createElement("style");
@@ -1565,7 +1565,7 @@ __bk(45);
   /* ⚡ 10/19 사용자: 「두뇌가 확률을 얘기했으면 실시간으로 — 지금 반등이 나오고 있고 종가 플러스 확률이 올라가고 있고 어느 섹터가 강하니
      이쪽을 보자 · 장이 계속 밀리니 어디 섹터는 특히 조심하고 현금 비중을 어느 선까지 — 확률적으로 직관적으로」
      장중 나침반(10분마다) 흐름으로: ① 종가 플러스 확률이 어떻게 움직였나 ② 지금 볼 곳 / 조심할 곳(섹터·대형주) ③ 🎯 집중 ★종목 지금 ④ 규칙에 있는 대응만(현금 선 · 급락일 쉬기) */
-  function pc2(v){ return (v > 0 ? "+" : "") + v.toFixed(1) + "%"; }
+  function pc2(v){ return __sg(v, 1, "-") + "%"; }
   function cl2(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function nowBlock(mk, L, lv, F, FL, CONC){
     if (!L || !window.probAt || !mk) return "";
@@ -1729,7 +1729,7 @@ __bk(46);
   var RAWM = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/";
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function J(u, t){ return getJSON(u + "?" + Math.floor(Date.now() / (t || 300000)), {ttl: t || 300000}).catch(function(){ return null; }); }
-  function sg(v, d){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : "") + v.toFixed(d == null ? 1 : d) + "%"; }
+  function sg(v, d){ return v == null || isNaN(v) ? "–" : __sg(v, d == null ? 1 : d, "-") + "%"; }
   function cl(v){ return v == null || isNaN(v) ? "" : v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function md(d){ return String(d || "").slice(5, 10).replace("-", "/"); }
   function sameFn(sym){
@@ -1841,7 +1841,7 @@ __bk(47);
   }
   function keep(){ try { var o = {}; KEEP.forEach(function(k){ o[k] = ST[k]; }); localStorage.setItem("pdz", JSON.stringify(o)); } catch(x) {} }
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function sg(v, d){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 1 : d); }
+  function sg(v, d){ return v == null || isNaN(v) ? "–" : __sg(v, d == null ? 1 : d, "−"); }
   function cl(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function amt(){ try { var a = +(JSON.parse(localStorage.getItem("portSet") || "{}").amt); return a > 0 ? a : 1e7; } catch(x) { return 1e7; } }
   function won(v){ var m = v / 1e4; return m >= 1e4 ? (m / 1e4).toFixed(m >= 1e5 ? 0 : 1) + "억" : Math.round(m).toLocaleString() + "만"; }
@@ -2584,7 +2584,7 @@ __bk(48);
 (function(){
   var KP = null, KW = null;
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function sg(v, d){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 1 : d); }
+  function sg(v, d){ return v == null || isNaN(v) ? "–" : __sg(v, d == null ? 1 : d, "−"); }
   function cl(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function day2s(t){ return new Date(t * 864e5).toISOString().slice(0, 10); }
   function load(){
@@ -3340,7 +3340,7 @@ __bk(53);
    원칙: 과거·지난 값 계산 · 미래 보장 아님 · 사라·팔라는 말 없음 · 숫자를 지어내지 않음(자료 없으면 「자료 없음」). */
 (function(){
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function sg(v, d){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 1 : d); }
+  function sg(v, d){ return v == null || isNaN(v) ? "–" : __sg(v, d == null ? 1 : d, "−"); }
   function cl(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function day2s(t){ return new Date(t * 864e5).toISOString().slice(0, 10); }
   function s2day(s){ return Date.parse(s + "T00:00:00Z") / 864e5; }

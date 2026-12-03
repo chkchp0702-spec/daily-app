@@ -112,8 +112,8 @@ iframe.rep{width:100%;border:0;border-radius:12px;background:#fff;min-height:70v
 .reqrow{display:flex;gap:8px}
 .reqrow input{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-size:16px;padding:10px 12px}
 .reqrow button{flex:none;border:0;border-radius:12px;background:var(--c);color:#0b0f17;font:inherit;font-weight:700;padding:0 18px}
-.board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.board .kv{padding:7px 6px}.board .kv b{display:block;font-size:13px;font-variant-numeric:tabular-nums}.board .kv small{font-size:12.5px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.board .kv{padding:7px 6px;min-width:0;overflow-wrap:anywhere}.board .kv b{display:block;font-size:13px;font-variant-numeric:tabular-nums}.board .kv small{font-size:12.5px}
 .sug{display:grid;gap:4px;margin-top:6px}
 .sug button{display:flex;align-items:baseline;gap:6px;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font:inherit;padding:10px 4px}
 .sug small{color:var(--dim);font-size:12.5px;margin-left:auto}
@@ -432,7 +432,7 @@ em.tk{font-style:normal;font-size:12.5px;color:var(--dim);margin-left:4px;font-w
 
 <script src="early.js?v=10"></script>
 <script src="livepx.js?v=1"></script>
-<script src="viz.js?v=13"></script>
+<script src="viz.js?v=14"></script>
 <script>
 /* ---------- ⚠ 저장본 알림 띠 (10/11) — 서비스 워커가 느려서 마지막 저장본을 보여 주면 위쪽에 잠깐 ---------- */
 (function(){
@@ -1545,6 +1545,7 @@ function opInit(first){
   opLoadIdx().then(function(){
     setTimeout(phonIndex, 300);
     var ready = OPIDX.filter(function(r){ return r.built; }).length, ne = OPIDX.filter(function(r){ return r.etf; }).length;
+    if (!$("opmsg")) return;   // 🔧 12/3 같은 이유
     $("opmsg").textContent = "미국·한국·일본·중국·홍콩 " + (OPIDX.length - ne).toLocaleString() + "종목" + (ne ? " + ETF " + ne.toLocaleString() + "개" : "") + " · " + ready.toLocaleString() + "개 준비됨 · 한국은 장중 10분마다 실시간";
     var q = $("opq");
     q.oninput = function(){
@@ -1557,7 +1558,7 @@ function opInit(first){
     q.onkeydown = function(e){ if (e.key === "Enter"){ var r = opSearch(q.value)[0]; if (r){ q.value = ""; $("opsug").innerHTML = ""; q.blur(); opShow(r.sym); } } };
     opPicks();
     if (first){ var f = opFind(first); if (f) opShow(f.sym, true); }
-  }).catch(function(){ $("opmsg").textContent = "아직 준비 중이에요. 잠시 뒤 다시 열어주세요."; });
+  }).catch(function(){ if ($("opmsg")) $("opmsg").textContent = "아직 준비 중이에요. 잠시 뒤 다시 열어주세요."; });
 }
 function opFind(code){
   var c = norm(code);
@@ -1575,7 +1576,7 @@ function opPicks(){
   Promise.all(jobs).then(function(lists){
     var seen = {}, rows = [];
     [].concat.apply([], lists).forEach(function(c){ var r = opFind(c); if (r && r.built && !seen[r.sym]){ seen[r.sym] = 1; rows.push(r); } });
-    if (!rows.length) return;
+    if (!rows.length || !$("oppick")) return;   // 🔧 12/3 받는 사이 다른 화면으로 옮겼으면(칸 없음) 안 그림 — 실사용 오류 「null is not an object」
     $("oppick").innerHTML = '<div class="tm" style="margin:0 2px 6px">오늘 단타·매집에 나온 종목</div><div class="opl">' + rows.map(function(r){
       return '<button class="opb" data-s="' + esc(r.sym) + '">' + (FLAG[r.mkt] || "") + " " + esc(r.name) + '<small>' + esc(r.sym) + '</small></button>'; }).join("") + '</div>';
     [].forEach.call($("oppick").querySelectorAll(".opb"), function(b){ b.onclick = function(){ opShow(b.dataset.s); }; });
@@ -1678,7 +1679,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261203a";
+var APPV = "20261203b";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1762,15 +1763,15 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <!-- 10/11: defer = 순서는 그대로, 화면 글을 다 읽은 뒤 실행 · 첫 화면은 DOMREADY 뒤에 그림 -->
 <!-- 📦JS -->
 <!-- 📦 JS 묶음 (tools/bundle.py) — 아래 📦list 주석 안 목록 순서대로 합쳐 약 320KB 씩 나눈 조각들. 새 .js 는 목록에 줄을 넣고 python3 tools/bundle.py (push 때 Actions 가 자동으로도 돌림) -->
-<script defer src="app.b01.js?v=552e353b26"></script>
-<script defer src="app.b02.js?v=0e0c36b237"></script>
-<script defer src="app.b03.js?v=e719f89647"></script>
-<script defer src="app.b04.js?v=cd04d5c642"></script>
-<script defer src="app.b05.js?v=bf7cbbe859"></script>
-<script defer src="app.b06.js?v=d7010e6fcc"></script>
-<script defer src="app.b07.js?v=1aaf87721d"></script>
-<script defer src="app.b08.js?v=53a94ce7d9"></script>
-<script defer src="app.b09.js?v=4028ad5983"></script>
+<script defer src="app.b01.js?v=5655c1122e"></script>
+<script defer src="app.b02.js?v=97f9e315f5"></script>
+<script defer src="app.b03.js?v=cec9920429"></script>
+<script defer src="app.b04.js?v=f1da2d3f3e"></script>
+<script defer src="app.b05.js?v=4dd6212561"></script>
+<script defer src="app.b06.js?v=8dddae4bf5"></script>
+<script defer src="app.b07.js?v=02a4ce4858"></script>
+<script defer src="app.b08.js?v=c31b3b1f45"></script>
+<script defer src="app.b09.js?v=15fdc26a05"></script>
 <!--📦list
 <script defer src="views.js?v=37"></script>
 <script defer src="ixchart.js?v=8"></script>

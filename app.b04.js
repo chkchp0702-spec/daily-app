@@ -206,7 +206,7 @@ __bk(28);
   var BGRP = ["전체", "미국", "한국", "MSCI", "중국", "아시아", "자산배분"];
   function keep(){ try { localStorage.setItem("portSet", JSON.stringify(S)); } catch(e) {} }
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-  function sg(v, d){ if (v == null) return "–"; d = d == null ? 2 : d; return (v > 0 ? "+" : "") + v.toFixed(d) + "%"; }
+  function sg(v, d){ if (v == null) return "–"; d = d == null ? 2 : d; return __sg(v, d, "-") + "%"; }
   function cls(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function won(v){ if (v >= 1e8) return (v / 1e8).toFixed(v >= 1e9 ? 1 : 2).replace(/\.?0+$/, "") + "억"; if (v >= 1e4) return Math.round(v / 1e4).toLocaleString("ko-KR") + "만"; return Math.round(v).toLocaleString("ko-KR"); }
   function md(d){ return d ? d.slice(5).replace("-", "/") : ""; }
@@ -1791,7 +1791,7 @@ __bk(31);
   var WHY = "다음 날 가격에 사고 수수료·세금·환전 비용을 뺀 값";
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function num(v){ return v != null && v !== "" && !isNaN(v); }
-  function sg(v, d){ return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(+v).toFixed(d == null ? 1 : d) + "%"; }
+  function sg(v, d){ return __sg(v, d == null ? 1 : d, "−") + "%"; }
   function cls(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function md(d){ return d ? String(d).slice(5, 10).replace("-", "/") : ""; }
   function oosTxt(o){ return o && o.n ? "뒤 절반(" + md(o.from) + "~, 맞출 때 안 쓴 자료) " + o.n + "건 · 평균 " + sg(o.avg) + (num(o.pf) ? " · 손익비 " + o.pf : "") : ""; }
@@ -1857,7 +1857,7 @@ __bk(32);
 (function(){
   var RAW = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/";
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-  function sg(v, d){ if (v == null || isNaN(v)) return "–"; d = d == null ? 2 : d; return (v > 0 ? "+" : "") + (+v).toFixed(d) + "%"; }
+  function sg(v, d){ if (v == null || isNaN(v)) return "–"; d = d == null ? 2 : d; return __sg(v, d, "-") + "%"; }
   function cls(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function md(d){ return d ? String(d).slice(5, 10).replace("-", "/") : ""; }
   function hon(v, o){ return window.HON ? HON.chip(v, o) : ""; }   // 🧾 정직 계산 칩 (honest.js · 자료 없으면 빈칸)

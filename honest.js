@@ -8,7 +8,7 @@
   var WHY = "다음 날 가격에 사고 수수료·세금·환전 비용을 뺀 값";
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function num(v){ return v != null && v !== "" && !isNaN(v); }
-  function sg(v, d){ return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(+v).toFixed(d == null ? 1 : d) + "%"; }
+  function sg(v, d){ return __sg(v, d == null ? 1 : d, "−") + "%"; }
   function cls(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function md(d){ return d ? String(d).slice(5, 10).replace("-", "/") : ""; }
   function oosTxt(o){ return o && o.n ? "뒤 절반(" + md(o.from) + "~, 맞출 때 안 쓴 자료) " + o.n + "건 · 평균 " + sg(o.avg) + (num(o.pf) ? " · 손익비 " + o.pf : "") : ""; }

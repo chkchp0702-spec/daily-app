@@ -38,7 +38,7 @@
     g.fillStyle = cR; font(g, 800, fs); g.fillText(L, MX, y + 2);
     g.textAlign = "right"; g.fillStyle = cN || cL; font(g, 600, fr); g.fillText(Rt, W - MX, y); g.textAlign = "left";
   }
-  function pct(v, d){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(+v).toFixed(d == null ? 1 : d) + "%"; }
+  function pct(v, d){ return v == null || isNaN(v) ? "–" : __sg(v, d == null ? 1 : d, "−") + "%"; }
   function cur(){ return (typeof window.cur !== "undefined" && window.cur) || ""; }
   function latest(cat){ var L = (window.M && M.cats && M.cats[cat]) || []; return L.length ? L[0] : null; }
   function yrs(mat){ var t = (new Date(mat + "T00:00:00Z") - kst()) / 365.25 / 864e5; return t > 0 ? t : 0; }

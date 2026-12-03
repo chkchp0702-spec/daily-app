@@ -7,7 +7,7 @@
 (function(){
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function md(s){ s = String(s || ""); return s.length >= 10 ? (+s.slice(5, 7)) + "/" + (+s.slice(8, 10)) : s; }
-  function sg(v){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%"; }
+  function sg(v){ return v == null || isNaN(v) ? "–" : __sg(v, 1, "−") + "%"; }
   function kst(){ return new Date(Date.now() + 9 * 3600e3); }
   function today(){ return kst().toISOString().slice(0, 10); }
 

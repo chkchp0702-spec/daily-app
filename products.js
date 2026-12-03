@@ -14,7 +14,7 @@
       .then(function(a){ var D = a[0]; if (D && a[1]) D.live = a[1]; return D; });
   }
   function pc(v, d){ return v == null ? "–" : (+v).toFixed(d == null ? 2 : d) + "%"; }
-  function sg(v, d){ return v == null ? "–" : '<b class="' + cls(v) + '">' + (v > 0 ? "+" : "") + (+v).toFixed(d == null ? 1 : d) + "%</b>"; }
+  function sg(v, d){ return v == null ? "–" : '<b class="' + cls(v) + '">' + __sg(v, d == null ? 1 : d, "-") + "%</b>"; }
   function md(d){ return d ? String(d).slice(5).replace("-", "/") : ""; }
   function yrs(r){ return r.yrs + "년" + (r.days ? " " + r.days + "일" : ""); }
   function seg(id, items, on){ return '<div class="seg2" id="' + id + '">' + items.map(function(x){ return '<button' + (x[0] === on ? ' class="on"' : '') + ' data-k="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div>'; }

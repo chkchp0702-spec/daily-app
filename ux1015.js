@@ -5,7 +5,7 @@
    보고 숫자는 화면에 이미 있는 값만 씀 — 새 계산·매수 권유 없음 */
 (function(){
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-  function sg(v, d){ if (v == null || isNaN(v)) return "–"; return (v > 0 ? "+" : "") + (+v).toFixed(d == null ? 2 : d) + "%"; }
+  function sg(v, d){ if (v == null || isNaN(v)) return "–"; return __sg(v, d == null ? 2 : d, "-") + "%"; }
   function cls(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function kst(s){ var t = Date.parse(String(s || "").trim().replace(" ", "T") + (String(s).length <= 16 ? ":00" : "") + "+09:00"); return isNaN(t) ? null : t; }
   function ago(ms){ var m = Math.round(ms / 60000); if (m < 1) return "방금"; if (m < 60) return m + "분 전"; return Math.floor(m / 60) + "시간 전"; }

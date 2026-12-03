@@ -14,7 +14,7 @@
   var RAW = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/";
   var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function sg(v, d){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 1 : d); }
+  function sg(v, d){ return v == null || isNaN(v) ? "–" : __sg(v, d == null ? 1 : d, "−"); }
   function cl(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function kst(){ return new Date(Date.now() + 9 * 3600e3); }
   function today(){ return kst().toISOString().slice(0, 10); }

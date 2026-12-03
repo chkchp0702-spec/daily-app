@@ -10,7 +10,7 @@
   function keep(){ try { localStorage.setItem("flowst", JSON.stringify(ST)); } catch(x) {} }
   function won(v){ if (v == null) return "–"; var a = Math.abs(v), sg = v > 0 ? "+" : v < 0 ? "−" : "";
     return sg + (a >= 10000 ? (a / 10000).toFixed(a >= 100000 ? 0 : 1) + "조" : a >= 100 ? Math.round(a).toLocaleString() + "억" : a.toFixed(a >= 10 ? 0 : 1) + "억"); }
-  function pct(v, d){ return v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 1 : d) + "%"; }
+  function pct(v, d){ return v == null ? "–" : __sg(v, d == null ? 1 : d, "−") + "%"; }
   function cl(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function md(d){ return d ? Number(d.slice(5, 7)) + "/" + Number(d.slice(8, 10)) : ""; }
   function sym(s){ return s.c + (s.m === "P" ? ".KS" : ".KQ"); }

@@ -118,7 +118,7 @@ __bs(1,0,["views.js", "ixchart.js", "compass.js", "problive.js", "prob.js", "flo
             var box = document.getElementById("mkkick"); if (!box || !K) return;
             var st = K.stat || {}, HL = K.hold || [], kw = HL.reduce(function(s, o){ return s + (o.w || 0); }, 0);
             var nm = function(x){ return String(x || "").replace(/,? (Inc\.?|Corp\.?|Corporation|Company|Ltd\.?|plc|CORP)\b.*$/i, "").replace(/ (Common Stock|Ordinary Shares).*$/i, ""); };
-            var sg = function(v){ return v == null ? "–" : (v > 0 ? "+" : "") + (+v).toFixed(1) + "%"; };
+            var sg = function(v){ return v == null ? "–" : __sg(v, 1, "-") + "%"; };
             var RB = K.rule && K.rule.base_now, share = RB ? 1 - ((K.rules || {}).sleeve || 0) - ((K.rules || {}).whale_sleeve || 0) : 1, spare = RB ? Math.max(0, (1 - share) * 100 - kw) : 0;
             var rowsK = al.map(function(a){ var k = RB ? Math.round(((RB[a.name] != null ? RB[a.name] : a.pct) * share + (/현금/.test(a.name) ? spare : 0)) * 10) / 10
                                                        : /현금/.test(a.name) ? Math.round((a.pct - kw) * 10) / 10 : a.pct;
@@ -631,7 +631,7 @@ __bk(0);
   }
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function fmt(v){ if (v == null || isNaN(v)) return "–"; var a = Math.abs(v); return v.toLocaleString("ko-KR", {minimumFractionDigits: a >= 10000 ? 0 : 2, maximumFractionDigits: a >= 10000 ? 0 : 2}); }
-  function pct(v){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : "") + v.toFixed(2) + "%"; }
+  function pct(v){ return v == null || isNaN(v) ? "–" : __sg(v, 2, "-") + "%"; }
   function cls(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function per(){ var p = (window.store && store.ixp) || "1D"; return PER.filter(function(x){ return x[0] === p; })[0] || PER[1]; }
 
@@ -1728,7 +1728,7 @@ __bk(4);
   function keep(){ try { localStorage.setItem("flowst", JSON.stringify(ST)); } catch(x) {} }
   function won(v){ if (v == null) return "–"; var a = Math.abs(v), sg = v > 0 ? "+" : v < 0 ? "−" : "";
     return sg + (a >= 10000 ? (a / 10000).toFixed(a >= 100000 ? 0 : 1) + "조" : a >= 100 ? Math.round(a).toLocaleString() + "억" : a.toFixed(a >= 10 ? 0 : 1) + "억"); }
-  function pct(v, d){ return v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 1 : d) + "%"; }
+  function pct(v, d){ return v == null ? "–" : __sg(v, d == null ? 1 : d, "−") + "%"; }
   function cl(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function md(d){ return d ? Number(d.slice(5, 7)) + "/" + Number(d.slice(8, 10)) : ""; }
   function sym(s){ return s.c + (s.m === "P" ? ".KS" : ".KQ"); }
@@ -1921,7 +1921,7 @@ __bk(5);
   function won(v){ return v == null || !isFinite(v) ? "–" : Math.round(v).toLocaleString("ko-KR") + "원"; }
   function wonS(v){ if (v == null || !isFinite(v)) return "–"; return (Math.round(v / 10) * 10).toLocaleString("ko-KR") + "원"; }
   function pc(v, d){ return v == null || !isFinite(v) ? "–" : v.toFixed(d == null ? 2 : d) + "%"; }
-  function sg(v){ return v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%"; }
+  function sg(v){ return v == null || !isFinite(v) ? "–" : __sg(v, 1, "−") + "%"; }
   function md(d){ return (d.getMonth() + 1) + "/" + d.getDate(); }
   function ymd(d){ return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function pd(s){ var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
@@ -2530,7 +2530,7 @@ __bk(6);
   var RM = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/";
   var V = null, P = null;
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function sg(v){ return v == null ? "" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(0) + "%"; }
+  function sg(v){ return v == null ? "" : __sg(v, 0, "−") + "%"; }
   var ST = {"🐻": ["dn", "하락장"], "🟡": ["yl", "조정"], "🟢": ["up", "정상"]};
   function load(){
     if (P) return P;
@@ -2623,7 +2623,7 @@ __bk(7);
 (function(){
   var RM = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/";
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function sg(v, d){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 1 : d) + "%"; }
+  function sg(v, d){ return v == null || isNaN(v) ? "–" : __sg(v, d == null ? 1 : d, "−") + "%"; }
   function cl(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function kd(off){ return new Date(Date.now() + 9 * 3600e3 + (off || 0) * 864e5).toISOString().slice(0, 10); }
   function md(d){ return d ? Number(d.slice(5, 7)) + "/" + Number(d.slice(8, 10)) : ""; }

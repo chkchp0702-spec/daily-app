@@ -1,6 +1,6 @@
 /* 📦 app.b07.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 7/9 (design.js … ux1112e.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(7,67,["design.js", "wow.js", "ux1105.js", "ux1105b.js", "bond_outlook.js", "ux1105c.js", "ux1109.js", "ux1109b.js", "ux1110.js", "ux1110b.js", "ux1112.js", "ux1111.js", "ux1112b.js", "ux1112c.js", "ux1112d.js", "ux1112e.js"],[4, 152, 479, 636, 1080, 1161, 1749, 1948, 2014, 2105, 2282, 2407, 2515, 2691, 2801, 2905]);
+__bs(7,67,["design.js", "wow.js", "ux1105.js", "ux1105b.js", "bond_outlook.js", "ux1105c.js", "ux1109.js", "ux1109b.js", "ux1110.js", "ux1110b.js", "ux1112.js", "ux1111.js", "ux1112b.js", "ux1112c.js", "ux1112d.js", "ux1112e.js"],[4, 152, 479, 639, 1083, 1164, 1752, 1951, 2017, 2108, 2285, 2410, 2518, 2694, 2804, 2908]);
 /* ======== design.js ======== */
 /* 🎨 디자인 한 벌 — 10/22 사용자 「다 진행해(D1~D8 + 다음)」 · 연구 문서: 프로젝트 「🎨 디자인 연구 (오늘 탭 중심) 2026-10-22」
    다른 작업과 안 부딪히게 **이 파일 하나**가 모양만 덮어씀(다른 파일의 내용·숫자·동작은 그대로). 맨 마지막에 읽힘.
@@ -500,11 +500,14 @@ __bk(68);
 
   /* ── C9 13px ── */
   var SKIP = "svg,canvas,header,#bnav,.ppx,.pp-pv,#ppx .px-ft,.h2-tm,.h2-tmw,.ixc,.ixc-card,.sv-bars,.chip-x,sup,sub,.pp-gb,.tz-race,.ds-ic,.kpis,.h2-wg,[data-nofs]";
+  var ZR = /(^|[^\d.,])[+\-−]0(\.0+)?%/, ZG = /(^|[^\d.,])[+\-−]0(\.0+)?%/g;
   function fs13(root){
     if (!root) return;
     var L = root.querySelectorAll("small,span,em,i,b,p,div,li,td,th,a,label,button");
     for (var i = 0; i < L.length; i++){
       var el = L[i]; if (el.dataset.f13) continue; el.dataset.f13 = "1";
+      // 🔧 12/3 자가 업그레이드: 서버 글에 섞여 오는 「−0.0%」(반올림하면 0인데 부호만 남은 것) → 「0.0%」
+      for (var z = el.firstChild; z; z = z.nextSibling) if (z.nodeType === 3 && ZR.test(z.nodeValue)) z.nodeValue = z.nodeValue.replace(ZG, "$10$2%");
       if (el.closest(SKIP)) continue;
       var has = false; for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.nodeValue.trim().length > 1){ has = true; break; }
       if (!has) continue;
@@ -645,7 +648,7 @@ __bk(69);
    원칙: 숫자를 지어내지 않음(자료 없으면 「자료 없음」) · 사라·팔라는 말 없음 · 과거 수익률은 미래 보장 아님 · 사모(pv) 빼기. */
 (function(){
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function sg(v, d){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 1 : d); }
+  function sg(v, d){ return v == null || isNaN(v) ? "–" : __sg(v, d == null ? 1 : d, "−"); }
   function pc(v, d){ return v == null || isNaN(v) ? "–" : (+v).toFixed(d == null ? 2 : d) + "%"; }
   function md(s){ s = String(s || ""); return s.length >= 10 ? (+s.slice(5, 7)) + "/" + (+s.slice(8, 10)) : s; }
   function today(){ return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
@@ -1761,7 +1764,7 @@ __bk(72);
   function EZ(){ return D.getAttribute("data-ez") === "easy"; }
   function cur(){ return (typeof window.cur !== "undefined" && window.cur) || ""; }
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function pp(v){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1); }
+  function pp(v){ return v == null || isNaN(v) ? "–" : __sg(v, 1, "−"); }
   var RM = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/";
   var HJ = null, HT = 0;
   function homeJ(){
@@ -2021,7 +2024,7 @@ __bk(74);
 (function(){
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function md(s){ s = String(s || ""); return s.length >= 10 ? (+s.slice(5, 7)) + "/" + (+s.slice(8, 10)) : s; }
-  function sg(v){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%"; }
+  function sg(v){ return v == null || isNaN(v) ? "–" : __sg(v, 1, "−") + "%"; }
   function kst(){ return new Date(Date.now() + 9 * 3600e3); }
   function today(){ return kst().toISOString().slice(0, 10); }
 

@@ -15,7 +15,7 @@
   function won(v){ return v == null || !isFinite(v) ? "–" : Math.round(v).toLocaleString("ko-KR") + "원"; }
   function wonS(v){ if (v == null || !isFinite(v)) return "–"; return (Math.round(v / 10) * 10).toLocaleString("ko-KR") + "원"; }
   function pc(v, d){ return v == null || !isFinite(v) ? "–" : v.toFixed(d == null ? 2 : d) + "%"; }
-  function sg(v){ return v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%"; }
+  function sg(v){ return v == null || !isFinite(v) ? "–" : __sg(v, 1, "−") + "%"; }
   function md(d){ return (d.getMonth() + 1) + "/" + d.getDate(); }
   function ymd(d){ return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function pd(s){ var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }

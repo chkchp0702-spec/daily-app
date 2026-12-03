@@ -15,7 +15,7 @@
   function today(){ return kst().toISOString().slice(0, 10); }
   function hm(){ return kst().toISOString().slice(11, 16); }
   function md(s){ return s ? String(s).slice(5, 10).replace("-", "/") : ""; }
-  function sg(v, d){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(+v).toFixed(d == null ? 1 : d) + "%"; }
+  function sg(v, d){ return v == null || isNaN(v) ? "–" : __sg(v, d == null ? 1 : d, "−") + "%"; }
   function cls(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function gj(u, ttl){ return (window.getJSON ? getJSON(u, {ttl: ttl || 300000}) : fetch(u).then(function(r){ return r.json(); })).catch(function(){ return null; }); }
   function q5(){ return "?" + Math.floor(Date.now() / 300000); }

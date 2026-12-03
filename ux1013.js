@@ -7,7 +7,7 @@
 (function(){
   var RAW = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/";
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-  function sg(v, d){ if (v == null || isNaN(v)) return "–"; d = d == null ? 1 : d; return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(+v).toFixed(d) + "%"; }
+  function sg(v, d){ if (v == null || isNaN(v)) return "–"; d = d == null ? 1 : d; return __sg(v, d, "−") + "%"; }
   function cls(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function J(name){ return getJSON(RAW + name + "?" + Math.floor(Date.now() / 600000), {ttl: 600000}); }
   function hh(){ var h = document.querySelector("header"); return h ? h.offsetHeight : 0; }

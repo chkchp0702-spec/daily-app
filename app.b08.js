@@ -155,7 +155,7 @@ __bk(84);
   function toast(m){ var d = D.createElement("div"); d.className = "ch-toast"; d.textContent = m; D.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2600); }
   function gj(u, ttl){ return (window.getJSON ? getJSON(u, {ttl: ttl || 600000}) : fetch(u).then(function(r){ if (!r.ok) throw 0; return r.json(); })).catch(function(){ return null; }); }
   function kst(){ return new Date(Date.now() + 9 * 3600e3); }
-  function sg(v, d){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 1 : d) + "%"; }
+  function sg(v, d){ return v == null || isNaN(v) ? "–" : __sg(v, d == null ? 1 : d, "−") + "%"; }
   function won(man){   // 만원 → 「1억 2,500만원」
     man = Math.round(man); if (man >= 10000){ var u = Math.floor(man / 10000), r = man % 10000; return u.toLocaleString("ko-KR") + "억" + (r ? " " + r.toLocaleString("ko-KR") + "만원" : " 원"); }
     return man.toLocaleString("ko-KR") + "만원"; }
@@ -1375,7 +1375,7 @@ __bk(87);
   function cur(){ return (typeof window.cur !== "undefined" && window.cur) || ""; }
   function kst(){ return new Date(Date.now() + 9 * 3600e3); }
   function gj(u){ return (window.getJSON ? getJSON(u, {ttl: 300000}) : fetch(u).then(function(r){ if (!r.ok) throw 0; return r.json(); })).catch(function(){ return null; }); }
-  function sg(v, d){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 1 : d) + "%"; }
+  function sg(v, d){ return v == null || isNaN(v) ? "–" : __sg(v, d == null ? 1 : d, "−") + "%"; }
   function cl(v){ return v == null ? "" : v >= 0 ? "u" : "d"; }
   function md(s){ var m = /\d{4}-(\d\d)-(\d\d)/.exec(String(s || "")); return m ? (+m[1]) + "/" + (+m[2]) : ""; }
   function won(man){ man = Math.round(Math.abs(man)); if (man >= 10000){ var u = Math.floor(man / 10000), r = man % 10000; return u.toLocaleString("ko-KR") + "억" + (r ? " " + r.toLocaleString("ko-KR") + "만원" : "원"); } return man.toLocaleString("ko-KR") + "만원"; }

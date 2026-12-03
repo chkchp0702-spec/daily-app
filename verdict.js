@@ -6,7 +6,7 @@
   var RM = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/";
   var V = null, P = null;
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function sg(v){ return v == null ? "" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(0) + "%"; }
+  function sg(v){ return v == null ? "" : __sg(v, 0, "−") + "%"; }
   var ST = {"🐻": ["dn", "하락장"], "🟡": ["yl", "조정"], "🟢": ["up", "정상"]};
   function load(){
     if (P) return P;

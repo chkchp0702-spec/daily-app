@@ -1,5 +1,7 @@
 /* C. Investing — 차트·그림 도우미 (SVG/HTML, 외부 라이브러리 없음)
    색: 상승 빨강 / 하락 파랑 (한국식), 범주 색은 고정 순서 (검증된 다크 팔레트) */
+/* 🔧 12/3 자가 업그레이드: 「−0.0%」 고침 — −0.004 같은 값이 반올림하면 0.0 인데 부호만 남던 것(앱 전체 부호 붙이는 함수 32곳이 이걸 씀) */
+function __sg(v, d, m){ var s = Math.abs(+v).toFixed(d == null ? 1 : d); return (+s === 0 ? "" : v > 0 ? "+" : m) + s; }
 var V = (function(){
   var UP = "#e66767", DN = "#3987e5", MID = "#2a3142";
   var CAT = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#9085e9"];
@@ -30,7 +32,7 @@ var V = (function(){
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   /* 원본 리포트의 강조 태그(b, em, i, br)만 살린다 */
   function rich(s){ return e(s).replace(/&lt;(\/?)(b|em|i|strong)&gt;/g, "<$1$2>").replace(/&lt;br\s*\/?&gt;/g, "<br>"); }
-  function sgn(v, d){ if (v == null || isNaN(v)) return "–"; d = d == null ? 1 : d; return (v > 0 ? "+" : "") + (+v).toFixed(d); }
+  function sgn(v, d){ if (v == null || isNaN(v)) return "–"; d = d == null ? 1 : d; return __sg(v, d, "-"); }
   function cls(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
   function fmt(v){ if (v == null || isNaN(v)) return "–"; var a = Math.abs(v);
     return a >= 1000 ? Math.round(v).toLocaleString("en-US") : a >= 100 ? (+v).toFixed(1) : (+v).toFixed(2); }

@@ -176,7 +176,7 @@ __bk(93);
     fetch("archive/x/live_ix.json?t=" + Math.floor(Date.now() / 300000)).then(function(r){ return r.ok ? r.json() : null; })
       .then(function(j){ W = j && j.week; paint(); }).catch(function(){});
   }
-  function sg(v){ return (v > 0 ? "+" : "") + v.toFixed(1) + "%"; }
+  function sg(v){ return __sg(v, 1, "-") + "%"; }
   function line(k){
     var m = W && W[k]; if (!m || !m.alike) return "";
     var on = [];

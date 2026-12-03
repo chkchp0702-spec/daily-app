@@ -12,7 +12,7 @@
   function EZ(){ return D.getAttribute("data-ez") === "easy"; }
   function cur(){ return (typeof window.cur !== "undefined" && window.cur) || ""; }
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function pp(v){ return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1); }
+  function pp(v){ return v == null || isNaN(v) ? "–" : __sg(v, 1, "−"); }
   var RM = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/";
   var HJ = null, HT = 0;
   function homeJ(){

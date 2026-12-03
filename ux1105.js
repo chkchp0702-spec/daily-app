@@ -21,11 +21,14 @@
 
   /* ── C9 13px ── */
   var SKIP = "svg,canvas,header,#bnav,.ppx,.pp-pv,#ppx .px-ft,.h2-tm,.h2-tmw,.ixc,.ixc-card,.sv-bars,.chip-x,sup,sub,.pp-gb,.tz-race,.ds-ic,.kpis,.h2-wg,[data-nofs]";
+  var ZR = /(^|[^\d.,])[+\-−]0(\.0+)?%/, ZG = /(^|[^\d.,])[+\-−]0(\.0+)?%/g;
   function fs13(root){
     if (!root) return;
     var L = root.querySelectorAll("small,span,em,i,b,p,div,li,td,th,a,label,button");
     for (var i = 0; i < L.length; i++){
       var el = L[i]; if (el.dataset.f13) continue; el.dataset.f13 = "1";
+      // 🔧 12/3 자가 업그레이드: 서버 글에 섞여 오는 「−0.0%」(반올림하면 0인데 부호만 남은 것) → 「0.0%」
+      for (var z = el.firstChild; z; z = z.nextSibling) if (z.nodeType === 3 && ZR.test(z.nodeValue)) z.nodeValue = z.nodeValue.replace(ZG, "$10$2%");
       if (el.closest(SKIP)) continue;
       var has = false; for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.nodeValue.trim().length > 1){ has = true; break; }
       if (!has) continue;

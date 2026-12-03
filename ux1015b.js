@@ -14,7 +14,7 @@
   function curId(){ var b = document.querySelector("#dates .date.on"); return b ? b.dataset.id : ""; }
   function isLatest(){ var b = document.querySelector("#dates .date"); var on = document.querySelector("#dates .date.on"); return !!(b && on && b === on); }
   function fmtN(v){ return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.round(Math.abs(v)).toLocaleString(); }
-  function pct(v){ return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%"; }
+  function pct(v){ return __sg(v, 1, "−") + "%"; }
 
   /* ---------- CSS ---------- */
   var css = document.createElement("style");
