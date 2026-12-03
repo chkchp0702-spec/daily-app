@@ -1,48 +1,24 @@
-20261202T222205Z.log
-▶ 검산 data/2026-12-03.json
-⚔️ 1:1 대결 새로움 OK — 노무라 vs BTIG
+20261203T215904Z.log
+▶ 검산 data/2026-12-04.json
+⚔️ 1:1 대결 새로움 OK — CNBC 투자클럽 vs 배런스
 
 🎯 예고 규칙: 통과
 💬 고객 질문 답 25개 OK
 항목                               입력                 수집                           차이         판정
-S&P500                           7,401              7,401 (4:15 PM EST)          -0         OK
-나스닥 / 美 반도체                      24,689             24,689 (4:15 PM EST)         -0         OK
-美 10년 금리                         5.08%              5.08 (4:15 PM EST)           +0.00      OK
-코스피 / 코스닥                        5,349              5,349 (12/02/26 JST)         +0         OK
-외국인 코스피 (12/2)                   +10,197억           10,197 (2026-12-02)          +0         OK
-VIX / 원·달러 / WTI                 18.4               18.4 (4:15 PM EST)           +0.0       OK
-series foreign_kospi 2026-12-02  10197              10,197 (2026-12-02)          +0         OK
+S&P500                           7,406              7,406 (4:15 PM EST)          +0         OK
+나스닥 / 美 반도체                      24,773             24,773 (4:15 PM EST)         -0         OK
+美 10년 금리                         5.09%              5.09 (4:15 PM EST)           -0.00      OK
+코스피 / 코스닥                        5,518              5,518 (12/03/26 JST)         -0         OK
+외국인 코스피 (12/3)                   +6,572억            6,572 (2026-12-03)           +0         OK
+VIX / 원·달러 / WTI                 18.5               18.5 (4:15 PM EST)           +0.0       OK
+series foreign_kospi 2026-12-03  6572               6,572 (2026-12-03)           +0         OK
 
 어긋남 0건 — 통과
-집중: 금광 / 사이버보안 · 나라 1위 한국 · 성적 27/64
+집중: 사이버보안 / 전력망 · 나라 1위 한국 · 성적 27/64
 ▶ 리포트 만들기
-[Market_Strategy_Report_2026_12_03_AM] pages=8 p1:+91px p2:+187px p3:+60px p4:+41px p5:+89px p6:+124px p7:+57px p8:+49px
-[Market_Strategy_Summary_2026_12_03_AM] pages=1 p1:+175px
-장부 갱신: ledger/ledger.json (2026-12-03)
-완료 → /srv/msr/runs/morning-build.c2R1sb/repo/reports/2026-12-03_AM
-완료 → /srv/msr/runs/morning-build.c2R1sb/repo/docs/index.html (2026-12-03 AM)
-/srv/msr/runs/morning-build.c2R1sb/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-/srv/msr/runs/morning-build.c2R1sb/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-포트 -3.37% vs S&P -3.29% · 43거래일 · 빠진 시세 []
-$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-02)
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CFLT"}}}
-$CFLT: possibly delisted; no timezone found
-
-2 Failed downloads:
-['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-02)
-['CFLT']: possibly delisted; no timezone found
-기본 -3.37% · 킥 -7.16% · 슬리브 -11.95% · 거래 12 · 들고 있는 것 1
-🗓 빈 종가 채움 0칸 · []
-/srv/msr/runs/morning-build.c2R1sb/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  x = d + pd.Timedelta(days=1)
-🎯 집중 🔴 아님(S&P 200일선 +0.5%) · -3.06% vs S&P -3.29% · 기본 -3.37 · 킥 -7.16
-홈 · 성적표 7줄 · 신호 색인 316종목 · 단타 오늘 0건
-push.sh: 올림 (1번째)
-보냄 ☕ 12/3 오늘 한 줄 · 아침판 | ⚡ S&P −0.04% 제자리 — 속은 헬스케어 +1.65%·필수소비재 +1.27% vs 반도체 −2.51%, 4.2%p 갈림
-🎯 집중 GDX·CIBR 5일 +11.5%·+8.3% · 돈은 한국
-💼 비중 변경: 🧭 섹터 칸: 반도체 2→1(섹터 칸 안 실제 약 0.26→0.13%) — 예고② SMH…
-🎯 어제 예고 보류 ✗ ✓ — 앱에서 결과 보기
-아침 알림 보냄
-✅ 리포트 올림: reports/2026-12-03_AM
+[Market_Strategy_Report_2026_12_04_AM] pages=8 p1:+107px p2:+187px p3:+48px p4:+4px p5:+86px p6:+107px p7:+57px p8:+1px
+  !! page 4: content bottom 4440 vs footer 4444 (여유 4px < 40)
+  !! page 8: content bottom 8933 vs footer 8934 (여유 1px < 40)
+[Market_Strategy_Summary_2026_12_04_AM] pages=1 p1:+181px
+빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
+✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
