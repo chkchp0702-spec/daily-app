@@ -1,10 +1,10 @@
 {
- "at": "2026-12-03 14:02",
+ "at": "2026-12-03 14:31",
  "asof": "2026-12-02",
- "bear_at": "2026-12-03 14:02",
- "word": "지키기",
- "word_key": "keep",
- "why": "코스피 주식 0% · 코스닥 주식 50% · 미국 주식 절반",
+ "bear_at": "2026-12-03 14:31",
+ "word": "늘리기",
+ "word_key": "up",
+ "why": "코스닥 주식 75%",
  "markets": [
   {
    "key": "kospi",
@@ -51,8 +51,8 @@
   {
    "key": "kosdaq",
    "name": "코스닥",
-   "share": 50,
-   "share_txt": "주식 50%",
+   "share": 75,
+   "share_txt": "주식 75%",
    "line_name": "50일선",
    "line_txt": "50일선 755.8",
    "line": 755.76,
@@ -67,14 +67,14 @@
     {
      "share": 50,
      "cond": "절반은 지금부터 들고 감",
-     "now": true
+     "now": false
     },
     {
      "share": 75,
      "cond": "50일선 755.8 위로",
      "line": 755.76,
      "dist": 3.2,
-     "now": false,
+     "now": true,
      "dir": "up"
     },
     {
@@ -96,7 +96,7 @@
     "shape": "급등 없던 깊은 하락"
    },
    "prev_share": 50,
-   "move": "same"
+   "move": "up"
   },
   {
    "key": "us",
@@ -171,7 +171,7 @@
  },
  "shares": {
   "kospi": 0,
-  "kosdaq": 50,
+  "kosdaq": 75,
   "sp500": 50,
   "nasdaq": 50,
   "nikkei": 0,
