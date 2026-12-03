@@ -1,8 +1,8 @@
 {
- "id": "20261204-0650-1",
- "at": "2026-12-04 06:50",
+ "id": "20261204-0705-2",
+ "at": "2026-12-04 07:05",
  "files": ["data/2026-12-04.json", "ledger/ledger.json", "feeds/used.json"],
- "jobs": [],
- "fcbase": [["CIBR", "beat", "SPY"], ["KBE", "beat", "SPY"], ["SMH", "beat", "SPY"]],
- "note": "12/4 아침판 검산 1 + 기저율"
+ "jobs": [{"name": "morning-build", "args": {"day": "data/2026-12-04.json"}}],
+ "fcbase": [],
+ "note": "12/4 아침판 만들기 — 검산 1 통과 · 기저율 반영 · 별도 검산 지적 고침"
 }
