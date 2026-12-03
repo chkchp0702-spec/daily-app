@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … stab.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "fan.js", "dial.js", "notice.js", "split.js", "stab.js"],[4, 166, 311, 424, 500, 615]);
+__bs(9,93,["pick.js", "weekdir.js", "fan.js", "dial.js", "notice.js", "split.js", "stab.js"],[4, 166, 216, 361, 474, 550, 665]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -163,6 +163,56 @@ __bs(9,93,["pick.js", "fan.js", "dial.js", "notice.js", "split.js", "stab.js"],[
 })();
 ;
 __bk(93);
+/* ======== weekdir.js ======== */
+/* 🌤 12/3 이번 주 방향 (사용자 「띄워」) — 🏁 선까지 경주의 코스피·코스닥 줄 바로 밑에 한 줄
+   근거: 오라클 검증 k1203_alike2 B — 「급등 후 급락」 장(15개 지수·사건 약 64번)끼리만 비교해 미리 정한 기준을 넘은 2칸
+     · 미국 S&P500 5일 +2%↑  → 다음 5거래일 오른 비율 2014 앞 55% vs 47% · 2015 뒤 68% vs 49%
+     · 미국 반도체 5일 +4%↑ → 54% vs 46% · 59% vs 50%
+   자료: archive/x/live_ix.json 의 week (live.yml 10분마다 ix_real.py) · 주식 몫 규칙은 안 바꿈 · 앞날 보장 아님
+   끄기: index.html 에서 weekdir.js 줄 빼기 */
+(function(){
+  var W = null, busy = false;
+  function load(){
+    fetch("archive/x/live_ix.json?t=" + Math.floor(Date.now() / 300000)).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ W = j && j.week; paint(); }).catch(function(){});
+  }
+  function sg(v){ return (v > 0 ? "+" : "") + v.toFixed(1) + "%"; }
+  function line(k){
+    var m = W && W[k]; if (!m || !m.alike) return "";
+    var on = [];
+    if (W.d2) on.push("S&P500 5일 " + sg(W.sp.chg5));
+    if (W.d5) on.push("미 반도체 5일 " + sg(W.sox.chg5));
+    var p = W.d2 ? "55~68%" : "54~59%";
+    return on.length
+      ? '<span class="wk-l up"><b>🌤 이번 주 위쪽 우세</b><small>' + on.join(" · ") + ' → 닮은 장(급등 뒤 급락)에서 5일 뒤 오른 비율 ' + p + ' · 평소 46~50%</small></span>'
+      : '<span class="wk-l"><b>⛅ 이번 주 신호 없음</b><small>S&P500 5일 ' + sg(W.sp.chg5) + ' · 미 반도체 5일 ' + sg(W.sox.chg5) + ' — 오르고 내릴 확률 반반 쪽</small></span>';
+  }
+  function paint(){
+    if (!W || busy) return; busy = true;
+    try {
+      ["kospi", "kosdaq"].forEach(function(k){
+        var b = document.querySelectorAll('.ezr-r[data-ezrace="' + k + '"]');
+        for (var i = 0; i < b.length; i++){
+          var n = b[i].nextElementSibling, h = line(k);
+          if (n && n.classList && n.classList.contains("wk-l")) { if (n.getAttribute("data-h") === h) continue; n.parentNode.removeChild(n); }
+          if (!h) continue;
+          var d = document.createElement("div"); d.innerHTML = h; var el = d.firstChild; el.setAttribute("data-h", h);
+          b[i].parentNode.insertBefore(el, b[i].nextSibling);
+        }
+      });
+    } catch(_) {}
+    busy = false;
+  }
+  var css = document.createElement("style");
+  css.textContent = '.wk-l{display:block;margin:-2px 0 8px 0;padding:6px 10px;border-radius:10px;background:var(--bg2,rgba(127,127,127,.08));font-size:13px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}' +
+    '.wk-l b{display:block;font-size:13.5px}.wk-l small{display:block;opacity:.75;font-size:12px}.wk-l.up b{color:#16a34a}' +
+    '.wk-l::after{content:"규칙(주식 몫)은 그대로 · 과거 비율이며 앞날 보장 아님";display:block;opacity:.55;font-size:11px;margin-top:2px}';
+  document.head.appendChild(css);
+  new MutationObserver(function(){ if (!busy) paint(); }).observe(document.documentElement, {childList: true, subtree: true});
+  load(); setInterval(load, 600000);
+})();
+;
+__bk(94);
 /* ======== fan.js ======== */
 /* 🪭 12/3 A12/3-1 「지나온 후보 부채꼴 — 앱이 띄운 뒤 실제로 어디로 갔나」 (사용자 12/3 「네 추천대로 해」)
    👀 오늘 눈여겨볼 종목(pick.js)을 펼치면 맨 위에 그림 한 장:
@@ -307,7 +357,7 @@ __bk(93);
   document.head.appendChild(st);
 })();
 ;
-__bk(94);
+__bk(95);
 /* ======== dial.js ======== */
 /* 🎚 12/2 A12/2-1 「종가 다이얼 — 오늘 시장이 이만큼 움직이면?」 (사용자 12/2 「2-1 진행」)
    🏠 🚧 오늘 바뀔 수 있는 곳 카드 안에 다이얼 하나: −5% … +5% 를 끌면
@@ -420,7 +470,7 @@ __bk(94);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
 })();
 ;
-__bk(95);
+__bk(96);
 /* ======== notice.js ======== */
 /* 📢 11/25 안내 공지 — 사용자 「어플 처음에 안내 공지를 띄우자」
    계산 저장소(market-strategy-report)가 11/24 저녁부터 GitHub 에 막힘 → 11/27 부터 오라클 서버로 옮겨 정상 계산. 서버 자료가 36시간 넘게 묵을 때만 공지.
@@ -496,7 +546,7 @@ __bk(95);
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", go); else go();
 })();
 ;
-__bk(96);
+__bk(97);
 /* ======== split.js ======== */
 /* CH Investing — 🧩 오늘 화면 나누기 (12/02 사용자 「오늘 칸을 좀 심플하게 · 옆에 한 장은 별거 없으니 어디 합치고 · 시장/종목 카테고리를 만들어 오늘의 기능을 분산」 → 「네 뜻대로 진행」)
    아래 탭: 🏠 오늘 · 🌐 시장 · 🔍 종목 · 📝 제안서(+고객에게 한 장·포트 진단) · 🛍️ 상품   (nav2.js GROUPS)
@@ -611,7 +661,7 @@ __bk(96);
   };
 })();
 ;
-__bk(97);
+__bk(98);
 /* ======== stab.js ======== */
 /* 🛡 11/18 안정도 (사용자 「어플 안정도를 좀 높여 포괄적으로」) — 묶음 맨 끝에서 읽힘
    ① 화면 그리기 보호: go()(탭 열기)가 그리다 오류를 내면 전엔 화면이 반쯤 그려진 채 멈추거나 비었음
@@ -659,5 +709,5 @@ __bk(97);
   }, 3000);
 })();
 ;
-__bk(98);
+__bk(99);
 __be(9);
