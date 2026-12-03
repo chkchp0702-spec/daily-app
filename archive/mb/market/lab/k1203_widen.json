@@ -1,0 +1,599 @@
+{
+ "at": "2026-12-03 23:48 KST",
+ "to": "2026-12-03",
+ "topic": "#42 돌파 무리 넓히기",
+ "is": [
+  "2008-07-01",
+  "2016-12-31"
+ ],
+ "oos": [
+  "2017-01-01",
+  "2026-12-03"
+ ],
+ "frame": "닮은꼴 틀(k1130_overnight 와 같음) — 기본 칸 81%(국면 C·변동성 맞춤) + 킥 돌파 칸 19%·−5%·+15% 절반·15일·빈 자리 park · 순서 63일 S&P 대비 · 다음 날 종가 체결 · 비용 0.1%",
+ "grid": "무리 E24 / +나라 ETF 18 / +채권·원자재 13 / 모두 × 돌파 기간 126·252일 × 자리 5·8 = 16 (지금 = E24|252|5)",
+ "universes": {
+  "E24": 25,
+  "E+나라": 43,
+  "E+채권원자재": 38,
+  "E+모두": 56
+ },
+ "missing": [],
+ "like_doc": "S&P 3년 +30%↑ · 미 10년 금리 4%↑",
+ "like_from": "2022-10-21",
+ "like_to": "2026-12-03",
+ "base_only": {
+  "is": {
+   "cagr": 10.19,
+   "mdd": -18.7,
+   "sharpe": 0.847,
+   "yrs": 8.5
+  },
+  "oos": {
+   "cagr": 14.25,
+   "mdd": -20.0,
+   "sharpe": 1.054,
+   "yrs": 9.9
+  },
+  "like": {
+   "cagr": 19.07,
+   "mdd": -12.7,
+   "sharpe": 1.334,
+   "yrs": 2.8
+  }
+ },
+ "spy": {
+  "is": {
+   "cagr": 9.06,
+   "mdd": -47.2,
+   "sharpe": 0.513,
+   "yrs": 8.5
+  },
+  "oos": {
+   "cagr": 14.52,
+   "mdd": -33.7,
+   "sharpe": 0.836,
+   "yrs": 9.9
+  },
+  "like": {
+   "cagr": 23.44,
+   "mdd": -11.5,
+   "sharpe": 1.64,
+   "yrs": 2.8
+  }
+ },
+ "cur": "E24|252|5",
+ "pick": "E+채권원자재|252|8",
+ "res": {
+  "E24|126|5": {
+   "is": {
+    "cagr": 9.88,
+    "mdd": -18.9,
+    "sharpe": 0.808,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.33,
+    "mdd": -20.6,
+    "sharpe": 1.035,
+    "yrs": 9.9,
+    "turn": 203
+   },
+   "like": {
+    "cagr": 19.55,
+    "mdd": -12.3,
+    "sharpe": 1.367,
+    "yrs": 2.8
+   },
+   "trades": 131,
+   "avg_trade": -0.76,
+   "win": 48,
+   "slot_used_oos_pct": 50.0,
+   "brk_per_day_oos": 1.14,
+   "n_tk": 25
+  },
+  "E24|126|8": {
+   "is": {
+    "cagr": 9.8,
+    "mdd": -18.8,
+    "sharpe": 0.803,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.16,
+    "mdd": -20.5,
+    "sharpe": 1.018,
+    "yrs": 9.9,
+    "turn": 219
+   },
+   "like": {
+    "cagr": 19.64,
+    "mdd": -12.6,
+    "sharpe": 1.354,
+    "yrs": 2.8
+   },
+   "trades": 286,
+   "avg_trade": -0.58,
+   "win": 51,
+   "slot_used_oos_pct": 50.2,
+   "brk_per_day_oos": 1.14,
+   "n_tk": 25
+  },
+  "E24|252|5": {
+   "is": {
+    "cagr": 10.16,
+    "mdd": -18.9,
+    "sharpe": 0.832,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.13,
+    "mdd": -20.4,
+    "sharpe": 1.034,
+    "yrs": 9.9,
+    "turn": 203
+   },
+   "like": {
+    "cagr": 19.39,
+    "mdd": -11.7,
+    "sharpe": 1.383,
+    "yrs": 2.8
+   },
+   "trades": 102,
+   "avg_trade": -0.15,
+   "win": 51,
+   "slot_used_oos_pct": 50.0,
+   "brk_per_day_oos": 1.01,
+   "n_tk": 25
+  },
+  "E24|252|8": {
+   "is": {
+    "cagr": 10.1,
+    "mdd": -18.8,
+    "sharpe": 0.83,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.31,
+    "mdd": -20.3,
+    "sharpe": 1.046,
+    "yrs": 9.9,
+    "turn": 203
+   },
+   "like": {
+    "cagr": 19.6,
+    "mdd": -12.0,
+    "sharpe": 1.39,
+    "yrs": 2.8
+   },
+   "trades": 161,
+   "avg_trade": -0.45,
+   "win": 53,
+   "slot_used_oos_pct": 50.0,
+   "brk_per_day_oos": 1.01,
+   "n_tk": 25
+  },
+  "E+나라|126|5": {
+   "is": {
+    "cagr": 9.83,
+    "mdd": -18.9,
+    "sharpe": 0.801,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.54,
+    "mdd": -21.4,
+    "sharpe": 1.031,
+    "yrs": 9.9,
+    "turn": 203
+   },
+   "like": {
+    "cagr": 19.88,
+    "mdd": -13.8,
+    "sharpe": 1.321,
+    "yrs": 2.8
+   },
+   "trades": 89,
+   "avg_trade": -0.49,
+   "win": 49,
+   "slot_used_oos_pct": 50.0,
+   "brk_per_day_oos": 1.96,
+   "n_tk": 43
+  },
+  "E+나라|126|8": {
+   "is": {
+    "cagr": 9.8,
+    "mdd": -18.8,
+    "sharpe": 0.801,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.28,
+    "mdd": -21.1,
+    "sharpe": 1.029,
+    "yrs": 9.9,
+    "turn": 215
+   },
+   "like": {
+    "cagr": 19.65,
+    "mdd": -13.2,
+    "sharpe": 1.338,
+    "yrs": 2.8
+   },
+   "trades": 143,
+   "avg_trade": -0.64,
+   "win": 49,
+   "slot_used_oos_pct": 50.3,
+   "brk_per_day_oos": 1.96,
+   "n_tk": 43
+  },
+  "E+나라|252|5": {
+   "is": {
+    "cagr": 9.79,
+    "mdd": -18.9,
+    "sharpe": 0.805,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.5,
+    "mdd": -20.7,
+    "sharpe": 1.039,
+    "yrs": 9.9,
+    "turn": 203
+   },
+   "like": {
+    "cagr": 19.99,
+    "mdd": -12.4,
+    "sharpe": 1.377,
+    "yrs": 2.8
+   },
+   "trades": 139,
+   "avg_trade": -0.23,
+   "win": 50,
+   "slot_used_oos_pct": 50.0,
+   "brk_per_day_oos": 1.71,
+   "n_tk": 43
+  },
+  "E+나라|252|8": {
+   "is": {
+    "cagr": 9.54,
+    "mdd": -18.8,
+    "sharpe": 0.789,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.87,
+    "mdd": -20.8,
+    "sharpe": 1.005,
+    "yrs": 9.9,
+    "turn": 337
+   },
+   "like": {
+    "cagr": 19.28,
+    "mdd": -12.8,
+    "sharpe": 1.337,
+    "yrs": 2.8
+   },
+   "trades": 454,
+   "avg_trade": -0.31,
+   "win": 51,
+   "slot_used_oos_pct": 54.1,
+   "brk_per_day_oos": 1.71,
+   "n_tk": 43
+  },
+  "E+채권원자재|126|5": {
+   "is": {
+    "cagr": 9.2,
+    "mdd": -18.9,
+    "sharpe": 0.794,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.2,
+    "mdd": -19.6,
+    "sharpe": 1.052,
+    "yrs": 9.9,
+    "turn": 236
+   },
+   "like": {
+    "cagr": 19.55,
+    "mdd": -12.8,
+    "sharpe": 1.378,
+    "yrs": 2.8
+   },
+   "trades": 176,
+   "avg_trade": -0.46,
+   "win": 51,
+   "slot_used_oos_pct": 51.4,
+   "brk_per_day_oos": 1.6,
+   "n_tk": 38
+  },
+  "E+채권원자재|126|8": {
+   "is": {
+    "cagr": 9.43,
+    "mdd": -18.9,
+    "sharpe": 0.798,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.29,
+    "mdd": -19.9,
+    "sharpe": 1.042,
+    "yrs": 9.9,
+    "turn": 226
+   },
+   "like": {
+    "cagr": 19.77,
+    "mdd": -12.5,
+    "sharpe": 1.389,
+    "yrs": 2.8
+   },
+   "trades": 307,
+   "avg_trade": -0.55,
+   "win": 52,
+   "slot_used_oos_pct": 50.9,
+   "brk_per_day_oos": 1.6,
+   "n_tk": 38
+  },
+  "E+채권원자재|252|5": {
+   "is": {
+    "cagr": 9.4,
+    "mdd": -19.1,
+    "sharpe": 0.825,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.64,
+    "mdd": -19.7,
+    "sharpe": 1.049,
+    "yrs": 9.9,
+    "turn": 302
+   },
+   "like": {
+    "cagr": 18.74,
+    "mdd": -12.2,
+    "sharpe": 1.362,
+    "yrs": 2.8
+   },
+   "trades": 188,
+   "avg_trade": -0.24,
+   "win": 52,
+   "slot_used_oos_pct": 53.6,
+   "brk_per_day_oos": 1.38,
+   "n_tk": 38
+  },
+  "E+채권원자재|252|8": {
+   "is": {
+    "cagr": 9.66,
+    "mdd": -18.9,
+    "sharpe": 0.831,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.96,
+    "mdd": -20.6,
+    "sharpe": 1.045,
+    "yrs": 9.9,
+    "turn": 203
+   },
+   "like": {
+    "cagr": 18.92,
+    "mdd": -12.0,
+    "sharpe": 1.354,
+    "yrs": 2.8
+   },
+   "trades": 173,
+   "avg_trade": -0.47,
+   "win": 50,
+   "slot_used_oos_pct": 50.0,
+   "brk_per_day_oos": 1.38,
+   "n_tk": 38
+  },
+  "E+모두|126|5": {
+   "is": {
+    "cagr": 9.42,
+    "mdd": -19.3,
+    "sharpe": 0.789,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.01,
+    "mdd": -20.6,
+    "sharpe": 1.034,
+    "yrs": 9.9,
+    "turn": 203
+   },
+   "like": {
+    "cagr": 18.38,
+    "mdd": -12.4,
+    "sharpe": 1.306,
+    "yrs": 2.8
+   },
+   "trades": 100,
+   "avg_trade": -0.91,
+   "win": 46,
+   "slot_used_oos_pct": 50.0,
+   "brk_per_day_oos": 2.41,
+   "n_tk": 56
+  },
+  "E+모두|126|8": {
+   "is": {
+    "cagr": 9.55,
+    "mdd": -18.7,
+    "sharpe": 0.795,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.96,
+    "mdd": -20.1,
+    "sharpe": 1.034,
+    "yrs": 9.9,
+    "turn": 225
+   },
+   "like": {
+    "cagr": 18.96,
+    "mdd": -12.5,
+    "sharpe": 1.343,
+    "yrs": 2.8
+   },
+   "trades": 174,
+   "avg_trade": -0.79,
+   "win": 47,
+   "slot_used_oos_pct": 50.8,
+   "brk_per_day_oos": 2.41,
+   "n_tk": 56
+  },
+  "E+모두|252|5": {
+   "is": {
+    "cagr": 9.4,
+    "mdd": -19.0,
+    "sharpe": 0.814,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.16,
+    "mdd": -20.6,
+    "sharpe": 1.05,
+    "yrs": 9.9,
+    "turn": 203
+   },
+   "like": {
+    "cagr": 19.04,
+    "mdd": -12.3,
+    "sharpe": 1.347,
+    "yrs": 2.8
+   },
+   "trades": 114,
+   "avg_trade": -0.17,
+   "win": 50,
+   "slot_used_oos_pct": 50.0,
+   "brk_per_day_oos": 2.08,
+   "n_tk": 56
+  },
+  "E+모두|252|8": {
+   "is": {
+    "cagr": 9.52,
+    "mdd": -18.9,
+    "sharpe": 0.818,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.97,
+    "mdd": -20.3,
+    "sharpe": 1.045,
+    "yrs": 9.9,
+    "turn": 235
+   },
+   "like": {
+    "cagr": 19.01,
+    "mdd": -12.3,
+    "sharpe": 1.347,
+    "yrs": 2.8
+   },
+   "trades": 226,
+   "avg_trade": -0.46,
+   "win": 50,
+   "slot_used_oos_pct": 51.0,
+   "brk_per_day_oos": 2.08,
+   "n_tk": 56
+  }
+ },
+ "shakes": {
+  "돌파기간×0.8": {
+   "oos": {
+    "cagr": 14.16,
+    "mdd": -20.8,
+    "sharpe": 1.032,
+    "yrs": 9.9,
+    "turn": 227
+   },
+   "like": {
+    "cagr": 19.6,
+    "mdd": -12.4,
+    "sharpe": 1.37,
+    "yrs": 2.8
+   }
+  },
+  "돌파기간×1.2": {
+   "oos": {
+    "cagr": 13.96,
+    "mdd": -20.6,
+    "sharpe": 1.045,
+    "yrs": 9.9,
+    "turn": 203
+   },
+   "like": {
+    "cagr": 18.92,
+    "mdd": -12.0,
+    "sharpe": 1.354,
+    "yrs": 2.8
+   }
+  },
+  "자리×0.8": {
+   "oos": {
+    "cagr": 13.59,
+    "mdd": -20.5,
+    "sharpe": 1.017,
+    "yrs": 9.9,
+    "turn": 319
+   },
+   "like": {
+    "cagr": 18.86,
+    "mdd": -12.3,
+    "sharpe": 1.349,
+    "yrs": 2.8
+   }
+  },
+  "자리×1.2": {
+   "oos": {
+    "cagr": 13.67,
+    "mdd": -20.2,
+    "sharpe": 1.025,
+    "yrs": 9.9,
+    "turn": 309
+   },
+   "like": {
+    "cagr": 19.0,
+    "mdd": -12.2,
+    "sharpe": 1.356,
+    "yrs": 2.8
+   }
+  },
+  "칸×0.8": {
+   "oos": {
+    "cagr": 14.02,
+    "mdd": -20.5,
+    "sharpe": 1.047,
+    "yrs": 9.9,
+    "turn": 213
+   },
+   "like": {
+    "cagr": 18.95,
+    "mdd": -12.1,
+    "sharpe": 1.35,
+    "yrs": 2.8
+   }
+  },
+  "칸×1.2": {
+   "oos": {
+    "cagr": 13.89,
+    "mdd": -20.7,
+    "sharpe": 1.043,
+    "yrs": 9.9,
+    "turn": 194
+   },
+   "like": {
+    "cagr": 18.89,
+    "mdd": -11.9,
+    "sharpe": 1.357,
+    "yrs": 2.8
+   }
+  }
+ },
+ "shake_ok": false,
+ "n_beat_sharpe": 9,
+ "n_all3": 0,
+ "verdict": "maybe",
+ "rank_corr_is_oos": 0.5,
+ "secs": 20
+}
