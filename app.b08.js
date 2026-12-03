@@ -2426,6 +2426,7 @@ __bk(91);
     return '<button type="button" class="ezq-r q' + x.dir + '" data-ezrace="' + e(x.key) + '"><i aria-hidden="true">' + (up ? "↑" : "↓") + '</i><span><b>' + e(x.name) + '</b><small>' + e(t2) + '</small></span><em>' + e(t1) + '</em></button>';
   }
   function edgeHtml(E){
+    return "";   // 🧹 12/3 21:07 사용자 「오늘 바뀔 수 있는 거 이거 빼자 · 더 복잡해 보여」 — 🚧 카드(종가 다이얼 포함) 안 그림 · 되돌리려면 이 줄 지우기
     var G = E.edges, all = G ? G.hot.concat(G.warm, G.far) : []; if (!all.length) return pickHtml(E);
     var ar = function(x){ return (x.dir === "up" ? "↑" : "↓") + Math.abs(x.d).toFixed(1) + "%"; };
     var head = G.hot.length ? "오늘 종가에 바뀔 수 있는 곳 " + G.hot.length + "곳" : "오늘 바뀔 곳은 없어요 · 가장 가까운 곳은 " + all[0].name + " " + ar(all[0]);
