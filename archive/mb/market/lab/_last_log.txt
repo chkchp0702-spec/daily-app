@@ -1,3 +1,43 @@
-=== src/lab/k1203_ntshadow.py 2026-12-03 00:51:04 KST
-🇨🇳 국가대 그림자 2026-12-03 off ETF 거래량 2.15 배 · 사건 0 · 채점 {'h63': {'on': {'up': 0, 'rebreak': 0, 'n': 0}, 'off': {'up': 0, 'rebreak': 0, 'n': 0}}, 'h126': {'on': {'up': 0, 'rebreak': 0, 'n': 0}, 'off': {'up': 0, 'rebreak': 0, 'n': 0}}}
+=== src/lab/k1202_survive.py 2026-12-03 03:09:04 KST
+$BK: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-02)
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
+$WBA: possibly delisted; no timezone found
+
+2 Failed downloads:
+['BK']: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-02)
+['WBA']: possibly delisted; no timezone found
+ERROR: Could not find a version that satisfies the requirement nasdaq-100-ticker-history (from versions: none)
+ERROR: No matching distribution found for nasdaq-100-ticker-history
+  error: subprocess-exited-with-error
+  
+  × git clone --filter=blob:none --quiet https://github.com/sukhcs/n100tickers /tmp/pip-req-build-ltfnyl1k did not run successfully.
+  │ exit code: 128
+  ╰─> [1 lines of output]
+      fatal: could not read Username for 'https://github.com': No such device or address
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'git+https://github.com/sukhcs/n100tickers' when git clone --filter=blob:none --quiet https://github.com/sukhcs/n100tickers /tmp/pip-req-build-ltfnyl1k
+NEW 앞 17.25 | 뒤 21.82 -21.1 1.2 최악 -17.5
+ALL_DV126_T5 앞 20.09 | 뒤 27.35 -25.8 1.27 최악 -20.6
+ALL_DV126_T5_S1_LEH 앞 19.4 | 뒤 27.35 -25.8 1.27 최악 -20.6
+ALL_DV126_T5_S2_LEH_WM 앞 17.3 | 뒤 27.35 -25.8 1.27 최악 -20.6
+ALL_DV126_T5_S3_LEH_WM_WB 앞 13.84 | 뒤 27.35 -25.8 1.27 최악 -20.6
+ALL_DV126_T5_S4_LEH_WM_WB_GM 앞 13.29 | 뒤 27.35 -25.8 1.27 최악 -20.6
+ALL_DV126_T5_SY9 앞 9.33 | 뒤 27.35 -25.8 1.27 최악 -20.6
+ALL_GSE_DV126_T5 앞 20.09 | 뒤 27.35 -25.8 1.27 최악 -20.6
+P_NEW 앞 16.26 | 뒤 20.37 -18.0 1.31 최악 -9.9
+P_ALL_DV126_T5 앞 19.24 | 뒤 25.1 -20.1 1.37 최악 -12.4
+P_ALL_DV126_T5_S2_LEH_WM 앞 16.51 | 뒤 25.1 -20.1 1.37 최악 -12.4
+NEW 15~20 22.41 | 21~ 17.11 -21.1
+ALL_DV126_T5 15~20 30.46 | 21~ 20.5 -25.8
+ALL_DV126_T5_S1_LEH 15~20 30.46 | 21~ 20.5 -25.8
+ALL_DV126_T5_S2_LEH_WM 15~20 30.46 | 21~ 20.5 -25.8
+ALL_DV126_T5_S3_LEH_WM_WB 15~20 30.46 | 21~ 20.5 -25.8
+ALL_DV126_T5_S4_LEH_WM_WB_GM 15~20 30.46 | 21~ 20.5 -25.8
+ALL_DV126_T5_SY9 15~20 25.97 | 21~ 20.5 -25.8
+ALL_GSE_DV126_T5 15~20 30.46 | 21~ 20.5 -25.8
+P_NEW 15~20 19.83 | 21~ 16.91 -18.0
+P_ALL_DV126_T5 15~20 26.53 | 21~ 20.15 -20.1
+P_ALL_DV126_T5_S2_LEH_WM 15~20 26.53 | 21~ 20.15 -20.1
 === 끝 코드=0
