@@ -79,6 +79,8 @@ def dl(tks, need_vol=False):
 def krx_flows():
     """연기금·외국인 코스피/코스닥 일별 순매수(억원) — pykrx 로 1년씩 · 실패하면 {}"""
     out = {}
+    import time
+    t0 = time.time()
     try:
         from pykrx import stock
     except Exception as e:
@@ -86,6 +88,7 @@ def krx_flows():
     for mk, nm in (("kospi", "KOSPI"), ("kosdaq", "KOSDAQ")):
         parts = []
         for y in range(2000, dt.date.today().year + 1):
+            if time.time() - t0 > 240: out["_err"] = "KRX 4분 넘어 멈춤(%d년까지)" % y; break
             try:
                 d = stock.get_market_trading_value_by_date("%d0101" % y, "%d1231" % y, nm, detail=True)
                 if d is not None and len(d): parts.append(d)
@@ -202,6 +205,9 @@ def third_first(c, ma, F, S, day):
 
 
 def main():
+    import signal
+    signal.signal(signal.SIGALRM, lambda *a: (_ for _ in ()).throw(TimeoutError("15분 넘음")))
+    signal.alarm(900)
     os.makedirs("market/lab", exist_ok=True)
     R = {"at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M"), "sig": SIG, "markets": {}, "skip": {}, "notes": []}
     fl = krx_flows(); R["krx"] = {k: (v.get("first") if isinstance(v, dict) else v) for k, v in fl.items()}
