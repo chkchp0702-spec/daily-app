@@ -49,6 +49,10 @@ def main():
     S["note"] = "통과 기준을 못 넘은 모델의 그림자 기록 — 규칙·앱 숫자에 쓰지 않음 · hi = 55%↑라 말한 것 · lo = 45%↓라 말한 것 중 실제로 오른 수"
     json.dump(S, open(OUT, "w"), ensure_ascii=False, indent=1)
     print("rows", len(S["rows"]), "today", json.dumps(today, ensure_ascii=False)); print("tally", S["tally"], "skip", skip)
+    try:  # 🇨🇳 12/3 국가대 지문 그림자(k1203_ntshadow) — 실패해도 이 기록엔 영향 없음
+        import k1203_ntshadow; k1203_ntshadow.run()
+    except Exception as e:
+        print("ntshadow 실패", str(e)[:120])
 
 
 if __name__ == "__main__":
