@@ -67,8 +67,11 @@ def krx():
         import pykrx  # noqa
     except Exception:
         try:
-            r = subprocess.run([sys.executable, "-m", "pip", "install", "--user", "-q", "pykrx"], capture_output=True, text=True, timeout=240)
+            r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pykrx"], capture_output=True, text=True, timeout=240)
             info["pip"] = (r.returncode, (r.stderr or "")[-200:])
+            if r.returncode != 0:
+                r = subprocess.run([sys.executable, "-m", "pip", "install", "--user", "-q", "pykrx"], capture_output=True, text=True, timeout=240)
+                info["pip2"] = (r.returncode, (r.stderr or "")[-200:])
             import site, importlib; sys.path.insert(0, site.getusersitepackages()); importlib.invalidate_caches()
         except Exception as e:
             info["pip"] = str(e)[:150]
