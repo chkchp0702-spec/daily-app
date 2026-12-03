@@ -67,7 +67,7 @@ def krx():
         import pykrx  # noqa
     except Exception:
         # 12/3 17:36 서버 venv 는 쓰기 금지(Permission denied) · --user 도 막힘 → 쓸 수 있는 폴더(--target)에 받아 sys.path 맨 뒤에 붙임
-        tgt = os.path.abspath("market/lab/_pylib")
+        tgt = "/tmp/msrlab_pylib"   # market/lab 아래 두면 앱 저장소로 복사됨 → /tmp
         try:
             os.makedirs(tgt, exist_ok=True)
             r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", tgt, "pykrx"], capture_output=True, text=True, timeout=300)

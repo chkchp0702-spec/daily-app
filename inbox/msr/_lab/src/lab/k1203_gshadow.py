@@ -29,6 +29,7 @@ def _dl(tks, per="4y"):
 
 def run():
     os.makedirs("market/lab", exist_ok=True)
+    import shutil; shutil.rmtree("market/lab/_pylib", ignore_errors=True)   # 12/3 k1203_alike2 가 받아 둔 pykrx 꾸러미 치우기(앱 저장소로 복사되지 않게)
     try: S = json.load(open(OUT))
     except Exception: S = {"start": None, "rows": {}}
     v = _dl(["^VIX"], "1y")
