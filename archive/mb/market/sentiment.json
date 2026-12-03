@@ -1,6 +1,6 @@
 {
- "at": "2026-12-03 07:20",
- "line": "VIX 18.38(64%) · SPY 풋/콜 0.147 · 외가풋 프리미엄 +12.4%p · 신용 243,605 · 외인 선물 -23,312계약(5일) · 감마 음(−) 27억$·전환선 0.1% 위",
+ "at": "2026-12-03 16:10",
+ "line": "VIX 18.38(64%) · SPY 풋/콜 0.147 · 외가풋 프리미엄 +12.4%p · 신용 241,355 · 외인 선물 -23,430계약(5일) · 감마 음(−) 27억$·전환선 0.1% 위",
  "gex": {
   "updated": "2026-12-03 06:41 KST",
   "date": "2026-12-02",
@@ -77,42 +77,42 @@
    "id": "R3",
    "name": "🧾 한국 신용 청산 멈춤",
    "on": false,
-   "level": "신용잔고 243,605 · 60일 최고 대비 -28.0% · 5일 -4.6%",
+   "level": "신용잔고 241,355 · 60일 최고 대비 -28.7% · 5일 -5.2%",
    "then": "20일 코스피 채점 — 가설: 잔고 −10%↑ 줄고 멈춘 뒤 바닥 (7~8월: 38.6→27.4조 뒤 반등)"
   },
   {
    "id": "R4",
    "name": "🔄 외국인 선물 매도 정리",
    "on": false,
-   "level": "외국인 선물 5일 누적 -23,312계약 (어제까지 -19,857) · 오늘 +0",
+   "level": "외국인 선물 5일 누적 -23,430계약 (어제까지 -19,857) · 오늘 -118",
    "then": "5·20일 코스피 채점 — 앨버트로스: 기존 매도자 정리만으로 반등 시작"
   },
   {
    "id": "R6",
    "name": "🚀 외국인 선물 강한 매수",
    "on": false,
-   "level": "외국인 선물 5일 -23,312계약 (상위 20% 문턱 +13,000)",
+   "level": "외국인 선물 5일 -23,430계약 (상위 20% 문턱 +13,000)",
    "then": "5일 코스피 채점 — 표본: 상위 20% 다음 5일 +2.58%·승률 70% vs 하위 20% +0.73%·50% (모멘텀, 역발상 아님)"
   },
   {
    "id": "R7",
    "name": "🧯 외국인 선물 투매",
    "on": true,
-   "level": "외국인 선물 5일 -23,312계약 (문턱 −20,000)",
+   "level": "외국인 선물 5일 -23,430계약 (문턱 −20,000)",
    "then": "크기 줄이기 — 표본 11번 다음 20일 코스피 평균 −2.07%·승률 36% (기저 +6.46%·77%)"
   },
   {
    "id": "R8",
    "name": "🔀 현물 팔고 선물 사는 외국인",
    "on": false,
-   "level": "외국인 현물 5일 +60,989억 · 선물 5일 -23,312계약",
+   "level": "외국인 현물 5일 +68,452억 · 선물 5일 -23,430계약",
    "then": "5일 코스피 채점 — 표본 13번 +1.93%·69% (기저 +1.49%·65%, 차이 작음 — 관찰)"
   },
   {
    "id": "R5",
    "name": "🎈 외가 풋 비쌈(보험 수요)",
    "on": true,
-   "level": "SPY 0.90풋 IV−등가 콜 IV +12.4%p · 0.95풋 7.24 · 기록 순위 89%",
+   "level": "SPY 0.90풋 IV−등가 콜 IV +12.4%p · 0.95풋 7.18 · 기록 순위 87%",
    "then": "20일 SPY 채점 — 가설만(종목은 −, 지수는 반대일 수 있음)"
   }
  ],
@@ -140,21 +140,21 @@
   "exp": "2026-12-31",
   "dte": 28,
   "pc_vol": 0.147,
-  "pc_oi": 1.191,
+  "pc_oi": 12.643,
   "atm_civ": 13.3,
   "p95_iv": 20.5,
   "p90_iv": 25.7,
-  "skew95": 7.24,
-  "skew90": 12.45
+  "skew95": 7.18,
+  "skew90": 12.44
  },
  "spy_roc5": 2.79,
  "kr": {
   "fut": [
    {
     "d": "2026-12-03",
-    "indiv": 0,
-    "foreign": 0,
-    "inst": 0
+    "indiv": -276,
+    "foreign": -118,
+    "inst": 549
    },
    {
     "d": "2026-12-02",
@@ -184,9 +184,9 @@
   "kospi": [
    {
     "d": "2026-12-03",
-    "indiv": 0,
-    "foreign": 0,
-    "inst": 0
+    "indiv": -24121,
+    "foreign": 7463,
+    "inst": 7323
    },
    {
     "d": "2026-12-02",
@@ -215,24 +215,29 @@
   ],
   "credit": [
    {
-    "d": "2026-11-30",
-    "deposit": 876794.0,
-    "credit": 243605.0,
+    "d": "2026-12-01",
+    "deposit": 893957.0,
+    "credit": 241355.0,
     "raw": {
-     "bizdate": "20261130",
-     "customerDeposit": "876794",
-     "customerDepositDiff": "15256",
-     "customerDepositDiffAbs": "15256",
-     "creditLoan": "243605",
-     "creditLoanDiff": "-2301",
-     "creditLoanDiffAbs": "2301",
-     "beneficiaryCertificateStock": "2973725",
-     "beneficiaryCertificateStockDiff": "95325",
-     "beneficiaryCertificateStockDiffAbs": "95325",
-     "beneficiaryCertificateBond": "2200560",
-     "beneficiaryCertificateBondDiff": "-8126"
+     "bizdate": "20261201",
+     "customerDeposit": "893957",
+     "customerDepositDiff": "17162",
+     "customerDepositDiffAbs": "17162",
+     "creditLoan": "241355",
+     "creditLoanDiff": "-2250",
+     "creditLoanDiffAbs": "2250",
+     "beneficiaryCertificateStock": "3002929",
+     "beneficiaryCertificateStockDiff": "29204",
+     "beneficiaryCertificateStockDiffAbs": "29204",
+     "beneficiaryCertificateBond": "2206881",
+     "beneficiaryCertificateBondDiff": "6321"
     },
     "src": "https://stock.naver.com/api/domestic/market/trendDeposit?page=1&pageSize=60"
+   },
+   {
+    "d": "2026-11-30",
+    "deposit": 876794.0,
+    "credit": 243605.0
    },
    {
     "d": "2026-11-27",
@@ -248,11 +253,6 @@
     "d": "2026-11-25",
     "deposit": 835107.0,
     "credit": 249995.0
-   },
-   {
-    "d": "2026-11-24",
-    "deposit": 820497.0,
-    "credit": 254591.0
    }
   ]
  },
@@ -265,8 +265,8 @@
     "win": 25
    },
    "r20": {
-    "n": 6,
-    "avg": -12.65,
+    "n": 7,
+    "avg": -11.68,
     "win": 0
    },
    "verdict": "⏳ 쌓는 중"
@@ -279,14 +279,14 @@
     "win": 28
    },
    "r20": {
-    "n": 7,
-    "avg": -12.34,
-    "win": 0
+    "n": 9,
+    "avg": -9.98,
+    "win": 11
    },
    "verdict": "⏳ 쌓는 중"
   },
   "R7": {
-   "days_on": 1,
+   "days_on": 3,
    "r5": {
     "n": 1,
     "avg": 7.3,
