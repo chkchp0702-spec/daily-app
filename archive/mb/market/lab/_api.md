@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1109_strev.json
 - market/lab/k1110_ddctl.json
 - market/lab/k1110_kvol.json
 - market/lab/k1110_trendstop.json
@@ -191,6 +190,7 @@
 - market/lab/k1202_pickbt.json
 - market/lab/k1202_survive.json
 - market/lab/k1203_moneyfirst.json
+- market/lab/k1203_sentdir.json
 - market/lab/kr_flow_hist.json
 - market/lab/nt_shadow.json
 - market/lab/pick_shadow.json
