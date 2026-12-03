@@ -87,6 +87,30 @@ def week():
         c = cl(sym, "1mo")
         out[k] = {"asof": str(c.index[-1])[:10], "chg5": round((float(c.iloc[-1]) / float(c.iloc[-6]) - 1) * 100, 2)}
     out["d2"] = out["sp"]["chg5"] >= 2.0; out["d5"] = out["sox"]["chg5"] >= 4.0
+    # 12/3 16:56 13곳 모두 — 오라클 k1203_week13 꼴(A 급등 후 급락 · B 하락장 · C 조정 · D 고점 근처)
+    MK = {"kospi": "^KS11", "kosdaq": "^KQ11", "nikkei": "^N225", "shanghai": "000001.SS", "shenzhen": "399001.SZ",
+          "star50": "000688.SS", "chinext": "399006.SZ", "hsi": "^HSI", "hscei": "^HSCE", "hstech": "^HSTECH",
+          "sox": "^SOX", "us": "^GSPC", "nasdaq": "^NDX"}
+    out["mk"] = {}
+    for k, sym in MK.items():
+        try:
+            c = cl(sym, "5y"); v = [float(x) for x in c.values]; n = len(v)
+            if k in ("star50", "chinext", "hstech") and n < 600:
+                raise ValueError("짧음")
+        except Exception:
+            alt = {"star50": "588000.SS", "chinext": "159915.SZ", "hstech": "3033.HK"}.get(k)
+            if not alt:
+                continue
+            try:
+                c = cl(alt, "5y"); v = [float(x) for x in c.values]; n = len(v)
+            except Exception:
+                continue
+        if n < 300:
+            continue
+        w = v[-252:]; ip = n - 252 + max(range(len(w)), key=lambda i: w[i]); pk = v[ip]
+        r2 = pk / v[ip - 504] - 1 if ip - 504 >= 0 else None; r1 = pk / v[ip - 252] - 1 if ip - 252 >= 0 else None
+        dd = v[-1] / max(w) - 1; boom = (r2 is not None and r2 >= 0.6) or (r1 is not None and r1 >= 0.4)
+        out["mk"][k] = {"rg": "A" if boom and dd <= -0.25 else "B" if dd <= -0.20 else "C" if dd <= -0.07 else "D", "dd": round(dd * 100, 1), "asof": str(c.index[-1])[:10]}
     for k, sym in (("kospi", "^KS11"), ("kosdaq", "^KQ11")):
         c = cl(sym, "5y"); v = [float(x) for x in c.values]; n = len(v)
         w = v[-252:]; ip = n - 252 + max(range(len(w)), key=lambda i: w[i]); pk = v[ip]
