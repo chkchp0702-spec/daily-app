@@ -263,6 +263,16 @@ def main():
         if any(x.get("date") == str(day) and x.get("slot") == slot for x in hist["rows"]):
             print(f"체인을 못 받았지만 {day} {slot} 기록이 이미 있음 — 그대로 둠", flush=True)
             return
+        # 🩹 12/3: 미국 정규장(뉴욕 9:30~16:00) 밖에서는 야후 옵션 체인이 자주 비어 옴 — 장 밖 빈 체인은 실패 메일 대신 건너뜀(그림자 기록이라 다음 실행이 채움)
+        try:
+            from zoneinfo import ZoneInfo
+            ny = dt.datetime.now(ZoneInfo("America/New_York"))
+            open_now = ny.weekday() < 5 and (9, 30) <= (ny.hour, ny.minute) < (16, 0)
+        except Exception:
+            open_now = True
+        if not open_now:
+            print("미국 장 밖이라 옵션 체인이 비어 옴 — 이번 회차 건너뜀(실패 아님)", flush=True)
+            return
         sys.exit(1)
 
 
