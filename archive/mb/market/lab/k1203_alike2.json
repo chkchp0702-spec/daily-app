@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03 15:39",
+ "at": "2026-12-03 17:27",
  "sig": {
   "g1": "공포 정점 통과(VIX)",
   "g2": "공포 구조 정상화",
@@ -25,6 +25,10 @@
  "skip": {},
  "krx": {
   "pip": [
+   1,
+   "ERROR: Could not install packages due to an OSError: [Errno 13] Permission denied: '/opt/msrlab-venv/lib/python3.12/site-packages/multipledispatch'\nCheck the permissions.\n\n"
+  ],
+  "pip2": [
    1,
    "ERROR: Can not perform a '--user' install. User site-packages are not visible in this virtualenv.\n"
   ],
@@ -2378,7 +2382,7 @@
     "gap60": -0.3
    },
    "below": {
-    "on_n": 1106,
+    "on_n": 1105,
     "on_ep": 87,
     "on_up20": 57.5,
     "off_up20": 47.3,
@@ -2438,7 +2442,7 @@
     "gap60": -4.0
    },
    "below": {
-    "on_n": 497,
+    "on_n": 496,
     "on_ep": 57,
     "on_up20": 51.5,
     "off_up20": 50.4,
@@ -2498,7 +2502,7 @@
     "gap60": 4.2
    },
    "below": {
-    "on_n": 883,
+    "on_n": 882,
     "on_ep": 93,
     "on_up20": 58.0,
     "off_up20": 47.1,
@@ -2738,7 +2742,7 @@
     "gap60": 9.0
    },
    "below": {
-    "on_n": 619,
+    "on_n": 618,
     "on_ep": 116,
     "on_up20": 58.1,
     "off_up20": 47.8,
@@ -2798,7 +2802,7 @@
     "gap60": -2.0
    },
    "below": {
-    "on_n": 437,
+    "on_n": 436,
     "on_ep": 89,
     "on_up20": 51.5,
     "off_up20": 49.7,
@@ -2934,7 +2938,7 @@
     "gap60": 3.5
    },
    "below": {
-    "on_n": 473,
+    "on_n": 472,
     "on_ep": 99,
     "on_up20": 62.9,
     "off_up20": 47.7,
@@ -4209,8 +4213,8 @@
  "today": {
   "kospi": {
    "d": "2026-12-03",
-   "c": 5490.61,
-   "dd": -39.8,
+   "c": 5518.27,
+   "dd": -39.5,
    "alike": true,
    "below": true,
    "on": [
@@ -4232,10 +4236,10 @@
   },
   "kosdaq": {
    "d": "2026-12-03",
-   "c": 753.69,
-   "dd": -38.5,
+   "c": 756.13,
+   "dd": -38.3,
    "alike": true,
-   "below": true,
+   "below": false,
    "on": [
     "g1",
     "g2",
@@ -4254,8 +4258,8 @@
   },
   "nikkei": {
    "d": "2026-12-03",
-   "c": 61623.27,
-   "dd": -14.8,
+   "c": 61609.9,
+   "dd": -14.9,
    "alike": false,
    "below": true,
    "on": [
@@ -4269,8 +4273,8 @@
   },
   "shanghai": {
    "d": "2026-12-03",
-   "c": 3661.42,
-   "dd": -13.7,
+   "c": 3664.02,
+   "dd": -13.6,
    "alike": false,
    "below": true,
    "on": [
@@ -4285,8 +4289,8 @@
   },
   "shenzhen": {
    "d": "2026-12-03",
-   "c": 11069.51,
-   "dd": -32.4,
+   "c": 11035.2,
+   "dd": -32.6,
    "alike": true,
    "below": true,
    "on": [
@@ -4301,8 +4305,8 @@
   },
   "star50": {
    "d": "2026-12-03",
-   "c": 1.47,
-   "dd": -37.5,
+   "c": 1.46,
+   "dd": -37.8,
    "alike": true,
    "below": false,
    "on": [
@@ -4316,8 +4320,8 @@
   },
   "chinext": {
    "d": "2026-12-03",
-   "c": 2.49,
-   "dd": -43.3,
+   "c": 2.48,
+   "dd": -43.6,
    "alike": true,
    "below": true,
    "on": [
@@ -4332,8 +4336,8 @@
   },
   "hsi": {
    "d": "2026-12-03",
-   "c": 22584.96,
-   "dd": -19.2,
+   "c": 22536.62,
+   "dd": -19.4,
    "alike": false,
    "below": true,
    "on": [
@@ -4349,8 +4353,8 @@
   },
   "hscei": {
    "d": "2026-12-03",
-   "c": 7555.54,
-   "dd": -20.9,
+   "c": 7532.38,
+   "dd": -21.1,
    "alike": false,
    "below": true,
    "on": [
@@ -4365,8 +4369,8 @@
   },
   "hstech": {
    "d": "2026-12-03",
-   "c": 3.47,
-   "dd": -39.8,
+   "c": 3.45,
+   "dd": -40.3,
    "alike": false,
    "below": true,
    "on": [
