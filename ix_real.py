@@ -71,6 +71,32 @@ def one_rows(r, code, name):
             "low60": {"v": round(lo, 2), "d": ds[li], "days": len(v) - 1 - li}, "hi250": round(hi, 2), "dd": round((v[-1] / hi - 1) * 100, 1), "n": len(v)}
 
 
+def week():
+    """🌤 12/3 이번 주 방향 (사용자 「띄워」) — 오라클 검증 k1203_alike2 B 통과 2칸
+    급등 후 급락 장(코스피·코스닥)에서 d2 S&P500 5일 +2%↑ · d5 미국 반도체 5일 +4%↑ 이면 그다음 5거래일 오른 비율이 높았음
+    (닮은 장 961일 · d2 앞 55 vs 47 · 뒤 68 vs 49 / d5 앞 54 vs 46 · 뒤 59 vs 50) · 주식 몫 규칙은 안 바꿈 · 앞날 보장 아님"""
+    import yfinance as yf
+    def cl(sym, per):
+        df = yf.download(sym, period=per, interval="1d", auto_adjust=False, progress=False, threads=False)
+        c = df["Close"]
+        if hasattr(c, "columns"):
+            c = c.iloc[:, 0]
+        return c.dropna()[lambda x: x > 0]
+    out = {}
+    for k, sym in (("sp", "^GSPC"), ("sox", "^SOX")):
+        c = cl(sym, "1mo")
+        out[k] = {"asof": str(c.index[-1])[:10], "chg5": round((float(c.iloc[-1]) / float(c.iloc[-6]) - 1) * 100, 2)}
+    out["d2"] = out["sp"]["chg5"] >= 2.0; out["d5"] = out["sox"]["chg5"] >= 4.0
+    for k, sym in (("kospi", "^KS11"), ("kosdaq", "^KQ11")):
+        c = cl(sym, "5y"); v = [float(x) for x in c.values]; n = len(v)
+        w = v[-252:]; ip = n - 252 + max(range(len(w)), key=lambda i: w[i]); pk = v[ip]
+        r2 = pk / v[ip - 504] - 1 if ip - 504 >= 0 else None; r1 = pk / v[ip - 252] - 1 if ip - 252 >= 0 else None
+        dd = v[-1] / max(w) - 1
+        out[k] = {"dd": round(dd * 100, 1), "alike": bool(((r2 is not None and r2 >= 0.6) or (r1 is not None and r1 >= 0.4)) and dd <= -0.25),
+                  "peak": str(c.index[ip])[:10], "run2": None if r2 is None else round(r2 * 100), "run1": None if r1 is None else round(r1 * 100)}
+    return out
+
+
 def main():
     old = {}
     try:
@@ -102,10 +128,15 @@ def main():
             ix[key] = old[key]
     if not ix:
         print("📏 실제 지수 — 하나도 못 받음:", bad); return
+    wk = None
+    try:
+        wk = week()
+    except Exception as ex:
+        bad.append("이번 주 방향: %s" % str(ex)[:80])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({"at": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "src": "텐센트 시세 · 야후(나스닥100) · 실제 지수 일봉", "ix": ix, "bad": bad},
+    json.dump({"at": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "src": "텐센트 시세 · 야후(나스닥100) · 실제 지수 일봉", "ix": ix, "week": wk, "bad": bad},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print("📏 실제 지수 %d개" % len(ix), {k: (x["close"], x["asof"]) for k, x in ix.items()}, "못 받음:", bad)
+    print("📏 실제 지수 %d개" % len(ix), {k: (x["close"], x["asof"]) for k, x in ix.items()}, "이번 주:", wk, "못 받음:", bad)
 
 
 if __name__ == "__main__":
