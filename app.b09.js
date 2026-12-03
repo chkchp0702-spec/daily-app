@@ -204,9 +204,9 @@ __bk(93);
     busy = false;
   }
   var css = document.createElement("style");
-  css.textContent = '.wk-l{display:block;margin:-2px 0 8px 0;padding:6px 10px;border-radius:10px;background:var(--bg2,rgba(127,127,127,.08));font-size:13px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}' +
-    '.wk-l b{display:block;font-size:13.5px}.wk-l small{display:block;opacity:.75;font-size:12px}.wk-l.up b{color:#16a34a}' +
-    '.wk-l::after{content:"규칙(주식 몫)은 그대로 · 과거 비율이며 앞날 보장 아님";display:block;opacity:.55;font-size:11px;margin-top:2px}';
+  css.textContent = '.wk-l{display:block;margin:-2px 0 8px 0;padding:6px 10px;border-radius:10px;background:var(--panel2,rgba(127,127,127,.08));color:var(--text,inherit);font-size:13px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}' +
+    '.wk-l b{display:block;font-size:13.5px}.wk-l small{display:block;color:var(--sub,inherit);font-size:12px}.wk-l b{color:var(--text,inherit)}.wk-l.up b{color:#16a34a}' +
+    '.wk-l::after{content:"규칙(주식 몫)은 그대로 · 과거 비율이며 앞날 보장 아님";display:block;color:var(--dim,inherit);font-size:11px;margin-top:2px}';
   document.head.appendChild(css);
   new MutationObserver(function(){ if (!busy) paint(); }).observe(document.documentElement, {childList: true, subtree: true});
   load(); setInterval(load, 600000);
