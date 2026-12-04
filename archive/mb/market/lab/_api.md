@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1111_preearn2.json
 - market/lab/k1111_splitcore.json
 - market/lab/k1112_megamom.json
 - market/lab/k1112_pebridge.json
@@ -190,6 +189,7 @@
 - market/lab/k1203_sentdir.json
 - market/lab/k1203_week13.json
 - market/lab/k1203_widen.json
+- market/lab/k1204_krtop.json
 - market/lab/k1204_month.json
 - market/lab/kr_flow_hist.json
 - market/lab/nt_shadow.json
