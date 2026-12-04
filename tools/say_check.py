@@ -123,6 +123,66 @@ def main():
             is_list = True
         if not is_list and re.search(r"(말고|하고|이고|,|·|—|및|와|과|의|을|를|은|는|에|로|美|日|中)$|[美日中]\s?\d+일선$|[,]\s*\S{1,8}$", tail) and len(tail) > 12 and not re.search(r"[.!?요음임함다)」%]$", tail):
             add("끊긴 문장", where, tail, "마디 끝에서 자르기(pbbrief.py clip)")
+    # 🩹 12/4 사용자 「이게 말이 되니?」→「쫌 알아서 잘하자」 — 두뇌 첫 줄이 「7일째 올라 5,600 · 2.5%」(실제 종가 5,518 · 4.1% · 장중 −1.9%)
+    #    같은 종류를 앱 전체에서 기계로 찾음: ⑦ 두뇌 첫 줄 숫자·방향 ⑧ 고점 대비 낙폭 ⑨ 연속 오름 일수 엇갈림 ⑩ 고객 답 근거 묵음
+    LK = jread(os.path.join(APP, "archive", "x", "live_kr.json"), {}) or {}
+    today = dt.datetime.now(KST).strftime("%Y-%m-%d")
+    lix = {x.get("name"): x for x in (LK.get("index") or [])} if LK.get("date") == today else {}
+    refs, dists = [], []
+    for m in S.get("markets") or []:
+        for v in [m.get("close"), m.get("line")] + [t.get("line") for t in m.get("steps") or []]:
+            if v:
+                refs.append(float(v))
+        if m.get("dist") is not None:
+            dists.append(abs(m["dist"]))
+        px = (lix.get({"kospi": "코스피", "kosdaq": "코스닥"}.get(m.get("key"), "")) or {}).get("last")
+        if px and m.get("line"):
+            refs.append(float(px)); dists.append(abs((m["line"] / px - 1) * 100))
+    for x in lix.values():
+        if x.get("chg") is not None:
+            dists.append(abs(x["chg"]))
+    BN = jread(os.path.join(MSR, "brain", "state.json"), {}) or {}
+    ez = BN.get("easy") or {}
+    if str(ez.get("at", ""))[:10] == today and (ez.get("say") or ez.get("sub")):
+        tx = str(ez.get("say") or "") + " / " + str(ez.get("sub") or "")
+        for v in re.findall(r"\d{1,2},\d{3}(?:\.\d+)?", tx):
+            fv = float(v.replace(",", ""))
+            if not any(abs(fv / r - 1) <= 0.01 for r in refs if r):
+                add("두뇌 첫 줄 숫자", "오늘 맨 위 문장(brain easy " + str(ez.get("at")) + ")", tx, f"{v} 는 지금값·종가·선 어느 것과도 1% 넘게 다름 — live_kr·say.json 값으로")
+        for v in re.findall(r"(\d+(?:\.\d+)?)\s*%", str(ez.get("sub") or "")):
+            fv = float(v)
+            if fv not in (0, 50, 100) and not any(abs(fv - d) <= 0.5 for d in dists):
+                add("두뇌 첫 줄 거리", "오늘 맨 위 문장(brain easy " + str(ez.get("at")) + ")", tx, f"{v}% 는 실제 거리와 다름 — " + ", ".join(f"{d:.1f}%" for d in dists[:4]))
+        kc = (lix.get("코스피") or {}).get("chg")
+        sy = str(ez.get("say") or "")
+        if kc is not None and kc <= -0.5 and re.search(r"올라|올랐|상승|반등|급등", sy) and not re.search(r"내려|내렸|하락|급락", sy):
+            add("두뇌 첫 줄 방향", "오늘 맨 위 문장", tx, f"지금 코스피 {kc:+.2f}% 인데 「오름」 — 앱은 이 문장을 버리고 자동 문장을 씀")
+        if kc is not None and kc >= 0.5 and re.search(r"내려|내렸|하락|급락", sy) and not re.search(r"올라|올랐|상승|반등", sy):
+            add("두뇌 첫 줄 방향", "오늘 맨 위 문장", tx, f"지금 코스피 {kc:+.2f}% 인데 「내림」")
+        T.append(("오늘 맨 위 문장", tx))
+    kdd = next((m.get("dd") for m in B.get("markets") or [] if m.get("key") == "kospi"), None)
+    streak = {}
+    for where, t in T:
+        for s in sentences(t):
+            if kdd is not None:
+                for m in re.finditer(r"코스피[^.]{0,20}고점(?:보다|대비)[^.]{0,12}?[−\-](\d+(?:\.\d+)?)%", s):
+                    if abs(float(m.group(1)) - abs(kdd)) > 1.5 and "11/" not in s[:m.start()]:
+                        add("낙폭 다름", where, s, f"코스피 1년 고점 대비 {kdd}% (bear.json)")
+            for m in re.finditer(r"코스피[^.]{0,40}?(?:(\d{1,2})/(\d{1,2})[^.]{0,30}?)?(\d+)(?:거래)?일(?:째)?\s?(?:연속\s?)?(?:올|상승|오름)", s):
+                streak.setdefault(m.group(3), []).append(where)
+    if len(streak) > 1:
+        add("연속 일수 엇갈림", " · ".join(sorted({w for v in streak.values() for w in v}))[:120], " / ".join(f"{k}일째: {len(v)}곳" for k, v in streak.items()), "같은 날 기준이면 같은 숫자로(live_kr 종가 등락으로 셈)")
+    qa_ = jread(os.path.join(MSR, "market", "qa.json"), {}) or {}
+    ref_d = S.get("asof") or ""
+    if ref_d:
+        rm, rd = int(ref_d[5:7]), int(ref_d[8:10])
+        for it in qa_.get("items") or []:
+            src = str(it.get("src") or "")
+            ds = [(int(a), int(b)) for a, b in re.findall(r"(1[0-2])/(\d{1,2})", src)]
+            if str(it.get("at") or "")[:10] >= ref_d:   # 그 뒤에 다시 쓴 답(근거 줄만 옛것)은 봐줌
+                continue
+            if ds and max(ds) < (rm, rd - 1 if rd > 2 else rd):
+                add("근거 묵음", "고객 질문 답 「" + str(it.get("q"))[:24] + "」", src, f"근거 날짜가 판정 기준일({ref_d})보다 이틀 넘게 앞 — 지난 종가로 다시 쓰기")
     out = {"at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "ok": not probs, "n": len(probs), "problems": probs[:40], "checked": len(T), "src": ats,
            "say": {"at": S.get("at"), "word": S.get("word"), "markets": [{k: m.get(k) for k in ("key", "share_txt", "line", "dist")} for m in S.get("markets") or []]},
            "note": "원본 say.json 과 아침판·고객 질문 답·오늘 한 장 글을 맞춰 본 결과 · 찾기만 함"}
