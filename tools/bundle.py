@@ -32,7 +32,8 @@ def main():
     # 원본 목록: 주석 안에 있으면 그것, 아니면 블록 전체
     la, lb = block.find(LS), block.find(LE)
     listing = block[la + len(LS):lb] if la >= 0 and lb > la else block
-    files = [m.group(1) for m in TAG.finditer(listing) if m.group(1) != OUT and not CHUNK.match(m.group(1))]
+    live = re.sub(r"<!·.*?·>", "", listing, flags=re.S)   # 🧹 12/4 목록 안 <!· … ·> 주석에 넣어 끈 줄(dial.js·fan.js)은 합치지 않음 — 전엔 주석 안 줄도 합쳐져 「끔」이 안 먹었음
+    files = [m.group(1) for m in TAG.finditer(live) if m.group(1) != OUT and not CHUNK.match(m.group(1))]
     if not files:
         print("목록이 비어 있음"); sys.exit(2)
     parts, bad = [], []

@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … stab.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "fan.js", "dial.js", "notice.js", "split.js", "stab.js"],[4, 173, 230, 375, 488, 564, 679]);
+__bs(9,93,["pick.js", "weekdir.js", "notice.js", "split.js", "stab.js"],[4, 173, 230, 306, 421]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -227,264 +227,6 @@ __bk(93);
 })();
 ;
 __bk(94);
-/* ======== fan.js ======== */
-/* 🪭 12/3 A12/3-1 「지나온 후보 부채꼴 — 앱이 띄운 뒤 실제로 어디로 갔나」 (사용자 12/3 「네 추천대로 해」)
-   👀 오늘 눈여겨볼 종목(pick.js)을 펼치면 맨 위에 그림 한 장:
-   ① 가로 = 신호 뒤 거래일 0→20 · 세로 = 신호 날 값에서 오르내린 %
-   ② 고른 시장 하나(칩 · 기본 = 목록 맨 위 후보의 시장)의 지난 실제 컵 신호가 옅은 선으로 깔리고,
-      날마다 가운데 값(중간값) 줄 + 4개 중 가운데 2개(25~75%) 띠가 부채꼴로 퍼짐
-   ③ 오늘 목록에 있는 후보는 굵은 선(그 종목 신호 뒤 지금까지 걸어온 길) · 끝에 점 — 「이 점이 앞으로 들어갈 길」
-   ④ 목록에서 −10% 밑으로 밀려 사라진 후보도 옅은 선으로 그대로 남음(숨기지 않음)
-   ⑤ 선 근처를 누르면 그 종목·신호 날짜·지금 오르내림
-   ⑥ 머리에 「신호 N개 · 서로 다른 날 M일」 — M 이 10일 밑이면 띠·중간값을 그리지 않고 선만(한두 번의 하락장을 찍은 사진일 수 있어서)
-   자료: archive/x/perf_cup.json signals[].path(이미 날마다 갱신 · 새 자료 없음) · 새 판정 없음 · 예측 아님 · 사라는 뜻 아님 */
-(function(){
-  var MK = null, P = null, T0 = 0, BUSY = false, PICK = null, XMAX = 20;
-  var NM = {KR: "한국", US: "미국", JP: "일본", HK: "홍콩", CN: "중국"}, ORD = ["KR", "US", "JP", "HK", "CN"];
-  function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function sg(v){ if (v == null || isNaN(v)) return "–"; var a = Math.abs(v).toFixed(1); return (+a === 0 ? "" : v > 0 ? "+" : "−") + a + "%"; }
-  function md(s){ var m = /\d{4}-(\d\d)-(\d\d)/.exec(String(s || "")); return m ? (+m[1]) + "/" + (+m[2]) : ""; }
-  function nm(s){ return String(s || "").replace(/\s+-\s+.*$/, "").replace(/\s+(Common|Class [A-Z]|Ordinary|American Depositary).*$/i, "").replace(/,?\s+(Inc|Corp|Corporation|Co|Ltd|Limited|plc|N\.V|S\.A|Holdings?|Group|CORP|CO|LTD|INC)\.?$/i, "").trim(); }
-  function mkt(c){ c = String(c || ""); if (/\.K[SQ]$/.test(c)) return "KR"; if (/\.T$/.test(c)) return "JP"; if (/\.HK$/.test(c)) return "HK"; if (/\.S[SZ]$/.test(c)) return "CN"; return "US"; }
-  function load(){
-    if (P && Date.now() - T0 < 600000) return Promise.resolve(P);
-    if (BUSY || !window.getJSON) return Promise.resolve(P); BUSY = true;
-    return getJSON("archive/x/perf_cup.json?" + Math.floor(Date.now() / 600000), {ttl: 600000}).then(function(j){ BUSY = false; if (j && j.signals) { P = j; T0 = Date.now(); } return P; }, function(){ BUSY = false; return P; });
-  }
-  /* 오늘 목록의 ☕ 컵 후보 코드(🪃 바닥 반등 줄은 뺌) — 순서 그대로 */
-  function cands(){
-    var b = document.querySelector("#pickbox .pk-b"); if (!b) return [];
-    var out = [], cup = false;
-    Array.prototype.forEach.call(b.children, function(n){
-      if (n.classList.contains("pk-k")) { cup = /☕/.test(n.textContent); return; }
-      if (!cup) return;
-      var rows = n.matches && n.matches(".pk-r[data-op]") ? [n] : n.querySelectorAll ? n.querySelectorAll(".pk-r[data-op]") : [];
-      Array.prototype.forEach.call(rows, function(r){ out.push({code: r.getAttribute("data-op"), off: r.classList.contains("off")}); });
-    });
-    return out;
-  }
-  function q(a, p){ if (!a.length) return null; var s = a.slice().sort(function(x, y){ return x - y; }), i = (s.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); }
-  function model(m){
-    var S = P.signals.filter(function(s){ return s.mkt === m && s.path && s.path.length; });
-    var days = {}; S.forEach(function(s){ days[s.d0] = 1; });
-    var C = cands(), cs = {}, mine = [];
-    C.forEach(function(c){ cs[c.code] = c; });
-    S.forEach(function(s){ if (cs[s.code]) mine.push(s); });
-    var st = [];
-    for (var t = 0; t <= XMAX; t++){
-      var v = S.filter(function(s){ return s.path.length > t; }).map(function(s){ return s.path[t]; });
-      st.push(v.length >= 5 ? {n: v.length, md: q(v, .5), lo: q(v, .25), hi: q(v, .75)} : null);
-    }
-    var last = null; for (var k = XMAX; k >= 0; k--) if (st[k]) { last = k; break; }
-    return {m: m, S: S, M: Object.keys(days).length, mine: mine, st: st, last: last, band: Object.keys(days).length >= 10};
-  }
-  function chart(D){
-    var W = 340, H = 196, L = 34, R = 8, T = 10, B = 22, w = W - L - R, h = H - T - B;
-    var vals = [0];
-    D.st.forEach(function(x){ if (x && D.band) vals.push(x.lo, x.hi); });
-    D.S.forEach(function(s){ s.path.slice(0, XMAX + 1).forEach(function(v){ vals.push(v); }); });
-    var lo = Math.max(-50, Math.min.apply(null, vals)), hi = Math.min(50, Math.max.apply(null, vals));
-    var sp = Math.max(10, hi - lo); lo = Math.floor((lo - sp * .06) / 5) * 5; hi = Math.ceil((hi + sp * .06) / 5) * 5;
-    function X(t){ return L + w * t / XMAX; } function Y(v){ return T + h * (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo); }
-    function line(a){ return a.slice(0, XMAX + 1).map(function(v, i){ return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join(""); }
-    var g = "", step = (hi - lo) > 40 ? 20 : 10;
-    for (var v = Math.ceil(lo / step) * step; v <= hi; v += step)
-      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" class="fn-g' + (v === 0 ? ' z' : '') + '"/><text x="' + (L - 4) + '" y="' + (Y(v) + 3.5).toFixed(1) + '" class="fn-t" text-anchor="end">' + (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + '</text>';
-    [0, 5, 10, 15, 20].forEach(function(t){ g += '<text x="' + (t === XMAX ? W - R : t ? X(t) : L - 2).toFixed(1) + '" y="' + (H - 6) + '" class="fn-t" text-anchor="' + (t === XMAX ? "end" : t ? "middle" : "start") + '">' + (t ? t + "일" : "신호") + '</text>'; });
-    var mineSet = {}; D.mine.forEach(function(s){ mineSet[s.code] = 1; });
-    var bg = D.S.filter(function(s){ return !mineSet[s.code] && s.path.length > 1; }).map(function(s){ return '<path d="' + line(s.path) + '" class="fn-l"/>'; }).join("");
-    var band = "", med = "";
-    if (D.band && D.last != null){
-      var up = [], dn = [], mm = [];
-      for (var t = 0; t <= D.last; t++){ var x = D.st[t]; if (!x) continue; up.push([X(t), Y(x.hi)]); dn.unshift([X(t), Y(x.lo)]); mm.push([X(t), Y(x.md)]); }
-      band = '<path d="M' + up.concat(dn).map(function(p){ return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L") + 'Z" class="fn-b"/>';
-      med = '<path d="M' + mm.map(function(p){ return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L") + '" class="fn-m"/>';
-      var e0 = D.st[D.last]; med += '<circle cx="' + X(D.last).toFixed(1) + '" cy="' + Y(e0.md).toFixed(1) + '" r="3" class="fn-md"/>';
-    }
-    var mine = D.mine.map(function(s){ var a = s.path.slice(0, XMAX + 1), i = a.length - 1;
-      return '<path d="' + line(a) + '" class="fn-c"/><circle cx="' + X(i).toFixed(1) + '" cy="' + Y(a[i]).toFixed(1) + '" r="3.6" class="fn-cd"/>'; }).join("");
-    var mouth = '<circle cx="' + X(0).toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" r="4" class="fn-o"/>';
-    D.geo = {X: X, Y: Y, L: L, w: w, W: W, H: H, lo: lo, hi: hi, T: T, h: h};
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="fn-svg" role="img" aria-label="' + e(NM[D.m]) + ' 돌파 신호 뒤 오르내림 부채꼴"><defs><clipPath id="fnclip"><rect x="' + L + '" y="' + T + '" width="' + w + '" height="' + h + '"/></clipPath></defs>' + g +
-      '<g clip-path="url(#fnclip)">' + bg + band + med + mine + '</g>' + mouth + '<g class="fn-pin"></g></svg>';
-  }
-  function html(){
-    var have = {}; P.signals.forEach(function(s){ have[s.mkt] = (have[s.mkt] || 0) + 1; });
-    var C = cands(), first = C.filter(function(c){ return !c.off; })[0] || C[0];
-    if (!MK || !have[MK]) MK = first && have[mkt(first.code)] ? mkt(first.code) : ORD.filter(function(m){ return have[m]; })[0];
-    if (!MK) return "";
-    var D = model(MK); PICK = D;
-    var chips = ORD.filter(function(m){ return have[m]; }).map(function(m){ return '<button type="button" class="fn-ch' + (m === MK ? " on" : "") + '" data-fnm="' + m + '">' + NM[m] + '</button>'; }).join("");
-    var head = "신호 " + D.S.length + "개 · 서로 다른 날 " + D.M + "일" + (P.first ? " · " + md(P.first) + "부터" : "");
-    var x20 = D.st[XMAX], xl = D.last != null ? D.st[D.last] : null, sum;
-    if (!D.band) sum = "신호 난 날이 " + D.M + "일뿐이라 가운데 줄·띠는 안 그려요 — 몇 번의 장을 찍은 사진일 수 있어요. 선 하나하나만 보세요";
-    else if (x20) sum = "가운데 값: 신호 20거래일 뒤 " + sg(x20.md) + " · 4개 중 가운데 2개는 " + sg(x20.lo) + " ~ " + sg(x20.hi) + " (20일 채운 " + x20.n + "개)";
-    else if (xl) sum = "가운데 값: 신호 " + D.last + "거래일 뒤 " + sg(xl.md) + " (" + xl.n + "개 · 20일 채운 신호는 아직 5개 밑)";
-    else sum = "아직 날짜가 짧아요";
-    var mineT = D.mine.length ? "굵은 선 = 오늘 목록 후보 " + D.mine.length + "개가 신호 뒤 걸어온 길(끝 점 = 지금)" : "오늘 목록 후보는 이 시장에 없어요 — 왼쪽 흰 점이 오늘 후보의 출발 자리";
-    return '<div class="fn-h"><b>🪭 지나온 후보 부채꼴</b><small>앱이 띄운 돌파 신호가 실제로 간 길</small></div>' +
-      '<div class="fn-cs">' + chips + '</div><p class="fn-n">' + e(head) + '</p>' + chart(D) +
-      '<p class="fn-cap" aria-live="polite">선 근처를 누르면 어떤 종목인지 보여요</p>' +
-      '<p class="fn-s">' + e(sum) + '</p><p class="fn-f">' + e(mineT) + ' · 옅은 선 = 지난 신호 하나하나(목록에서 사라진 것 포함) · 실제 기록 · 예측 아님 · 사라는 뜻 아님</p>';
-  }
-  function draw(){
-    var b = document.querySelector("#pickbox .pk-b"); if (!b) return;
-    var box = b.querySelector(".fn-box");
-    if (!P){ load().then(function(j){ if (j) draw(); }); return; }
-    var h = ""; try { h = html(); } catch(x) { h = ""; }
-    if (!h){ if (box) box.remove(); return; }
-    if (!box){ box = document.createElement("div"); box.className = "fn-box"; box.setAttribute("data-noemo", "1"); var nt = b.querySelector(".pk-nt"); if (nt) nt.insertAdjacentElement("afterend", box); else b.insertBefore(box, b.firstChild); box.__h = ""; }
-    if (box.__h !== h){ box.innerHTML = h; box.__h = h; }
-  }
-  function pin(ev, svg){
-    var D = PICK, G = D && D.geo; if (!G) return;
-    var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * G.W / r.width, py = (ev.clientY - r.top) * G.H / r.height;
-    var t = Math.max(0, Math.min(XMAX, Math.round((px - G.L) / G.w * XMAX))), best = null, bd = 1e9;
-    D.S.forEach(function(s){
-      var i = Math.min(t, s.path.length - 1); if (i < 0) return;
-      var dx = (G.X(i) - px), dy = (G.Y(s.path[i]) - py), d = dx * dx + dy * dy;
-      if (d < bd){ bd = d; best = s; }
-    });
-    var cap = svg.parentNode.querySelector(".fn-cap"), pg = svg.querySelector(".fn-pin");
-    if (!best || bd > 900){ if (cap) cap.textContent = "선 근처를 누르면 어떤 종목인지 보여요"; if (pg) pg.innerHTML = ""; return; }
-    var a = best.path.slice(0, XMAX + 1);
-    if (pg) pg.innerHTML = '<path d="' + a.map(function(v, i){ return (i ? "L" : "M") + G.X(i).toFixed(1) + " " + G.Y(v).toFixed(1); }).join("") + '" class="fn-p"/>';
-    if (cap) cap.textContent = nm(best.name) + " · 신호 " + md(best.d0) + " · " + best.days + "거래일 지남 · 지금 " + sg(best.now) + (best.maxdd != null ? " · 가장 깊이 " + sg(best.maxdd) : "") + (best.maxup != null ? " · 가장 높이 " + sg(best.maxup) : "");
-  }
-  document.addEventListener("click", function(ev){
-    var c = ev.target.closest && ev.target.closest("#pickbox [data-fnm]");
-    if (c){ ev.stopPropagation(); MK = c.getAttribute("data-fnm"); draw(); return; }
-    var s = ev.target.closest && ev.target.closest("#pickbox .fn-svg");
-    if (s){ ev.stopPropagation(); pin(ev, s); }
-  }, true);
-  var MT = 0; try { new MutationObserver(function(){ clearTimeout(MT); MT = setTimeout(function(){ try { draw(); } catch(x) {} }, 120); }).observe(document.getElementById("main") || document.body, {childList: true, subtree: true}); } catch(x) {}
-  window.__fanHtml = function(p, m){ if (p){ P = p; T0 = Date.now(); } if (m) MK = m; return P ? html() : ""; };   // 점검용
-  var st = document.createElement("style");
-  st.textContent = ".fn-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;margin:0 0 10px}" +
-    ".fn-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.fn-h b{font-size:14px}.fn-h small{font-size:12px;color:var(--sub)}" +
-    ".fn-cs{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}.fn-ch{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer}.fn-ch.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}" +
-    ".fn-n{margin:2px 0 4px;font-size:12px;color:var(--sub)}.fn-svg{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointer}" +
-    ".fn-g{stroke:var(--line);stroke-width:.6}.fn-g.z{stroke:var(--dim);stroke-width:.9}.fn-t{fill:var(--dim);font-size:9.5px}" +
-    ".fn-l{fill:none;stroke:var(--dim);stroke-width:.8;opacity:.28}.fn-b{fill:var(--acc);opacity:.2}.fn-m{fill:none;stroke:var(--acc);stroke-width:2.2}.fn-md{fill:var(--acc)}" +
-    ".fn-c{fill:none;stroke:#f5b942;stroke-width:2.2}.fn-cd{fill:#f5b942;stroke:var(--panel);stroke-width:1.2}.fn-o{fill:var(--text);stroke:var(--panel);stroke-width:1.5}.fn-p{fill:none;stroke:var(--text);stroke-width:2}" +
-    ".fn-cap{margin:4px 0 2px;font-size:12.5px;color:var(--text);min-height:18px;line-height:1.45;word-break:keep-all}.fn-s{margin:2px 0;font-size:13px;font-weight:700;line-height:1.45;word-break:keep-all}.fn-f{margin:2px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45;word-break:keep-all}";
-  document.head.appendChild(st);
-})();
-;
-__bk(95);
-/* ======== dial.js ======== */
-/* 🎚 12/2 A12/2-1 「종가 다이얼 — 오늘 시장이 이만큼 움직이면?」 (사용자 12/2 「2-1 진행」)
-   🏠 🚧 오늘 바뀔 수 있는 곳 카드 안에 다이얼 하나: −5% … +5% 를 끌면
-   ① 13곳(미국은 S&P500·나스닥100 한 묶음)이 「그만큼 움직인 뒤 선까지 남은 거리」 순으로 다시 줄 서고
-   ② 그 움직임이면 선을 넘는 곳은 불이 켜지며 「주식 0% → 50%」 꼬리표
-   ③ 💰 100만원(💼 기본 포트 기준)일 때 미국이 넘으면 3일 뒤 주식 몫이 얼마가 되는지(say.js E.next 의 같은 숫자)
-   새 자료·새 판정 없음 — say.js 가 그린 숫자(window.__ezE.edges · next · mix)를 화면 안에서 다시 셈할 뿐 · 종가 기준 · 예측 아님
-   지역 칩(전체·한국·미국·중국·홍콩·일본)을 고르면 그 시장만 움직임 · 값은 손을 떼도 남고 「0으로」 단추로 되돌림(읽을 시간) · 저장 안 함
-   say.js 가 4초마다 다시 그려도(카드 글자 바뀔 때만) 다이얼은 같은 값으로 다시 붙음 */
-(function(){
-  var V = 0, RG = "all", RGN = [["all", "전체"], ["kr", "한국"], ["us", "미국"], ["cn", "중국·홍콩"], ["jp", "일본"]];
-  function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function n0(v){ return v == null || isNaN(v) ? "–" : Math.round(v).toLocaleString("ko-KR"); }
-  function reg(x){
-    var k = String(x.key || "") + " " + String(x.name || "");
-    if (/kospi|kosdaq|코스피|코스닥/i.test(k)) return "kr";
-    if (/sp500|nasdaq|sox|미국|나스닥|반도체/i.test(k)) return "us";
-    if (/nikkei|n225|topix|닛케이|일본/i.test(k)) return "jp";
-    return "cn";
-  }
-  function all(){ var E = window.__ezE, G = E && E.edges; return G ? G.hot.concat(G.warm, G.far) : []; }
-  /* 움직임 m% 뒤 선까지 거리: ↑ 선 = 선/(지금×(1+m)) − 1 (0 이하면 넘음) · ↓ 선 = 1 − 선/(지금×(1+m)) (0 아래면 내려감) */
-  function after(x, m){
-    var f = 1 + m / 100;
-    if (x.dir === "up"){ var d = x.over ? 0 : x.d; return ((1 + d / 100) / f - 1) * 100; }
-    return (1 - (1 - x.d / 100) / f) * 100;
-  }
-  function calc(){
-    return all().map(function(x){
-      var m = RG === "all" || reg(x) === RG ? V : 0, d2 = after(x, m), flip = x.dir === "up" ? (d2 <= 0.0001 && !x.over) : d2 < 0;
-      var held = x.dir === "up" && x.over && d2 <= 0.0001, lost = x.dir === "up" && x.over && !held;   // 이미 넘은 곳이 다시 선 아래로 내려오면 「넘은 게 취소」
-      return {x: x, m: m, d2: d2, flip: flip, held: held, lost: lost};
-    }).sort(function(a, b){
-      var fa = a.flip || a.held || a.lost, fb = b.flip || b.held || b.lost; if (fa !== fb) return fa ? -1 : 1;
-      return a.d2 - b.d2;
-    });
-  }
-  function tag(r){
-    var x = r.x;
-    if (x.dir === "up") return (x.hold ? "넘고 " + x.hold + " " : "") + "주식 " + x.fr + "% → " + x.to + "%";
-    return "주식 " + x.fr + "%" + (x.to != null ? " → " + x.to + "%" : " → 줄임");
-  }
-  function money(R){
-    var E = window.__ezE; if (!E || !E.mix || !E.next || !/포트/.test(E.mix.src || "")) return "";
-    var us = R.filter(function(r){ return reg(r.x) === "us" && r.x.dir === "up"; })[0]; if (!us) return "";
-    var s = E.next.steps, now = s[0] && s[0].v, nx = s[1] && s[1].v; if (now == null || nx == null) return "";
-    if (us.flip || us.held) return '💰 100만원(💼 기본 포트)이면 미국이 선 위에서 3일 버틸 때 주식 <b>' + now + '만원 → ' + nx + '만원</b>' + (s[2] ? ' <small>(흔들림도 잦아들면 ' + s[2].v + '만원)</small>' : '');
-    return '💰 100만원(💼 기본 포트) 주식 <b>' + now + '만원 그대로</b> <small>· 미국 선까지 ' + Math.max(0, us.d2).toFixed(1) + '% 남음' + (us.lost ? ' (오늘 넘은 게 취소)' : '') + '</small>';
-  }
-  function body(){
-    var R = calc(), fl = R.filter(function(r){ return r.flip; }), lo = R.filter(function(r){ return r.lost; });
-    var sv = (V > 0 ? "+" : V < 0 ? "−" : "") + Math.abs(V).toFixed(1) + "%", who = RG === "all" ? "모든 시장" : RGN.filter(function(g){ return g[0] === RG; })[0][1];
-    var h = '<p class="dl-s">' + (V === 0 ? "다이얼을 끌어 보세요 — 오늘 종가가 지금보다 움직이면 어디가 바뀌는지" :
-      who + '이 지금보다 <b>' + sv + '</b> 움직이면 → ' + (fl.length ? '<b class="dl-n">' + fl.length + '곳 바뀜</b>' : '바뀌는 곳 없음') + (lo.length ? ' · ' + lo.map(function(r){ return e(r.x.name); }).join("·") + '은 오늘 넘은 게 취소' : '')) + '</p>';
-    var M = money(R); if (M && V !== 0) h += '<p class="dl-m">' + M + '</p>';
-    if (V !== 0) h += '<div class="dl-l">' + R.slice(0, Math.max(6, fl.length + 3)).map(function(r){
-      var x = r.x, up = x.dir === "up", st = r.held ? "이미 넘음" : r.lost ? "선 아래로 · " + r.d2.toFixed(1) + "% 남음" : r.flip ? (up ? "선 넘음" : "선 아래로") : (up ? Math.max(0, r.d2).toFixed(1) + "% 남음" : r.d2.toFixed(1) + "% 위");
-      var mv = r.m === 0 && V !== 0 ? ' <small class="dl-z">안 움직임</small>' : '';
-      return '<span class="dl-r' + (r.flip ? " on" : "") + (up ? "" : " dn") + '"><i aria-hidden="true">' + (up ? "↑" : "↓") + '</i><b>' + e(x.name) + mv + '</b><em>' + e(st) + '</em>' + (r.flip || r.held ? '<small class="dl-t">' + e(tag(r)) + '</small>' : r.lost ? '<small class="dl-t dl-lo">오늘 넘은 게 취소 · 주식 ' + x.fr + '% 그대로</small>' : '') + '</span>';
-    }).join("") + (R.length > Math.max(6, fl.length + 3) ? '<span class="dl-more">나머지 ' + (R.length - Math.max(6, fl.length + 3)) + '곳은 더 멀어요</span>' : '') + '</div>';
-    return h;
-  }
-  function html(){
-    return '<div class="dl" data-noemo="1"><div class="dl-h"><b>🎚 오늘 종가가 이만큼 움직이면?</b><button type="button" class="dl-0" data-dl0="1"' + (V === 0 ? " hidden" : "") + '>0으로</button></div>' +
-      '<div class="dl-g" role="group" aria-label="움직일 시장">' + RGN.map(function(g){ return '<button type="button" data-dlg="' + g[0] + '" class="' + (g[0] === RG ? "on" : "") + '">' + g[1] + '</button>'; }).join("") + '</div>' +
-      '<div class="dl-in"><span>−5%</span><input type="range" min="-5" max="5" step="0.1" value="' + V + '" aria-label="오늘 종가 움직임(%)"><span>+5%</span></div>' +
-      '<div class="dl-b">' + body() + '</div>' +
-      '<span class="ez-nt">지금 값에서 그만큼 더 오르내린 채 종가가 나면 · 규칙 그대로 계산 · 미국은 선 넘고 3일 버텨야 몫이 바뀜 · 예측 아님</span></div>';
-  }
-  function card(){ return document.querySelector("#sayhero .ezq"); }
-  function mount(){
-    var c = card(); if (!c || !all().length) return;
-    var d = c.querySelector(".dl");
-    if (!d){ var tmp = document.createElement("div"); tmp.innerHTML = html(); d = tmp.firstChild; var hd = c.querySelector(".ezp-h"); if (hd && hd.nextSibling) c.insertBefore(d, hd.nextSibling); else c.appendChild(d); }
-    c.classList.toggle("dl-on", V !== 0);
-  }
-  function refresh(){
-    var c = card(); if (!c) return; var d = c.querySelector(".dl"); if (!d){ mount(); return; }
-    d.querySelector(".dl-b").innerHTML = body();
-    var z = d.querySelector(".dl-0"); if (z) z.hidden = V === 0;
-    [].forEach.call(d.querySelectorAll("[data-dlg]"), function(b){ b.classList.toggle("on", b.dataset.dlg === RG); });
-    c.classList.toggle("dl-on", V !== 0);
-  }
-  document.addEventListener("input", function(ev){
-    var t = ev.target; if (!t || !t.closest || !t.closest(".dl-in")) return;
-    V = Math.round((+t.value || 0) * 10) / 10; if (Math.abs(V) < 0.05) V = 0; refresh();
-  });
-  document.addEventListener("click", function(ev){
-    if (!ev.target.closest) return;
-    var g = ev.target.closest("[data-dlg]"), z = ev.target.closest("[data-dl0]"), any = ev.target.closest(".dl");
-    if (!any) return; ev.stopPropagation();
-    if (g){ RG = g.dataset.dlg; refresh(); return; }
-    if (z){ V = 0; var i = any.querySelector("input[type=range]"); if (i) i.value = 0; refresh(); }
-  }, true);
-  /* say.js 가 카드를 다시 그리면(innerHTML) 다이얼이 사라짐 → 같은 값으로 다시 붙임 */
-  function watch(){ try { var q = 0; new MutationObserver(function(){ if (!q) q = setTimeout(function(){ q = 0; mount(); }, 60); }).observe(document.getElementById("main") || document.body, {childList: true, subtree: true}); } catch(x) {} setInterval(mount, 2000); mount(); }
-  var css = document.createElement("style");
-  css.textContent =
-    ".dl{border-top:1px solid var(--line);margin-top:8px;padding:10px 0 4px}.dl-h{display:flex;align-items:center;justify-content:space-between;gap:8px}.dl-h b{font-size:15px;font-weight:900}" +
-    ".dl-0{font:inherit;font-size:12.5px;font-weight:800;color:var(--acc);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer}" +
-    ".dl-g{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.dl-g button{font:inherit;font-size:12.5px;color:var(--sub);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 11px;min-height:32px;cursor:pointer}.dl-g button.on{color:var(--text);font-weight:800;border-color:var(--acc);background:rgba(37,99,235,.12)}" +
-    ".dl-in{display:flex;align-items:center;gap:8px;margin:6px 0}.dl-in span{flex:0 0 auto;font-size:11.5px;color:var(--sub)}.dl-in input{flex:1;min-width:0;height:36px;accent-color:var(--acc);touch-action:pan-y}" +
-    ".dl-s{margin:4px 0;font-size:14px;line-height:1.5}.dl-s b{font-weight:900}.dl-n{color:#f0a020}.dl-m{margin:4px 0 6px;font-size:13.5px;line-height:1.5}.dl-m small{color:var(--sub)}" +
-    ".dl-l{display:flex;flex-direction:column;gap:4px;margin-top:4px}.dl-r{display:grid;grid-template-columns:22px 1fr auto;align-items:center;column-gap:8px;padding:6px 8px;border-radius:10px;background:var(--panel2);transition:background .2s,box-shadow .2s}" +
-    ".dl-r>i{font-style:normal;font-weight:900;color:var(--acc);text-align:center}.dl-r.dn>i{color:#c2620a}.dl-r b{font-size:14px;font-weight:800;min-width:0}.dl-r em{font-style:normal;font-size:13px;font-weight:800;text-align:right;color:var(--sub)}" +
-    ".dl-r .dl-z{font-weight:500;font-size:11px;color:var(--sub)}.dl-t{grid-column:2/4;font-size:12px;font-weight:800;color:#f0a020}" +
-    ".dl-lo{color:var(--sub)}.dl-r.on{background:rgba(240,160,32,.16);box-shadow:inset 0 0 0 1.5px rgba(240,160,32,.7)}.dl-r.on em{color:#f0a020}.dl-more{font-size:12px;color:var(--sub);padding:2px 8px}" +
-    ".ezq.dl-on>.ezq-r,.ezq.dl-on>.ezq-l{display:none}";
-  document.head.appendChild(css);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
-})();
-;
-__bk(96);
 /* ======== notice.js ======== */
 /* 📢 11/25 안내 공지 — 사용자 「어플 처음에 안내 공지를 띄우자」
    계산 저장소(market-strategy-report)가 11/24 저녁부터 GitHub 에 막힘 → 11/27 부터 오라클 서버로 옮겨 정상 계산. 서버 자료가 36시간 넘게 묵을 때만 공지.
@@ -560,7 +302,7 @@ __bk(96);
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", go); else go();
 })();
 ;
-__bk(97);
+__bk(95);
 /* ======== split.js ======== */
 /* CH Investing — 🧩 오늘 화면 나누기 (12/02 사용자 「오늘 칸을 좀 심플하게 · 옆에 한 장은 별거 없으니 어디 합치고 · 시장/종목 카테고리를 만들어 오늘의 기능을 분산」 → 「네 뜻대로 진행」)
    아래 탭: 🏠 오늘 · 🌐 시장 · 🔍 종목 · 📝 제안서(+고객에게 한 장·포트 진단) · 🛍️ 상품   (nav2.js GROUPS)
@@ -675,7 +417,7 @@ __bk(97);
   };
 })();
 ;
-__bk(98);
+__bk(96);
 /* ======== stab.js ======== */
 /* 🛡 11/18 안정도 (사용자 「어플 안정도를 좀 높여 포괄적으로」) — 묶음 맨 끝에서 읽힘
    ① 화면 그리기 보호: go()(탭 열기)가 그리다 오류를 내면 전엔 화면이 반쯤 그려진 채 멈추거나 비었음
@@ -723,5 +465,5 @@ __bk(98);
   }, 3000);
 })();
 ;
-__bk(99);
+__bk(97);
 __be(9);
