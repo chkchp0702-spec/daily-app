@@ -2217,18 +2217,53 @@ __bk(91);
      ① 한 문장(쉬운 말) ② 100만원이 있다면(주식·금·현금 그림) ③ 시장마다 10칸 중 몇 칸 + 다시 사는 때 ④ 바닥인가요? 4단계 — 어려운 말(○○일선·계단·같은 꼴) 은 첫 화면에서 뺌(근거·자세히엔 그대로)
      🧠 두뇌 자리: brain/state.json 의 easy 가 있으면 그 말을 먼저 씀 — {at, say, sub, mix:{stock,gold,cash}, bottom:{kospi:{lv:"gray|orange|yellow|green", t}, kosdaq:{…}, us:{…}}, todo}. 없으면 원본(say.json)·포트(port.json)·바닥 점검표(bear.json floor)로 그림 */
   var LVN = {gray: 0, orange: 1, yellow: 2, green: 3}, LVT = ["아직 바닥 신호가 아니에요", "많이 빠져서 바닥 근처일 수 있어요", "바닥일 가능성이 높아졌어요", "바닥을 다지는 중이에요"], LVI = ["⚪", "🟠", "🟡", "🟢"];
+  /* 🩹 12/4 사용자 「이게 말이 되니?」 — 두뇌가 11:35에 「코스피 7일째 올라 5,600 · 50일선까지 2.5%」를 썼는데 실제는 어제 종가 5,518(거리 4.1%) · 지금 5,411(−1.9%, 거리 6.1%)
+     → 두뇌 문장도 화면에 올리기 전에 숫자를 검사: 지수 값(1,000 넘는 수)은 지금값·어제 종가·선 중 하나와 1% 안, 거리 %는 실제 거리와 0.5%p 안, 「올라」인데 오늘 −0.5% 아래면(반대도) 버리고 자동 문장 */
+  function brainOk(BE, M){
+    if (!BE || !(BE.say || BE.sub)) return false;
+    var tx = (BE.say || "") + " " + (BE.sub || ""), R = M.rows || [], refs = [], dists = [];
+    (S && S.markets || []).forEach(function(r){ if (r.close) refs.push(+r.close); if (r.line) refs.push(+r.line); (r.steps || []).forEach(function(t){ if (t.line) refs.push(+t.line); }); });
+    R.forEach(function(r){ if (r.px) refs.push(+r.px); if (r.dist != null) dists.push(Math.abs(r.dist)); if (r.dist0 != null) dists.push(Math.abs(r.dist0)); });
+    if (M.big != null) dists.push(Math.abs(M.big));
+    (M.tiles || []).forEach(function(t){ if (t.chg != null) dists.push(Math.abs(t.chg)); });
+    var big = (tx.match(/\d{1,2},\d{3}(?:\.\d+)?/g) || []).map(function(x){ return +x.replace(/,/g, ""); });
+    for (var i = 0; i < big.length; i++){ if (!refs.some(function(v){ return v > 0 && Math.abs(big[i] / v - 1) <= 0.01; })) return false; }
+    var pc = ((BE.sub || "").match(/(\d+(?:\.\d+)?)\s*%/g) || []).map(function(x){ return parseFloat(x); });
+    for (var j = 0; j < pc.length; j++){ if (pc[j] === 0 || pc[j] === 50 || pc[j] === 100) continue; if (!dists.some(function(v){ return Math.abs(v - pc[j]) <= 0.5; })) return false; }
+    if (M.big != null && M.isT){ var sy = BE.say || "";
+      if (M.big <= -0.5 && /올라|올랐|오른|상승|반등|급등/.test(sy) && !/내려|내렸|하락|급락/.test(sy)) return false;
+      if (M.big >= 0.5 && /내려|내렸|하락|급락/.test(sy) && !/올라|올랐|상승|반등/.test(sy)) return false; }
+    return true;
+  }
+  /* 🩹 12/4 아래 배지 「늘리기 · 미국 주식 100%」와 💰 100만원 「주식 52만원 · 현금 43만원」이 서로 다른 말 — 미국 규칙은 100%지만 💼 포트는 흔들림 맞춤(변동성)으로 주식 칸을 줄여 둠 → 두 숫자를 한 줄에 같이 */
+  function usWhy(M, mix){
+    var w = M.why_word || "", us = (S && S.markets || []).filter(function(r){ return r.key === "us"; })[0];
+    if (!us || us.share == null) return w;
+    w = "🇺🇸 미국 규칙 " + us.share + "%";
+    if (mix && mix.src && /기본 포트/.test(mix.src) && us.share > 0 && mix.stock < us.share - 3) w += " · 실제 주식 " + mix.stock + "%";
+    return w;
+  }
+  window.__brainOk = function(){ try { var M = model(); return M && BN && BN.easy ? brainOk(BN.easy, M) : null; } catch(x) { return null; } };
   function easy(M){
     var BE = (BN && BN.easy && String(BN.easy.at || "").slice(0, 10) === today()) ? BN.easy : {}, big = M.big, wk = M.word_key, day = M.isT ? "오늘" : (md(M.kdate) || "지난 장");
+    if ((BE.say || BE.sub) && !brainOk(BE, M)) BE = {};
     var mv = big == null ? "" : big >= 3 ? "크게 올랐어요" : big >= 0.5 ? "올랐어요" : big > -0.5 ? "거의 그대로예요" : big > -3 ? "내렸어요" : "크게 내렸어요";
     var t0 = M.tiles[0], h1 = mv ? day + " 코스피가 " + mv : (t0 ? day + " 코스피 " + sg(t0.chg) : "오늘의 시장");
     var but = (big != null && ((big >= 3 && wk !== "up") || (big <= -3 && wk === "up"))) ? "하지만 " : "";
     var h2 = wk === "up" ? "주식을 늘려도 되는 때예요" : wk === "down" ? "오늘은 주식을 줄이는 날이에요" : "아직은 현금을 들고 기다릴 때예요";
+    /* 🩹 12/4 맨 위는 코스피 얘기인데 둘째 줄은 미국 규칙(늘리기)을 말해 「코스피 0%인데 늘려도 되는 때?」가 됐음 → 둘째 줄도 코스피 규칙으로 */
+    var k0 = (M.rows || [])[0];
+    if (k0 && k0.key === "kospi" && k0.share != null && k0.line){
+      if (k0.share <= 0) h2 = k0.dist != null && k0.dist > 0.05 ? "코스피는 " + n0(k0.line) + "까지 " + k0.dist.toFixed(1) + "% 남아 아직 현금이에요" : "코스피가 선(" + n0(k0.line) + ")을 넘었어요 · 종가로 확인되면 다시 사요";
+      else if (k0.share >= 100) h2 = "코스피는 주식 그대로 · " + n0(k0.line) + " 아래로 가면 줄여요";
+      else h2 = "코스피는 주식 " + k0.share + "% · " + n0(k0.line) + " 위로 오면 더 사요"; }
     var ns = M.numsel, num = ns && ns.n ? "이번 하락장에서 이렇게 크게 오른 날이 " + ns.n + "번 있었는데, 그중 " + ns.broke + "번은 그 뒤에 더 내려갔어요." : "";
     // ② 100만원이 있다면 — 두뇌가 주면 그 값, 아니면 💼 기본 포트의 오늘 실제 비중
     var mix = null, src = "";
     if (BE.mix && BE.mix.stock != null){ mix = {stock: +BE.mix.stock, gold: +(BE.mix.gold || 0), cash: BE.mix.cash != null ? +BE.mix.cash : Math.max(0, 100 - BE.mix.stock - (BE.mix.gold || 0))}; src = "🧠 두뇌 판단"; }
     else if (PT && PT.rule && PT.rule.now){ var N = PT.rule.now, g = 0, c = 0, st = 0; Object.keys(N).forEach(function(k){ var v = +N[k] || 0; if (/^금/.test(k)) g += v; else if (/현금|단기채|채권/.test(k)) c += v; else st += v; }); mix = {stock: st, gold: g, cash: c}; src = "💼 기본 포트 기준"; }
-    if (mix){ var tt = mix.stock + mix.gold + mix.cash || 100; mix.stock = Math.round(mix.stock / tt * 100); mix.gold = Math.round(mix.gold / tt * 100); mix.cash = 100 - mix.stock - mix.gold; mix.src = src; }
+    if (mix){ var tt = mix.stock + mix.gold + mix.cash || 100; mix.stock = Math.round(mix.stock / tt * 100); mix.gold = Math.round(mix.gold / tt * 100); mix.cash = 100 - mix.stock - mix.gold; mix.src = src;
+      if (/기본 포트/.test(src) && mix.cash >= 20) mix.src = "💼 미국 기본 포트 기준"; }
     // ③ 시장마다 10칸
     var NM = {kospi: ["코스피", "한국 큰 회사들"], kosdaq: ["코스닥", "한국 작은·기술 회사들"], us: ["미국", "S&P500 · 나스닥100"]}, AVG = {"50일선": "최근 50일 평균값", "200일선": "최근 열 달 평균값", "20일선": "최근 한 달 평균값"};
     var rows = M.rows.map(function(r){
@@ -2375,7 +2410,7 @@ __bk(91);
         }
       }
     } catch(x) {}
-    return {edges: edges, book: book, next: nextS, bwhy: BE.why || "", icon: wk === "up" ? "☀️" : wk === "down" ? "🌧" : "⛅", h1: BE.say || h1 + (mv && t0 ? " (" + sg(t0.chg) + ")" : ""), h2: BE.sub || but + h2, why: M.why_word, num: num, todo: BE.todo || "", mix: mix, rows: rows, bot: bot, cav: cav, ix: ix, rows2: rows2, bot2: bot2, grid: grid, race: race, pick: pick, brain: !!(BE.say || BE.sub)};
+    return {edges: edges, book: book, next: nextS, bwhy: BE.why || "", icon: big != null ? (big >= 0.5 ? "☀️" : big <= -0.5 ? "🌧" : "⛅") : wk === "up" ? "☀️" : wk === "down" ? "🌧" : "⛅", h1: BE.say || h1 + (mv && t0 ? " (" + sg(t0.chg) + ")" : ""), h2: BE.sub || h2, why: usWhy(M, mix), num: num, todo: BE.todo || "", mix: mix, rows: rows, bot: bot, cav: cav, ix: ix, rows2: rows2, bot2: bot2, grid: grid, race: race, pick: pick, brain: !!(BE.say || BE.sub)};
   }
   /* 🧮 13곳 한 판 — 정렬은 이 휴대폰에만 기억 · 줄 펼침·예전 두 카드는 화면 상태로만 */
   var GS = 0, GX = {}, GOLD = false, GSN = ["기본순", "등락", "주식 몫", "바닥", "🎲 이익%"];
@@ -2520,7 +2555,7 @@ __bk(91);
         '<span class="ez-lg"><span><i class="zs"></i>주식 <b>' + m.stock + '만원</b></span>' + (m.gold > 0 ? '<span><i class="zg"></i>금 <b>' + m.gold + '만원</b></span>' : '') + '<span><i class="zc"></i>현금 <b>' + m.cash + '만원</b></span></span>' +
         (E.next ? '<span class="ezn"><span class="ezn-k">주식 몫은 이렇게 늘어나요</span>' + E.next.steps.map(function(t){ return '<span class="ezn-s' + (t.now ? " now" : "") + '"><b>' + t.v + '만원</b><small>' + e(t.t) + '</small></span>'; }).join('<i aria-hidden="true">→</i>') + '</span>' +
           '<span class="ez-nt">「미국 절반」 = 평소 몫 ' + Math.round(E.next.raw * 2) + '의 절반 ' + (Math.round(E.next.raw * 10) / 10) + (E.next.sc < 0.97 ? ' → 요즘 많이 흔들려 ×' + E.next.sc.toFixed(2) + ' = ' + m.stock : '') + ' · 규칙 그대로 계산(예측 아님)</span>'
-          : '<span class="ez-nt">' + (m.cash >= 50 ? "절반 넘게 현금으로 쉬고 있어요 — 오르는 장일 때보다 주식을 많이 줄여 둔 상태예요" : m.stock >= 70 ? "대부분 주식에 들어가 있어요" : "주식과 현금을 나눠 들고 있어요") + '</span>') + '</button>'; }
+          : '<span class="ez-nt">' + (m.cash >= 50 ? "절반 넘게 현금으로 쉬고 있어요 — 오르는 장일 때보다 주식을 많이 줄여 둔 상태예요" : m.stock >= 70 ? "대부분 주식에 들어가 있어요" : "주식과 현금을 나눠 들고 있어요") + (/미국 기본 포트/.test(m.src) && m.cash >= 20 ? " · 미국 규칙은 주식이지만 요즘 많이 흔들려 일부를 현금으로 쉬게 했어요" : "") + '</span>') + '</button>'; }
     h += bookHtml(E);
     var GH = gridHtml(E), FO = !!GH && !!(E.pick || (E.race && E.race.length));
     if (FO) h += '<button type="button" class="say-l ezg-old' + (GOPEN ? " on" : "") + '" data-ezgopen="1" aria-expanded="' + GOPEN + '"><b>🧮 13곳 한 판 · 🏁 경주</b><span>등락·주식 몫·바닥·🎲 이익 · 맞대결</span><i>' + (GOPEN ? "▴" : "▾") + '</i></button><div class="ezg-fold"' + (GOPEN ? '' : ' hidden') + '>' + raceHtml(E);
