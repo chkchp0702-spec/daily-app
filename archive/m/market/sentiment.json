@@ -1,6 +1,6 @@
 {
- "at": "2026-12-04 07:20",
- "line": "VIX 18.46(65%) · SPY 풋/콜 0.365 · 외가풋 프리미엄 +12.7%p · 신용 241,355 · 외인 선물 -10,240계약(5일) · 감마 음(−) 30억$·전환선 0.1% 위",
+ "at": "2026-12-04 16:10",
+ "line": "VIX 18.46(65%) · SPY 풋/콜 0.365 · 외가풋 프리미엄 +12.7%p · 신용 241,023 · 외인 선물 +5,402계약(5일) · 감마 음(−) 30억$·전환선 0.1% 위",
  "gex": {
   "updated": "2026-12-04 06:09 KST",
   "date": "2026-12-03",
@@ -48,6 +48,7 @@
   "stale": false
  },
  "on": [
+  "R4",
   "R5"
  ],
  "signals": [
@@ -76,42 +77,42 @@
    "id": "R3",
    "name": "🧾 한국 신용 청산 멈춤",
    "on": false,
-   "level": "신용잔고 241,355 · 60일 최고 대비 -28.7% · 5일 -5.2%",
+   "level": "신용잔고 241,023 · 60일 최고 대비 -28.8% · 5일 -3.6%",
    "then": "20일 코스피 채점 — 가설: 잔고 −10%↑ 줄고 멈춘 뒤 바닥 (7~8월: 38.6→27.4조 뒤 반등)"
   },
   {
    "id": "R4",
    "name": "🔄 외국인 선물 매도 정리",
-   "on": false,
-   "level": "외국인 선물 5일 누적 -10,240계약 (어제까지 -21,222) · 오늘 +0",
+   "on": true,
+   "level": "외국인 선물 5일 누적 +5,402계약 (어제까지 -21,222) · 오늘 +15,642",
    "then": "5·20일 코스피 채점 — 앨버트로스: 기존 매도자 정리만으로 반등 시작"
   },
   {
    "id": "R6",
    "name": "🚀 외국인 선물 강한 매수",
    "on": false,
-   "level": "외국인 선물 5일 -10,240계약 (상위 20% 문턱 +13,000)",
+   "level": "외국인 선물 5일 +5,402계약 (상위 20% 문턱 +13,000)",
    "then": "5일 코스피 채점 — 표본: 상위 20% 다음 5일 +2.58%·승률 70% vs 하위 20% +0.73%·50% (모멘텀, 역발상 아님)"
   },
   {
    "id": "R7",
    "name": "🧯 외국인 선물 투매",
    "on": false,
-   "level": "외국인 선물 5일 -10,240계약 (문턱 −20,000)",
+   "level": "외국인 선물 5일 +5,402계약 (문턱 −20,000)",
    "then": "크기 줄이기 — 표본 11번 다음 20일 코스피 평균 −2.07%·승률 36% (기저 +6.46%·77%)"
   },
   {
    "id": "R8",
    "name": "🔀 현물 팔고 선물 사는 외국인",
    "on": false,
-   "level": "외국인 현물 5일 +55,936억 · 선물 5일 -10,240계약",
+   "level": "외국인 현물 5일 +46,268억 · 선물 5일 +5,402계약",
    "then": "5일 코스피 채점 — 표본 13번 +1.93%·69% (기저 +1.49%·65%, 차이 작음 — 관찰)"
   },
   {
    "id": "R5",
    "name": "🎈 외가 풋 비쌈(보험 수요)",
    "on": true,
-   "level": "SPY 0.90풋 IV−등가 콜 IV +12.7%p · 0.95풋 7.08 · 기록 순위 92%",
+   "level": "SPY 0.90풋 IV−등가 콜 IV +12.7%p · 0.95풋 7.55 · 기록 순위 90%",
    "then": "20일 SPY 채점 — 가설만(종목은 −, 지수는 반대일 수 있음)"
   }
  ],
@@ -139,21 +140,21 @@
   "exp": "2026-12-31",
   "dte": 27,
   "pc_vol": 0.365,
-  "pc_oi": 0.97,
-  "atm_civ": 13.8,
-  "p95_iv": 20.8,
+  "pc_oi": 12.643,
+  "atm_civ": 13.7,
+  "p95_iv": 21.3,
   "p90_iv": 26.4,
-  "skew95": 7.08,
-  "skew90": 12.68
+  "skew95": 7.55,
+  "skew90": 12.67
  },
  "spy_roc5": 3.14,
  "kr": {
   "fut": [
    {
     "d": "2026-12-04",
-    "indiv": 0,
-    "foreign": 0,
-    "inst": 0
+    "indiv": 1814,
+    "foreign": 15642,
+    "inst": -17470
    },
    {
     "d": "2026-12-03",
@@ -183,9 +184,9 @@
   "kospi": [
    {
     "d": "2026-12-04",
-    "indiv": 0,
-    "foreign": 0,
-    "inst": 0
+    "indiv": -4298,
+    "foreign": -9668,
+    "inst": 4580
    },
    {
     "d": "2026-12-03",
@@ -214,24 +215,29 @@
   ],
   "credit": [
    {
-    "d": "2026-12-01",
-    "deposit": 893957.0,
-    "credit": 241355.0,
+    "d": "2026-12-02",
+    "deposit": 917153.0,
+    "credit": 241023.0,
     "raw": {
-     "bizdate": "20261201",
-     "customerDeposit": "893957",
-     "customerDepositDiff": "17162",
-     "customerDepositDiffAbs": "17162",
-     "creditLoan": "241355",
-     "creditLoanDiff": "-2250",
-     "creditLoanDiffAbs": "2250",
-     "beneficiaryCertificateStock": "3002929",
-     "beneficiaryCertificateStockDiff": "29204",
-     "beneficiaryCertificateStockDiffAbs": "29204",
-     "beneficiaryCertificateBond": "2206881",
-     "beneficiaryCertificateBondDiff": "6321"
+     "bizdate": "20261202",
+     "customerDeposit": "917153",
+     "customerDepositDiff": "23196",
+     "customerDepositDiffAbs": "23196",
+     "creditLoan": "241023",
+     "creditLoanDiff": "-332",
+     "creditLoanDiffAbs": "332",
+     "beneficiaryCertificateStock": "3034529",
+     "beneficiaryCertificateStockDiff": "31600",
+     "beneficiaryCertificateStockDiffAbs": "31600",
+     "beneficiaryCertificateBond": "2207835",
+     "beneficiaryCertificateBondDiff": "954"
     },
     "src": "https://stock.naver.com/api/domestic/market/trendDeposit?page=1&pageSize=60"
+   },
+   {
+    "d": "2026-12-01",
+    "deposit": 893957.0,
+    "credit": 241355.0
    },
    {
     "d": "2026-11-30",
@@ -247,11 +253,6 @@
     "d": "2026-11-26",
     "deposit": 851021.0,
     "credit": 246530.0
-   },
-   {
-    "d": "2026-11-25",
-    "deposit": 835107.0,
-    "credit": 249995.0
    }
   ]
  },
@@ -259,33 +260,33 @@
   "R6": {
    "days_on": 17,
    "r5": {
-    "n": 16,
-    "avg": -5.04,
-    "win": 25
+    "n": 17,
+    "avg": -4.36,
+    "win": 29
    },
    "r20": {
-    "n": 7,
-    "avg": -11.68,
-    "win": 0
+    "n": 8,
+    "avg": -9.77,
+    "win": 12
    },
    "verdict": "⏳ 쌓는 중"
   },
   "R8": {
    "days_on": 20,
    "r5": {
-    "n": 18,
-    "avg": -4.44,
-    "win": 28
+    "n": 19,
+    "avg": -3.86,
+    "win": 32
    },
    "r20": {
-    "n": 8,
-    "avg": -11.54,
-    "win": 0
+    "n": 10,
+    "avg": -8.62,
+    "win": 20
    },
    "verdict": "⏳ 쌓는 중"
   },
   "R7": {
-   "days_on": 2,
+   "days_on": 3,
    "r5": {
     "n": 1,
     "avg": 7.3,
@@ -342,6 +343,16 @@
     "n": 4,
     "avg": 7.07,
     "win": 100
+   },
+   "r20": {
+    "n": 0
+   },
+   "verdict": "⏳ 쌓는 중"
+  },
+  "R4": {
+   "days_on": 1,
+   "r5": {
+    "n": 0
    },
    "r20": {
     "n": 0
