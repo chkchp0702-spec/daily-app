@@ -63,6 +63,20 @@ def dl(tks, ohlc=False):
 def krx():
     """외국인·연기금·개인 일별 순매수(억원) · VKOSPI — pykrx (없으면 설치 시도)"""
     info = {}
+    # 12/4 오라클 「한국 수급 자료 받기」(ops/krxflow_install.sh)가 서버 저장소에 올린 CSV 를 먼저 씀 (실험 칸은 비밀 값을 못 보니 pykrx 로그인 불가)
+    if os.path.exists("market/kr_flow_hist.csv"):
+        try:
+            d = pd.read_csv("market/kr_flow_hist.csv", parse_dates=["date"]); out = {}
+            for mk in ("kospi", "kosdaq"):
+                x = d[d.mk == mk].set_index("date").sort_index()
+                if len(x): out[mk] = {"frg": x["frg"], "pen": x["pen"], "ind": x["ind"]}; info[mk] = {"first": str(x.index[0].date()), "last": str(x.index[-1].date()), "src": "csv"}
+            vk = None
+            if os.path.exists("market/vkospi_hist.csv"):
+                v = pd.read_csv("market/vkospi_hist.csv", parse_dates=["date"]).set_index("date")["close"].sort_index(); vk = v[v > 0]
+                info["vkospi"] = ["csv", str(vk.index[0].date()), len(vk)]
+            if out: return out, vk, info
+        except Exception as e:
+            info["csv_err"] = str(e)[:100]
     try:
         import pykrx  # noqa
     except Exception:
