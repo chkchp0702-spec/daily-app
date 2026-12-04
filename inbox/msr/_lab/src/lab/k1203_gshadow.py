@@ -46,6 +46,16 @@ def run():
         run2 = pk / c.iloc[ip - 504] - 1 if ip - 504 >= 0 else np.nan; run1 = pk / c.iloc[ip - 252] - 1 if ip - 252 >= 0 else np.nan
         alike = bool((run2 >= 0.6 or run1 >= 0.4) and c.iloc[-1] / hi.iloc[-1] - 1 <= -0.25)
         today[k] = {"d": str(c.index[-1].date()), "c": round(float(c.iloc[-1]), 2), "lo60": round(float(lo60.iloc[-1]), 2), "g1": g1, "g8": g8, "alike": alike}
+    # 📅 12/4 외국인 돌아옴(k1 · 20%·5일) 그림자 — k1204_month 에서 18칸 모두 같은 방향이었으나 이웃 문턱 기준에 4칸 못 미쳐 앱엔 안 실음
+    try:
+        fl = pd.read_csv("market/kr_flow_hist.csv", parse_dates=["date"])
+        for mk in ("kospi", "kosdaq"):
+            f = fl[fl.mk == mk].set_index("date")["frg"].sort_index(); f20 = f.rolling(20).sum()
+            q = f20.rolling(250, min_periods=120).apply(lambda a: (a[:-1] < a[-1]).mean(), raw=True)
+            k1 = bool((q.iloc[-10:] <= 0.2).any() and f.iloc[-5:].sum() > 0)
+            if mk in today: today[mk]["k1"] = int(k1); today[mk]["k1_d"] = str(f.index[-1].date())
+    except Exception as e:
+        print("k1 그림자 못 함", str(e)[:80])
     S["rows"][key] = today; S["start"] = S["start"] or key
     tally = {}
     for day, R in S["rows"].items():
@@ -56,8 +66,9 @@ def run():
             for hk, h in HK.items():
                 if pos + h >= len(c): continue
                 up = bool(c.iloc[pos + h] > r["c"]); brk = bool(c.iloc[pos + 1:pos + h + 1].min() < r["lo60"] * 0.97)
-                for g in ("g1", "g8"):
+                for g in ("g1", "g8", "k1"):
                     if r.get(g) is None: continue
+                    if g == "k1" and hk != "h20": continue
                     for grp in ("all", "alike") if r.get("alike") else ("all",):
                         t = tally.setdefault("%s_%s_%s_%s" % (g, hk, grp, "on" if r[g] else "off"), [0, 0, 0]); t[0] += up; t[1] += brk; t[2] += 1
     S["tally"] = {k: {"up": v[0], "rebreak": v[1], "n": v[2]} for k, v in sorted(tally.items())}
