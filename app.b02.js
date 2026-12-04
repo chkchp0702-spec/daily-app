@@ -1,6 +1,6 @@
 /* 📦 app.b02.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 2/9 (products.js … onepage.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "plus.js", "cpin.js", "onepage.js"],[4, 992, 1221, 1586, 1648, 1782, 1984, 2086]);
+__bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "plus.js", "cpin.js", "onepage.js"],[4, 994, 1223, 1588, 1650, 1784, 1986, 2088]);
 /* ======== products.js ======== */
 /* CH Investing — 🛍️ 상품: 미래에셋증권이 지금 파는 채권 · 펀드 · ELS (archive/x/products.json, products.yml 하루 3번 · 🇧🇷 브라질 실시간 금리·달러채 archive/x/brl_live.json 평일 20분마다)
    10/16 사용자: 「상품 카테고리 — 국채·미국채·브라질국채 / 펀드·사모펀드(수익률 순위) / ELS — 하위 3개 · 기존 카테고리 형식과 비슷하게」
@@ -369,6 +369,8 @@ __bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "
       // 11/05 학습: 같은 운용사 공모펀드(pub)로 맞춘 민감도가 1을 넘으면(타임폴리오 위드타임 1.5배 등) 실제보다 크게 움직임 → 1로 상한(세 구간 중 두 구간 개선)
       var S = best.c[0], st = !S.nav, b = Math.min(best.c[2] === "pub" ? 1 : 3, best.ft.b) * (best.c[2] === "ix" ? 0.5 : 1), z = sAt(S, ANCHOR, st, 4), lastD = S.d[S.d.length - 1], last = S.f[S.f.length - 1];
       if (!z) return;
+      // 12/4: 후보 줄 마지막 날이 사진 날짜보다 앞이면(금투협 수집이 멈춘 동안 등) 바뀐 게 없음 → 「🧮 추정 11/26」처럼 사진보다 옛 날짜로 표시하지 말고 📷 사진 값 그대로
+      if (!(lastD > ANCHOR)) return;
       var tf = function(r){ return r == null ? null : Math.round((Math.exp(b * Math.log(1 + r)) - 1) * 10000) / 100; };
       var since = last / z - 1, est = tf(since);
       var chain = function(v){ return v == null ? null : Math.round(((1 + v / 100) * (1 + est / 100) - 1) * 10000) / 100; };
