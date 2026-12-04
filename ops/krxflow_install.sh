@@ -96,11 +96,15 @@ cat > ~/krxflow/run.sh <<'R'
 set -u
 . ~/krxflow/conf.sh
 exec 9>~/krxflow/.lock; flock -n 9 || exit 0
-KRX_ID=$(sudo sed -n 's/^\(export \)\?KRX_ID=//p' "$SEC" | tail -1); KRX_PW=$(sudo sed -n 's/^\(export \)\?KRX_PW=//p' "$SEC" | tail -1)
+# 12/4 10:05 고침: 값에 따옴표(" ')가 있으면 벗김
+KRX_ID=$(sudo sed -n 's/^\(export \)\?KRX_ID=//p' "$SEC" | tail -1 | sed "s/^[\"']//;s/[\"']\s*$//"); KRX_PW=$(sudo sed -n 's/^\(export \)\?KRX_PW=//p' "$SEC" | tail -1 | sed "s/^[\"']//;s/[\"']\s*$//")
 T=$(mktemp -d); chmod 755 "$T"; trap 'sudo rm -rf "$T" 2>/dev/null || rm -rf "$T"' EXIT
 git clone -q --depth 1 -b "$BR" "file://$ORIGIN" "$T/r" || exit 1
-env -i HOME="$HOME" PATH=/usr/bin:/bin KRX_ID="$KRX_ID" KRX_PW="$KRX_PW" ~/krxflow/venv/bin/python3 ~/krxflow/flow.py "$T/r/market"
-cd "$T/r"; git add market/kr_flow_hist.csv market/vkospi_hist.csv 2>/dev/null
+mkdir -p "$T/r/market/lab"
+# 12/4 10:05 고침: 받은 결과 줄을 market/lab/krxflow_log.txt 에도 남김(앱 저장소로 복사돼 Claude 가 확인) · 없는 파일 때문에 git add 가 통째로 실패하던 것 → 하나씩
+env -i HOME="$HOME" PATH=/usr/bin:/bin KRX_ID="$KRX_ID" KRX_PW="$KRX_PW" ~/krxflow/venv/bin/python3 ~/krxflow/flow.py "$T/r/market" 2>&1 | grep -v "^$" | tail -60 | tee "$T/r/market/lab/krxflow_log.txt"
+echo "KRX_ID 길이 ${#KRX_ID} · KRX_PW 길이 ${#KRX_PW} · $(date '+%F %T')" >> "$T/r/market/lab/krxflow_log.txt"
+cd "$T/r"; for f in market/kr_flow_hist.csv market/vkospi_hist.csv market/lab/krxflow_log.txt; do [ -f "$f" ] && git add "$f"; done
 git -c user.name=krxflow -c user.email=krxflow@localhost commit -q -m "🔑 한국 수급·VKOSPI $(date '+%F %H:%M')" || { echo "바뀐 것 없음"; exit 0; }
 G="git"; if [ "$OWNER" != "$(whoami)" ]; then chmod -R a+rwX "$T"; G="sudo -u $OWNER git -c safe.directory=*"; fi
 for i in 1 2 3 4 5; do $G push -q origin "HEAD:$BR" && { echo "✅ 올림"; break; }; git -c user.name=krxflow -c user.email=krxflow@localhost pull -q --rebase origin "$BR" || { git rebase --abort; sleep 5; }; done
