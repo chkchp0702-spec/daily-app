@@ -379,6 +379,59 @@ def private_funds():
     return {"asof": d0.isoformat(), "dates": {k: v[0] for k, v in snaps.items()}, "n": len(out), "items": out}
 
 
+def pv_from_server():
+    """🔒 12/4 보완 — 11/27부터 GitHub 러너에서 금투협(dis.kofia.or.kr) 접속이 막혀 pv_nav·pv_pub·pv_kofia 가 11/26 에 멈춤.
+       오라클 서버(도쿄) 실험 칸이 받아 둔 금투협 기준가(archive/mb/market/lab/k1204_kofia.json · 같은 양식의 kofia_srv.json)를 이어 붙임.
+       날짜가 이미 있으면 건드리지 않음(직접 받은 값 우선) · 새 날짜만 추가 → 앱 📡 실측·🧮 추정이 다시 움직임"""
+    base = os.path.dirname(OUT)
+    src = [p for p in ("archive/mb/market/lab/kofia_srv.json", "archive/mb/market/lab/k1204_kofia.json") if os.path.exists(p)]
+    J = None
+    for p in src:
+        try:
+            j = json.load(open(p, encoding="utf-8"))
+            if j.get("days") and (J is None or max(j["days"]) > max(J["days"])):
+                J = j
+        except Exception:
+            pass
+    if not J:
+        return "서버 사본 없음"
+    added = []
+    for kind, name in (("2", "pv_nav.json"), ("1", "pv_pub.json")):
+        PATH = os.path.join(base, name)
+        try:
+            H = json.load(open(PATH, encoding="utf-8"))
+        except Exception:
+            H = {"d": [], "v": {}}
+        by = {d: {c: a[i] for c, a in H.get("v", {}).items() if i < len(a) and a[i] is not None} for i, d in enumerate(H.get("d", []))}
+        new = [d for d in sorted(J["days"]) if d not in by and J["days"][d].get(kind)]
+        if not new:
+            continue
+        codes = set(H.get("v", {}))
+        for d in new:
+            by[d] = J["days"][d][kind]
+            codes |= set(by[d]) if kind == "2" else set()
+        ds = sorted(by)
+        H2 = {"d": ds, "v": {c: [by[d].get(c) for d in ds] for c in sorted(codes)}}
+        if "n" in H:
+            H2["n"] = H["n"]
+        json.dump(H2, open(PATH, "w", encoding="utf-8"), separators=(",", ":"))
+        added.append(f"{name} +{len(new)}일({new[-1]})")
+    L2 = J.get("last2") or {}
+    if L2.get("i"):
+        KP = os.path.join(base, "pv_kofia.json")
+        try:
+            K = json.load(open(KP, encoding="utf-8"))
+        except Exception:
+            K = {}
+        if L2["d"] > (K.get("asof") or ""):
+            old = K.get("i") or {}
+            K = {"asof": L2["d"], "dates": K.get("dates"), "src": "오라클 서버 사본 " + J.get("at", ""),
+                 "i": {c: [v[0], v[1], v[2]] + (old.get(c) or [None] * 5)[3:5] for c, v in L2["i"].items()}}
+            json.dump(K, open(KP, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+            added.append(f"pv_kofia {L2['d']}")
+    return ", ".join(added) or "새 날짜 없음"
+
+
 def pv_nav_hist(now_d, now_rows, name="pv_nav.json", kind=2, keep_code=None):
     """📡 10/16 사용자 「엑셀을 믿지 말고 네가 계산해 · 사모펀드 수익률 일주일 단위도 · 자동으로」
        금투협 사모 기준가를 날짜별로 쌓아 둠 → 앱이 1일·1주·1·3·6개월·1년·올해·주간 수익률을 기준가로 직접 계산.
@@ -667,6 +720,11 @@ def main():
         print("✓ pv_pub", pv_nav_hist(d_, rows_, "pv_pub.json", 1, lambda c, x: x.get("co") in MGS))
     except Exception as e:
         ERR.append(f"금투협 사모 기준가: {str(e)[:120]}")
+    if any(x.startswith("금투협 사모 기준가") for x in ERR):   # 🔒 12/4 직접 접속이 막히면 오라클 서버 사본으로 메움
+        try:
+            r_ = pv_from_server(); print("✓ pv 서버 사본", r_); ERR.append(f"금투협 → 서버 사본: {r_}")
+        except Exception as e:
+            ERR.append(f"금투협 서버 사본: {str(e)[:120]}")
     run("anb", anbima)
     run("ust_all", ust_all, P.get("ust"))
     if isinstance(P.get("krw"), list):

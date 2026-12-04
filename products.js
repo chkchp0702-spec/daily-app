@@ -365,6 +365,8 @@
       // 11/05 학습: 같은 운용사 공모펀드(pub)로 맞춘 민감도가 1을 넘으면(타임폴리오 위드타임 1.5배 등) 실제보다 크게 움직임 → 1로 상한(세 구간 중 두 구간 개선)
       var S = best.c[0], st = !S.nav, b = Math.min(best.c[2] === "pub" ? 1 : 3, best.ft.b) * (best.c[2] === "ix" ? 0.5 : 1), z = sAt(S, ANCHOR, st, 4), lastD = S.d[S.d.length - 1], last = S.f[S.f.length - 1];
       if (!z) return;
+      // 12/4: 후보 줄 마지막 날이 사진 날짜보다 앞이면(금투협 수집이 멈춘 동안 등) 바뀐 게 없음 → 「🧮 추정 11/26」처럼 사진보다 옛 날짜로 표시하지 말고 📷 사진 값 그대로
+      if (!(lastD > ANCHOR)) return;
       var tf = function(r){ return r == null ? null : Math.round((Math.exp(b * Math.log(1 + r)) - 1) * 10000) / 100; };
       var since = last / z - 1, est = tf(since);
       var chain = function(v){ return v == null ? null : Math.round(((1 + v / 100) * (1 + est / 100) - 1) * 10000) / 100; };
