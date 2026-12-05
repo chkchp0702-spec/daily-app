@@ -1,48 +1,27 @@
-20261203T222106Z.log
-▶ 검산 data/2026-12-04.json
-⚔️ 1:1 대결 새로움 OK — CNBC 투자클럽 vs 배런스
+20261205T220004Z.log
+▶ 검산 data/2026-12-06.json
+⚔️ 1:1 대결 새로움 OK — 케빈 해싯 (트럼프 수석 경제고문) vs 그레고리 다코 (EY-Parthenon 수석이코노미스트)
 
 🎯 예고 규칙: 통과
 💬 고객 질문 답 25개 OK
 항목                               입력                 수집                           차이         판정
-S&P500                           7,406              7,406 (4:15 PM EST)          +0         OK
-나스닥 / 美 반도체                      24,773             24,773 (4:15 PM EST)         -0         OK
-美 10년 금리                         5.09%              5.09 (4:15 PM EST)           -0.00      OK
-코스피 / 코스닥                        5,518              5,518 (12/03/26 JST)         -0         OK
-외국인 코스피 (12/3)                   +6,572억            6,572 (2026-12-03)           +0         OK
-VIX / 원·달러 / WTI                 18.5               18.5 (4:15 PM EST)           +0.0       OK
-series foreign_kospi 2026-12-03  6572               6,572 (2026-12-03)           +0         OK
+S&P500                           7,297              7,297 (12/04/26 EST)         -0         OK
+나스닥 / 美 반도체                      24,187             24,187 (12/04/26 EST)        +0         OK
+美 10년 금리                         5.02%              5.08 (2026-12-03)            -0.06      확인!
+코스피 / 코스닥                        5,241              5,242 (12/04/26 JST)         -1         OK
+외국인 코스피 (12/4)                   −10,103억           -10,079 (2026-12-04)         -24        OK
+VIX / 원·달러 / 금                   21.7               21.7 (12/04/26 EST)          +0.0       OK
+series foreign_kospi 2026-12-04  -10103             -10,079 (2026-12-04)         -24        OK
+series us10y 2026-12-04          5.02               5.08 (2026-12-03)            -0.06      확인!
 
-어긋남 0건 — 통과
-집중: 사이버보안 / 전력망 · 나라 1위 한국 · 성적 27/64
+어긋남 2건 — 입력값이나 수집값 중 어느 쪽이 맞는지 출처를 하나 더 보고 고치세요. 날짜가 다르면(수집은 장중, 입력은 종가) 그 사실을 리포트에 적습니다.
+⚠ 검산에 남은 항목이 있지만 force 로 진행(날짜·장중 차이만 남았을 때 쓰는 것)
+집중: 사이버보안 / 모멘텀 · 나라 1위 한국 · 성적 28/66
 ▶ 리포트 만들기
-[Market_Strategy_Report_2026_12_04_AM] pages=8 p1:+107px p2:+187px p3:+48px p4:+45px p5:+86px p6:+126px p7:+57px p8:+213px
-[Market_Strategy_Summary_2026_12_04_AM] pages=1 p1:+181px
-장부 갱신: ledger/ledger.json (2026-12-04)
-완료 → /srv/msr/runs/morning-build.5ms4fp/repo/reports/2026-12-04_AM
-완료 → /srv/msr/runs/morning-build.5ms4fp/repo/docs/index.html (2026-12-04 AM)
-/srv/msr/runs/morning-build.5ms4fp/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-/srv/msr/runs/morning-build.5ms4fp/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-포트 -2.99% vs S&P -3.25% · 44거래일 · 빠진 시세 []
-$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-03)
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CFLT"}}}
-$CFLT: possibly delisted; no timezone found
-
-2 Failed downloads:
-['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-03)
-['CFLT']: possibly delisted; no timezone found
-기본 -2.99% · 킥 -6.78% · 슬리브 -11.95% · 거래 12 · 들고 있는 것 1
-🗓 빈 종가 채움 0칸 · []
-/srv/msr/runs/morning-build.5ms4fp/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  x = d + pd.Timedelta(days=1)
-🎯 집중 🟢 상승장(S&P 200일선 +0.6%) · -2.71% vs S&P -3.25% · 기본 -2.99 · 킥 -6.78
-홈 · 성적표 7줄 · 신호 색인 311종목 · 단타 오늘 0건
-push.sh: 올림 (1번째)
-보냄 ☕ 12/4 오늘 한 줄 · 아침판 | ⚡ 같은 「AI가 암호를 깬다」 경고에 사이버보안 CIBR +8.33% vs 비트코인 IBIT −12.01% — 하루 20.3%…
-🎯 집중 CIBR 5일 +16.8%·GRID 5일 연속 강세 · 돈은 한국
-💼 비중 변경: 🟢 판정 바뀜 — S&P500 200일선 7,365 위 3일째(12/3 종가 7,405.…
-🎯 어제 예고 보류 ✗ ✓ — 앱에서 결과 보기
-아침 알림 보냄
-✅ 리포트 올림: reports/2026-12-04_AM
+[Market_Strategy_Report_2026_12_06_WK] pages=8 p1:+74px p2:+194px p3:-18px p4:-12px p5:+76px p6:+18px p7:+50px p8:+91px
+  !! page 3: content bottom 3339 vs footer 3321 (여유 -18px < 40)
+  !! page 4: content bottom 4456 vs footer 4444 (여유 -12px < 40)
+  !! page 6: content bottom 6671 vs footer 6689 (여유 18px < 40)
+[Market_Strategy_Summary_2026_12_06_WK] pages=1 p1:+139px
+빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
+✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
