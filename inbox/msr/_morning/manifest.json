@@ -1,8 +1,27 @@
 {
- "id": "20261206-0635-1",
- "at": "2026-12-06 06:35",
- "files": [],
- "jobs": [{"name": "review", "args": {"only": "weekly"}}],
- "fcbase": [],
- "note": "12/6 주간판 — 주간 회고 골격"
+ "id": "20261206-0715-2",
+ "at": "2026-12-06 07:15",
+ "files": [
+  "data/2026-12-06.json",
+  "ledger/ledger.json",
+  "feeds/used.json"
+ ],
+ "jobs": [],
+ "fcbase": [
+  [
+   "^GSPC",
+   "up"
+  ],
+  [
+   "SPY",
+   "beat",
+   "SMH"
+  ],
+  [
+   "XLP",
+   "beat",
+   "SPY"
+  ]
+ ],
+ "note": "12/6 주간판 검산 1 + 기저율"
 }
