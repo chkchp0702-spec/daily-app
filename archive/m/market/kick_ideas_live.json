@@ -1,27 +1,27 @@
 {
-"at": "2026-12-04 07:20",
+"at": "2026-12-05 07:20",
 "signals": [],
 "state": {
 "index_KR": {
 "sym": "^KS11",
 "above200": false,
-"d": "2026-12-02"
+"d": "2026-12-03"
 },
 "scanned_KR": 2612,
 "us_source": "US.json 전 종목 5919 + ETF 4979 (2026-11-28)",
 "index_US": {
 "sym": "^GSPC",
-"above200": true,
-"d": "2026-12-03"
+"above200": false,
+"d": "2026-12-04"
 },
-"scanned_US": 9181,
+"scanned_US": 9186,
 "dip": {
 "sym": "QQQ",
-"d": "2026-12-03",
-"close": 672.16,
-"ma200": 684.07,
-"ma5": 663.51,
-"rsi2": 82.4,
+"d": "2026-12-04",
+"close": 654.41,
+"ma200": 684.33,
+"ma5": 664.2,
+"rsi2": 22.8,
 "th": 5.0,
 "signal": false
 },
@@ -31,278 +31,80 @@
 "GLD": {
 "on": false,
 "since": "2026-03-23",
-"close": 342.82,
+"close": 346.91,
 "hi": 429.42,
 "lo": 313.96,
-"d": "2026-12-03"
+"d": "2026-12-04"
 },
 "USO": {
 "on": false,
 "since": "2026-11-18",
-"close": 140.18,
+"close": 138.58,
 "hi": 171.82,
 "lo": 132.28,
-"d": "2026-12-03"
+"d": "2026-12-04"
 },
 "TLT": {
 "on": false,
 "since": null,
-"close": 79.87,
+"close": 80.51,
 "hi": 83.47,
 "lo": 76.11,
-"d": "2026-12-03"
+"d": "2026-12-04"
 },
 "UUP": {
 "on": true,
 "since": "2026-03-12",
-"close": 30.04,
-"hi": 29.98,
-"lo": 28.57,
-"d": "2026-12-03"
+"close": 30.01,
+"hi": 30.04,
+"lo": 28.59,
+"d": "2026-12-04"
 },
 "SPY": {
 "on": false,
 "since": "2026-11-05",
-"close": 739.18,
+"close": 728.08,
 "hi": 781.62,
 "lo": 686.75,
-"d": "2026-12-03"
+"d": "2026-12-04"
 },
 "QQQ": {
 "on": false,
 "since": "2026-10-30",
-"close": 672.16,
+"close": 654.41,
 "hi": 762.86,
 "lo": 606.23,
-"d": "2026-12-03"
+"d": "2026-12-04"
 },
 "EFA": {
 "on": false,
 "since": "2026-11-06",
-"close": 102.01,
+"close": 101.56,
 "hi": 108.89,
 "lo": 95.99,
-"d": "2026-12-03"
+"d": "2026-12-04"
 },
 "EEM": {
 "on": false,
 "since": "2026-07-29",
-"close": 60.55,
+"close": 59.13,
 "hi": 69.23,
 "lo": 53.65,
-"d": "2026-12-03"
+"d": "2026-12-04"
 },
 "DBC": {
 "on": false,
 "since": "2026-11-16",
-"close": 29.96,
+"close": 29.76,
 "hi": 34.14,
 "lo": 28.82,
-"d": "2026-12-03"
+"d": "2026-12-04"
 }
 }
 }
 },
 "errors": [],
 "log": [
-{
-"src": "pead",
-"code": "CNC",
-"name": "Centene Corporation Common Stock",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 3.2,
-"gap": 4.7,
-"px": 76.01,
-"score": 16.0
-},
-{
-"src": "pead",
-"code": "CRCT",
-"name": "Cricut, Inc. - Class A common stock",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 11.5,
-"gap": 17.3,
-"px": 8.88,
-"score": 30.0
-},
-{
-"src": "pead",
-"code": "FLYW",
-"name": "Flywire Corporation - Voting Common Stock",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 4.5,
-"gap": 9.1,
-"px": 21.81,
-"score": 22.6
-},
-{
-"src": "pead",
-"code": "GIC",
-"name": "Global Industrial Company Common Stock",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 3.4,
-"gap": 9.9,
-"px": 47.57,
-"score": 17.0
-},
-{
-"src": "pead",
-"code": "HELE",
-"name": "Helen of Troy Limited",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 6.2,
-"gap": 15.4,
-"px": 37.04,
-"score": 30.0
-},
-{
-"src": "pead",
-"code": "KD",
-"name": "Kyndryl Holdings, Inc. Common Stock",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 3.8,
-"gap": 15.2,
-"px": 16.84,
-"score": 19.0
-},
-{
-"src": "pead",
-"code": "LIVN",
-"name": "LivaNova PLC",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 6.1,
-"gap": 12.2,
-"px": 94.19,
-"score": 30.0
-},
-{
-"src": "pead",
-"code": "OPRT",
-"name": "Oportun Financial Corporation - common stock",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 4.6,
-"gap": 19.5,
-"px": 13.01,
-"score": 22.9
-},
-{
-"src": "pead",
-"code": "PCOR",
-"name": "Procore Technologies, Inc. Common Stock",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 3.2,
-"gap": 6.0,
-"px": 75.6,
-"score": 15.8
-},
-{
-"src": "pead",
-"code": "SHLS",
-"name": "Shoals Technologies Group, Inc.",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 6.7,
-"gap": 4.6,
-"px": 9.16,
-"score": 30.0
-},
-{
-"src": "pead",
-"code": "SWK",
-"name": "Stanley Black & Decker, Inc. Common Stock",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 4.0,
-"gap": 6.6,
-"px": 118.33,
-"score": 20.2
-},
-{
-"src": "pead",
-"code": "TREE",
-"name": "LendingTree, Inc.",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 4.3,
-"gap": 9.6,
-"px": 38.35,
-"score": 21.5
-},
-{
-"src": "pead",
-"code": "TREX",
-"name": "Trex Company, Inc. Common Stock",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 3.5,
-"gap": 7.9,
-"px": 57.15,
-"score": 17.7
-},
-{
-"src": "pead",
-"code": "TRNS",
-"name": "Transcat, Inc.",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 5.5,
-"gap": 10.6,
-"px": 108.13,
-"score": 27.7
-},
-{
-"src": "pead",
-"code": "VRDN",
-"name": "Viridian Therapeutics, Inc.",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 6.0,
-"gap": 12.4,
-"px": 29.055,
-"score": 30.0
-},
-{
-"src": "pead",
-"code": "XYZ",
-"name": "Block, Inc. Class A Common Stock,",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 4.7,
-"gap": 10.5,
-"px": 87.63,
-"score": 23.4
-},
-{
-"src": "pead",
-"code": "YOU",
-"name": "Clear Secure, Inc. Class A Common Stock",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 4.0,
-"gap": 7.6,
-"px": 59.08,
-"score": 19.8
-},
-{
-"src": "pead",
-"code": "ZBH",
-"name": "Zimmer Biomet Holdings, Inc. Common Stock",
-"mkt": "US",
-"d": "2026-11-04",
-"vr": 3.1,
-"gap": 9.1,
-"px": 110.15,
-"score": 15.4
-},
 {
 "src": "pead",
 "code": "ACHC",
