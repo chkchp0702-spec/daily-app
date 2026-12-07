@@ -90,10 +90,36 @@
          say.json 과 다른 주식 몫을 say.json 값으로 고쳐서 넘김 → 어느 화면이든 같은 숫자. 서버 계산·파일은 건드리지 않음.
      · 다음 조건 글: 미국은 say.json us.cond · 나머지는 bear.json 안 analog(종가로 다시 판정한 것)의 next
      · 고친 자리엔 원래 값을 *_raw 로 남김(연구 화면·검사용) · say.json 을 못 받으면 아무것도 안 고치고 원래대로
-   서버(sslip)·GitHub·사본(archive/m · archive/mb) 어느 경로로 받든 같은 자리에서 고침. */
+   서버(sslip)·GitHub·사본(archive/m · archive/mb) 어느 경로로 받든 같은 자리에서 고침.
+   + 두뇌 글(brain/state.json)·홈(market/home.json)·고객 답(market/qa.json) 속 「<시장> 주식 n%」 숫자도 say.json 과 다르면 고침. */
 (function(){
   var F = window.fetch; if (!F || F.__one) return;
-  var RX = /(^|\/)market\/(bear|analog_pick|analog)\.json(\?|#|$)/;
+  var RX = /(^|\/)(?:market\/(bear|analog_pick|analog|home|qa)|brain\/(state))\.json(\?|#|$)/;
+  // 글 속 「코스닥 주식 50%」 같은 숫자도 say.json 과 같게 (두뇌 글·홈·고객 답 — 12/7 코스닥 75% 인데 50% 로 남아 있던 것)
+  var NM = {"코스피": "kospi", "코스닥": "kosdaq", "S&P500": "sp500", "S&P": "sp500", "나스닥100": "nasdaq", "나스닥": "nasdaq", "미국": "us", "닛케이225": "nikkei", "닛케이": "nikkei", "상해종합": "shanghai", "상해": "shanghai", "심천성분": "shenzhen", "심천": "shenzhen", "항셍테크": "hstech", "항셍 H주": "hscei", "H주": "hscei", "항셍": "hsi", "과창판50": "star50", "과창판": "star50", "창업판": "chinext", "미국 반도체": "sox"};
+  var TX = /(미국 반도체|항셍테크|항셍 H주|나스닥100|닛케이225|상해종합|심천성분|과창판50|S&P500|코스피|코스닥|S&P|나스닥|미국|닛케이|상해|심천|H주|항셍|과창판|창업판)( ?)주식 (\d+)%( · 현금 \d+%)?/g;
+  function fixText(s, S){
+    var n = 0;
+    var out = s.replace(TX, function(all, nm, sp, v, cash){
+      var k = NM[nm], sh = k === "us" ? (S.us && S.us.share) : S.shares[k];
+      if (sh == null || +v === sh) return all;
+      n++; return nm + sp + "주식 " + sh + "%" + (cash ? " · 현금 " + (100 - sh) + "%" : "");
+    });
+    return [out, n];
+  }
+  function fixTexts(o, S){
+    var n = 0;
+    (function walk(x){
+      if (!x || typeof x !== "object") return;
+      for (var k in x){ if (!Object.prototype.hasOwnProperty.call(x, k) || /_raw$/.test(k)) continue;
+        var v = x[k];
+        if (typeof v === "string"){ var r = fixText(v, S); if (r[1]){ x[k] = r[0]; n += r[1]; } }
+        else if (v && typeof v === "object") walk(v);
+      }
+    })(o);
+    if (n) o.one_voice = {by: "say.json", at: S.at, fixed_text: n};
+    return o;
+  }
   var C = {};
   function getJ(u){
     var k = u.replace(/\?.*$/, ""), now = Date.now(), c = C[k];
@@ -145,18 +171,19 @@
     var u = typeof input === "string" ? input : (input && input.url) || "", m = RX.exec(u);
     var meth = (init && init.method) || (input && input.method) || "GET";
     if (!m || String(meth).toUpperCase() !== "GET") return F.apply(this, arguments);
-    var kind = m[2], base = u.replace(/(bear|analog_pick|analog)\.json[^#]*/, "");
+    var kind = m[2] || m[3], root = u.replace(/(?:market|brain)\/[a-z_]+\.json[^#]*$/, ""), base = root + "market/";
     var self = this, args = arguments;
     return F.apply(self, args).then(function(r){
       if (!r.ok) return r;
       var hd = r.headers, cl = r.clone();
       return Promise.all([cl.json().catch(function(){ return null; }), getJ(base + "say.json?" + Math.floor(Date.now() / 120000)),
-                          kind === "bear" ? null : getJ(base + "bear.json?" + Math.floor(Date.now() / 120000))]).then(function(x){
+                          (kind === "analog" || kind === "analog_pick") ? getJ(base + "bear.json?" + Math.floor(Date.now() / 120000)) : null]).then(function(x){
         var D = x[0], S = x[1], B = x[2];
         if (!D || !S || !S.shares) return r;
         try {
           if (kind === "bear") fixBear(D, S);
-          else { if (B) fixBear(B, S); fixAnalog(D, S, B, kind === "analog_pick"); }
+          else if (kind === "analog" || kind === "analog_pick"){ if (B) fixBear(B, S); fixAnalog(D, S, B, kind === "analog_pick"); }
+          else fixTexts(D, S);
         } catch(e){ return r; }
         if (!D.one_voice) return r;
         return new Response(JSON.stringify(D), {status: 200, statusText: "OK", headers: {"Content-Type": "application/json; charset=utf-8"}});
@@ -164,7 +191,7 @@
     });
   };
   of.__one = 1; of.__mir = F.__mir; of.__to = F.__to; window.fetch = of;
-  window.__oneVoice = {fixBear: fixBear, fixAnalog: fixAnalog};
+  window.__oneVoice = {fixBear: fixBear, fixAnalog: fixAnalog, fixTexts: fixTexts};
 })();
 
 /* 🛡 11/18 안정도 (사용자 「어플 안정도를 좀 높여 포괄적으로」)
