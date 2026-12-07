@@ -21,11 +21,19 @@
 
   function load(){
     if (S && Date.now() - T0 < 120000) return Promise.resolve(S);
-    return Promise.all([gj(RM + "say.json", 120000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us_pre.json", 120000), window.__flowLine ? window.__flowLine().catch(function(){ return ""; }) : "",
+    var P = [gj(RM + "say.json", 120000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us_pre.json", 120000), window.__flowLine ? window.__flowLine().catch(function(){ return ""; }) : "",
       gj(RM + "port.json", 600000), gj(RM + "bear.json", 300000), gj(RM + "floor_bt.json", 3600000), gj(RM.replace(/market\/$/, "brain/") + "state.json", 600000),
       gj("archive/x/live_ix.json", 300000), gj("archive/x/live_jp.json", 300000), gj("archive/x/live_us.json", 300000),
-      gj(RM + "lab/k1130_now_vs_wait.json", 3600000).catch(function(){ return null; }), gj(RM + "bear_log.json", 1800000).catch(function(){ return null; })])
-      .then(function(r){ if (r[0] && r[0].markets){ var first = !S; S = r[0]; T0 = Date.now(); if (first) setTimeout(function(){ try { if (window.__h2apply) __h2apply(true); } catch(x) {} }, 60); } K = r[1] || K; FU = r[2] || FU; FL = r[3] || FL; PT = r[4] || PT; BR = r[5] || BR; FB = r[6] || FB; BN = r[7] || BN; LX = r[8] || LX; LJ = r[9] || LJ; LU = r[10] || LU; NW = (r[11] && r[11].markets) ? r[11] : NW; BL = Array.isArray(r[12]) ? r[12] : BL; return S; });
+      gj(RM + "lab/k1130_now_vs_wait.json", 3600000).catch(function(){ return null; }), gj(RM + "bear_log.json", 1800000).catch(function(){ return null; })];
+    /* ⚡ 12/7 「처음 켤 때 느림」 — 첫 화면이 자료 13개가 「다」 올 때까지 기다려서, 덜 중요한 파일 하나만 늦어도 첫 화면이 그만큼 늦었음
+       → 꼭 필요한 4개(판정 say · 한국 시세 · 포트 · 계기판 bear)는 끝까지 기다리고, 나머지는 4초까지만 기다림 · 늦게 온 것은 오는 대로 다시 그림 */
+    var ESS = {0: 1, 1: 1, 4: 1, 5: 1}, late = false;
+    var Q = P.map(function(p, i){ p = Promise.resolve(p); if (ESS[i]) return p;
+      return Promise.race([p.catch(function(){ return null; }), new Promise(function(ok){ setTimeout(function(){ late = true; ok(undefined); }, 4000); })]); });
+    function put(r){ if (r[0] && r[0].markets){ var first = !S; S = r[0]; T0 = Date.now(); if (first) setTimeout(function(){ try { if (window.__h2apply) __h2apply(true); } catch(x) {} }, 60); } K = r[1] || K; FU = r[2] || FU; FL = r[3] || FL; PT = r[4] || PT; BR = r[5] || BR; FB = r[6] || FB; BN = r[7] || BN; LX = r[8] || LX; LJ = r[9] || LJ; LU = r[10] || LU; NW = (r[11] && r[11].markets) ? r[11] : NW; BL = Array.isArray(r[12]) ? r[12] : BL; }
+    return Promise.all(Q).then(function(r){ put(r.map(function(x){ return x === undefined ? null : x; }));
+      if (late) Promise.all(P.map(function(p){ return Promise.resolve(p).catch(function(){ return null; }); })).then(function(r2){ put(r2); try { draw(); } catch(x) {} });
+      return S; });
   }
   window.__sayNow = function(){ return S; };
   window.__bearNow = function(){ return BR; };   // 🗣 11/29 사용자 「왜 또 다른 얘기하냐 · 통일성!!!!」 — 닮은 장 카드도 오늘 표와 같은 bear.json 을 읽게
@@ -499,11 +507,15 @@
     P.classList.add("say-on"); ["hero", "mo", "rows", "jm"].forEach(function(k){ P.classList.toggle("say-o-" + k, !!OPEN[k]); });
     if (!box || box.parentNode !== P){ if (box) box.remove(); box = document.createElement("section"); box.id = "sayhero"; box.setAttribute("data-noemo", "1"); P.insertBefore(box, hero || hb0); LAST = ""; }
     if (!lst || lst.parentNode !== P){ if (lst) lst.remove(); lst = document.createElement("section"); lst.id = "saylist"; lst.setAttribute("data-noemo", "1"); P.insertBefore(lst, hero || hb0); }
-    var M = model(); if (!M){ if (!box.firstChild) box.innerHTML = '<div class="say-skel"><i></i><i></i><i></i></div>'; return; }
-    var h = heroHtml(M); if (h !== LAST){ box.innerHTML = h; LAST = h; }
+    /* ⚡ 12/7 「처음 켤 때 느리고 빈 칸만」 — 자료가 오기 전엔 빈 틀 대신 「마지막으로 본 첫 화면」을 흐리게 바로 보여 줌(12시간 안 것만 · 누를 수 없음)
+       → 새 자료가 오면 바로 바뀜 · 「⏳ 마지막 화면 · 새로 불러오는 중」 표시 */
+    var M = model(); if (!M){ if (!box.firstChild){ var sn = null; try { sn = JSON.parse(localStorage.getItem("say_snap") || "null"); } catch(x) {}
+        box.innerHTML = sn && sn.h && Date.now() - sn.t < 12 * 3600e3 ? '<div class="say-snap" aria-hidden="true">' + sn.h + '</div><p class="say-snapt">⏳ ' + (function(d){ return ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2); })(new Date(sn.t + 9 * 3600e3)) + '에 본 화면 · 새로 불러오는 중</p>'
+          : '<div class="say-skel"><i></i><i></i><i></i></div>'; } return; }
+    var h = heroHtml(M); if (h !== LAST){ box.innerHTML = h; LAST = h; if (!SNT || Date.now() - SNT > 60000){ SNT = Date.now(); try { localStorage.setItem("say_snap", JSON.stringify({t: Date.now(), h: h})); } catch(x) {} } }
     if (!S) return; var l = listHtml(); if (lst.__h !== l){ lst.innerHTML = l; lst.__h = l; }
   }
-  var FAIL = false;
+  var FAIL = false, SNT = 0;
   function tick(){ if (cur() !== "home"){ draw(); return; } draw(); load().then(function(x){ FAIL = !x; draw(); }, function(){ FAIL = !S; draw(); }); }
 
   document.addEventListener("click", function(ev){
@@ -607,6 +619,7 @@
     ".ez-b{display:block;padding:9px 0 8px;border-top:1px solid var(--line)}.ez-bt .say-shh+.ez-b{border-top:0;padding-top:4px}.ez-bn{display:flex;justify-content:space-between;align-items:center}.ez-bn b{font-size:15px;font-weight:700}" +
     ".ez-st{display:flex;gap:4px}.ez-st i{display:block;width:26px;height:9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}.ez-st i.past{background:var(--sub);border-color:var(--sub);opacity:.45}.ez-st i.now{border-color:transparent}.ez-st i.l0{background:var(--sub)}.ez-st i.l1{background:#f08c2e}.ez-st i.l2{background:#e3b400}.ez-st i.l3{background:#22a05a}" +
     ".ez-bv{display:block;margin-top:4px;font-size:14px;font-weight:800;color:var(--text)}.ez-bs{display:block;font-size:12.5px;line-height:1.5;color:var(--sub);word-break:keep-all}" +
+    ".say-snap{opacity:.55;pointer-events:none;filter:saturate(.6)}.say-snapt{position:sticky;bottom:90px;margin:8px auto 0;width:max-content;max-width:92%;font-size:12.5px;font-weight:700;color:var(--sub);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px}" +
     ".say-skel{display:flex;flex-direction:column;gap:8px}.say-skel i{display:block;border-radius:18px;background:var(--panel);border:1px solid var(--line);height:150px}.say-skel i:nth-child(2){height:66px}.say-skel i:nth-child(3){height:330px}" +
     ":root[data-ui=light] .say-bar>i{background:#2563eb}" +
     /* 🧮 11/30 13곳 한 판 */

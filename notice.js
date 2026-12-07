@@ -51,7 +51,7 @@
   }
   /* 🔧 11/30 서버(sslip.io)에 직접 못 닿는 곳(회사망·느린 통신 8초 넘김)에서도 앱은 같은 주소의 사본(archive/m — 10~20분마다 받아 둠)으로 새 자료를 보여 주는데
      공지만 「자료 멈춤」이라고 뜨던 것 → 서버를 못 읽으면 앱 사본의 계산 시각을 한 번 더 보고, 그것도 36시간 넘게 묵었거나 못 읽을 때만 띄움 */
-  var COPY = "archive/m/market/bear.json?";
+  var COPY = "archive/mb/market/bear.json?";   // 🩹 12/7 옛 사본(archive/m · 11/25 꺼 둠)을 보던 것 → 서버에서 몇 분마다 받아 두는 사본(archive/mb)으로 — 서버가 잠깐 느릴 때 「자료 멈춤」이 잘못 뜨던 것
   function copyCheck(){
     fetch(COPY + Math.floor(Date.now() / 300000), {cache: "no-store"}).then(function(r){
       if (!r.ok) throw 0; return r.json();
@@ -61,8 +61,8 @@
     var done = false;
     var t = setTimeout(function(){ if (!done){ done = true; copyCheck(); } }, 8000);
     fetch(SRVP + Math.floor(Date.now() / 300000), {cache: "no-store"}).then(function(r){
-      if (!r.ok || r.headers.get("X-From-Cache")) throw 0;
-      return r.json();
+      if (!r.ok) throw 0;
+      return r.json();   // 🩹 12/7 저장본으로 왔어도 계산 시각(at)이 36시간 안이면 멈춤이 아님
     }).then(function(j){
       if (done) return; done = true; clearTimeout(t);
       if (!fresh(j && j.at)) copyCheck();
