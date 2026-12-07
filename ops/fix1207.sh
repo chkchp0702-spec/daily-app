@@ -19,7 +19,12 @@ python3 "$T/fix.py" src/build_report.py; c=$?
 python3 -m py_compile src/build_report.py || { say "❌ 문법 검사 실패 — 아무것도 안 올림"; exit 1; }
 if git diff --quiet; then say "✅ 이미 고쳐져 있음 — 끝"; exit 0; fi
 git add src/build_report.py
-git -c user.name=fix -c user.email=fix@localhost commit -q -m "🩹 12/7 시장별 지금 규칙 미국 두 줄 = 💼 포트 규칙(say.json us)"
+git -c user.name=fix -c user.email=fix@localhost -c commit.gpgsign=false commit -q -m "🩹 12/7 시장별 지금 규칙 미국 두 줄 = 💼 포트 규칙(say.json us)"
 [ "$OWNER" != "$(whoami)" ] && sudo chown -R "$OWNER" "$T/r"
-for i in 1 2 3; do $G -C "$T/r" push -q origin "HEAD:$BR" && { say "🎉 고침 올림 · Claude 가 리포트를 다시 만들어 확인함 (이 창은 닫아도 됨)"; exit 0; }; $G -C "$T/r" pull -q --rebase origin "$BR"; sleep 3; done
+GI="-c user.name=fix -c user.email=fix@localhost"
+for i in 1 2 3 4 5; do
+  $G -C "$T/r" $GI push -q origin "HEAD:$BR" 2>/dev/null
+  if $G -C "$ORIGIN" show "$BR:src/build_report.py" 2>/dev/null | grep -q fix1207; then say "🎉 고침 들어간 것 확인함 · Claude 가 리포트를 다시 만들어 확인함 (이 창은 닫아도 됨)"; exit 0; fi
+  $G -C "$T/r" rebase --abort 2>/dev/null; $G -C "$T/r" $GI pull -q --rebase origin "$BR" 2>/dev/null || $G -C "$T/r" rebase --abort 2>/dev/null; sleep 4
+done
 say "❌ 올리기 실패 — 이 화면 사진을 Claude 에게"; exit 1
