@@ -105,20 +105,31 @@
     var SY = sayNow();
     var key = MO.at + "|" + pIdx() + "|" + ((SY && SY.at) || "");   // 🩹 12/1 정본(say.json)이 들어오면 한 번 다시 그림
     if (box._h === key) return; box._h = key;
-    var sl = D.getElementById("m19w"), x = sl ? sl.scrollLeft : 0;
+    var sl = D.getElementById("m19w"), ci = sl && sl.children.length ? curIdx(sl) : 0;   // 🩹 12/7 다시 그려도 보던 「카드 번호」로 돌아감(픽셀 위치 말고)
     box.innerHTML = deck(MO);
-    var w = D.getElementById("m19w"); if (w){ w.scrollLeft = x; w.addEventListener("scroll", dots, {passive: true}); }
-    fitH();
+    var w = D.getElementById("m19w");
+    function back(){ if (!w || !w.children[ci]) return; var c = w.children[ci], r = w.getBoundingClientRect(), q = c.getBoundingClientRect(); w.scrollLeft += (q.left + q.width / 2) - (r.left + r.width / 2); }
+    if (w){ back(); w.addEventListener("scroll", dots, {passive: true}); }
+    w && (w._busy = 0); fitH(); dots(); if (w) w._busy = 0;
+    requestAnimationFrame(function(){ back(); if (w) w._busy = 0; fitH(); dots(); if (w) w._busy = 0; });
     if (w && window.ResizeObserver){ var ro = new ResizeObserver(function(){ w._h = 0; fitH(); }); [].forEach.call(w.children, function(c){ ro.observe(c); }); }
+  }
+  /* 🩹 12/7 사용자 「카드 튐 오류 해결해」 — 지금 카드를 「scrollLeft ÷ 카드 폭」으로 어림하던 것(앞 여백·스냅 가운데 정렬·글자 크기 때문에 1번을 보면서 2번으로 셈)
+     → 짧은 2번 높이로 칸을 줄여 1번이 잘렸다가 다시 늘어나며 튐 · 점도 2번에 불. 고침: 칸 가운데에 가장 가까운 카드 = 지금 카드 · 넘기는 중엔 높이를 안 바꿈 */
+  function curIdx(w){
+    var r = w.getBoundingClientRect(), cx = r.left + r.width / 2, best = 0, bd = 1e9;
+    for (var i = 0; i < w.children.length; i++){ var c = w.children[i].getBoundingClientRect(), d = Math.abs(c.left + c.width / 2 - cx); if (d < bd){ bd = d; best = i; } }
+    return best;
   }
   function fitH(){   // 넘김 칸 높이 = 지금 보는 카드 높이 (긴 카드에 맞춰 짧은 카드 밑이 텅 비던 것)
     var w = D.getElementById("m19w"); if (!w || !w.children.length) return;
-    var i = Math.max(0, Math.min(w.children.length - 1, Math.round(w.scrollLeft / Math.max(1, w.children[0].offsetWidth + 10))));
-    var h = w.children[i].offsetHeight + 8; if (h > 40 && w._h !== h){ w._h = h; w.style.height = h + "px"; }
+    if (w._busy) return;   // 넘기는 중엔 그대로(멈춘 뒤 한 번)
+    var i = curIdx(w), h = w.children[i].offsetHeight + 8;
+    if (h > 40 && w._h !== h){ w._h = h; w.style.height = h + "px"; }
   }
   function dots(){ var w = D.getElementById("m19w"), d = D.getElementById("m19dot"); if (!w || !d) return;
-    clearTimeout(dots.t); dots.t = setTimeout(fitH, 90);
-    var i = Math.round(w.scrollLeft / Math.max(1, w.children[0].offsetWidth + 10)); [].forEach.call(d.children, function(x, k){ x.classList.toggle("on", k === i); });
+    w._busy = 1; clearTimeout(dots.t); dots.t = setTimeout(function(){ w._busy = 0; fitH(); }, 160);
+    var i = curIdx(w); [].forEach.call(d.children, function(x, k){ x.classList.toggle("on", k === i); });
     if (i >= 1 && !dots.used){ dots.used = 1; try { window.__track && __track("mo19swipe"); } catch(x) {} } }
 
   /* ═════════ ⑦ 고객 포트 대입 (포트 진단 결과 아래) ═════════ */

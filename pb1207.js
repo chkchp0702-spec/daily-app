@@ -39,7 +39,7 @@
   function usFresh(d){ var g = dGap(today(), d); return g <= 1 || (kst().getUTCDay() === 1 && g <= 3); }   // pb_today.py us_fresh 와 같음
 
   /* ───────────── 자료 ───────────── */
-  var SEC = null, OPN = (function(){ try { return JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
+  var MV = [], SEC = null, OPN = (function(){ try { return JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
   function load(force){
     if (BUSY || (!force && Date.now() - T0 < 120000 && PB)) return Promise.resolve();
     BUSY = true;
@@ -382,13 +382,19 @@
       var mh2 = D.getElementById("mhead"), lv2 = D.getElementById("live"); if (!mh2 || !lv2) return;
       var top = D.getElementById("pbm");
       if (!top){ top = D.createElement("section"); top.id = "pbm"; top.className = "card pb-m no-clp"; top.setAttribute("data-noemo", "1"); top.setAttribute("data-cz", "done"); top.setAttribute("data-xc", "1"); /* 세 길이 단추는 접지 않음 · 사슬·달력 카드는 11/05 규칙대로 접힘 */ }
-      if (top.previousElementSibling !== mh2) mh2.parentNode.insertBefore(top, mh2.nextSibling);
+      if (top.previousElementSibling !== mh2){ var n2 = Date.now(); MV = MV.filter(function(t){ return n2 - t < 2000; }); if (MV.length < 3 || !top.parentNode){ MV.push(n2); mh2.parentNode.insertBefore(top, mh2.nextSibling); } }
       var h = mirrorHtml(R) + lenHtml(R); if (top.__h !== h){ top.innerHTML = h; top.__h = h; }
       var bot = D.getElementById("pbm2");
       var h2 = chainHtml() + calHtml();
       if (!h2){ if (bot) bot.remove(); return; }
       if (!bot){ bot = D.createElement("div"); bot.id = "pbm2"; bot.setAttribute("data-noemo", "1"); }
-      if (bot.nextElementSibling !== lv2) lv2.parentNode.insertBefore(bot, lv2);
+      /* 🩹 12/7 「카드 튐」 — 아침 카드 5장(#mo19 · ux1119)도 #live 바로 위를 차지해서 둘이 번갈아 옮겨 다녔음(옮길 때마다 넘긴 카드가 1번으로·높이 출렁)
+         → 카드 5장이 #live 위에 있으면 그 위에 붙음 · 자리다툼 막이(2초에 3번 넘게 옮기면 멈춤) */
+      var tgt = lv2.previousElementSibling && lv2.previousElementSibling.id === "mo19" ? lv2.previousElementSibling : lv2;
+      if (bot.nextElementSibling !== tgt && bot !== tgt.previousElementSibling){
+        var now = Date.now(); MV = MV.filter(function(t){ return now - t < 2000; });
+        if (MV.length < 3 || !bot.parentNode){ MV.push(now); tgt.parentNode.insertBefore(bot, tgt); }
+      }
       if (bot.__h !== h2){ bot.innerHTML = h2; bot.__h = h2; }
     });
   }
