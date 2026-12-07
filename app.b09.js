@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … stab.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "notice.js", "split.js", "stab.js"],[4, 174, 231, 444, 976, 1052, 1167]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "notice.js", "split.js", "stab.js"],[4, 174, 231, 444, 977, 1053, 1168]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -483,7 +483,7 @@ __bk(95);
   function usFresh(d){ var g = dGap(today(), d); return g <= 1 || (kst().getUTCDay() === 1 && g <= 3); }   // pb_today.py us_fresh 와 같음
 
   /* ───────────── 자료 ───────────── */
-  var MV = [], SEC = null, OPN = (function(){ try { return JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
+  var MV = [], SEC = null, OPN = (function(){ try { var o = JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; if (o.f && o.l) o.f = false; return o; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
   function load(force){
     if (BUSY || (!force && Date.now() - T0 < 120000 && PB)) return Promise.resolve();
     BUSY = true;
@@ -913,7 +913,8 @@ __bk(95);
     var q = ev.target.closest("[data-pbq]"); if (q){ ev.stopPropagation(); var qb = q.querySelector("b"), x = QP[+q.dataset.pbq]; if (x) openQ(qb ? qb.textContent : x.q); return; }   // 화면에 보이는 말(쉬운 말로 바뀐 뒤)로 찾음
     var v = ev.target.closest("[data-pbev]"); if (v){ ev.stopPropagation(); sendEv(); return; }
     var g = ev.target.closest("[data-pbgo]"); if (g){ ev.stopPropagation(); try { (window.go || function(){})(g.dataset.pbgo); window.scrollTo(0, 0); } catch(x) {} return; }
-    var op = ev.target.closest("[data-pbopen]"); if (op){ ev.stopPropagation(); var k = op.dataset.pbopen; OPN[k] = !OPN[k]; try { localStorage.setItem("pb_open", JSON.stringify(OPN)); } catch(x) {} paintHome(); return; }
+    // 🩹 12/7 「힘 순서가 작동을 안 함」: 🔻 새 돈이면이 열린 채 🪜를 누르면 긴 칸 아래(화면 밖)에 열려 안 보였음 → 둘 중 하나만 열리는 탭
+    var op = ev.target.closest("[data-pbopen]"); if (op){ ev.stopPropagation(); var k = op.dataset.pbopen, nv = !OPN[k]; if (k === "f" || k === "l"){ OPN.f = false; OPN.l = false; } OPN[k] = nv; try { localStorage.setItem("pb_open", JSON.stringify(OPN)); } catch(x) {} paintHome(); return; }
     var l = ev.target.closest("[data-pblen]"); if (l){ ev.stopPropagation(); LEN = l.dataset.pblen; try { localStorage.setItem("pb_len", LEN); } catch(x) {}
       var t = D.getElementById("pbm"); if (t) t.__h = ""; paintMarket();
       if (LEN === "f"){ var lv = D.getElementById("live"); if (lv) setTimeout(function(){ lv.scrollIntoView({block: "start", behavior: "smooth"}); }, 80); }
