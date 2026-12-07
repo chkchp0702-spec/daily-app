@@ -42,6 +42,7 @@
     var o = {}; try { (D.M && D.M.easy && D.M.easy.grid || []).forEach(function(g){ if (g.share != null) o[g.key] = g.share; }); } catch(x) {}
     return o;
   }
+  window.__pickCups = function(){ try { return D && D.cards ? {list: cups(), day: (D.cid || "").slice(0, 10), perf: D.perf || null} : null; } catch(x) { return null; } };   // 🔻 12/7 주문서 깔때기가 같은 후보·같은 문(門)을 씀
   function pts(p){   // 스캐너 투자포인트 중 실적·강도만 (짧게)
     return String(p || "").split("·").map(function(s){ return s.trim(); }).filter(function(s){ return /분기이익|ROE|주가강도|매출/.test(s); }).slice(0, 3).join(" · ");
   }
@@ -53,7 +54,7 @@
       if (!x || !x.code || seen[x.code]) return; seen[x.code] = 1;
       var lv = D.live && D.live.items && D.live.items[x.code], dist = lv && lv.d != null ? lv.d : x.dist;
       if (dist != null && dist < -10) return;   // 기준가 −10% 아래로 밀렸으면 이미 실패 쪽 — 안 보임
-      out.push({code: x.code, name: x.name, key: keyOf(x.code), ath: x.tag === "사상최고가 돌파", brkday: x.brkday, dist: dist, liveAt: lv && lv.d != null ? (lv.s || "") : "", score: x.score || 0, pt: pts(x.point)});
+      out.push({code: x.code, name: x.name, key: keyOf(x.code), ath: x.tag === "사상최고가 돌파", brkday: x.brkday, dist: dist, liveAt: lv && lv.d != null ? (lv.s || "") : "", score: x.score || 0, pt: pts(x.point), pivot: x.pivot, sector: x.sector || ""});
     });
     var S = shares();
     out.forEach(function(x){ x.share = S[x.key] != null ? S[x.key] : null; x.open = x.share == null || x.share > 0; });

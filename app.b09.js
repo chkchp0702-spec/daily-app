@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … stab.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "notice.js", "split.js", "stab.js"],[4, 173, 230, 443, 875, 951, 1066]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "notice.js", "split.js", "stab.js"],[4, 174, 231, 444, 970, 1046, 1161]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -46,6 +46,7 @@ __bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "notice.js", "spli
     var o = {}; try { (D.M && D.M.easy && D.M.easy.grid || []).forEach(function(g){ if (g.share != null) o[g.key] = g.share; }); } catch(x) {}
     return o;
   }
+  window.__pickCups = function(){ try { return D && D.cards ? {list: cups(), day: (D.cid || "").slice(0, 10), perf: D.perf || null} : null; } catch(x) { return null; } };   // 🔻 12/7 주문서 깔때기가 같은 후보·같은 문(門)을 씀
   function pts(p){   // 스캐너 투자포인트 중 실적·강도만 (짧게)
     return String(p || "").split("·").map(function(s){ return s.trim(); }).filter(function(s){ return /분기이익|ROE|주가강도|매출/.test(s); }).slice(0, 3).join(" · ");
   }
@@ -57,7 +58,7 @@ __bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "notice.js", "spli
       if (!x || !x.code || seen[x.code]) return; seen[x.code] = 1;
       var lv = D.live && D.live.items && D.live.items[x.code], dist = lv && lv.d != null ? lv.d : x.dist;
       if (dist != null && dist < -10) return;   // 기준가 −10% 아래로 밀렸으면 이미 실패 쪽 — 안 보임
-      out.push({code: x.code, name: x.name, key: keyOf(x.code), ath: x.tag === "사상최고가 돌파", brkday: x.brkday, dist: dist, liveAt: lv && lv.d != null ? (lv.s || "") : "", score: x.score || 0, pt: pts(x.point)});
+      out.push({code: x.code, name: x.name, key: keyOf(x.code), ath: x.tag === "사상최고가 돌파", brkday: x.brkday, dist: dist, liveAt: lv && lv.d != null ? (lv.s || "") : "", score: x.score || 0, pt: pts(x.point), pivot: x.pivot, sector: x.sector || ""});
     });
     var S = shares();
     out.forEach(function(x){ x.share = S[x.key] != null ? S[x.key] : null; x.open = x.share == null || x.share > 0; });
@@ -482,12 +483,13 @@ __bk(95);
   function usFresh(d){ var g = dGap(today(), d); return g <= 1 || (kst().getUTCDay() === 1 && g <= 3); }   // pb_today.py us_fresh 와 같음
 
   /* ───────────── 자료 ───────────── */
-  var PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
+  var SEC = null, OPN = (function(){ try { return JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
   function load(force){
     if (BUSY || (!force && Date.now() - T0 < 120000 && PB)) return Promise.resolve();
     BUSY = true;
-    return Promise.all([gj("archive/x/pb_today.json", 300000), gj(RM + "qa.json", 300000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us.json", 300000), gj("archive/x/live_ix.json", 300000), gj(RM + "say.json", 120000)])
+    return Promise.all([gj("archive/x/pb_today.json", 300000), gj(RM + "qa.json", 300000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us.json", 300000), gj("archive/x/live_ix.json", 300000), gj(RM + "say.json", 120000), gj(RM + "sectors.json", 900000)])
       .then(function(r){
+        SEC = (r[6] && r[6].compass) ? r[6] : SEC;
         PB = r[0] || PB; QA = (r[1] && r[1].items) ? r[1] : QA; K = r[2] || K; U = r[3] || U; X = r[4] || X; SY = (r[5] && r[5].markets) ? r[5] : SY; T0 = Date.now();
         if (!QA) return gj("archive/mb/market/qa.json", 600000).then(function(q){ if (q && q.items) QA = q; });
       }).then(function(){ BUSY = false; }, function(){ BUSY = false; });
@@ -648,10 +650,93 @@ __bk(95);
     }, 100);
   }
 
+  /* ───────────── 🧾 오늘의 주문서 · 🔻 깔때기 · 🪜 사다리 (12/7 2차 · 사용자 「다 진행하고 검증하고 진행해」) ─────────────
+     주문 = 정본 주식 몫이 마지막 두 종가 사이에 바뀐 곳(pb_today orders · 정본이 더 새것이면 앱이 바로 비교) — 새 판정 없음
+     🔻 새 돈 = 검증된 규칙 그대로(지금 주식을 담는 시장에 똑같이 × 그 시장 주식 몫) · 업종·종목은 「사실」(최근 강한 업종 · 컵 돌파 후보)
+     🪜 순위 = 13곳 최근 힘(3·6·12개월 평균) — 「위부터 담기」는 ladder_bt 검증 통과 때만 규칙으로 말함(12/7 불합격 → 사실로만) */
+  var MK1 = {kospi: "코스피", kosdaq: "코스닥", sp500: "미국", nasdaq: "미국", nikkei: "닛케이", shanghai: "상해", shenzhen: "심천", star50: "과창판", chinext: "창업판", hsi: "항셍", hscei: "항셍 H주", hstech: "항셍테크", sox: "미 반도체"};
+  function grid(){ try { return (window.__ezE && __ezE.grid) || []; } catch(x) { return []; } }
+  function n0(v){ return v >= 1000 ? Math.round(v).toLocaleString("en-US") : (Math.round(v * 10) / 10).toLocaleString("en-US"); }
+  function ordModel(){
+    var G = grid(); if (!G.length) return null;
+    var cur = {}; G.forEach(function(g){ if (g.share != null) cur[g.key] = g.share; });
+    var O = (PB && PB.orders) || null, LOG = (PB && PB.shares_log) || {}, S = sayNow(), asof = (S && S.asof) || (O && O.asof) || "";
+    var ds = Object.keys(LOG).sort(), chg = [];
+    if (ds.length && asof > ds[ds.length - 1]){   // 정본이 계산 작업보다 새것 — 지금 화면 몫과 마지막 기록을 바로 비교
+      var b = LOG[ds[ds.length - 1]] || {};
+      Object.keys(cur).forEach(function(k){ if (b[k] != null && b[k] !== cur[k]) chg.push({k: k, from: b[k], to: cur[k]}); });
+    } else if (O) chg = (O.chg || []).slice();
+    var seen = {}; chg = chg.filter(function(c){ var k = MK1[c.k] || c.k; if (seen[k]) return false; seen[k] = 1; return true; });   // 미국 = S&P500·나스닥100 한 묶음
+    var held = [], rest = [];
+    G.forEach(function(g){ if (g.share == null || g.key === "nasdaq") return; (g.share > 0 ? held : rest).push(g); });
+    var up = G.filter(function(g){ return g.share != null && g.share < 100 && g.dist != null && g.key !== "nasdaq"; }).sort(function(a, b){ return a.dist - b.dist; })[0];
+    var dn = G.filter(function(g){ return g.share != null && g.share > 0 && g.ddn != null && g.key !== "nasdaq"; }).sort(function(a, b){ return a.ddn - b.ddn; })[0];
+    return {asof: asof, chg: chg, held: held, rest: rest, up: up, dn: dn, last: (O && O.last) || []};
+  }
+  function amt(d){ return (d > 0 ? "+" : "−") + Math.abs(Math.round(d)) + "만원"; }
+  function ordHtml(){
+    var O = ordModel(); if (!O) return "";
+    var C = O.chg, h = '<div class="pb-c pb-or ez-no no-clp" data-cz="done" data-xc="1"><span class="pb-hd"><b>🧾 오늘의 주문서</b><span>' + (O.asof ? md(O.asof) + " 종가 판정 · " : "") + '어제와 달라진 것만</span></span>';
+    if (C.length){
+      var ups = C.filter(function(c){ return c.to > c.from; }), dns = C.filter(function(c){ return c.to < c.from; });
+      if (ups.length) h += '<p class="pb-ol up"><i>🟢 늘릴 곳</i><span>' + ups.map(function(c){ return '<b>' + e(MK1[c.k] || c.k) + '</b> 주식 ' + c.from + '% → ' + c.to + '% <em>100만원이면 ' + amt(c.to - c.from) + '</em>'; }).join("<br>") + '</span></p>';
+      if (dns.length) h += '<p class="pb-ol dn"><i>🔴 줄일 곳</i><span>' + dns.map(function(c){ return '<b>' + e(MK1[c.k] || c.k) + '</b> 주식 ' + c.from + '% → ' + c.to + '% <em>100만원이면 ' + amt(c.to - c.from) + '</em>'; }).join("<br>") + '</span></p>';
+    } else h += '<p class="pb-o0">✋ 오늘 할 일 없음<small>13곳 모두 어제와 같은 몫 — 그대로 들고 가요</small></p>';
+    h += '<p class="pb-ol keep"><i>🟡 그대로</i><span><b>담는 곳</b> ' + (O.held.length ? O.held.map(function(g){ return e(MK1[g.key] || g.name) + " " + g.share + "%"; }).join(" · ") : "없음") + '<br><b>쉬는 곳</b> ' + (O.rest.length ? O.rest.map(function(g){ return e(MK1[g.key] || g.name); }).join(" · ") : "없음") + '</span></p>';
+    var nx = [];
+    if (O.up) nx.push("↑ " + (MK1[O.up.key] || O.up.name) + " " + (O.up.dist <= 0.05 ? "선 넘음 · 종가 확인 중" : n0(O.up.line) + "까지 " + O.up.dist.toFixed(1) + "%"));
+    if (O.dn){ var Su = sayNow(), usc = O.dn.key === "sp500" && Su && Su.us && Su.us.cond;
+      nx.push("↓ " + (MK1[O.dn.key] || O.dn.name) + " " + (usc ? usc.replace(/이면 줄이기$/, "이면 절반 줄여요") : O.dn.ddn <= 0.05 ? "선 아래 · 종가로 확인되면 줄여요" : "줄이는 선까지 " + O.dn.ddn.toFixed(1) + "%")); }
+    if (nx.length) h += '<p class="pb-onx">다음 주문 후보 · ' + e(nx.join(" · ")) + '</p>';
+    if (!C.length && O.last.length) h += '<p class="pb-onx">최근 주문 · ' + e(O.last.slice(0, 2).map(function(x){ return md(x.d) + " " + (MK1[x.k] || x.k) + " → 주식 " + x.to + "%"; }).join(" · ")) + '</p>';
+    h += '<div class="pb-tg"><button type="button" class="' + (OPN.f ? "on" : "") + '" data-pbopen="f">🔻 새 돈이면</button><button type="button" class="' + (OPN.l ? "on" : "") + '" data-pbopen="l">🪜 힘 순서</button></div>';
+    if (OPN.f) h += funnelHtml(O);
+    if (OPN.l) h += ladderHtml();
+    return h + '</div>';
+  }
+  function funnelHtml(O){
+    var H = O.held; if (!H.length) return '<div class="pb-fn"><p class="pb-s">지금 규칙상 주식을 담는 시장이 없어요 — 새 돈은 현금(단기채·예금)으로 기다려요</p></div>';
+    var n = H.length, rows = H.map(function(g){ var a = 100 / n * g.share / 100; return {g: g, a: a}; }), cash = 100 - rows.reduce(function(s, r){ return s + r.a; }, 0);
+    var h = '<div class="pb-fn"><p class="pb-fs"><i>1</i><b>시장</b><small>100만원 기준 · 검증된 규칙 그대로 — 주식을 담는 ' + n + '곳에 똑같이 × 그 시장 주식 몫' + (H.some(function(g){ return g.key === "sp500"; }) ? ' · 미국 = S&P500·나스닥100 한 묶음 규칙' : '') + '</small></p><div class="pb-fm">' +
+      rows.map(function(r){ return '<span><small>' + e(MK1[r.g.key] || r.g.name) + '</small><b>' + Math.round(r.a) + '만원</b></span>'; }).join("") +
+      (cash >= 0.5 ? '<span class="c"><small>현금으로 기다림</small><b>' + Math.round(cash) + '만원</b></span>' : '') + '</div>';
+    // 2 업종 — 한국·미국만 자료가 있음
+    var hk = H.some(function(g){ return g.key === "kospi" || g.key === "kosdaq"; }), hu = H.some(function(g){ return g.key === "sp500"; });
+    var sec = [];
+    try { if (hk && SEC){ (SEC.compass.KR.sectors || []).filter(function(x){ return x.r20 != null && x.r5 > 0; }).sort(function(a, b){ return b.r20 - a.r20; }).slice(0, 3).forEach(function(x){ sec.push({f: "🇰🇷", n: x.name, t: "20일 " + sg(x.r20) + " · 5일 " + sg(x.r5)}); }); } } catch(z) {}
+    try { if (hu && SEC){ var rk = SEC.sectors_rank || []; (SEC.rows || []).filter(function(x){ return rk.indexOf(x.sym) >= 0 && x.above50 && x.r20 != null; }).sort(function(a, b){ return b.r20 - a.r20; }).slice(0, 3).forEach(function(x){ sec.push({f: "🇺🇸", n: (x.name || x.sym), sym: x.sym, t: "20일 " + sg(x.r20) + " · 50일선 위"}); }); } } catch(z) {}
+    h += '<p class="pb-fs"><i>2</i><b>업종</b><small>그 시장에서 최근 20일 가장 센 곳 · 순서는 사실(검증된 규칙 아님)</small></p>';
+    h += sec.length ? '<div class="pb-fl">' + sec.map(function(x){ return '<p><span>' + x.f + ' <b>' + e(x.n) + '</b>' + (x.sym ? '<small class="tk">' + e(x.sym) + '</small>' : '') + '</span><em>' + e(x.t) + '</em></p>'; }).join("") + '</div>'
+      : '<p class="pb-note">업종 자료는 한국·미국만 있어요 — 다른 시장은 지수 그대로</p>';
+    // 3 종목 — 컵 돌파(👀 눈여겨볼 종목과 같은 후보 · 같은 문)
+    var PC = window.__pickCups ? __pickCups() : null, cand = PC ? PC.list.filter(function(x){ return x.share != null && x.share > 0; }).slice(0, 3) : [];
+    h += '<p class="pb-fs"><i>3</i><b>종목</b><small>규칙상 담는 시장의 ☕ 컵 차트 돌파 후보 · 앱 컵 차트 신호 성적은 👀 종목 탭</small></p>';
+    if (!PC) h += '<p class="pb-note">종목 자료를 받는 중이에요 — 👀 종목 탭을 한 번 열면 채워져요</p>';
+    else if (!cand.length) h += '<p class="pb-note">오늘은 담는 시장 안에 막 돌파한 컵 차트 종목이 없어요 — 지수로 담아요</p>';
+    else h += '<div class="pb-fl">' + cand.map(function(x){
+      var us = x.key === "sp500", nm = String(x.name || "").replace(/\s+-\s+.*$/, "").replace(/,?\s+(Inc\.?|Corp\.?|Corporation|Company|Ltd\.?|plc|Holdings?|Group)\b.*$/i, "").replace(/\s+(Common|Class [A-Z]|Ordinary|American Depositary).*$/i, "");
+      return '<p class="pb-st"><span><b>' + e(nm) + '</b>' + (us ? '<small class="tk">' + e(x.code) + '</small>' : '<small class="tk">' + e(String(x.code).replace(/\.(KS|KQ|T|HK|SS|SZ)$/, "")) + ' · ' + e(MK1[x.key] || "") + '</small>') + '</span>' +
+        '<em>' + (x.ath ? "★ 사상최고가 " : "") + '돌파 ' + md(x.brkday) + (x.dist != null ? ' · 기준가 ' + sg(x.dist) : '') + '</em>' +
+        (x.pivot ? '<small class="pb-stop">🛑 ' + n0(x.pivot) + '(기준가) 아래로 종가가 나면 돌파 실패로 보고 정리 — 컵 차트 방식 기본 규칙</small>' : '') + '</p>'; }).join("") + '</div>';
+    return h + '<p class="pb-note">규칙대로 나눈 예시 · 고객 성향·기간에 맞춰 조절 · 매수 추천 아님</p></div>';
+  }
+  function ladderHtml(){
+    var L = PB && PB.ladder; if (!L || !L.rows || !L.rows.length) return '<div class="pb-fn"><p class="pb-note">순서 자료를 받는 중이에요</p></div>';
+    var cur = {}; grid().forEach(function(g){ cur[g.key] = g.share; });
+    var bt = L.bt || {}, pass = !!bt.pass, mx = Math.max.apply(null, L.rows.map(function(x){ return Math.abs(x.score); })) || 1;
+    var h = '<div class="pb-fn"><p class="pb-fs"><i>🪜</i><b>13곳 최근 힘 순서</b><small>(3·6·12개월 수익률) ÷ 3 · ' + md(L.rows[0].asof) + ' 종가</small></p>' + L.rows.map(function(x){
+      var s = cur[x.k], w = Math.max(3, Math.abs(x.score) / mx * 100);
+      return '<p class="pb-ld"><em>' + x.rank + '</em><b>' + e(NM[x.k] || x.k) + '</b><span class="pb-lb"><i class="' + (x.score >= 0 ? "up" : "dn") + '" style="width:' + w.toFixed(0) + '%"></i></span><strong class="' + cl(x.score) + '">' + sg(x.score, 0) + '</strong><small>' + (s == null ? "" : s > 0 ? "담는 중 " + s + "%" : "쉬는 중") + '</small></p>'; }).join("");
+    var sm = bt.sim, h1 = bt.half1, h2 = bt.half2, al = bt.all;
+    h += pass ? '<p class="pb-lv ok">✅ 검증 통과 — 지금과 닮은 장에서 규칙상 담는 시장 중 위부터 담으면 똑같이 담기보다 달마다 평균 ' + (sm ? sg(sm.ex, 2) : "") + 'p 나았어요</p>'
+      : '<p class="pb-lv">⚠️ 순서대로 사라는 뜻이 아니에요 — 「위부터 담기」는 지금과 닮은 장(여러 시장이 크게 빠진 때) 검증에서 불합격' + (sm ? ': 달마다 ' + sg(sm.ex, 2) + 'p(기준 +0.5%p)' : '') + (h2 ? ' · 2008년 뒤엔 ' + sg(h2.ex, 2) + 'p' : '') + (al ? ' · 평소엔 ' + sg(al.ex, 2) + 'p 나았음' : '') + '. 크게 빠진 장에선 센 곳보다 많이 빠진 곳이 더 튀는 일이 많았어요. 그래서 새 돈은 위 🔻처럼 담는 시장에 똑같이.</p>';
+    return h + '</div>';
+  }
+
   /* ───────────── 🏠 오늘 세 칸 그리기 ───────────── */
   var QP = [], TR = [];
   function homeHtml(){
-    var h = "", V = voices(), O = oddAll(); QP = qPick(); TR = trig();
+    var h = ordHtml(), V = voices(), O = oddAll(); QP = qPick(); TR = trig();
     if (V) h += '<div class="pb-v"><div class="pb-hd"><b>🤝 두 목소리</b><span>' + e(V.sum) + '</span></div>' + V.rows.map(function(r){
       return '<p class="pb-vr"><b>' + e(r.name) + '</b><span>길게: 규칙 ' + e(r.rule) + '</span><span>짧게: ' + e(r.stxt) + '</span><em class="pb-' + r.st + '">' + VI[r.st] + '</em></p>'; }).join("") + '</div>';
     if (O && O.length){ var o = O[0], top = o.tail <= 5, af = oddAfter(o);
@@ -662,7 +747,7 @@ __bk(95);
       return '<button type="button" class="pb-qr" data-pbq="' + i + '"><i>' + (i + 1) + '</i><span><b>' + e(x.q) + '</b><small>' + (x.why ? "왜 오늘: " + e(x.why) : "") + '</small></span><em>›</em></button>'; }).join("") + '</div>';
     if (TR.length){ TR.sort(function(a, b){ return Math.abs(b.chg) - Math.abs(a.chg); });
       h += '<button type="button" class="pb-c pb-ev" data-pbev="1"><span class="pb-hd"><b>📨 오늘 같은 날 고객 한 장</b><span>이름만 넣고 보내요</span></span><span class="pb-big ' + cl(TR[0].chg) + '">' + TR.map(function(t){ return e(NM[t.k] + " " + sg(t.chg)) + (t.d !== today() ? '<small> (' + md(t.d) + ')</small>' : ''); }).join(" · ") + '</span><span class="pb-s">큰 움직임이 나온 날 — 규칙·숫자는 이 화면과 같아요</span></button>'; }
-    if (h && today() <= PIN_UNTIL) h += '<p class="pb-pin">📌 맨 위 세 칸(한 문장 · 다른 것 · 질문)은 3월 첫 주까지 이 자리 그대로예요</p>';
+    if (h && today() <= PIN_UNTIL) h += '<p class="pb-pin">📌 맨 위 칸들(한 문장 · 주문서 · 다른 것 · 질문)은 3월 첫 주까지 이 자리 그대로예요</p>';
     return h;
   }
   var HLAST = "";
@@ -822,6 +907,7 @@ __bk(95);
     var q = ev.target.closest("[data-pbq]"); if (q){ ev.stopPropagation(); var qb = q.querySelector("b"), x = QP[+q.dataset.pbq]; if (x) openQ(qb ? qb.textContent : x.q); return; }   // 화면에 보이는 말(쉬운 말로 바뀐 뒤)로 찾음
     var v = ev.target.closest("[data-pbev]"); if (v){ ev.stopPropagation(); sendEv(); return; }
     var g = ev.target.closest("[data-pbgo]"); if (g){ ev.stopPropagation(); try { (window.go || function(){})(g.dataset.pbgo); window.scrollTo(0, 0); } catch(x) {} return; }
+    var op = ev.target.closest("[data-pbopen]"); if (op){ ev.stopPropagation(); var k = op.dataset.pbopen; OPN[k] = !OPN[k]; try { localStorage.setItem("pb_open", JSON.stringify(OPN)); } catch(x) {} paintHome(); return; }
     var l = ev.target.closest("[data-pblen]"); if (l){ ev.stopPropagation(); LEN = l.dataset.pblen; try { localStorage.setItem("pb_len", LEN); } catch(x) {}
       var t = D.getElementById("pbm"); if (t) t.__h = ""; paintMarket();
       if (LEN === "f"){ var lv = D.getElementById("live"); if (lv) setTimeout(function(){ lv.scrollIntoView({block: "start", behavior: "smooth"}); }, 80); }
@@ -852,6 +938,15 @@ __bk(95);
     ".pb-qr>i{flex:0 0 26px;height:26px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:13px;background:rgba(37,99,235,.12);color:var(--acc)}.pb-qr>span{flex:1;min-width:0}.pb-qr b{display:block;font-size:14.5px;font-weight:800;line-height:1.4}.pb-qr small{display:block;font-size:12px;color:var(--sub);margin-top:1px}.pb-qr>em{font-style:normal;color:var(--sub);font-size:18px}" +
     ".pb-ev{border:1.5px solid var(--acc)!important;background:rgba(37,99,235,.06)!important}" +
     ".pb-pin{margin:-2px 2px 0;font-size:11.5px;color:var(--sub)}" +
+    ".pb-or{border:1.5px solid var(--text)!important}.pb-o0{margin:4px 0 6px;font-size:19px;font-weight:900;line-height:1.3}.pb-o0 small{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:2px}" +
+    ".pb-ol{display:flex;gap:8px;align-items:flex-start;margin:0;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.55}.pb-ol>i{flex:0 0 auto;font-style:normal;font-weight:900;font-size:13px;white-space:nowrap}.pb-ol>span{min-width:0;word-break:keep-all}.pb-ol em{font-style:normal;font-weight:800;margin-left:4px}.pb-ol.up em{color:var(--up,#e03131)}.pb-ol.dn em{color:var(--down,#1971c2)}.pb-ol.up>span,.pb-ol.dn>span{font-size:15px;font-weight:700}.pb-ol.keep>span{color:var(--sub);font-size:12.5px}.pb-ol.keep b{color:var(--text)}" +
+    ".pb-onx{margin:2px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:var(--sub);line-height:1.5}" +
+    ".pb-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}.pb-tg button{font:inherit;font-size:13.5px;font-weight:800;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 6px;min-height:44px;cursor:pointer;line-height:1.3;word-break:keep-all;min-width:0}.pb-tg button.on{border:1.5px solid var(--acc);background:rgba(37,99,235,.10)}" +
+    ".pb-fn{margin-top:8px;padding-top:4px}.pb-fs{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;margin:10px 0 5px;font-size:14px}.pb-fs>i{flex:0 0 auto;width:20px;height:20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;font-weight:900;background:var(--text);color:var(--bg,#fff)}.pb-fs>b{font-weight:900}.pb-fs>small{flex:1 1 100%;font-size:11.5px;color:var(--sub);line-height:1.4}" +
+    ".pb-fm{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4em,1fr));gap:6px}.pb-fm span{background:var(--panel2);border-radius:11px;padding:6px 8px;min-width:0}.pb-fm span.c{background:none;border:1px dashed var(--line)}.pb-fm small{display:block;font-size:11px;color:var(--sub);line-height:1.3;word-break:keep-all}.pb-fm b{display:block;font-size:16px;font-weight:900;white-space:nowrap}" +
+    ".pb-fl p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;margin:0;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}.pb-fl p:first-child{border-top:0}.pb-fl p>span{min-width:0}.pb-fl b{font-weight:800}.pb-fl small.tk{display:block;font-size:11px;color:var(--sub);font-weight:600}.pb-fl em{font-style:normal;font-size:12px;color:var(--sub);min-width:0;word-break:keep-all}.pb-stop{flex:1 1 100%;display:block;font-size:11.5px;color:#c2410c;line-height:1.4}" +
+    ".pb-ld{display:grid;grid-template-columns:20px minmax(0,5.2em) minmax(0,1fr) 3.2em minmax(0,5.6em);gap:6px;align-items:center;margin:0;padding:4px 0;font-size:13px}.pb-ld>em{font-style:normal;font-weight:900;color:var(--sub);text-align:right}.pb-ld>b{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pb-lb{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}.pb-lb i{display:block;height:100%;border-radius:99px}.pb-lb i.up{background:var(--up,#e03131)}.pb-lb i.dn{background:var(--down,#1971c2)}.pb-ld>strong{text-align:right;font-weight:900;white-space:nowrap}.pb-ld>strong.up{color:var(--up,#e03131)}.pb-ld>strong.dn{color:var(--down,#1971c2)}.pb-ld>small{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    ".pb-lv{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(234,88,12,.08);font-size:12px;line-height:1.55;word-break:keep-all}.pb-lv.ok{background:rgba(22,163,74,.10)}" +
     /* 시황 */
     ".pb-m{display:flex;flex-direction:column;gap:8px}.pb-mi{border:1px solid var(--line);border-radius:12px;padding:8px 11px;background:var(--panel2)}.pb-mi summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.pb-mi summary::-webkit-details-marker{display:none}" +
     ".pb-mi summary>b{font-size:14px;font-weight:900}.pb-mi summary>span{display:flex;gap:4px}.pb-mi summary>small{flex:0 0 100%;font-size:12.5px;color:var(--sub);line-height:1.45}" +

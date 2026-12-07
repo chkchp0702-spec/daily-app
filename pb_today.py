@@ -339,6 +339,77 @@ def push(title, msg):
         return False
 
 
+# ───────────────────────── 🧾 주문서 · 🪜 사다리 (12/7 2차) ─────────────────────────
+SH_KEYS = ["kospi", "kosdaq", "sp500", "nasdaq", "nikkei", "shanghai", "shenzhen", "star50", "chinext", "hsi", "hscei", "hstech", "sox"]
+
+
+def orders(prev):
+    """정본 say.json 의 13곳 주식 몫을 종가 날짜(asof)별로 쌓아, 마지막 두 종가 사이에 바뀐 곳 = 오늘의 주문
+       첫날은 say.json markets[].prev_share(코스피·코스닥) 로만 비교 · 새 판정 없음"""
+    S = rd("archive/mb/market/say.json") or {}
+    sh, asof = S.get("shares") or {}, S.get("asof") or ""
+    log = dict(prev.get("shares_log") or {})
+    if sh and asof:
+        log[asof] = {k: sh.get(k) for k in SH_KEYS if sh.get(k) is not None}
+    ds = sorted(log)[-40:]
+    log = {d: log[d] for d in ds}
+    out = {"asof": asof, "log_n": len(ds), "chg": [], "base": ""}
+    if len(ds) >= 2:
+        a, b = log[ds[-2]], log[ds[-1]]
+        out["base"] = ds[-2]
+        for k in SH_KEYS:
+            if a.get(k) is not None and b.get(k) is not None and a[k] != b[k]:
+                out["chg"].append({"k": k, "from": a[k], "to": b[k]})
+    else:
+        for m in S.get("markets") or []:
+            if m.get("prev_share") is not None and m.get("share") is not None and m["prev_share"] != m["share"]:
+                out["chg"].append({"k": m["key"], "from": m["prev_share"], "to": m["share"]})
+        out["base"] = "prev_share"
+    # 최근 30종가 안 마지막 주문(바뀐 날)
+    last = []
+    for k in SH_KEYS:
+        for i in range(len(ds) - 1, 0, -1):
+            x, y = log[ds[i - 1]].get(k), log[ds[i]].get(k)
+            if x is not None and y is not None and x != y:
+                last.append({"k": k, "d": ds[i], "from": x, "to": y}); break
+    if not last:   # 기록이 쌓이기 전 — 계기판 알림 기록(bear.json sent 「시장:날짜:상태:현금」)으로 마지막으로 바뀐 날만 (미국은 💼 규칙이라 뺌)
+        B = rd("archive/mb/market/bear.json") or {}
+        for k, v in (B.get("sent") or {}).items():
+            if k not in SH_KEYS or k in ("sp500", "nasdaq") or not isinstance(v, str):
+                continue
+            p = v.split(":")
+            if len(p) == 4 and re.match(r"\d{4}-\d\d-\d\d$", p[1]):
+                try:
+                    to = 100 - int(float(p[3]))
+                except Exception:
+                    continue
+                if sh.get(k) == to:          # 지금 정본과 같은 값일 때만(엇갈리면 안 씀)
+                    last.append({"k": k, "d": p[1], "from": None, "to": to})
+    out["last"] = sorted(last, key=lambda r: r["d"], reverse=True)[:4]
+    return out, log
+
+
+def ladder_now(H):
+    """🪜 13곳 최근 힘 = (3·6·12개월 수익률) ÷ 3 — 사실 표시용. 「위부터 담기」 규칙은 ladder_bt.json 검증 통과 때만 앱이 붙임"""
+    L = []
+    for k in SH_KEYS:
+        rows = H.get(k)
+        if not rows or len(rows) < 253:
+            continue
+        c = [v for _, v in rows]
+        r = [(c[-1] / c[-1 - n] - 1) * 100 for n in (63, 126, 252)]
+        L.append({"k": k, "r3": round(r[0], 1), "r6": round(r[1], 1), "r12": round(r[2], 1), "score": round(sum(r) / 3, 1), "asof": rows[-1][0]})
+    L.sort(key=lambda x: -x["score"])
+    for i, x in enumerate(L):
+        x["rank"] = i + 1
+    bt = rd("archive/x/ladder_bt.json") or {}
+    v = {}
+    if bt.get("main"):
+        m = bt["main"]
+        v = {"pass": bool(bt.get("pass")), "sim": m.get("sim"), "half1": m.get("half1"), "half2": m.get("half2"), "all": m.get("all"), "at": bt.get("at")}
+    return {"rows": L, "bt": v}
+
+
 # ───────────────────────── 본체 ─────────────────────────
 def main():
     now = dt.datetime.now(KST)
@@ -388,6 +459,10 @@ def main():
             else:
                 bad.append(k)
         H = {k: v for k, v in H.items() if v and len(v) >= 260}
+        try:
+            out["ladder"] = ladder_now(H)
+        except Exception as e:
+            print("사다리 실패", e)
         hist, odd, rg_now = {}, {}, {}
         for k, rows in H.items():
             hist[k] = {"last": rows[-1][0], "c": [round(v, 4 if k in ("us10y", "usdkrw") else 2) for _, v in rows[-262:]]}
@@ -456,6 +531,12 @@ def main():
             if (x.get("mc") or 0) >= 150:
                 other.append({"d": x["d"], "t": "📊 " + (x.get("n") or x.get("s") or "") + " 실적", "tm": x.get("tm", "")})
         out["events"] = {"at": now.isoformat(timespec="seconds"), "list": evs, "stat": stat, "other": other[:8]}
+
+    # 🧾 주문서 — 실행마다(정본 say.json 이 바뀌면 바로)
+    try:
+        out["orders"], out["shares_log"] = orders(prev)
+    except Exception as e:
+        print("주문서 실패", e)
 
     # 📨 사건 알림 — 하루 한 번(같은 시장·같은 쪽)
     sent = out.get("sent") or {}
