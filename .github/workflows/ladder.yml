@@ -1,0 +1,27 @@
+name: ladder
+# 🪜 12/7 사다리 검증 — 13곳 「최근 힘」 순서로 위부터 담기가 닮은 장에서 나은가 → archive/x/ladder_bt.json (돈·AI 안 씀 · 기준은 ladder_bt.py 머리글에 먼저 등록)
+on:
+  schedule:
+    - cron: "40 22 * * 0"     # KST 월 07:40 주 1회 다시 채점
+  push:
+    branches: [main]
+    paths: [ladder_bt.py, .github/workflows/ladder.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ladder
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance pandas numpy
+      - run: python ladder_bt.py
+      - name: 저장
+        run: bash scripts/push.sh "ladder $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/ladder_bt.json
