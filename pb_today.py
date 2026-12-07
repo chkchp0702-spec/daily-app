@@ -373,7 +373,7 @@ def main():
                     best = r
                 if not r:
                     break
-            if len(best) < 600 and YCN.get(k):          # 10년 통계엔 길어야 함 — 야후가 더 길면 그것(앱 실시간 값은 텐센트라 마지막 종가는 텐센트로 맞춤)
+            if len(best) < 2000 and YCN.get(k):         # 10년 통계엔 길어야 함 — 텐센트 앞쪽을 야후 옛 종가로 이어 붙임 — 야후가 더 길면 그것(앱 실시간 값은 텐센트라 마지막 종가는 텐센트로 맞춤)
                 try:
                     y = yh_rows(YCN[k])
                     if len(y) > len(best):
