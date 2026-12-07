@@ -75,6 +75,8 @@ self.addEventListener("fetch", function(e){
   var u = new URL(r.url);
   if (u.hostname === "ntfy.sh" || /version\.txt$/.test(u.pathname) || /\.pdf$/.test(u.pathname)) return;
   var same = u.origin === self.location.origin;
+  // 🩹 12/7 「자료 멈춤」 공지(notice.js · 11/24 GitHub 막힘용)는 끝 — 11/27부터 오라클 서버로 정상. 폰에 남은 옛 첫 화면이 불러도 빈 파일을 줌(공지 안 뜸)
+  if (same && /\/notice\.js$/.test(u.pathname)) { e.respondWith(new Response("/* 공지 끝 (12/7) */", {headers: {"Content-Type": "application/javascript"}})); return; }
   // 11/02: 새 버전으로 다시 열 때(주소에 ?v=)는 느려도 새 화면을 기다림 — 4초 만에 옛 화면을 내줘서 고친 것이 폰에 안 들어가던 것
   if (r.mode === "navigate") { e.respondWith(netFirst(r, "ch-page", /[?&]v=/.test(u.search) ? 20000 : 4000)); return; }   // 🩹 12/7 첫 화면 틀 저장본 바로 띄우기는 되돌림 — 고친 앱이 폰에 늦게 들어갔음(옛 경보 띠가 계속 뜸)
   // 10/19: 자료(JSON)는 브라우저 HTTP 캐시(GitHub Pages 10분)를 건너뛰고 늘 서버에 확인 — 장중 10분마다 바뀌는 파일이 옛것으로 보이던 문제
