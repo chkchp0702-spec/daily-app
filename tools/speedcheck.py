@@ -30,14 +30,16 @@ async def visit(ctx, label, out):
 async def main():
     out = {"at": time.strftime("%Y-%m-%d %H:%M:%S")}
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(args=["--disable-dev-shm-usage","--no-sandbox"])
         ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=3, is_mobile=True, has_touch=True, locale="ko-KR", timezone_id="Asia/Seoul",
                                   user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1")
         await ctx.add_init_script("try{localStorage.setItem('seen_tour','1')}catch(e){}")
-        await visit(ctx, "first", out)
-        await asyncio.sleep(5)
-        await visit(ctx, "second", out)
-        await visit(ctx, "third", out)
+        for lb in ("first", "second", "third"):
+            try:
+                await visit(ctx, lb, out)
+            except Exception as e:
+                out[lb] = {"error": str(e)[:300]}; print(lb, "오류", str(e)[:200])
+            await asyncio.sleep(3)
         await b.close()
     os.makedirs("archive/x", exist_ok=True)
     json.dump(out, open("archive/x/speedcheck.json", "w"), ensure_ascii=False, indent=1)

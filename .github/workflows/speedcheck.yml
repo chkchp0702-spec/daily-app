@@ -17,6 +17,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+      - name: 서버 응답 시간
+        run: |
+          for f in market/say.json market/bear.json market/qa.json market/morning.json market/bear_log.json market/floor_bt.json market/sigindex.json data/$(TZ=Asia/Seoul date +%F).json; do
+            curl -s -o /dev/null -m 30 -w "$f %{http_code} %{time_connect}s 연결 · %{time_starttransfer}s 첫바이트 · %{time_total}s 끝 · %{size_download}B\n" "https://168-110-49-71.sslip.io/$f"
+          done
       - run: python tools/speedcheck.py
       - name: 저장
         run: bash scripts/push.sh "speedcheck $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/speedcheck.json
