@@ -3664,6 +3664,15 @@ __bk(15);
         .catch(function(e){ console.warn(e); toast("만들지 못했어요"); });
     });
   }
+  /* 🧊 12/7 냉정 분석 9차 ⑫ — 다른 스크립트가 SCREENS 에 넣은 화면(예: pb1207.js 「오늘 같은 날 고객 한 장」)을 같은 받는 분·보내기 길로 */
+  function sendScreen(key, title){
+    if (!SCREENS[key]) return;
+    ask(title || "한 장 보내기", function(){
+      toast("한 장 만드는 중…");
+      Promise.resolve(SCREENS[key]()).then(function(C){ if (!C){ toast("오늘 자료를 못 가져왔어요"); return; } var nm = pbname(), sp = share(safeDraw(C, nm), C.title); cliDone(); return sp; })
+        .catch(function(e){ console.warn(e); toast("만들지 못했어요"); });
+    });
+  }
   function go(R, now){
     if (!now){ ask(R ? "이 상품 한 장 보내기" : "한 장 보내기", function(){ go(R, true); }); return; }
     var k = cur(), p = null;
@@ -3717,7 +3726,7 @@ __bk(15);
   function soon(){ if (!T) T = setTimeout(function(){ T = null; try { fab(); } catch(x) {} try { rowBtns(); } catch(x) {} }, 300); }
   try { new MutationObserver(soon).observe(document.body, {childList: true, subtree: true}); } catch(x) {}
   window.addEventListener("hashchange", soon);
-  window.__onepage = {sendKr: sendKr, sendSay: sendSay, _say: function(){ return SCREENS.say(); }, _safeDraw: function(C, nm){ return safeDraw(C, nm); }, _tainted: function(c){ return tainted(c); }, ready: readySheet,
+  window.__onepage = {sendKr: sendKr, sendSay: sendSay, sendScreen: sendScreen, _say: function(){ return SCREENS.say(); }, _safeDraw: function(C, nm){ return safeDraw(C, nm); }, _tainted: function(c){ return tainted(c); }, ready: readySheet,
     /* 📨 11/23 A11/23-1 한 장 화면 미리보기(ux1123.js)가 받는 분·보내기 길을 그대로 쓰게 — 저장 원칙(보낸 뒤 비움 · 최근 8명 칩)은 여기 것 그대로 */
     _client: function(v){ if (v !== undefined) CLIENT = String(v || "").trim().slice(0, 20); return CLIENT; }, _cliRecent: cliRecent, _cliDone: cliDone, _share: share, _pbname: function(){ return ls("pbname") || ""; }, screens: SCREENS, dom: domScreen, sendChooser: sendChooser, go: go, draw: draw, chooser: chooser, _mkStock: mkStock, _mkMyEls: mkMyEls, _mkPin: mkPin, _goMany: goMany, _mkProduct: mkProduct, _mkPort: mkPort, _mkMarket: mkMarket};
   soon();

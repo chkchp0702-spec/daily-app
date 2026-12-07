@@ -1,0 +1,31 @@
+name: pbtoday
+# 🧊 12/7 냉정 분석 9차 — 오늘 딱 하나 다른 것 · 왜 움직였나 사슬 · 이번 주 지뢰·기회 달력 · 큰 움직임 → 고객 한 장 알림 → archive/x/pb_today.json (돈·AI 안 씀)
+on:
+  schedule:
+    - cron: "25 22 * * 0-4"   # KST 07:25 월~금 (미국 장 끝난 뒤)
+    - cron: "55 0 * * 1-5"    # KST 09:55
+    - cron: "25 2 * * 1-5"    # KST 11:25
+    - cron: "25 4 * * 1-5"    # KST 13:25
+    - cron: "45 6 * * 1-5"    # KST 15:45 (한국 마감 뒤)
+  push:
+    branches: [main]
+    paths: [pb_today.py, .github/workflows/pbtoday.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pbtoday
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance pandas numpy
+      - run: python pb_today.py
+      - name: 저장
+        run: bash scripts/push.sh "pb_today $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/pb_today.json
