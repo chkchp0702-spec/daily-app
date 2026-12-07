@@ -3,7 +3,7 @@ name: bundle
 on:
   push:
     branches: [main]
-    paths: ["*.js", "index.html", "tools/bundle.py"]
+    paths: ["*.js", "index.html", "tools/bundle.py", "version.txt"]
   workflow_dispatch:
 permissions:
   contents: write

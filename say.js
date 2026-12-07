@@ -398,7 +398,7 @@
     var G = gridSorted(E.grid); if (!G.length) return "";
     var h = '<div class="say-sh ez-g"><div class="say-shh"><b>🧮 13곳 한 판</b><span>칸 머리를 누르면 줄 세움</span></div>' +
       '<div class="ezg-s" role="tablist">' + GSN.map(function(n, i){ return '<button type="button" role="tab" aria-selected="' + (i === GS) + '" class="' + (i === GS ? "on" : "") + '" data-ezgs="' + i + '">' + n + '</button>'; }).join("") + '</div>' +
-      '<div class="ezg-r ezg-h" aria-hidden="true"><span>시장</span><span data-ezgs="1">오늘</span><span data-ezgs="2">주식 몫</span><span data-ezgs="3">바닥</span><span data-ezgs="4">🎲이익</span></div>';
+      '<div class="ezg-r ezg-h" aria-hidden="true"><span>시장</span><span data-ezgs="1">오늘</span><span data-ezgs="2">주식 몫</span><span data-ezgs="3">바닥</span><span data-ezgs="4">🎲6개월</span></div>';
     h += G.map(function(r){
       var open = !!GX[r.key], sub = r.big || open;
       var shv = r.share == null ? "–" : r.share + "%", lvd = r.lv == null ? '<em class="ezg-na">–</em>' : [0, 1, 2, 3].map(function(i){ return '<i class="' + (i === r.lv ? "now l" + i : i < r.lv ? "past" : "") + '"></i>'; }).join("");
@@ -407,7 +407,7 @@
         '<span class="ezg-c ' + (Math.abs(r.chg || 0) < 0.05 ? "" : cl(r.chg)) + '">' + (r.chg == null ? "–" : sg(r.chg)) + (r.day ? '<i>' + e(r.day) + '</i>' : '') + '</span>' +
         '<span class="ezg-sh"><b>' + shv + '</b><u><i style="width:' + Math.max(0, Math.min(100, r.share || 0)) + '%"></i></u></span>' +
         '<span class="ezg-lv">' + lvd + '</span>' +
-        '<span class="ezg-p">' + (r.up6 == null ? "–" : Math.round(r.up6) + "%") + '</span></button>';
+        '<span class="ezg-p">' + (r.up6 == null ? "–" : '<b>' + Math.round(r.up6) + '%</b><small>이익 확률</small>') + '</span></button>';   /* 🩹 12/7 사용자 「맨 뒤 퍼센트 헷갈려」 — 줄마다 뜻을 붙임 */
       var more = "";
       if (sub){
         more = '<div class="ezg-x">' + (r.when ? '<span class="ez-wh"><em>🔓 ' + (r.share != null && r.share >= 100 ? "줄이는 때" : "다시 사는 때") + '</em> ' + e(r.when) + (r.avg ? ' <small>(' + e(r.avg) + ')</small>' : '') + '</span>' : '') +
@@ -418,7 +418,7 @@
       }
       return line + more;
     }).join("");
-    h += '<span class="ez-nt">🎲 이익 = 과거에 같은 판정이던 날 사서 6개월 들고 갔을 때 이익 본 비율 · 과거 비율이며 앞날 보장 아님 · 줄을 누르면 자세히</span></div>';
+    h += '<span class="ez-nt">🎲 이익 확률 = 과거에 지금과 같은 바닥 판정이던 날 사서 6개월 들고 갔을 때 이익 본 비율 (72% = 10번 중 7번 이익) · 과거 비율이며 앞날 보장 아님 · 줄을 누르면 자세히</span></div>';
     return h;
   }
   function cells10(sh){ var h = ""; for (var i = 0; i < 10; i++){ var f = sh == null ? 0 : Math.max(0, Math.min(1, (sh - i * 10) / 10)); h += '<i' + (f >= 1 ? ' class="on"' : f > 0 ? ' class="hf"' : '') + '></i>'; } return h; }
@@ -618,7 +618,7 @@
     ".ezg-r.big .ezg-n b{font-size:15px}.ezg-c{font-size:13.5px;font-weight:800;white-space:nowrap}.ezg-c.up{color:var(--up)}.ezg-c.dn{color:var(--down)}.ezg-c i{display:block;font-style:normal;font-size:10px;font-weight:500;color:var(--sub)}" +
     ".ezg-sh b{display:block;font-size:13.5px;font-weight:900}.ezg-sh u{display:block;height:4px;border-radius:9px;background:var(--panel2);margin-top:3px;overflow:hidden}.ezg-sh u i{display:block;height:4px;background:var(--acc);border-radius:9px}" +
     ".ezg-lv{display:flex;gap:2px;justify-content:flex-end}.ezg-lv i{display:block;width:9px;height:9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}.ezg-lv i.past{background:var(--sub);border-color:var(--sub);opacity:.45}.ezg-lv i.now{border-color:transparent}.ezg-lv i.l0{background:var(--sub)}.ezg-lv i.l1{background:#f08c2e}.ezg-lv i.l2{background:#e3b400}.ezg-lv i.l3{background:#22a05a}.ezg-na{font-style:normal;color:var(--sub)}" +
-    ".ezg-p{font-size:14px;font-weight:900;white-space:nowrap}.ezg-x{padding:0 0 8px;margin-top:-3px}.ezg-x .ez-wh{font-size:12.5px}.ezg-go{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:800;color:var(--acc);cursor:pointer;padding:4px 0}" +
+    ".ezg-p{font-size:14px;font-weight:900;white-space:nowrap;text-align:center}.ezg-p>b{display:block;font-weight:900}.ezg-p>small{display:block;font-size:10.5px;font-weight:700;line-height:1.2;white-space:nowrap;color:var(--sub)}.ezg-x{padding:0 0 8px;margin-top:-3px}.ezg-x .ez-wh{font-size:12.5px}.ezg-go{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:800;color:var(--acc);cursor:pointer;padding:4px 0}" +
     ".ezg-d1{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--sub);word-break:keep-all}.ezg-d1 b{color:var(--text);font-weight:800}.ezg-d1 small{font-size:11px;white-space:nowrap}" +
     ".ezd{margin:8px 0 2px;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}.ezd-h{font-size:13.5px;font-weight:800;line-height:1.45;word-break:keep-all}.ezd-h small{display:block;font-size:11.5px;font-weight:500;color:var(--sub);margin-top:2px}" +
     ".ezd-r{display:grid;grid-template-columns:minmax(0,1fr) 84px 96px;column-gap:6px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.ezd-r em{font-style:normal;color:var(--sub);word-break:keep-all}.ezd-r b{text-align:right;font-size:14.5px;font-weight:900;white-space:nowrap}.ezd-r b.dn{color:var(--down)}" +

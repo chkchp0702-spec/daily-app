@@ -1679,15 +1679,16 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261207a";
+var APPV = "20261207c";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
 function verPill(v){
   if (document.getElementById("verpill")) return;
+  try { if (sessionStorage.getItem("verpill_" + v)) return; } catch(e) {}   // 🩹 12/7 이미 눌러 새로고침했는데도 번호가 안 맞으면(앱 번호를 덜 올린 경우) 띠를 또 띄우지 않음
   var b = document.createElement("button"); b.id = "verpill"; b.type = "button"; b.textContent = "🔄 새 버전이 있어요 · 누르면 바로";
   b.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:9999;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:13px;font-weight:700;color:#fff;background:#2563eb;box-shadow:0 4px 14px rgba(0,0,0,.25)";
-  b.onclick = function(){ location.replace(location.pathname + "?v=" + v + location.hash); };
+  b.onclick = function(){ b.remove(); try { sessionStorage.setItem("verpill_" + v, "1"); } catch(e) {} location.replace(location.pathname + "?v=" + v + location.hash); };   // 🩹 12/7 누르면 바로 사라지게
   document.body.appendChild(b);
 }
 function chkVer(auto){
@@ -1770,7 +1771,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="app.b05.js?v=4dd6212561"></script>
 <script defer src="app.b06.js?v=8dddae4bf5"></script>
 <script defer src="app.b07.js?v=02a4ce4858"></script>
-<script defer src="app.b08.js?v=66d66da3f4"></script>
+<script defer src="app.b08.js?v=4f90db3451"></script>
 <script defer src="app.b09.js?v=1797752626"></script>
 <!--📦list
 <script defer src="views.js?v=37"></script>
@@ -1866,7 +1867,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="ux1123.js?v=1"></script>   <!· 📨 11/23 A11/23-1 한 장 화면 = 오늘 실제로 나갈 그림 먼저 + 보내기 하나 · 홈 자세히 보기 안 같은 결론 상자 숨김 ·>
 <script defer src="ux1124.js?v=7"></script>   <!· 🔦 11/24 바닥 점검표 15칸 — 코스피·코스닥 (계기판 시장 줄 · bear.json floor · ux1109b 뒤에 둘 것) ·>
 <script defer src="ux1124b.js?v=1"></script>   <!· 🗺 11/24 A11/24-2 섹터 지도 기간 탭 — 점이 옛 자리→새 자리로 미끄러짐 · 꼬리 남김 (compass.js SECP 뒤) ·>
-<script defer src="say.js?v=14"></script>   <!· 🧮 11/30 A11/30-1 13곳 한 판(등락·주식 몫·바닥·이익% 한 줄 · 칸 머리로 줄 세움) · 🗣 11/24 오늘 첫 화면 한 목소리 — 원본 say.json 하나 · 한 문장+지수+주식 몫 3줄+보내기 · 예전 칸은 근거 줄로(순서만 CSS order) ·>
+<script defer src="say.js?v=15"></script>   <!· 🧮 11/30 A11/30-1 13곳 한 판(등락·주식 몫·바닥·이익% 한 줄 · 칸 머리로 줄 세움) · 🗣 11/24 오늘 첫 화면 한 목소리 — 원본 say.json 하나 · 한 문장+지수+주식 몫 3줄+보내기 · 예전 칸은 근거 줄로(순서만 CSS order) ·>
 <script defer src="pick.js?v=3"></script>   <!· 👀 12/2 오늘 눈여겨볼 종목 — ☕ 컵 돌파(시장 판정이 문) · 🪃 바닥 반등(검증 통과 시장만) · 접힌 한 줄 (say.js 뒤에 둘 것) ·>
 <script defer src="weekdir.js?v=3"></script>   <!· 🌤 12/3 이번 주 방향 — 🏁 경주의 코스피·코스닥 줄 밑 한 줄 (오라클 검증 k1203_alike2 B 통과 2칸 · 급등 뒤 급락 장일 때만 · 규칙 그대로) ·>
 <!· 🧹 12/4 사용자 「이거 그냥 없애자 지저분하다」 — fan.js 끔 · <script defer src="fan.js?v=1"></script>    🪭 12/3 A12/3-1 지나온 후보 부채꼴 — 👀 목록 맨 위 · 앱 컵 신호가 실제로 간 길(perf_cup.json path) · 오늘 후보 굵은 선 (pick.js 뒤) ·>

@@ -25,6 +25,15 @@ TAG = re.compile(r'<script\s+defer\s+src="([^"?]+\.js)(\?v=[^"]*)?"\s*></script>
 def main():
     check = "--check" in sys.argv
     html = open(IDX, encoding="utf-8").read()
+    # 🩹 12/7 version.txt 만 올리고 index.html 의 APPV 를 안 올리면 「새 버전이 있어요」 띠가 눌러도 안 사라짐 → 늘 같게 맞춤
+    try:
+        ver = open(os.path.join(ROOT, "version.txt"), encoding="utf-8").read().strip()
+        if ver and not check:
+            html2 = re.sub(r'var APPV = "[^"]*";', 'var APPV = "%s";' % ver, html, count=1)
+            if html2 != html:
+                open(IDX, "w", encoding="utf-8").write(html2); html = html2; print("APPV →", ver)
+    except Exception as e:
+        print("APPV 맞추기 건너뜀", e)
     a, b = html.find(S), html.find(E)
     if a < 0 or b < 0:
         print("index.html 에 📦JS 표식이 없음"); sys.exit(2)
