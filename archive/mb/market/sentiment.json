@@ -1,6 +1,6 @@
 {
- "at": "2026-12-07 07:20",
- "line": "VIX 21.67(85%) · SPY 풋/콜 0.787 · 외가풋 프리미엄 +12.8%p · 신용 241,023 · 외인 선물 +16,650계약(5일) · 감마 음(−) 89억$·전환선 1.7% 위",
+ "at": "2026-12-07 16:10",
+ "line": "VIX 21.67(85%) · SPY 풋/콜 0.787 · 외가풋 프리미엄 +12.7%p · 신용 241,618 · 외인 선물 +15,386계약(5일) · 감마 음(−) 89억$·전환선 1.7% 위",
  "gex": {
   "updated": "2026-12-07 06:40 KST",
   "date": "2026-12-04",
@@ -70,49 +70,49 @@
    "id": "R2",
    "name": "🔁 풋콜 리셋",
    "on": false,
-   "level": "SPY 풋/콜 거래량 0.787 · 10일평균 84일 순위 3% (기록 40/84일) — 쌓는 중",
+   "level": "SPY 풋/콜 거래량 0.787 · 10일평균 84일 순위 3% (기록 41/84일) — 쌓는 중",
    "then": "3개월 SPY 채점 (SentimenTrader 51회 80% 승)"
   },
   {
    "id": "R3",
    "name": "🧾 한국 신용 청산 멈춤",
    "on": false,
-   "level": "신용잔고 241,023 · 60일 최고 대비 -28.8% · 5일 -3.6%",
+   "level": "신용잔고 241,618 · 60일 최고 대비 -28.6% · 5일 -2.0%",
    "then": "20일 코스피 채점 — 가설: 잔고 −10%↑ 줄고 멈춘 뒤 바닥 (7~8월: 38.6→27.4조 뒤 반등)"
   },
   {
    "id": "R4",
    "name": "🔄 외국인 선물 매도 정리",
    "on": false,
-   "level": "외국인 선물 5일 누적 +16,650계약 (어제까지 +3,264) · 오늘 +0",
+   "level": "외국인 선물 5일 누적 +15,386계약 (어제까지 +3,264) · 오늘 -1,264",
    "then": "5·20일 코스피 채점 — 앨버트로스: 기존 매도자 정리만으로 반등 시작"
   },
   {
    "id": "R6",
    "name": "🚀 외국인 선물 강한 매수",
    "on": true,
-   "level": "외국인 선물 5일 +16,650계약 (상위 20% 문턱 +13,000)",
+   "level": "외국인 선물 5일 +15,386계약 (상위 20% 문턱 +13,000)",
    "then": "5일 코스피 채점 — 표본: 상위 20% 다음 5일 +2.58%·승률 70% vs 하위 20% +0.73%·50% (모멘텀, 역발상 아님)"
   },
   {
    "id": "R7",
    "name": "🧯 외국인 선물 투매",
    "on": false,
-   "level": "외국인 선물 5일 +16,650계약 (문턱 −20,000)",
+   "level": "외국인 선물 5일 +15,386계약 (문턱 −20,000)",
    "then": "크기 줄이기 — 표본 11번 다음 20일 코스피 평균 −2.07%·승률 36% (기저 +6.46%·77%)"
   },
   {
    "id": "R8",
    "name": "🔀 현물 팔고 선물 사는 외국인",
    "on": false,
-   "level": "외국인 현물 5일 +16,261억 · 선물 5일 +16,650계약",
+   "level": "외국인 현물 5일 +10,417억 · 선물 5일 +15,386계약",
    "then": "5일 코스피 채점 — 표본 13번 +1.93%·69% (기저 +1.49%·65%, 차이 작음 — 관찰)"
   },
   {
    "id": "R5",
    "name": "🎈 외가 풋 비쌈(보험 수요)",
    "on": true,
-   "level": "SPY 0.90풋 IV−등가 콜 IV +12.8%p · 0.95풋 7.42 · 기록 순위 92%",
+   "level": "SPY 0.90풋 IV−등가 콜 IV +12.7%p · 0.95풋 7.08 · 기록 순위 88%",
    "then": "20일 SPY 채점 — 가설만(종목은 −, 지수는 반대일 수 있음)"
   }
  ],
@@ -140,21 +140,21 @@
   "exp": "2027-01-08",
   "dte": 32,
   "pc_vol": 0.787,
-  "pc_oi": 0.594,
-  "atm_civ": 16.4,
-  "p95_iv": 23.8,
-  "p90_iv": 29.1,
-  "skew95": 7.42,
-  "skew90": 12.75
+  "pc_oi": null,
+  "atm_civ": 16.6,
+  "p95_iv": 23.7,
+  "p90_iv": 29.3,
+  "skew95": 7.08,
+  "skew90": 12.7
  },
  "spy_roc5": -0.03,
  "kr": {
   "fut": [
    {
     "d": "2026-12-07",
-    "indiv": 0,
-    "foreign": 0,
-    "inst": 0
+    "indiv": -373,
+    "foreign": -1264,
+    "inst": 1636
    },
    {
     "d": "2026-12-04",
@@ -184,9 +184,9 @@
   "kospi": [
    {
     "d": "2026-12-07",
-    "indiv": 0,
-    "foreign": 0,
-    "inst": 0
+    "indiv": -35,
+    "foreign": -5844,
+    "inst": -3038
    },
    {
     "d": "2026-12-04",
@@ -215,24 +215,29 @@
   ],
   "credit": [
    {
-    "d": "2026-12-02",
-    "deposit": 917153.0,
-    "credit": 241023.0,
+    "d": "2026-12-03",
+    "deposit": 904695.0,
+    "credit": 241618.0,
     "raw": {
-     "bizdate": "20261202",
-     "customerDeposit": "917153",
-     "customerDepositDiff": "23196",
-     "customerDepositDiffAbs": "23196",
-     "creditLoan": "241023",
-     "creditLoanDiff": "-332",
-     "creditLoanDiffAbs": "332",
-     "beneficiaryCertificateStock": "3034529",
-     "beneficiaryCertificateStockDiff": "31600",
-     "beneficiaryCertificateStockDiffAbs": "31600",
-     "beneficiaryCertificateBond": "2207835",
-     "beneficiaryCertificateBondDiff": "954"
+     "bizdate": "20261203",
+     "customerDeposit": "904695",
+     "customerDepositDiff": "-12457",
+     "customerDepositDiffAbs": "12457",
+     "creditLoan": "241618",
+     "creditLoanDiff": "595",
+     "creditLoanDiffAbs": "595",
+     "beneficiaryCertificateStock": "3074689",
+     "beneficiaryCertificateStockDiff": "40160",
+     "beneficiaryCertificateStockDiffAbs": "40160",
+     "beneficiaryCertificateBond": "2214723",
+     "beneficiaryCertificateBondDiff": "6888"
     },
     "src": "https://stock.naver.com/api/domestic/market/trendDeposit?page=1&pageSize=60"
+   },
+   {
+    "d": "2026-12-02",
+    "deposit": 917153.0,
+    "credit": 241023.0
    },
    {
     "d": "2026-12-01",
@@ -248,40 +253,35 @@
     "d": "2026-11-27",
     "deposit": 861538.0,
     "credit": 245906.0
-   },
-   {
-    "d": "2026-11-26",
-    "deposit": 851021.0,
-    "credit": 246530.0
    }
   ]
  },
  "score": {
   "R6": {
-   "days_on": 17,
+   "days_on": 18,
    "r5": {
     "n": 17,
     "avg": -4.36,
     "win": 29
    },
    "r20": {
-    "n": 8,
-    "avg": -9.77,
-    "win": 12
+    "n": 10,
+    "avg": -7.0,
+    "win": 30
    },
    "verdict": "⏳ 쌓는 중"
   },
   "R8": {
    "days_on": 20,
    "r5": {
-    "n": 19,
-    "avg": -3.86,
-    "win": 32
+    "n": 20,
+    "avg": -3.66,
+    "win": 35
    },
    "r20": {
-    "n": 10,
-    "avg": -8.62,
-    "win": 20
+    "n": 12,
+    "avg": -6.5,
+    "win": 33
    },
    "verdict": "⏳ 쌓는 중"
   },
@@ -350,7 +350,7 @@
    "verdict": "⏳ 쌓는 중"
   },
   "R4": {
-   "days_on": 1,
+   "days_on": 2,
    "r5": {
     "n": 0
    },
