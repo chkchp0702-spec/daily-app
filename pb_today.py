@@ -364,14 +364,14 @@ def main():
         YCN = {"shanghai": "000001.SS", "shenzhen": "399001.SZ", "star50": "000688.SS", "chinext": "399006.SZ", "hsi": "^HSI", "hscei": "^HSCE", "hstech": "^HSTECH"}
         for k, c in TC.items():
             best = []
-            for cnt in (2000, 1000, 640, 320):          # 텐센트는 너무 많이 달라면 빈 값을 줌 — 줄여 가며
+            for cnt in (320, 800):                      # 12/7 확인: 큰 개수를 먼저 달라면 501 → 앱 live_ix 와 같은 320 먼저, 그다음 더 길게 한 번
                 try:
                     r = tc_rows(c, cnt)
                 except Exception as e:
                     print("텐센트 실패", k, cnt, e); r = []
                 if len(r) > len(best):
                     best = r
-                if len(r) >= 600:
+                if not r:
                     break
             if len(best) < 600 and YCN.get(k):          # 10년 통계엔 길어야 함 — 야후가 더 길면 그것(앱 실시간 값은 텐센트라 마지막 종가는 텐센트로 맞춤)
                 try:
