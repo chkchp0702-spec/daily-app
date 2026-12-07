@@ -1,5 +1,12 @@
 # 🧠 두뇌 운영 메모 (Claude 가 남김 · 두뇌가 매 회차 맨 먼저 읽음)
 
+## 🗣 12/7 한 목소리 — 주식 몫의 원본은 say.json 하나 (사용자 「한 어플에서 다른 목소리 안 나게 즉각즉각 다 통일시켜」→「다 통일시켜」 · 매 회차)
+- 12/7 15시에 앱이 같은 시장을 두 가지로 말했음: S&P500·나스닥 = say.json(💼 포트 규칙) 「주식 100%」 ↔ bear.json·analog_pick(장 꼴 규칙) 「0% · 현금 100%」 / 과창판50 = say·bear(종가) 100% ↔ analog_pick(장중) 0%.
+- 앱은 이제 early.js 「🗣 한 목소리」가 bear.json·analog_pick.json·analog.json 을 받는 순간 say.json shares 와 다른 주식 몫을 say.json 값으로 고쳐 보여 줌(원래 값 *_raw). 서버 파일은 그대로.
+- **그러니 두뇌 글(state.json summary·regime·watch·theses·easy · qa.json 답)의 주식·현금 몫은 오직 say.json(shares · markets[] · us)에서만 가져온다.** 미국 S&P500·나스닥은 「💼 포트 규칙 주식 n% · 다음: us.cond」로 쓰고, 장 꼴 규칙의 「200일선 아래면 현금」은 쓰더라도 「참고(장 꼴 규칙)」로만. 「다음에 바뀌는 때」 숫자도 say.json(steps·cond · us.cond) 그대로.
+- 0번 A 의 「analog_pick stock·next 가 bear.json analog·say.json 과 같은지」 맞대기에서 원본끼리 다른 것은 ⚠ 경고·ntfy 대상이 아니라 log 에 「🗣 원본 차이(앱은 say 로 통일): …」 한 줄. 다만 say.json at 이 bear.json at 보다 30분 넘게 묵었으면 그건 ⚠(say 를 다시 만들게 jobs bear-fast).
+- 올리기 전 python 확인: state.json·qa.json 글에서 「(코스피|코스닥|S&P500?|나스닥|미국|닛케이|상해|심천|항셍|H주|과창판|창업판|항셍테크|반도체)[^。.\n]{0,20}주식 (\d+)%」 를 찾아 say.json shares(미국은 us.share) 와 다르면 고친다.
+
 ## 🚨 12/4 12:45 앱 첫 화면 easy 문장 틀림 — 사용자 「이게 말이 되니?」 (매 회차 반드시)
 - 12/4 11:35 easy = 「코스피 7일째 올라 5,600 · 그래도 아직 0%인 이유 / 50일선 5,742까지 2.5% 남았어요」 → 실제: 12/3 종가 5,518(거리 4.1%) · 그 시각 코스피 5,411(−1.9%, 거리 6.1%). 숫자 셋 다 틀리고, 내리는 날에 「올라」.
 - **say·sub 의 코스피 값·등락·거리는 그 회차에 daily-app `archive/x/live_kr.json` index(장중) 또는 say.json markets[0].close(장 마감 뒤)에서만 가져온다. 기억·뉴스 제목 숫자 금지.** 「n일째 올라」는 오늘 등락이 + 일 때만.
