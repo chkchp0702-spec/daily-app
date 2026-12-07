@@ -82,6 +82,91 @@
   tf.__to = 1; tf.__mir = F.__mir; window.fetch = tf;
 })();
 
+/* 🗣 12/7 한 목소리 (사용자 「한 어플에서 다른 목소리 안 나게 즉각즉각 다 통일시켜」)
+   문제: 같은 시장의 주식 몫을 파일마다 다르게 말했음 — 12/7 15시 기준
+     · S&P500·나스닥: say.json(첫 화면 · 💼 포트 규칙 · 11/24 결정) 「주식 100%」 ↔ bear.json(계기판)·analog_pick 「주식 0% · 현금 100%」
+     · 과창판50: say.json·bear.json(종가 기준) 「주식 100%」 ↔ analog_pick(장중 값) 「주식 0%」
+   풀이: 원본 하나 = say.json(종가 기준 · 미국은 포트 규칙). 앱이 bear.json·analog_pick.json·analog.json 을 받는 그 순간
+         say.json 과 다른 주식 몫을 say.json 값으로 고쳐서 넘김 → 어느 화면이든 같은 숫자. 서버 계산·파일은 건드리지 않음.
+     · 다음 조건 글: 미국은 say.json us.cond · 나머지는 bear.json 안 analog(종가로 다시 판정한 것)의 next
+     · 고친 자리엔 원래 값을 *_raw 로 남김(연구 화면·검사용) · say.json 을 못 받으면 아무것도 안 고치고 원래대로
+   서버(sslip)·GitHub·사본(archive/m · archive/mb) 어느 경로로 받든 같은 자리에서 고침. */
+(function(){
+  var F = window.fetch; if (!F || F.__one) return;
+  var RX = /(^|\/)market\/(bear|analog_pick|analog)\.json(\?|#|$)/;
+  var C = {};
+  function getJ(u){
+    var k = u.replace(/\?.*$/, ""), now = Date.now(), c = C[k];
+    if (c && now - c.t < 120000) return c.p;
+    var p = F.call(window, u).then(function(r){ if (!r.ok) throw 0; return r.json(); }).catch(function(){ return null; });
+    C[k] = {t: now, p: p}; return p;
+  }
+  function pct(s){ return 100 - s; }
+  function fixAdvice(t, share){
+    return typeof t === "string" ? t.replace(/지금 주식 \d+% · 현금 \d+%/, "지금 주식 " + share + "% · 현금 " + pct(share) + "%") : t;
+  }
+  function setNext(t, nx){ return typeof t === "string" && nx ? t.replace(/다음: .*$/, "다음: " + nx) : t; }
+  function isUS(S, k){ return !!(S.us && S.us.keys && S.us.keys.indexOf(k) >= 0); }
+  function fixBear(B, S){
+    var n = 0;
+    [].concat(B.markets || [], B.more || []).forEach(function(m){
+      var sh = S.shares[m.key]; if (sh == null || m.cash == null || pct(m.cash) === sh) return;
+      var us = isUS(S, m.key), nx = us ? S.us.cond : (m.analog && m.analog.stock === sh ? m.analog.next : null);
+      m.cash_raw = m.cash; m.advice_raw = m.advice;
+      m.cash = pct(sh); m.to = sh >= 50 ? "주식" : "현금";
+      m.advice = us ? (m.name || m.key) + " 💼 포트 규칙(11/24 「미국 줄은 포트와 같은 말로」) — 지금 주식 " + sh + "% · 현금 " + pct(sh) + "%" + (nx ? " · 다음: " + nx : "")
+                    : setNext(fixAdvice(m.advice, sh), nx);
+      if (m.ladder && m.ladder.length){ m.ladder_raw = m.ladder; m.ladder = [[m.cash, "🔁 지금"]].concat(nx ? [[us ? 50 : (sh ? 100 : 0), "다음: " + nx]] : []); }
+      if (us && m.rule && m.rule.name && m.rule.name.indexOf("💼") < 0) m.rule.name_raw = m.rule.name, m.rule.name = "💼 포트 규칙(11/24 「미국 줄은 포트와 같은 말로」) — " + String(S.us.note || S.us.cond).replace(/^💼[^—]*— /, "");
+      if (m.analog && m.analog.stock !== sh){ m.analog.stock_raw = m.analog.stock; m.analog.stock = sh; m.analog.cash = pct(sh); if (nx){ m.analog.next_raw = m.analog.next; m.analog.next = nx; } }
+      if (us && m.hold && m.hold.act){ m.hold.act_raw = m.hold.act; m.hold.act = "💼 포트 규칙: " + S.us.cond; }
+      n++;
+    });
+    if (n) B.one_voice = {by: "say.json", at: S.at, fixed: n};
+    return B;
+  }
+  function fixPick(p, S, BM){
+    if (!p || !p.key) return 0;
+    var sh = S.shares[p.key]; if (sh == null || p.stock == null || p.stock === sh) return 0;
+    var nx = isUS(S, p.key) ? S.us.cond : (BM[p.key] && BM[p.key].analog && BM[p.key].analog.stock === sh ? BM[p.key].analog.next : null);
+    p.stock_raw = p.stock; p.stock = sh; p.cash = pct(sh);
+    if (nx){ p.next_raw = p.next; p.next = nx; }
+    p.why = (p.why ? p.why + " · " : "") + "🗣 앱 한 목소리: " + (isUS(S, p.key) ? "💼 포트 규칙" : "종가 기준") + " 주식 " + sh + "% (닮은 장 계산 그대로면 " + p.stock_raw + "%)";
+    return 1;
+  }
+  function fixAnalog(A, S, B, isPick){
+    var BM = {}; if (B) [].concat(B.markets || [], B.more || []).forEach(function(m){ BM[m.key] = m; });
+    var n = 0, ms = A.markets || [];
+    (Array.isArray(ms) ? ms : Object.keys(ms).map(function(k){ return ms[k]; })).forEach(function(m){ n += fixPick(isPick ? m : m.pick, S, BM); });
+    if (n) A.one_voice = {by: "say.json", at: S.at, fixed: n};
+    return A;
+  }
+  var of = function(input, init){
+    var u = typeof input === "string" ? input : (input && input.url) || "", m = RX.exec(u);
+    var meth = (init && init.method) || (input && input.method) || "GET";
+    if (!m || String(meth).toUpperCase() !== "GET") return F.apply(this, arguments);
+    var kind = m[2], base = u.replace(/(bear|analog_pick|analog)\.json[^#]*/, "");
+    var self = this, args = arguments;
+    return F.apply(self, args).then(function(r){
+      if (!r.ok) return r;
+      var hd = r.headers, cl = r.clone();
+      return Promise.all([cl.json().catch(function(){ return null; }), getJ(base + "say.json?" + Math.floor(Date.now() / 120000)),
+                          kind === "bear" ? null : getJ(base + "bear.json?" + Math.floor(Date.now() / 120000))]).then(function(x){
+        var D = x[0], S = x[1], B = x[2];
+        if (!D || !S || !S.shares) return r;
+        try {
+          if (kind === "bear") fixBear(D, S);
+          else { if (B) fixBear(B, S); fixAnalog(D, S, B, kind === "analog_pick"); }
+        } catch(e){ return r; }
+        if (!D.one_voice) return r;
+        return new Response(JSON.stringify(D), {status: 200, statusText: "OK", headers: {"Content-Type": "application/json; charset=utf-8"}});
+      }, function(){ return r; });
+    });
+  };
+  of.__one = 1; of.__mir = F.__mir; of.__to = F.__to; window.fetch = of;
+  window.__oneVoice = {fixBear: fixBear, fixAnalog: fixAnalog};
+})();
+
 /* 🛡 11/18 안정도 (사용자 「어플 안정도를 좀 높여 포괄적으로」)
    ① 오류 수집: 실제 휴대폰에서 난 자바스크립트 오류를 모아(이름·입력값·따옴표 속 글자는 지움) 10분에 한 번 · 앱을 내릴 때 익명으로 보냄
       → usage.py 가 archive/x/errors.json 에 날짜·버전별로 쌓고 🩺 건강검진이 문제로 셈. 전엔 휴대폰 오류를 우리가 알 길이 없었음.
