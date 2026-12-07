@@ -1,0 +1,22 @@
+name: speedcheck
+# ⚡ 12/7 실제 앱을 휴대폰처럼 열어 「처음 켤 때」 무엇을 기다리는지 재기 (손으로 돌림) → archive/x/speedcheck.json
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/speedcheck.py, .github/workflows/speedcheck.yml]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+      - run: python tools/speedcheck.py
+      - name: 저장
+        run: bash scripts/push.sh "speedcheck $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/speedcheck.json
