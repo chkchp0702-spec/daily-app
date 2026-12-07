@@ -1,12 +1,16 @@
 {
- "id": "20261208-0656-3",
- "at": "2026-12-08 06:56",
- "files": [
-  "data/2026-12-08.json",
-  "ledger/ledger.json",
-  "feeds/used.json"
+ "id": "20261208-0705-4",
+ "at": "2026-12-08 07:05",
+ "files": [],
+ "jobs": [
+  {
+   "name": "morning-build",
+   "args": {
+    "day": "data/2026-12-08.json",
+    "only": "force"
+   }
+  }
  ],
- "jobs": [],
  "fcbase": [],
- "note": "12/8 아침판 검산 — 기저율 반영·검산자 지적 3곳 고침"
+ "note": "12/8 아침판 만들기 — 검산 남은 것은 美 10년 날짜 차이(재무부 12/3 vs CNBC 12/7)뿐 → force"
 }
