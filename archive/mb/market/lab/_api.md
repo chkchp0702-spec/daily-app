@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1112_pebridge.json
 - market/lab/k1112_pecal.json
 - market/lab/k1112_strongcore.json
 - market/lab/k1113_betaladder.json
@@ -191,6 +190,7 @@
 - market/lab/k1204_month.json
 - market/lab/k1204_parktrend.json
 - market/lab/k1207_rulecard.json
+- market/lab/k1207_rulecard2.json
 - market/lab/kr_flow_hist.json
 - market/lab/nt_shadow.json
 - market/lab/pick_shadow.json
