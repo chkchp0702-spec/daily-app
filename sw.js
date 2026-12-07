@@ -56,7 +56,7 @@ function bundleFirst(req){   // 저장본 있으면 그것, 없으면 받아 저
 /* ⚡ 12/7 「처음 켤 때 왜 오래 걸리니」 — 앱을 열 때마다 자료 60개 남짓을 「새로 받아 보고 3.5초 기다렸다가 저장본」으로 받아서, 서버가 조금만 느려도 첫 화면이 그만큼 늦었음
    → 이번에 연 화면(창)에서 켠 뒤 처음 12초 동안은, 저장본이 충분히 새것이면(실시간 시세 3분 · 나머지 15분 안) 저장본을 바로 주고 뒤에서 새로 받아 저장
      두 번째부터(앱이 몇 초~몇 분마다 다시 부를 때)는 예전처럼 늘 새로 받기 → 켜고 길어야 2~3분 안에 모두 최신으로 바뀜 · 저장본 알림 띠는 안 띄움(곧 새것이 되니까)
-   첫 화면 틀(index.html)도 1시간 안 저장본이면 바로 띄우고 뒤에서 새로 받아 둠(새 버전은 「새 버전이 있어요」 띠 · ?v= 로 열면 예전처럼 새로 받음) */
+ */
 var SEEN = {};   // 창(clientId)마다 이미 부른 자료 경로
 function ageOf(m){ return Date.now() - (+(m && m.headers.get("X-Saved-At")) || 0); }
 function quickFirst(req, name, maxAge, wait, cid){
@@ -76,7 +76,7 @@ self.addEventListener("fetch", function(e){
   if (u.hostname === "ntfy.sh" || /version\.txt$/.test(u.pathname) || /\.pdf$/.test(u.pathname)) return;
   var same = u.origin === self.location.origin;
   // 11/02: 새 버전으로 다시 열 때(주소에 ?v=)는 느려도 새 화면을 기다림 — 4초 만에 옛 화면을 내줘서 고친 것이 폰에 안 들어가던 것
-  if (r.mode === "navigate") { e.respondWith(/[?&]v=/.test(u.search) ? netFirst(r, "ch-page", 20000) : quickFirst(new Request(r.url, {cache: "no-cache", credentials: "same-origin"}), "ch-page", 3600e3, 4000, "nav" + Date.now())); return; }
+  if (r.mode === "navigate") { e.respondWith(netFirst(r, "ch-page", /[?&]v=/.test(u.search) ? 20000 : 4000)); return; }   // 🩹 12/7 첫 화면 틀 저장본 바로 띄우기는 되돌림 — 고친 앱이 폰에 늦게 들어갔음(옛 경보 띠가 계속 뜸)
   // 10/19: 자료(JSON)는 브라우저 HTTP 캐시(GitHub Pages 10분)를 건너뛰고 늘 서버에 확인 — 장중 10분마다 바뀌는 파일이 옛것으로 보이던 문제
   if (u.hostname === "raw.githubusercontent.com" || /\.sslip\.io$/.test(u.hostname) || (same && /\.json$/.test(u.pathname))) { e.respondWith(quickFirst(new Request(r, {cache: "no-cache"}), DC, /live|_now|ticks/.test(u.pathname) ? 180e3 : 900e3, 3500, e.clientId)); return; }
   if (/cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com/.test(u.hostname)) { e.respondWith(cacheFirst(r, "ch-lib")); return; }   // 주소에 버전이 박힌 외부 도구 — 앱 버전과 무관

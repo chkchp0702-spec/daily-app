@@ -38,7 +38,14 @@
     w.addEventListener("click", function(ev){ if (ev.target === w) close(); });
   }
 
-  function show(){ bar(); if (ss("ntc1125") !== "1") pop(); }
+  /* 🩹 12/7 띠가 한 번 뜨면 계속 남던 것 → 30초마다 다시 확인해 자료가 새것이면 띠·창을 바로 치움 */
+  var RT = 0;
+  function clear(){ var b = D.getElementById("ntc-bar"), p = D.getElementById("ntc-pop"); if (b) b.remove(); if (p) p.remove(); clearInterval(RT); RT = 0; }
+  function recheck(){
+    fetch(COPY + Date.now(), {cache: "no-store"}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ if (fresh(j && j.at)) clear(); }).catch(function(){});
+    fetch(SRVP + Date.now(), {cache: "no-store"}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ if (fresh(j && j.at)) clear(); }).catch(function(){});
+  }
+  function show(){ bar(); if (ss("ntc1125") !== "1") pop(); if (!RT) RT = setInterval(recheck, 30000); setTimeout(recheck, 3000); }
 
   /* 🩹 11/27 정상화 — 자료는 이제 오라클 서버에서 새로 나옴(시황·두뇌·계기판·포트).
      서버 계기판(market/bear.json)의 계산 시각이 36시간 안이면 「정상」으로 보고 공지를 안 띄움.

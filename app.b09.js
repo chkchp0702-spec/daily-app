@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … stab.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "notice.js", "split.js", "stab.js"],[4, 174, 231, 444, 978, 1054, 1169]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "notice.js", "split.js", "stab.js"],[4, 174, 231, 444, 978, 1061, 1176]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -1016,7 +1016,14 @@ __bk(96);
     w.addEventListener("click", function(ev){ if (ev.target === w) close(); });
   }
 
-  function show(){ bar(); if (ss("ntc1125") !== "1") pop(); }
+  /* 🩹 12/7 띠가 한 번 뜨면 계속 남던 것 → 30초마다 다시 확인해 자료가 새것이면 띠·창을 바로 치움 */
+  var RT = 0;
+  function clear(){ var b = D.getElementById("ntc-bar"), p = D.getElementById("ntc-pop"); if (b) b.remove(); if (p) p.remove(); clearInterval(RT); RT = 0; }
+  function recheck(){
+    fetch(COPY + Date.now(), {cache: "no-store"}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ if (fresh(j && j.at)) clear(); }).catch(function(){});
+    fetch(SRVP + Date.now(), {cache: "no-store"}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ if (fresh(j && j.at)) clear(); }).catch(function(){});
+  }
+  function show(){ bar(); if (ss("ntc1125") !== "1") pop(); if (!RT) RT = setInterval(recheck, 30000); setTimeout(recheck, 3000); }
 
   /* 🩹 11/27 정상화 — 자료는 이제 오라클 서버에서 새로 나옴(시황·두뇌·계기판·포트).
      서버 계기판(market/bear.json)의 계산 시각이 36시간 안이면 「정상」으로 보고 공지를 안 띄움.
