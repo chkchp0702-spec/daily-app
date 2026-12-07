@@ -119,7 +119,7 @@
     return NM[o.k] + " " + mTxt(o) + " " + xTxt(o);
   }
   function oddSub(o){
-    if (o.m === "hi" || o.m === "lo") return "지난 250거래일 어느 날보다 " + (o.m === "hi" ? "높게" : "낮게") + " 끝났어요";
+    if (o.m === "hi" || o.m === "lo") return "지난 250거래일 어느 날보다 " + (o.m === "hi" ? "높게" : "낮게") + " 끝났어요" + (o.k === "usdkrw" ? (o.m === "lo" ? " — 원화가 1년 중 가장 강해요(달러가 가장 쌈)" : " — 원화가 1년 중 가장 약해요(달러가 가장 비쌈)") : "");
     var what = (o.m === 1 ? "하루 " : o.m + "일 ") + (o.x > 0 ? "상승" : "하락");
     return "지난 1년(250거래일) 중 " + (o.rank === 1 ? "가장 큰 " : o.rank + "번째로 큰 ") + what + " · 상위 " + (o.tail < 1 ? o.tail.toFixed(1) : Math.round(o.tail)) + "%";
   }
