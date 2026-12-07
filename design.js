@@ -134,12 +134,24 @@
     while ((n = w.nextNode())) L.push(n);
     L.forEach(function(t){ var v = t.nodeValue, nv = v.replace(RX, "$1−"); if (nv !== v) t.nodeValue = nv; });
   }
-  var q = 0;
-  function tick(){ q = 0; icons(); var m = document.getElementById("main") || document.querySelector("main"); minus(m); if (st.nextSibling) put(); }
-  function soon(){ if (!q) q = requestAnimationFrame(tick); }
+  /* ⚡ 12/7 「처음 켤 때 왜 오래 걸리니」 — 전엔 화면이 조금만 바뀌어도 #main 글자 전체를 처음부터 다시 훑음(첫 6초 CPU 상위)
+     → 바뀐 곳(새로 붙은 칸·바뀐 글자)만 훑음 · 바뀐 곳이 아주 많으면(300개 넘게) 예전처럼 전체 한 번 */
+  var q = 0, DIRTY = [], ALL = true;
+  function tick(){ q = 0; icons(); var m = document.getElementById("main") || document.querySelector("main");
+    if (ALL || DIRTY.length > 300){ minus(m); }
+    else { for (var i = 0; i < DIRTY.length; i++){ var n = DIRTY[i]; if (!n.isConnected) continue;
+      if (n.nodeType === 3){ var p = n.parentNode; if (p && !SKIP[p.nodeName] && n.nodeValue.indexOf("-") >= 0){ var nv = n.nodeValue.replace(RX, "$1−"); if (nv !== n.nodeValue) n.nodeValue = nv; } }
+      else if (n.nodeType === 1 && (!m || m.contains(n))) minus(n); } }
+    DIRTY = []; ALL = false; if (st.nextSibling) put(); }
+  function soon(rs){
+    if (rs && rs.length) for (var i = 0; i < rs.length; i++){ var r = rs[i];
+      if (r.type === "characterData") DIRTY.push(r.target);
+      else for (var j = 0; j < r.addedNodes.length; j++) DIRTY.push(r.addedNodes[j]); }
+    else ALL = true;
+    if (!q) q = requestAnimationFrame(tick); }
   function start(){
     tick();
-    try { new MutationObserver(soon).observe(document.body, {childList: true, subtree: true, characterData: true}); } catch(x) { setInterval(tick, 700); }
+    try { new MutationObserver(soon).observe(document.body, {childList: true, subtree: true, characterData: true}); } catch(x) { setInterval(function(){ ALL = true; tick(); }, 700); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

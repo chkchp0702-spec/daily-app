@@ -23,18 +23,21 @@
   var SKIP = "svg,canvas,header,#bnav,.ppx,.pp-pv,#ppx .px-ft,.h2-tm,.h2-tmw,.ixc,.ixc-card,.sv-bars,.chip-x,sup,sub,.pp-gb,.tz-race,.ds-ic,.kpis,.h2-wg,[data-nofs]";
   var ZR = /(^|[^\d.,])[+\-−]0(\.0+)?%/, ZG = /(^|[^\d.,])[+\-−]0(\.0+)?%/g;
   function fs13(root){
+    /* ⚡ 12/7 「처음 켤 때 왜 오래 걸리니」 — 전엔 글자 하나마다 「크기 읽기(getComputedStyle) → 고치기」를 번갈아 해서 폰이 화면 계산을 수천 번 다시 함(첫 6초 CPU 1위)
+       → 먼저 다 읽고, 그다음 한꺼번에 고침(계산 한 번) · 결과는 전과 같음 */
     if (!root) return;
-    var L = root.querySelectorAll("small,span,em,i,b,p,div,li,td,th,a,label,button");
+    var L = root.querySelectorAll("small,span,em,i,b,p,div,li,td,th,a,label,button"), chk = [];
     for (var i = 0; i < L.length; i++){
       var el = L[i]; if (el.dataset.f13) continue; el.dataset.f13 = "1";
       // 🔧 12/3 자가 업그레이드: 서버 글에 섞여 오는 「−0.0%」(반올림하면 0인데 부호만 남은 것) → 「0.0%」
       for (var z = el.firstChild; z; z = z.nextSibling) if (z.nodeType === 3 && ZR.test(z.nodeValue)) z.nodeValue = z.nodeValue.replace(ZG, "$10$2%");
       if (el.closest(SKIP)) continue;
       var has = false; for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.nodeValue.trim().length > 1){ has = true; break; }
-      if (!has) continue;
-      var v = parseFloat(getComputedStyle(el).fontSize);
-      if (v >= 10 && v < 12.9) el.style.fontSize = "13px";
+      if (has) chk.push(el);
     }
+    var fix = [];
+    for (var j = 0; j < chk.length; j++){ var v = parseFloat(getComputedStyle(chk[j]).fontSize); if (v >= 10 && v < 12.9) fix.push(chk[j]); }   // 읽기만
+    for (var k = 0; k < fix.length; k++) fix[k].style.fontSize = "13px";   // 쓰기만
   }
 
   /* ── C11 빈 카드 → 띠 ── */

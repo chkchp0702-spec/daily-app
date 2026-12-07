@@ -1,6 +1,6 @@
 /* 📦 app.b07.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 7/9 (design.js … ux1112e.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(7,67,["design.js", "wow.js", "ux1105.js", "ux1105b.js", "bond_outlook.js", "ux1105c.js", "ux1109.js", "ux1109b.js", "ux1110.js", "ux1110b.js", "ux1112.js", "ux1111.js", "ux1112b.js", "ux1112c.js", "ux1112d.js", "ux1112e.js"],[4, 152, 479, 639, 1083, 1164, 1752, 1951, 2017, 2108, 2285, 2410, 2518, 2694, 2804, 2908]);
+__bs(7,67,["design.js", "wow.js", "ux1105.js", "ux1105b.js", "bond_outlook.js", "ux1105c.js", "ux1109.js", "ux1109b.js", "ux1110.js", "ux1110b.js", "ux1112.js", "ux1111.js", "ux1112b.js", "ux1112c.js", "ux1112d.js", "ux1112e.js"],[4, 164, 491, 654, 1098, 1179, 1767, 1966, 2032, 2123, 2300, 2425, 2533, 2709, 2819, 2923]);
 /* ======== design.js ======== */
 /* 🎨 디자인 한 벌 — 10/22 사용자 「다 진행해(D1~D8 + 다음)」 · 연구 문서: 프로젝트 「🎨 디자인 연구 (오늘 탭 중심) 2026-10-22」
    다른 작업과 안 부딪히게 **이 파일 하나**가 모양만 덮어씀(다른 파일의 내용·숫자·동작은 그대로). 맨 마지막에 읽힘.
@@ -138,12 +138,24 @@ __bs(7,67,["design.js", "wow.js", "ux1105.js", "ux1105b.js", "bond_outlook.js", 
     while ((n = w.nextNode())) L.push(n);
     L.forEach(function(t){ var v = t.nodeValue, nv = v.replace(RX, "$1−"); if (nv !== v) t.nodeValue = nv; });
   }
-  var q = 0;
-  function tick(){ q = 0; icons(); var m = document.getElementById("main") || document.querySelector("main"); minus(m); if (st.nextSibling) put(); }
-  function soon(){ if (!q) q = requestAnimationFrame(tick); }
+  /* ⚡ 12/7 「처음 켤 때 왜 오래 걸리니」 — 전엔 화면이 조금만 바뀌어도 #main 글자 전체를 처음부터 다시 훑음(첫 6초 CPU 상위)
+     → 바뀐 곳(새로 붙은 칸·바뀐 글자)만 훑음 · 바뀐 곳이 아주 많으면(300개 넘게) 예전처럼 전체 한 번 */
+  var q = 0, DIRTY = [], ALL = true;
+  function tick(){ q = 0; icons(); var m = document.getElementById("main") || document.querySelector("main");
+    if (ALL || DIRTY.length > 300){ minus(m); }
+    else { for (var i = 0; i < DIRTY.length; i++){ var n = DIRTY[i]; if (!n.isConnected) continue;
+      if (n.nodeType === 3){ var p = n.parentNode; if (p && !SKIP[p.nodeName] && n.nodeValue.indexOf("-") >= 0){ var nv = n.nodeValue.replace(RX, "$1−"); if (nv !== n.nodeValue) n.nodeValue = nv; } }
+      else if (n.nodeType === 1 && (!m || m.contains(n))) minus(n); } }
+    DIRTY = []; ALL = false; if (st.nextSibling) put(); }
+  function soon(rs){
+    if (rs && rs.length) for (var i = 0; i < rs.length; i++){ var r = rs[i];
+      if (r.type === "characterData") DIRTY.push(r.target);
+      else for (var j = 0; j < r.addedNodes.length; j++) DIRTY.push(r.addedNodes[j]); }
+    else ALL = true;
+    if (!q) q = requestAnimationFrame(tick); }
   function start(){
     tick();
-    try { new MutationObserver(soon).observe(document.body, {childList: true, subtree: true, characterData: true}); } catch(x) { setInterval(tick, 700); }
+    try { new MutationObserver(soon).observe(document.body, {childList: true, subtree: true, characterData: true}); } catch(x) { setInterval(function(){ ALL = true; tick(); }, 700); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
@@ -502,18 +514,21 @@ __bk(68);
   var SKIP = "svg,canvas,header,#bnav,.ppx,.pp-pv,#ppx .px-ft,.h2-tm,.h2-tmw,.ixc,.ixc-card,.sv-bars,.chip-x,sup,sub,.pp-gb,.tz-race,.ds-ic,.kpis,.h2-wg,[data-nofs]";
   var ZR = /(^|[^\d.,])[+\-−]0(\.0+)?%/, ZG = /(^|[^\d.,])[+\-−]0(\.0+)?%/g;
   function fs13(root){
+    /* ⚡ 12/7 「처음 켤 때 왜 오래 걸리니」 — 전엔 글자 하나마다 「크기 읽기(getComputedStyle) → 고치기」를 번갈아 해서 폰이 화면 계산을 수천 번 다시 함(첫 6초 CPU 1위)
+       → 먼저 다 읽고, 그다음 한꺼번에 고침(계산 한 번) · 결과는 전과 같음 */
     if (!root) return;
-    var L = root.querySelectorAll("small,span,em,i,b,p,div,li,td,th,a,label,button");
+    var L = root.querySelectorAll("small,span,em,i,b,p,div,li,td,th,a,label,button"), chk = [];
     for (var i = 0; i < L.length; i++){
       var el = L[i]; if (el.dataset.f13) continue; el.dataset.f13 = "1";
       // 🔧 12/3 자가 업그레이드: 서버 글에 섞여 오는 「−0.0%」(반올림하면 0인데 부호만 남은 것) → 「0.0%」
       for (var z = el.firstChild; z; z = z.nextSibling) if (z.nodeType === 3 && ZR.test(z.nodeValue)) z.nodeValue = z.nodeValue.replace(ZG, "$10$2%");
       if (el.closest(SKIP)) continue;
       var has = false; for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.nodeValue.trim().length > 1){ has = true; break; }
-      if (!has) continue;
-      var v = parseFloat(getComputedStyle(el).fontSize);
-      if (v >= 10 && v < 12.9) el.style.fontSize = "13px";
+      if (has) chk.push(el);
     }
+    var fix = [];
+    for (var j = 0; j < chk.length; j++){ var v = parseFloat(getComputedStyle(chk[j]).fontSize); if (v >= 10 && v < 12.9) fix.push(chk[j]); }   // 읽기만
+    for (var k = 0; k < fix.length; k++) fix[k].style.fontSize = "13px";   // 쓰기만
   }
 
   /* ── C11 빈 카드 → 띠 ── */
