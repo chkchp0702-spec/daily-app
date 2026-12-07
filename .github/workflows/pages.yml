@@ -1,0 +1,71 @@
+name: pages
+# 🚦 12/07 앱 화면 올리기(Pages) 횟수 줄이기
+#   전에는 커밋마다 GitHub 가 화면을 다시 올려 하루 200~300번 → 12/06 밤 「API 사용 한도 초과」로 올리기 실패 메일.
+#   이제: 올리기 한 번 → 9분 쉼. 쉬는 동안 들어온 커밋은 하나로 모였다가 쉼이 끝나면 가장 최신 것만 올림.
+#   → 많아야 10분에 한 번(하루 최대 ~140번, 보통 훨씬 적음) · 최신 자료는 늦어도 ~10분 안에 화면에.
+#   만드는 방식은 예전과 같은 Jekyll(actions/jekyll-build-pages) — 화면에 보이는 파일 구성은 그대로.
+#   ⚠ 저장소 설정 › Pages › Source 를 「GitHub Actions」로 바꿔야 작동. 바꾸기 전에는 아무것도 안 하고 바로 끝남.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 하나 도는 중 + 하나 대기만. 대기 중에 새 커밋이 오면 대기하던 건 새것으로 바뀜(옛 대기는 취소 — 실패 메일 안 옴).
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.m.outputs.go }}
+    steps:
+      - id: m
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo "?")
+          echo "Pages 방식: $T"
+          if [ "$T" = "workflow" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; echo "아직 예전 방식(설정에서 GitHub Actions 로 바꾸기 전) — 건너뜀"; fi
+
+  build:
+    needs: gate
+    if: needs.gate.outputs.go == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main          # 대기하던 동안 쌓인 커밋까지 — 가장 최신 main
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
+
+  cooldown:
+    needs: [build, deploy]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - run: echo "🚦 9분 쉼 — 이 사이 커밋은 다음 한 번에 모아서 올림"; sleep 540
