@@ -1,51 +1,27 @@
-20261207T020003Z.log
-▶ 검산 data/2026-12-07.json
-⚔️ 1:1 대결 새로움 OK — 씨티그룹 (美 주식전략) vs 마이클 하트넷 (BofA 투자전략)
+20261207T220102Z.log
+▶ 검산 data/2026-12-08.json
+⚔️ 1:1 대결 새로움 OK — BofA (메모리 리서치) vs 번스타인 (마크 리 · 반도체)
 
 🎯 예고 규칙: 통과
 💬 고객 질문 답 25개 OK
 항목                               입력                 수집                           차이         판정
-S&P500                           7,297              7,297 (12/04/26 EST)         -0         OK
-나스닥 / 美 반도체                      24,187             24,187 (12/04/26 EST)        +0         OK
-美 10년 금리                         5.02%              5.08 (2026-12-03)            -0.06      확인!
-코스피 / 코스닥                        5,241              5,216 (9:40 AM JST)          +25        확인!
-외국인 코스피 (12/4)                   −10,103억           -3,144 (2026-12-07)          -6959      확인!
-VIX / 원·달러 / 금                   21.7               21.7 (12/04 17:00)           +0.0       OK
-series foreign_kospi 2026-12-04  -10103             -3,144 (2026-12-07)          -6959      확인!
-series us10y 2026-12-04          5.02               5.08 (2026-12-03)            -0.06      확인!
+S&P500                           7,223              7,223 (4:15 PM EST)          +0         OK
+나스닥 / 美 반도체                      23,826             23,826 (12/07 23:30)         -0         OK
+美 10년 금리                         5.01%              5.08 (2026-12-03)            -0.07      확인!
+코스피 / 코스닥                        5,224              5,224 (12/07/26 JST)         +0         OK
+외국인 코스피 (12/7)                   −5,946억            -5,946 (2026-12-07)          +0         OK
+VIX / 원·달러 / 금                   23.3               23.3 (4:15 PM EST)           +0.0       OK
+series foreign_kospi 2026-12-07  -5946              -5,946 (2026-12-07)          +0         OK
+series us10y 2026-12-07          5.01               5.08 (2026-12-03)            -0.07      확인!
 
-어긋남 5건 — 입력값이나 수집값 중 어느 쪽이 맞는지 출처를 하나 더 보고 고치세요. 날짜가 다르면(수집은 장중, 입력은 종가) 그 사실을 리포트에 적습니다.
+어긋남 2건 — 입력값이나 수집값 중 어느 쪽이 맞는지 출처를 하나 더 보고 고치세요. 날짜가 다르면(수집은 장중, 입력은 종가) 그 사실을 리포트에 적습니다.
 ⚠ 검산에 남은 항목이 있지만 force 로 진행(날짜·장중 차이만 남았을 때 쓰는 것)
-집중: 사이버보안 / 모멘텀 · 나라 1위 한국 · 성적 28/66
+집중: 사이버보안 / 바이오 · 나라 1위 한국 · 성적 31/69
 ▶ 리포트 만들기
-[Market_Strategy_Report_2026_12_07_AM] pages=8 p1:+74px p2:+208px p3:+60px p4:+41px p5:+122px p6:+110px p7:+57px p8:+69px
-[Market_Strategy_Summary_2026_12_07_AM] pages=1 p1:+128px
-장부 갱신: ledger/ledger.json (2026-12-07)
-완료 → /srv/msr/runs/morning-build.0h0pSa/repo/reports/2026-12-07_AM
-완료 → /srv/msr/runs/morning-build.0h0pSa/repo/docs/index.html (2026-12-07 AM)
-/srv/msr/runs/morning-build.0h0pSa/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-/srv/msr/runs/morning-build.0h0pSa/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-포트 -3.57% vs S&P -4.70% · 45거래일 · 빠진 시세 []
-$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-06)
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CFLT"}}}
-$CFLT: possibly delisted; no timezone found
-
-2 Failed downloads:
-['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-06)
-['CFLT']: possibly delisted; no timezone found
-기본 -3.57% · 킥 -7.48% · 슬리브 -12.65% · 거래 12 · 들고 있는 것 1
-🗓 빈 종가 채움 0칸 · []
-/srv/msr/runs/morning-build.0h0pSa/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  x = d + pd.Timedelta(days=1)
-/srv/msr/runs/morning-build.0h0pSa/repo/src/conc_port.py:124: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  x += pd.Timedelta(days=1)
-🎯 집중 🟢 상승장(S&P 200일선 -1.0%) · -4.57% vs S&P -4.7% · 기본 -3.57 · 킥 -7.48
-홈 · 성적표 7줄 · 신호 색인 253종목 · 단타 오늘 7건
-push.sh: 올림 (1번째)
-보냄 ☕ 12/7 오늘 한 줄 · 아침판 | ⚡ 연준 인상 확률 100%인데 금광 GDX 5일 +4.7% vs 비트코인 IBIT −18.6% — 5일 23.3%p · 20일…
-🎯 집중 CIBR 20일 +22.5%(과열) · MTUM 6일 연속 · 돈은 한국
-🎯 어제 예고 보류 보류 보류 — 앱에서 결과 보기
-아침 알림 보냄
-✅ 리포트 올림: reports/2026-12-07_AM
+[Market_Strategy_Report_2026_12_08_AM] pages=8 p1:+90px p2:+206px p3:+28px p4:+122px p5:+76px p6:+54px p7:+33px p8:+37px
+  !! page 3: content bottom 3293 vs footer 3321 (여유 28px < 40)
+  !! page 7: content bottom 7778 vs footer 7811 (여유 33px < 40)
+  !! page 8: content bottom 8897 vs footer 8934 (여유 37px < 40)
+[Market_Strategy_Summary_2026_12_08_AM] pages=1 p1:+144px
+빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
+✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
