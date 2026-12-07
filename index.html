@@ -1679,7 +1679,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261203b";
+var APPV = "20261207a";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1764,14 +1764,14 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <!-- 📦JS -->
 <!-- 📦 JS 묶음 (tools/bundle.py) — 아래 📦list 주석 안 목록 순서대로 합쳐 약 320KB 씩 나눈 조각들. 새 .js 는 목록에 줄을 넣고 python3 tools/bundle.py (push 때 Actions 가 자동으로도 돌림) -->
 <script defer src="app.b01.js?v=5655c1122e"></script>
-<script defer src="app.b02.js?v=e68e53cac3"></script>
+<script defer src="app.b02.js?v=8f3662ec55"></script>
 <script defer src="app.b03.js?v=cec9920429"></script>
 <script defer src="app.b04.js?v=f1da2d3f3e"></script>
 <script defer src="app.b05.js?v=4dd6212561"></script>
 <script defer src="app.b06.js?v=8dddae4bf5"></script>
 <script defer src="app.b07.js?v=02a4ce4858"></script>
 <script defer src="app.b08.js?v=66d66da3f4"></script>
-<script defer src="app.b09.js?v=9186254e6c"></script>
+<script defer src="app.b09.js?v=eb7fbd9f1f"></script>
 <!--📦list
 <script defer src="views.js?v=37"></script>
 <script defer src="ixchart.js?v=8"></script>
@@ -1784,7 +1784,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="mine.js?v=8"></script>   <!· ⭐⚡📅💬 11/10 #7~#10 내 종목·왜 움직였나·이번 주·고객 질문 ·>   <!· 🧲 11/10 국내 수급(외국인·기관 집중 매수) ·>
 <script defer src="products.js?v=30"></script>
 <!· ⚡ 10/31 B10: 운세·사주·타로·로또·제안서(약 570KB)는 그 탭을 열 때만 받음 — 아래 LAZY ·>
-<script defer src="els_design.js?v=4"></script>
+<script defer src="els_design.js?v=5"></script>
 <script defer src="extras.js?v=11"></script>
 <script defer src="burst.js?v=2"></script>   <!· ⚠️ 10/28 거래폭발 = 따라 사지 마세요 ·>
 <script defer src="usage.js?v=5"></script>   <!· 📈 10/28 사용 현황(익명) ·>
@@ -1871,6 +1871,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="weekdir.js?v=3"></script>   <!· 🌤 12/3 이번 주 방향 — 🏁 경주의 코스피·코스닥 줄 밑 한 줄 (오라클 검증 k1203_alike2 B 통과 2칸 · 급등 뒤 급락 장일 때만 · 규칙 그대로) ·>
 <!· 🧹 12/4 사용자 「이거 그냥 없애자 지저분하다」 — fan.js 끔 · <script defer src="fan.js?v=1"></script>    🪭 12/3 A12/3-1 지나온 후보 부채꼴 — 👀 목록 맨 위 · 앱 컵 신호가 실제로 간 길(perf_cup.json path) · 오늘 후보 굵은 선 (pick.js 뒤) ·>
 <!· 🧹 12/3 사용자 「오늘 바뀔 수 있는 거 빼자」 — dial.js 끔 · <script defer src="dial.js?v=1"></script>    🎚 12/2 A12/2-1 종가 다이얼 — 🚧 카드 안 −5~+5% 를 끌면 13곳이 다시 줄 서고 선 넘는 곳에 불 · 💰 100만원 다시 셈 (say.js 뒤 · window.__ezE)  ·>
+<script defer src="ux1207.js?v=1"></script>   <!· 👯 12/7 A12/7-1 같은 기초자산 형제 — 이자가 왜 다를까 (🟢 청약 중 맨 위 · els_design.js replayFor · 📨 두 개 비교 한 장) ·>
 <script defer src="notice.js?v=5"></script>   <!· 📢 안내 공지 — 11/27 정상화: 서버 계기판이 36시간 넘게 묵을 때만 뜸 ·>
 <script defer src="split.js?v=3"></script>   <!· 🧩 12/02 오늘 화면 나누기 — 오늘·시장·종목 칸 ·>
 <script defer src="stab.js?v=2"></script>   <!· 🛡 11/18 안정도 — 화면 그리기 보호 · 끝없는 「불러오는 중」 막기 (맨 끝에 둘 것) ·>

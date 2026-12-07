@@ -1,6 +1,6 @@
 /* 📦 app.b02.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 2/9 (products.js … onepage.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "plus.js", "cpin.js", "onepage.js"],[4, 994, 1223, 1588, 1650, 1784, 1986, 2088]);
+__bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "plus.js", "cpin.js", "onepage.js"],[4, 994, 1226, 1591, 1653, 1787, 1989, 2091]);
 /* ======== products.js ======== */
 /* CH Investing — 🛍️ 상품: 미래에셋증권이 지금 파는 채권 · 펀드 · ELS (archive/x/products.json, products.yml 하루 3번 · 🇧🇷 브라질 실시간 금리·달러채 archive/x/brl_live.json 평일 20분마다)
    10/16 사용자: 「상품 카테고리 — 국채·미국채·브라질국채 / 펀드·사모펀드(수익률 순위) / ELS — 하위 3개 · 기존 카테고리 형식과 비슷하게」
@@ -1198,6 +1198,9 @@ __bk(9);
   window.__elsDz = {
     ready: function(){ return idx().then(function(){ return all(); }); },
     st: function(){ return ST; }, bars: bars, lab: lab, near: function(){ return near(); },
+    // 👯 12/7 A12/7-1 형제 비교(ux1207.js): 아무 조건이나 같은 엔진으로 — 일봉 없는 기초자산이면 null
+    replayFor: function(names, br, cyc, ki){ return idx().then(function(){ if (names.some(function(n){ return !(IDX.assets || {})[n]; })) return null;
+      return Promise.all(names.map(px)).then(function(ss){ if (ss.some(function(x){ return !x; })) return null; try { return replay(ss, names, br, cyc, ki); } catch(x) { return null; } }); }); },
     run: function(){ var names = ST.ua.slice(); if (!names.length) return Promise.resolve(null);
       return Promise.all(names.map(px)).then(function(ss){ if (ss.some(function(x){ return !x; })) return null; try { return replay(ss, names, bars(), ST.cyc, ST.ki, true); } catch(x) { return null; } }); }
   };

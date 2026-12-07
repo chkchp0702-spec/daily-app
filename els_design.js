@@ -204,6 +204,9 @@
   window.__elsDz = {
     ready: function(){ return idx().then(function(){ return all(); }); },
     st: function(){ return ST; }, bars: bars, lab: lab, near: function(){ return near(); },
+    // 👯 12/7 A12/7-1 형제 비교(ux1207.js): 아무 조건이나 같은 엔진으로 — 일봉 없는 기초자산이면 null
+    replayFor: function(names, br, cyc, ki){ return idx().then(function(){ if (names.some(function(n){ return !(IDX.assets || {})[n]; })) return null;
+      return Promise.all(names.map(px)).then(function(ss){ if (ss.some(function(x){ return !x; })) return null; try { return replay(ss, names, br, cyc, ki); } catch(x) { return null; } }); }); },
     run: function(){ var names = ST.ua.slice(); if (!names.length) return Promise.resolve(null);
       return Promise.all(names.map(px)).then(function(ss){ if (ss.some(function(x){ return !x; })) return null; try { return replay(ss, names, bars(), ST.cyc, ST.ki, true); } catch(x) { return null; } }); }
   };
