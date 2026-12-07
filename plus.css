@@ -450,8 +450,8 @@ a.pdfb{display:block;box-sizing:border-box;text-decoration:none;color:var(--text
 svg.lc{touch-action:pan-y}.lc-x{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
 /* 국면 신호판 점수 읽는 법 (10/11) */
 .rb-gw{font-size:13px;font-weight:700;margin-left:6px;letter-spacing:0;color:var(--text)}
-.rb-ge{display:flex;white-space:nowrap;justify-content:space-between;font-size:12.5px;color:var(--sub);margin-top:4px}
-.rb-gn{font-size:12.5px;color:var(--sub);margin-top:6px;white-space:nowrap}.rb-gn span{color:var(--text);font-weight:700;margin-left:4px}
+.rb-ge{display:flex;white-space:nowrap;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:4px}
+.rb-gn{font-size:12.5px;color:var(--sub);margin-top:6px}.rb-gn span{color:var(--text);font-weight:700;margin-left:4px;white-space:nowrap}  /* 🔧 12/7 반쪽 칸(390px)에서 눈금 +11px · 「신호 7개 🟢5 ⚪2 🔴0」 +17px 밖 → 눈금 11px · 신호 수는 줄바꿈 허용 */
 .rb-help{font-size:12.5px;line-height:1.6;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
 /* 섹터 시계·지도·되감기 글씨 (10/11 사용자: "글씨색이 너무 흐려서 잘 안 보여") — 테마 글자색 + 바탕색 테두리로 선 위에서도 읽히게 */
 svg .rotl:not([style]){fill:var(--text)!important}svg .rotl{font-size:12px!important;font-weight:800!important;paint-order:stroke;stroke:var(--panel);stroke-width:3.5px;stroke-linejoin:round}
