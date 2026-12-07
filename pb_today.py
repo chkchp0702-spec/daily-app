@@ -15,6 +15,7 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import sys
 import urllib.request
 
@@ -360,15 +361,32 @@ def main():
                 H[k] = yh_rows(s)
             except Exception as e:
                 bad.append(k); print("야후 실패", k, e)
+        YCN = {"shanghai": "000001.SS", "shenzhen": "399001.SZ", "star50": "000688.SS", "chinext": "399006.SZ", "hsi": "^HSI", "hscei": "^HSCE", "hstech": "^HSTECH"}
         for k, c in TC.items():
-            try:
-                H[k] = tc_rows(c)
-            except Exception as e:
-                print("텐센트 실패", k, e)
+            best = []
+            for cnt in (2000, 1000, 640, 320):          # 텐센트는 너무 많이 달라면 빈 값을 줌 — 줄여 가며
                 try:
-                    H[k] = yh_rows({"shanghai": "000001.SS", "shenzhen": "399001.SZ", "star50": "000688.SS", "chinext": "399006.SZ", "hsi": "^HSI", "hscei": "^HSCE"}.get(k, ""))
-                except Exception:
-                    bad.append(k)
+                    r = tc_rows(c, cnt)
+                except Exception as e:
+                    print("텐센트 실패", k, cnt, e); r = []
+                if len(r) > len(best):
+                    best = r
+                if len(r) >= 600:
+                    break
+            if len(best) < 600 and YCN.get(k):          # 10년 통계엔 길어야 함 — 야후가 더 길면 그것(앱 실시간 값은 텐센트라 마지막 종가는 텐센트로 맞춤)
+                try:
+                    y = yh_rows(YCN[k])
+                    if len(y) > len(best):
+                        if best and y and best[-1][0] >= y[-1][0]:
+                            y = [x for x in y if x[0] < best[0][0]] + best
+                        best = y
+                except Exception as e:
+                    print("야후 실패", k, e)
+            print("받음", k, len(best))
+            if best:
+                H[k] = best
+            else:
+                bad.append(k)
         H = {k: v for k, v in H.items() if v and len(v) >= 260}
         hist, odd, rg_now = {}, {}, {}
         for k, rows in H.items():
@@ -431,7 +449,9 @@ def main():
             if (x.get("imp") or "") == "High" and x.get("d", "") >= today and x.get("f") in ("🇺🇸", "🇰🇷", "🇨🇳", "🇯🇵"):
                 if any(w in (x.get("en") or x.get("n") or "") for w in ("Federal Funds", "FOMC")):
                     continue
-                other.append({"d": x["d"], "t": x.get("f", "") + " " + (x.get("n") or ""), "tm": x.get("t", "")})
+                t = x.get("f", "") + " " + re.sub(r"\s*\((전월비|전년비|전기비|m/m|y/y|q/q)\)", "", (x.get("n") or "")).replace("근원 ", "")
+                if not any(o["d"] == x["d"] and o["t"] == t for o in other):   # 근원·전월비·전년비 넷 → 하나
+                    other.append({"d": x["d"], "t": t, "tm": x.get("t", "")})
         for x in (cal.get("earn") or [])[:6]:
             if (x.get("mc") or 0) >= 150:
                 other.append({"d": x["d"], "t": "📊 " + (x.get("n") or x.get("s") or "") + " 실적", "tm": x.get("tm", "")})

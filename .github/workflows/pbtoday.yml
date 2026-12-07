@@ -26,6 +26,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q yfinance pandas numpy
-      - run: python pb_today.py
+      - run: python pb_today.py ${{ github.event_name != 'schedule' && '--full' || '' }}   # 고친 뒤·손으로 돌릴 땐 종가부터 다시
       - name: 저장
         run: bash scripts/push.sh "pb_today $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/pb_today.json
