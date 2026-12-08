@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1114_fomc.json
 - market/lab/k1115_costexit.json
 - market/lab/k1116_btcsleeve.json
 - market/lab/k1116_btcvol.json
@@ -189,6 +188,7 @@
 - market/lab/k1207_leadback.json
 - market/lab/k1207_rulecard.json
 - market/lab/k1207_rulecard2.json
+- market/lab/k1208_eqdial.json
 - market/lab/k1208_kickbig.json
 - market/lab/k1208_kickbig2.json
 - market/lab/kr_flow_hist.json
