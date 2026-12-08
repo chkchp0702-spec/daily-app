@@ -52,7 +52,7 @@ def policy_events():
             if c is None: continue
             pos = int(c.index.searchsorted(pd.Timestamp(d)))
             if pos >= len(c) or pos < 20: continue
-            base = float(c.iloc[pos]); pre = float(c.iloc[pos - 20:pos].min())
+            base = float(c.iloc[pos]); pre = float(c.iloc[pos - 20:pos + 1].min())  # 발표일 종가 포함(발표날 급락이 곧 저점인 경우)
             r = {"base": round(base, 2), "pre_low": round(pre, 2)}
             for h in PH:
                 r["r%d" % h] = round((float(c.iloc[pos + h]) / base - 1) * 100, 1) if pos + h < len(c) else None
