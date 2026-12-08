@@ -20,7 +20,9 @@
     }).catch(function(){});
   }
   function schedBoard(el, d){
+    if (!el) return;   // 🔧 12/8 자료가 오기 전에 다른 탭으로 가면 #pms 가 없어 「null」 오류(실사용 12/8 13:12 홈) → 그냥 안 그림
     X("earn_cal.json").then(function(EC){
+      if (!el.isConnected) return;
       var wl = P.WL(), t = P.today(), end = P.dAdd(t, 7);
       var ev = ((d && d.schedule) || []).slice(0, 5).map(function(s){ return {w: s.when, t: s.what, then: s.then, k: "시장"}; });
       var ec = ((EC && EC.items) || []).filter(function(x){ return x.d >= t && x.d <= end; });
@@ -33,7 +35,7 @@
           return '<div class="xr' + (wl[kn(x.s)] ? " star" : "") + '"><b class="dday">' + dd(x.d) + '</b>' + opA(x.s, (wl[kn(x.s)] ? "★ " : "") + '<b>' + e(x.ko || String(x.n).split(/,| Inc\b| Corp\b| - /)[0].slice(0, 16)) + '</b> <em class="tk">' + e(V.cd(x.s)) + '</em>') +
             '<span class="mut">' + e(x.kind) + ' ' + md(x.d) + '</span><span class="mut">' + e((x.why || []).join("·")) + '</span></div>'; }).join("") + '</div>' : '') +
         '<p class="note">★ = 내 관심종목. 실적 날짜는 매주 토요일에 새로 받아요 (회사 사정으로 바뀔 수 있음).</p>');
-    });
+    }).catch(function(){});
   }
   function hitRate(el){
     getJSON("archive/market/ledger.json?" + (M.updated || "")).then(function(L){

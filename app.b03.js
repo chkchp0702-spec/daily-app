@@ -1,6 +1,6 @@
 /* 📦 app.b03.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 3/9 (pbcard.js … feed.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(3,17,["pbcard.js", "plus2.js", "plus3.js", "plus4.js", "plus5.js", "plus6.js", "plus7.js", "plus8.js", "gsearch.js", "brain.js", "feed.js"],[4, 52, 374, 1020, 1340, 1730, 1959, 2135, 2322, 2572, 2637]);
+__bs(3,17,["pbcard.js", "plus2.js", "plus3.js", "plus4.js", "plus5.js", "plus6.js", "plus7.js", "plus8.js", "gsearch.js", "brain.js", "feed.js"],[4, 52, 376, 1022, 1342, 1732, 1961, 2137, 2324, 2574, 2639]);
 /* ======== pbcard.js ======== */
 /* ☀️ 오늘 한 장 카드 (10/28 사용자 「PB 한 장 → 오늘 한 장」으로 이름 바꿈) · 옛 이름 👔 PB 한 장 (10/28 사용자 「1·2번 내용은 장중 한 시간마다 갱신 · 알람은 그대로」)
    pbbrief.py 가 아침 1번 + 장중 매시간 쓰는 archive/x/pbbrief.json → 🏠 오늘 날씨판 바로 아래 카드. 10분마다 새 글이면 바꿔 그림.
@@ -72,7 +72,9 @@ __bk(17);
     }).catch(function(){});
   }
   function schedBoard(el, d){
+    if (!el) return;   // 🔧 12/8 자료가 오기 전에 다른 탭으로 가면 #pms 가 없어 「null」 오류(실사용 12/8 13:12 홈) → 그냥 안 그림
     X("earn_cal.json").then(function(EC){
+      if (!el.isConnected) return;
       var wl = P.WL(), t = P.today(), end = P.dAdd(t, 7);
       var ev = ((d && d.schedule) || []).slice(0, 5).map(function(s){ return {w: s.when, t: s.what, then: s.then, k: "시장"}; });
       var ec = ((EC && EC.items) || []).filter(function(x){ return x.d >= t && x.d <= end; });
@@ -85,7 +87,7 @@ __bk(17);
           return '<div class="xr' + (wl[kn(x.s)] ? " star" : "") + '"><b class="dday">' + dd(x.d) + '</b>' + opA(x.s, (wl[kn(x.s)] ? "★ " : "") + '<b>' + e(x.ko || String(x.n).split(/,| Inc\b| Corp\b| - /)[0].slice(0, 16)) + '</b> <em class="tk">' + e(V.cd(x.s)) + '</em>') +
             '<span class="mut">' + e(x.kind) + ' ' + md(x.d) + '</span><span class="mut">' + e((x.why || []).join("·")) + '</span></div>'; }).join("") + '</div>' : '') +
         '<p class="note">★ = 내 관심종목. 실적 날짜는 매주 토요일에 새로 받아요 (회사 사정으로 바뀔 수 있음).</p>');
-    });
+    }).catch(function(){});
   }
   function hitRate(el){
     getJSON("archive/market/ledger.json?" + (M.updated || "")).then(function(L){

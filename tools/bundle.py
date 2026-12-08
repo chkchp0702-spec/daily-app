@@ -34,6 +34,15 @@ def main():
                 open(IDX, "w", encoding="utf-8").write(html2); html = html2; print("APPV →", ver)
     except Exception as e:
         print("APPV 맞추기 건너뜀", e)
+    # 🔧 12/8 version.txt·APPV 만 올리고 sw.js 의 VER 를 안 올리면 건강검진 「버전 짝 안 맞음」(10/26·12/7·12/8 같은 꼴 반복) → sw.js 도 늘 같게
+    try:
+        if ver and not check:
+            swp = os.path.join(ROOT, "sw.js"); sw = open(swp, encoding="utf-8").read()
+            sw2 = re.sub(r'var VER = "[^"]*";', 'var VER = "%s";' % ver, sw, count=1)
+            if sw2 != sw:
+                open(swp, "w", encoding="utf-8").write(sw2); print("sw VER →", ver)
+    except Exception as e:
+        print("sw VER 맞추기 건너뜀", e)
     a, b = html.find(S), html.find(E)
     if a < 0 or b < 0:
         print("index.html 에 📦JS 표식이 없음"); sys.exit(2)
