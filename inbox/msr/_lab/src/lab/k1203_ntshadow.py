@@ -12,6 +12,58 @@ CN = {"shanghai": (["000001.SS"], "상해종합"), "shenzhen": (["399001.SZ"], "
       "star50": (["000688.SS", "588000.SS"], "과창판50"), "chinext": (["399006.SZ", "159915.SZ"], "창업판")}
 HK = {"h63": 63, "h126": 126}
 
+# 🏛 12/8 사용자 「다 반영」 — 정책 발표일 사건 표시 (단계: 1 말 · 2 제도 · 3 돈) · 날짜 뒤 5·20·60거래일 경로와 발표 전 20일 저점 재이탈을 채점
+POLICY = [
+    ("2015-07-08", 3, "증권금융공사 구제(장외 레버리지 큼)"),
+    ("2024-01-22", 1, "국무원 증시 안정 대책 언급"),
+    ("2024-02-06", 3, "중앙회금 ETF 매수 확대"),
+    ("2024-09-24", 3, "924 종합 부양(금리·수단 2종)"),
+    ("2025-04-07", 3, "관세 충격 · 회금 준 평준기금 + 인민은행 재대출"),
+    ("2026-11-04", 2, "인민은행 자사주 재대출 금리 1%"),
+    ("2026-11-06", 1, "국무원 「자본시장 안정 메커니즘 보완」"),
+    ("2026-11-27", 2, "국무원 「국가대표팀」 첫 명기 · 인민은행 비은행 유동성 검토"),
+    ("2026-12-07", 2, "정치국회의 「자본시장 안정 메커니즘 완비」 첫 명기 · 사회보장기금 규정 개정"),
+]
+PH = (5, 20, 60)
+
+
+def _long(tks):
+    import yfinance as yf
+    for tk in tks:
+        try:
+            d = yf.download(tk, period="max", auto_adjust=False, progress=False)
+            if d is None or not len(d): continue
+            c = d["Close"]
+            if isinstance(c, pd.DataFrame): c = c.iloc[:, 0]
+            c.index = pd.to_datetime(c.index).tz_localize(None) if getattr(c.index, "tz", None) is not None else pd.to_datetime(c.index)
+            c = c.dropna()
+            if len(c) > 300: return c
+        except Exception:
+            pass
+    return None
+
+
+def policy_events():
+    out = []
+    LC = {k: _long(tks) for k, (tks, _) in CN.items()}
+    for d, stg, what in POLICY:
+        row = {"d": d, "stage": stg, "what": what, "m": {}}
+        for k, c in LC.items():
+            if c is None: continue
+            pos = int(c.index.searchsorted(pd.Timestamp(d)))
+            if pos >= len(c) or pos < 20: continue
+            base = float(c.iloc[pos]); pre = float(c.iloc[pos - 20:pos].min())
+            r = {"base": round(base, 2), "pre_low": round(pre, 2)}
+            for h in PH:
+                r["r%d" % h] = round((float(c.iloc[pos + h]) / base - 1) * 100, 1) if pos + h < len(c) else None
+            win = c.iloc[pos + 1:pos + 61]
+            brk = bool(len(win)) and float(win.min()) < pre
+            r["rebreak60"] = True if brk else (False if len(win) >= 60 else None)  # None = 60일 안 지나 진행 중
+            r["days"] = int(len(c) - 1 - pos)
+            row["m"][k] = r
+        out.append(row)
+    return out
+
 
 def _dl(tks):
     import yfinance as yf
@@ -63,6 +115,11 @@ def run():
                 r[hk + "_up"], r[hk + "_brk"] = up, brk
                 t = tally[hk]["on" if r["on"] else "off"]; t[0] += up; t[1] += brk; t[2] += 1
     S["tally"] = {hk: {s: {"up": v[0], "rebreak": v[1], "n": v[2]} for s, v in t.items()} for hk, t in tally.items()}
+    try:
+        S["policy"] = policy_events()
+        S["policy_note"] = "정책 발표일 사건 표시(12/8) — rN = 발표일 종가 대비 N거래일 뒤 % · rebreak60 = 60거래일 안에 발표 전 20일 저점을 종가로 다시 깼나 · 단계 1 말·2 제도·3 돈 · 참고용"
+    except Exception as e:
+        S["policy_err"] = str(e)[:200]
     S["at"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
     S["note"] = "검증 통과 못 한 칸(사건 5번)의 그림자 기록 — 앱·규칙·확률에 쓰지 않음 · on = 국가대 ETF 거래량 3배 흔적이 최근 10일 안"
     json.dump(S, open(OUT, "w"), ensure_ascii=False, indent=1)
