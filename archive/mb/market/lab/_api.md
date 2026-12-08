@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1115_costexit.json
 - market/lab/k1116_btcsleeve.json
 - market/lab/k1116_btcvol.json
 - market/lab/k1116_volbrk.json
@@ -173,6 +172,7 @@
 - market/lab/k1202_dv63.json
 - market/lab/k1202_pickbt.json
 - market/lab/k1202_survive.json
+- market/lab/k1202_value.json
 - market/lab/k1203_alike2.json
 - market/lab/k1203_fairdoom.json
 - market/lab/k1203_moneyfirst.json

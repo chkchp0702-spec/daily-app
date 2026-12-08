@@ -1,4 +1,4 @@
-=== src/lab/k1202_value.py 2026-12-08 12:24:07 KST
+=== src/lab/k1208_nfrob.py 2026-12-08 12:39:06 KST
 000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
 
 1 Failed download:
@@ -29,54 +29,5 @@ HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
 
 1 Failed download:
 ['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
-skip {'CAPE': "HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /shiller-pe/tab"}
-verdict {"single_pass": {"h63": [], "h126": ["v_nf"]}, "val_h63": {"auc": [0.356, 0.604], "spread": [-32, 29], "wins": [13, 13], "dip_diff": 0.3, "pass": false, "half": true}, "vonly_h63": {"auc": [0.344, 0.631], "spread": [-34, 33], "wins": [8, 13], "dip_diff": -0.7, "pass": false, "half": true}, "val_h126": {"auc": [0.307, 0.583], "spread": [-46, 23], "wins": [11, 13], "dip_diff": -0.1, "pass": false, "half": true}, "vonly_h126": {"auc": [0.369, 0.591], "spread": [-43, 23], "wins": [10, 13], "dip_diff": -1.8, "pass": false, "half": true}, "overall": "✅"}
-=== 끝 코드=0
-=== src/lab/k1130_shadow13.py 2026-12-08 12:29:37 KST
-000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
-399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
-$^HSTECH: possibly delisted; no timezone found
-
-1 Failed download:
-['^HSTECH']: possibly delisted; no timezone found
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
-$^HSTECH: possibly delisted; no timezone found
-
-1 Failed download:
-['^HSTECH']: possibly delisted; no timezone found
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
-000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
-399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-rows 2 today {"kospi": {"d": "2026-12-08", "c": 5328.41, "dd": -41.5, "now": 0, "h63": 42, "h126": 23}, "kosdaq": {"d": "2026-12-08", "c": 729.53, "dd": -40.5, "now": 0, "h63": 47, "h126": 43}, "nikkei": {"d": "2026-12-08", "c": 60012.33, "dd": -17.1, "now": 0, "h63": 61, "h126": 40}, "shanghai": {"d": "2026-12-08", "c": 3639.59, "dd": -14.2, "now": 0, "h63": null, "h126": null}, "shenzhen": {"d": "2026-12-08", "c": 10768.18, "dd": -34.2, "now": 0, "h63": 67, "h126": 26}, "hsi": {"d": "2026-12-08", "c": 22552.78, "dd": -19.4, "now": 0, "h63": 52, "h126": 49}, "hscei": {"d": "2026-12-08", "c": 7552.32, "dd": -20.9, "now": 0, "h63": 55, "h126": 52}, "star50": {"d": "2026-12-08", "c": 1.45, "dd": -38.2, "now": 100, "h63": 54, "h126": 22}, "chinext": {"d": "2026-12-08", "c": 2.35, "dd": -46.5, "now": 0, "h63": 73, "h126": 26}, "hstech": {"d": "2026-12-08", "c": 3.48, "dd": -39.7, "now": 0, "h63": 68, "h126": 49}, "sox": {"d": "2026-12-07", "c": 8991.85, "dd": -38.6, "now": 0, "h63": 61, "h126": 20}, "sp500": {"d": "2026-12-07", "c": 7222.54, "dd": -7.6, "now": 0, "h63": null, "h126": null}, "nasdaq": {"d": "2026-12-07", "c": 26454.18, "dd": -15.3, "now": 0, "h63": 73, "h126": 49}}
-tally {'h63': {'hi': {'up': 0, 'n': 0}, 'lo': {'up': 0, 'n': 0}}, 'h126': {'hi': {'up': 0, 'n': 0}, 'lo': {'up': 0, 'n': 0}}} skip {}
-🇨🇳 국가대 그림자 2026-12-08 off ETF 거래량 1.66 배 · 사건 0 · 채점 {'h63': {'on': {'up': 0, 'rebreak': 0, 'n': 0}, 'off': {'up': 0, 'rebreak': 0, 'n': 0}}, 'h126': {'on': {'up': 0, 'rebreak': 0, 'n': 0}, 'off': {'up': 0, 'rebreak': 0, 'n': 0}}}
-👻 g1·g8 그림자 2026-12-08 VIX g1 None {'kospi': (1, True), 'kosdaq': (0, True), 'nikkei': (0, False), 'shanghai': (0, False), 'shenzhen': (0, True), 'star50': (0, True), 'chinext': (0, True), 'hsi': (0, False), 'hscei': (0, False), 'hstech': (0, False), 'sox': (0, True), 'sp500': (0, False), 'nasdaq': (0, False)}
+robust {'n': 15, 'pass': 12, 'fail': ['dd16_h100_off0', 'dd16_h126_off0', 'dd16_h150_off0'], 'auc_front_min': 0.544, 'auc_back_min': 0.551, 'spread_front_min': 8, 'spread_back_min': 16, 'dir_same': True} verdict 🟡
 === 끝 코드=0
