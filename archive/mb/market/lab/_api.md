@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1113_pitsect.json
 - market/lab/k1113_pitsleeve.json
 - market/lab/k1113_trail.json
 - market/lab/k1114_fomc.json
@@ -187,6 +186,7 @@
 - market/lab/k1204_month.json
 - market/lab/k1204_parktrend.json
 - market/lab/k1204_pittop.json
+- market/lab/k1207_dualmom.json
 - market/lab/k1207_fixcheck.json
 - market/lab/k1207_leadback.json
 - market/lab/k1207_rulecard.json

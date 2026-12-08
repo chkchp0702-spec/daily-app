@@ -1,368 +1,41 @@
-=== src/lab/k1207_dualmom.py 2026-12-07 14:48:06 KST
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:173: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W.loc[W.sum(1) == 0, 'BIL'] = 1.0
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  W['BIL'] = W['BIL'] + (1 - W.sum(1))
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:180: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  turn = Wh.diff().abs().sum(1).fillna(0.0).values
-/tmp/tmp.3aUfRdxsh9/r/src/lab/k1207_dualmom.py:182: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  eqd = (Wh[cols].sum(1) > 0).values
-cur {'cagr': 14.01, 'mdd': -20.4, 'sharpe': 1.027, 'yrs': 9.9} 9
-SPY·EFA|126|IEF|그대로|100 {'cagr': 6.99, 'mdd': -34.3, 'sharpe': 0.51, 'yrs': 9.9} 9
-SPY·EFA|126|IEF|그대로|50 {'cagr': 10.56, 'mdd': -27.2, 'sharpe': 0.786, 'yrs': 9.9} 9
-SPY·EFA|126|IEF|변동|100 {'cagr': 7.26, 'mdd': -25.2, 'sharpe': 0.601, 'yrs': 9.9} 9
-SPY·EFA|126|IEF|변동|50 {'cagr': 10.65, 'mdd': -22.3, 'sharpe': 0.849, 'yrs': 9.9} 9
-SPY·EFA|126|BIL|그대로|100 {'cagr': 7.3, 'mdd': -34.3, 'sharpe': 0.536, 'yrs': 9.9} 9
-SPY·EFA|126|BIL|그대로|50 {'cagr': 10.71, 'mdd': -27.2, 'sharpe': 0.801, 'yrs': 9.9} 9
-SPY·EFA|126|BIL|변동|100 {'cagr': 7.64, 'mdd': -23.4, 'sharpe': 0.643, 'yrs': 9.9} 9
-SPY·EFA|126|BIL|변동|50 {'cagr': 10.84, 'mdd': -21.6, 'sharpe': 0.869, 'yrs': 9.9} 9
-SPY·EFA|189|IEF|그대로|100 {'cagr': 7.62, 'mdd': -34.3, 'sharpe': 0.528, 'yrs': 9.9} 9
-SPY·EFA|189|IEF|그대로|50 {'cagr': 10.88, 'mdd': -27.2, 'sharpe': 0.786, 'yrs': 9.9} 10
-SPY·EFA|189|IEF|변동|100 {'cagr': 7.37, 'mdd': -23.4, 'sharpe': 0.59, 'yrs': 9.9} 10
-SPY·EFA|189|IEF|변동|50 {'cagr': 10.71, 'mdd': -21.6, 'sharpe': 0.835, 'yrs': 9.9} 10
-SPY·EFA|189|BIL|그대로|100 {'cagr': 7.66, 'mdd': -34.3, 'sharpe': 0.536, 'yrs': 9.9} 10
-SPY·EFA|189|BIL|그대로|50 {'cagr': 10.9, 'mdd': -27.2, 'sharpe': 0.792, 'yrs': 9.9} 10
-SPY·EFA|189|BIL|변동|100 {'cagr': 7.46, 'mdd': -23.4, 'sharpe': 0.607, 'yrs': 9.9} 10
-SPY·EFA|189|BIL|변동|50 {'cagr': 10.74, 'mdd': -21.6, 'sharpe': 0.844, 'yrs': 9.9} 10
-SPY·EFA|252|IEF|그대로|100 {'cagr': 8.01, 'mdd': -34.3, 'sharpe': 0.547, 'yrs': 9.9} 10
-SPY·EFA|252|IEF|그대로|50 {'cagr': 11.09, 'mdd': -27.2, 'sharpe': 0.797, 'yrs': 9.9} 10
-SPY·EFA|252|IEF|변동|100 {'cagr': 7.96, 'mdd': -24.6, 'sharpe': 0.634, 'yrs': 9.9} 10
-SPY·EFA|252|IEF|변동|50 {'cagr': 11.01, 'mdd': -21.6, 'sharpe': 0.86, 'yrs': 9.9} 10
-SPY·EFA|252|BIL|그대로|100 {'cagr': 8.56, 'mdd': -34.3, 'sharpe': 0.585, 'yrs': 9.9} 10
-SPY·EFA|252|BIL|그대로|50 {'cagr': 11.36, 'mdd': -27.2, 'sharpe': 0.82, 'yrs': 9.9} 10
-SPY·EFA|252|BIL|변동|100 {'cagr': 8.54, 'mdd': -23.4, 'sharpe': 0.69, 'yrs': 9.9} 10
-SPY·EFA|252|BIL|변동|50 {'cagr': 11.3, 'mdd': -21.6, 'sharpe': 0.887, 'yrs': 9.9} 10
-SPY·QQQ·EFA|126|IEF|그대로|100 {'cagr': 11.3, 'mdd': -30.1, 'sharpe': 0.664, 'yrs': 9.9} 11
-SPY·QQQ·EFA|126|IEF|그대로|50 {'cagr': 12.77, 'mdd': -24.9, 'sharpe': 0.842, 'yrs': 9.9} 11
-SPY·QQQ·EFA|126|IEF|변동|100 {'cagr': 10.16, 'mdd': -28.7, 'sharpe': 0.686, 'yrs': 9.9} 11
-SPY·QQQ·EFA|126|IEF|변동|50 {'cagr': 12.13, 'mdd': -24.0, 'sharpe': 0.864, 'yrs': 9.9} 11
-SPY·QQQ·EFA|126|BIL|그대로|100 {'cagr': 12.27, 'mdd': -29.1, 'sharpe': 0.717, 'yrs': 9.9} 11
-SPY·QQQ·EFA|126|BIL|그대로|50 {'cagr': 13.26, 'mdd': -24.4, 'sharpe': 0.874, 'yrs': 9.9} 11
-SPY·QQQ·EFA|126|BIL|변동|100 {'cagr': 11.18, 'mdd': -20.8, 'sharpe': 0.755, 'yrs': 9.9} 11
-SPY·QQQ·EFA|126|BIL|변동|50 {'cagr': 12.64, 'mdd': -20.3, 'sharpe': 0.901, 'yrs': 9.9} 11
-SPY·QQQ·EFA|189|IEF|그대로|100 {'cagr': 9.33, 'mdd': -29.1, 'sharpe': 0.562, 'yrs': 9.9} 11
-SPY·QQQ·EFA|189|IEF|그대로|50 {'cagr': 11.77, 'mdd': -24.4, 'sharpe': 0.776, 'yrs': 9.9} 11
-SPY·QQQ·EFA|189|IEF|변동|100 {'cagr': 8.58, 'mdd': -24.7, 'sharpe': 0.59, 'yrs': 9.9} 11
-SPY·QQQ·EFA|189|IEF|변동|50 {'cagr': 11.32, 'mdd': -21.9, 'sharpe': 0.806, 'yrs': 9.9} 11
-SPY·QQQ·EFA|189|BIL|그대로|100 {'cagr': 9.52, 'mdd': -29.1, 'sharpe': 0.575, 'yrs': 9.9} 11
-SPY·QQQ·EFA|189|BIL|그대로|50 {'cagr': 11.86, 'mdd': -24.4, 'sharpe': 0.785, 'yrs': 9.9} 11
-SPY·QQQ·EFA|189|BIL|변동|100 {'cagr': 8.81, 'mdd': -21.2, 'sharpe': 0.611, 'yrs': 9.9} 11
-SPY·QQQ·EFA|189|BIL|변동|50 {'cagr': 11.43, 'mdd': -20.3, 'sharpe': 0.819, 'yrs': 9.9} 12
-SPY·QQQ·EFA|252|IEF|그대로|100 {'cagr': 15.98, 'mdd': -29.1, 'sharpe': 0.85, 'yrs': 9.9} 12
-SPY·QQQ·EFA|252|IEF|그대로|50 {'cagr': 15.13, 'mdd': -24.4, 'sharpe': 0.947, 'yrs': 9.9} 12
-SPY·QQQ·EFA|252|IEF|변동|100 {'cagr': 14.47, 'mdd': -22.4, 'sharpe': 0.909, 'yrs': 9.9} 12
-SPY·QQQ·EFA|252|IEF|변동|50 {'cagr': 14.3, 'mdd': -20.7, 'sharpe': 0.982, 'yrs': 9.9} 12
-SPY·QQQ·EFA|252|BIL|그대로|100 {'cagr': 16.45, 'mdd': -29.1, 'sharpe': 0.88, 'yrs': 9.9} 12
-SPY·QQQ·EFA|252|BIL|그대로|50 {'cagr': 15.35, 'mdd': -24.4, 'sharpe': 0.965, 'yrs': 9.9} 12
-SPY·QQQ·EFA|252|BIL|변동|100 {'cagr': 14.96, 'mdd': -20.8, 'sharpe': 0.95, 'yrs': 9.9} 12
-SPY·QQQ·EFA|252|BIL|변동|50 {'cagr': 14.54, 'mdd': -20.3, 'sharpe': 1.003, 'yrs': 9.9} 12
-SPY·QQQ|126|IEF|그대로|100 {'cagr': 12.41, 'mdd': -30.1, 'sharpe': 0.721, 'yrs': 9.9} 12
-SPY·QQQ|126|IEF|그대로|50 {'cagr': 13.33, 'mdd': -24.9, 'sharpe': 0.876, 'yrs': 9.9} 12
-SPY·QQQ|126|IEF|변동|100 {'cagr': 11.5, 'mdd': -28.7, 'sharpe': 0.768, 'yrs': 9.9} 12
-SPY·QQQ|126|IEF|변동|50 {'cagr': 12.81, 'mdd': -24.0, 'sharpe': 0.908, 'yrs': 9.9} 12
-SPY·QQQ|126|BIL|그대로|100 {'cagr': 13.31, 'mdd': -29.1, 'sharpe': 0.774, 'yrs': 9.9} 12
-SPY·QQQ|126|BIL|그대로|50 {'cagr': 13.77, 'mdd': -24.4, 'sharpe': 0.907, 'yrs': 9.9} 12
-SPY·QQQ|126|BIL|변동|100 {'cagr': 12.44, 'mdd': -20.8, 'sharpe': 0.838, 'yrs': 9.9} 13
-SPY·QQQ|126|BIL|변동|50 {'cagr': 13.27, 'mdd': -20.3, 'sharpe': 0.945, 'yrs': 9.9} 13
-SPY·QQQ|189|IEF|그대로|100 {'cagr': 12.18, 'mdd': -29.1, 'sharpe': 0.708, 'yrs': 9.9} 13
-SPY·QQQ|189|IEF|그대로|50 {'cagr': 13.21, 'mdd': -24.4, 'sharpe': 0.866, 'yrs': 9.9} 13
-SPY·QQQ|189|IEF|변동|100 {'cagr': 11.67, 'mdd': -24.7, 'sharpe': 0.773, 'yrs': 9.9} 13
-SPY·QQQ|189|IEF|변동|50 {'cagr': 12.89, 'mdd': -21.9, 'sharpe': 0.909, 'yrs': 9.9} 13
-SPY·QQQ|189|BIL|그대로|100 {'cagr': 12.5, 'mdd': -29.1, 'sharpe': 0.732, 'yrs': 9.9} 13
-SPY·QQQ|189|BIL|그대로|50 {'cagr': 13.36, 'mdd': -24.4, 'sharpe': 0.88, 'yrs': 9.9} 13
-SPY·QQQ|189|BIL|변동|100 {'cagr': 12.05, 'mdd': -20.8, 'sharpe': 0.808, 'yrs': 9.9} 13
-SPY·QQQ|189|BIL|변동|50 {'cagr': 13.07, 'mdd': -20.3, 'sharpe': 0.927, 'yrs': 9.9} 13
-SPY·QQQ|252|IEF|그대로|100 {'cagr': 16.2, 'mdd': -29.1, 'sharpe': 0.856, 'yrs': 9.9} 13
-SPY·QQQ|252|IEF|그대로|50 {'cagr': 15.23, 'mdd': -24.4, 'sharpe': 0.949, 'yrs': 9.9} 13
-SPY·QQQ|252|IEF|변동|100 {'cagr': 14.53, 'mdd': -22.4, 'sharpe': 0.909, 'yrs': 9.9} 13
-SPY·QQQ|252|IEF|변동|50 {'cagr': 14.32, 'mdd': -20.7, 'sharpe': 0.979, 'yrs': 9.9} 13
-SPY·QQQ|252|BIL|그대로|100 {'cagr': 16.87, 'mdd': -29.1, 'sharpe': 0.895, 'yrs': 9.9} 13
-SPY·QQQ|252|BIL|그대로|50 {'cagr': 15.56, 'mdd': -24.4, 'sharpe': 0.972, 'yrs': 9.9} 13
-SPY·QQQ|252|BIL|변동|100 {'cagr': 15.21, 'mdd': -20.8, 'sharpe': 0.96, 'yrs': 9.9} 14
-SPY·QQQ|252|BIL|변동|50 {'cagr': 14.65, 'mdd': -20.3, 'sharpe': 1.006, 'yrs': 9.9} 14
-S&P {'cagr': 14.33, 'mdd': -33.7, 'sharpe': 0.827, 'yrs': 9.9} | 지금 {'cagr': 14.01, 'mdd': -20.4, 'sharpe': 1.027, 'yrs': 9.9} | 고른 SPY·QQQ|252|IEF|변동|50 {'cagr': 14.32, 'mdd': -20.7, 'sharpe': 0.979, 'yrs': 9.9} | reject shake_ok False secs 14
+=== src/lab/k1208_kickbig.py 2026-12-08 03:09:06 KST
+$BK: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-07)
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
+$WBA: possibly delisted; no timezone found
+
+2 Failed downloads:
+['BK']: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-07)
+['WBA']: possibly delisted; no timezone found
+바구니 준비 49
+CUR 앞 10.16 0.832 | 뒤 13.99 -20.4 1.025 최악 -17.0 57
+BASE_ONLY 앞 10.19 0.847 | 뒤 14.11 -20.0 1.045 최악 -17.2 57
+ALL19 앞 10.95 0.823 | 뒤 16.23 -24.0 1.043 최악 -22.0 57
+REG19 앞 10.53 0.853 | 뒤 15.07 -21.1 1.04 최악 -18.0 57
+ALL25 앞 11.18 0.812 | 뒤 16.88 -25.7 1.037 최악 -23.5 57
+REG25 앞 10.63 0.853 | 뒤 15.36 -21.4 1.035 최악 -18.3 57
+ALL30 앞 11.37 0.802 | 뒤 17.42 -27.2 1.032 최악 -24.7 57
+REG30 앞 10.72 0.852 | 뒤 15.61 -21.8 1.03 최악 -18.5 57
+ALL40 앞 11.73 0.782 | 뒤 18.48 -30.0 1.018 최악 -27.1 58
+REG40 앞 10.89 0.849 | 뒤 16.08 -22.4 1.018 최악 -18.9 58
+ALL50 앞 12.08 0.762 | 뒤 19.52 -32.8 1.003 최악 -29.5 58
+REG50 앞 11.05 0.844 | 뒤 16.54 -23.0 1.004 최악 -19.3 58
+PARK 앞 10.39 0.788 | 뒤 15.08 -21.5 1.03 최악 -19.4 58
+ALL19_P 앞 10.24 0.794 | 뒤 15.6 -24.2 1.025 최악 -22.3 58
+REG19_P 앞 10.1 0.839 | 뒤 14.97 -21.3 1.05 최악 -18.4 58
+ALL25_P 앞 10.24 0.774 | 뒤 16.06 -26.0 1.015 최악 -23.9 58
+REG25_P 앞 10.07 0.835 | 뒤 15.24 -21.7 1.049 최악 -18.7 58
+ALL30_P 앞 10.25 0.758 | 뒤 16.43 -27.5 1.006 최악 -25.2 58
+REG30_P 앞 10.04 0.832 | 뒤 15.45 -22.0 1.047 최악 -19.0 58
+ALL40_P 앞 10.25 0.726 | 뒤 17.17 -30.4 0.986 최악 -27.8 58
+REG40_P 앞 9.99 0.823 | 뒤 15.88 -22.7 1.041 최악 -19.6 58
+ALL50_P 앞 10.25 0.694 | 뒤 17.89 -33.2 0.966 최악 -30.3 58
+REG50_P 앞 9.93 0.813 | 뒤 16.31 -23.4 1.033 최악 -20.2 58
+PARK_P 앞 9.93 0.766 | 뒤 14.77 -21.7 1.02 최악 -19.6 58
+REG19_칸×0.8 앞 10.46 0.853 | 뒤 14.88 -20.8 1.042 최악 -17.9 58
+REG19_칸×1.2 앞 10.6 0.853 | 뒤 15.26 -21.3 1.037 최악 -18.2 58
+REG19_c25 앞 10.34 0.839 | 뒤 14.8 -21.4 1.024 최악 -18.3 58
+REG19_lag 앞 10.55 0.854 | 뒤 15.11 -21.3 1.04 최악 -18.2 58
+REG19_P_noNVDA 앞 10.1 0.839 | 뒤 14.83 -21.3 1.05 최악 -18.4 58
+REG19_P_noAAPL 앞 9.65 0.814 | 뒤 14.54 -22.1 1.019 최악 -19.0 59
+끝 REG19 {'cagr': 15.07, 'mdd': -21.1, 'sharpe': 1.04, 'yrs': 9.9} secs 59
 === 끝 코드=0
