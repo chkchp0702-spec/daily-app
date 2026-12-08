@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … stab.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "split.js", "stab.js"],[4, 174, 231, 444, 978, 1093]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "split.js", "stab.js"],[4, 174, 231, 444, 985, 1100]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -547,10 +547,17 @@ __bk(95);
     return out;
   }
   var ODD = null;
+  /* 🩹 12/8 「오늘」인데 하루 묵은 값이 1등 하던 것 막기 (사용자 「날짜가 잘못됐다」 — 16시에 환율만 12/7 종가로 떠 있었음)
+     같은 시간대 무리(아시아 장·환율 / 미국 장) 안에서 가장 새 날짜보다 늦은 값은 「오늘」 후보에서 뺌 → 갱신되면 다시 들어옴 */
+  var US_G = {sp500: 1, nasdaq: 1, sox: 1, vix: 1, us10y: 1, gold: 1, wti: 1};
+  function grp(k){ return US_G[k] ? "us" : "asia"; }
   function oddAll(){
     if (!PB || !PB.hist) return null;
-    var L = [];
+    var L = [], NEW = {};
     Object.keys(PB.hist).forEach(function(k){ var o = oddOne(k); if (o) L = L.concat(o); });
+    L.forEach(function(o){ var g = grp(o.k); if (!NEW[g] || o.asof > NEW[g]) NEW[g] = o.asof; });
+    Object.keys(PB.hist).forEach(function(k){ var S = series(k); if (S && dGap(today(), S.asof) <= 4){ var g = grp(k); if (!NEW[g] || S.asof > NEW[g]) NEW[g] = S.asof; } });
+    L = L.filter(function(o){ return o.asof >= NEW[grp(o.k)]; });
     if (!L.length) return null;
     L.sort(function(a, b){ return a.tail - b.tail || b.z - a.z; });
     var seen = {}, top = []; L.forEach(function(o){ if (!seen[o.k] && top.length < 3){ seen[o.k] = 1; top.push(o); } });
@@ -564,7 +571,7 @@ __bk(95);
     return NM[o.k] + " " + mTxt(o) + " " + xTxt(o);
   }
   function oddSub(o){
-    if (o.m === "hi" || o.m === "lo") return "지난 250거래일 어느 날보다 " + (o.m === "hi" ? "높게" : "낮게") + " 끝났어요" + (o.k === "usdkrw" ? (o.m === "lo" ? " — 원화가 1년 중 가장 강해요(달러가 가장 쌈)" : " — 원화가 1년 중 가장 약해요(달러가 가장 비쌈)") : "");
+    if (o.m === "hi" || o.m === "lo") return "지난 250거래일 어느 날보다 " + (o.m === "hi" ? "높게" : "낮게") + " 끝났어요" + (o.k === "usdkrw" ? (o.m === "lo" ? " — 원화가 1년 중 가장 강해요(1달러를 사는 데 드는 원화가 가장 적음)" : " — 원화가 1년 중 가장 약해요(1달러를 사는 데 드는 원화가 가장 많음)") : "");
     var what = (o.m === 1 ? "하루 " : o.m + "일 ") + (o.x > 0 ? "상승" : "하락");
     return "지난 1년(250거래일) 중 " + (o.rank === 1 ? "가장 큰 " : o.rank + "번째로 큰 ") + what + " · 상위 " + (o.tail < 1 ? o.tail.toFixed(1) : Math.round(o.tail)) + "%";
   }
@@ -740,7 +747,7 @@ __bk(95);
     if (V) h += '<div class="pb-v"><div class="pb-hd"><b>🤝 두 목소리</b><span>' + e(V.sum) + '</span></div>' + V.rows.map(function(r){
       return '<p class="pb-vr"><b>' + e(r.name) + '</b><span>길게: 규칙 ' + e(r.rule) + '</span><span>짧게: ' + e(r.stxt) + '</span><em class="pb-' + r.st + '">' + VI[r.st] + '</em></p>'; }).join("") + '</div>';
     if (O && O.length){ var o = O[0], top = o.tail <= 5, af = oddAfter(o);
-      h += '<button type="button" class="pb-c pb-odd" data-pbgo="mkt"><span class="pb-hd"><b>🔦 오늘 딱 하나 다른 것</b><span>' + (top ? "1년 중 드문 움직임" : "오늘은 크게 튀는 곳 없음") + (o.asof !== today() ? " · " + md(o.asof) + " 종가" : o.live ? " · 실시간" : "") + '</span></span>' +
+      h += '<button type="button" class="pb-c pb-odd" data-pbgo="mkt"><span class="pb-hd"><b>🔦 오늘 딱 하나 다른 것</b><span>' + (top ? (o.m === "hi" || o.m === "lo" ? "1년 중 드문 자리" : "1년 중 드문 움직임") : "오늘은 크게 튀는 곳 없음") + (o.asof !== today() ? " · " + (grp(o.k) === "us" ? "미국 " : "") + md(o.asof) + " 종가" : o.live ? " · 실시간" : "") + '</span></span>' +
         '<span class="pb-big ' + cl(o.x) + '">' + (o.x > 0 ? "📈 " : "📉 ") + e(oddHead(o)) + '</span><span class="pb-s">' + e(oddSub(o)) + '</span>' + (af ? '<span class="pb-s pb-af">' + e(af) + '</span>' : '') +
         (O.length > 1 ? '<span class="pb-nx">다음으로 드문 것: ' + O.slice(1).map(function(x){ return e(NM[x.k] + " " + (typeof x.m === "number" ? mTxt(x) + " " + xTxt(x) : mTxt(x)) + " (상위 " + (x.tail < 1 ? x.tail.toFixed(1) : Math.round(x.tail)) + "%)"); }).join(" · ") + '</span>' : '') + '</button>'; }
     if (QP.length) h += '<div class="pb-c pb-q"><span class="pb-hd"><b>☎️ 오늘 고객이 물을 질문</b><span>누르면 오늘 답이 열려요</span></span>' + QP.map(function(x, i){
