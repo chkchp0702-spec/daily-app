@@ -1,12 +1,17 @@
 {
- "id": "20261210-0708-v3",
- "at": "2026-12-10 07:08",
+ "id": "20261210-0712-build1",
+ "at": "2026-12-10 07:12",
  "files": [
-  "data/2026-12-10.json",
-  "ledger/ledger.json",
-  "feeds/used.json"
+  "data/2026-12-10.json"
  ],
- "jobs": [],
+ "jobs": [
+  {
+   "name": "morning-build",
+   "args": {
+    "day": "data/2026-12-10.json"
+   }
+  }
+ ],
  "fcbase": [],
- "note": "검산 3 — 기저율·10년 재무부 값 반영"
+ "note": "검산 통과 — 만들기"
 }
