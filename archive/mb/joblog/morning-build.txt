@@ -1,4 +1,4 @@
-20261209T222604Z.log
+20261209T223803Z.log
 ▶ 검산 data/2026-12-10.json
 ⚔️ 1:1 대결 새로움 OK — 블룸버그 (대만 AI 서버 리서치) vs TS Lombard (美 거시·전략)
 
@@ -18,10 +18,37 @@ series us10y 2026-12-09          4.92               4.92 (2026-12-09)           
 Crumb fetch rate-limited (HTTP 429), continuing without crumb
 집중: 사이버보안 / 방산·우주 · 나라 1위 한국 · 성적 35/73
 ▶ 리포트 만들기
-[Market_Strategy_Report_2026_12_10_AM] pages=8 p1:+108px p2:+187px p3:-91px p4:+89px p5:+17px p6:-6px p7:+58px p8:+91px
-  !! page 3: content bottom 3412 vs footer 3321 (여유 -91px < 40)
-  !! page 5: content bottom 5549 vs footer 5566 (여유 17px < 40)
-  !! page 6: content bottom 6695 vs footer 6689 (여유 -6px < 40)
-[Market_Strategy_Summary_2026_12_10_AM] pages=1 p1:+57px
-빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
-✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
+[Market_Strategy_Report_2026_12_10_AM] pages=8 p1:+108px p2:+202px p3:+51px p4:+89px p5:+178px p6:+124px p7:+58px p8:+105px
+[Market_Strategy_Summary_2026_12_10_AM] pages=1 p1:+125px
+장부 갱신: ledger/ledger.json (2026-12-10)
+완료 → /srv/msr/runs/morning-build.kagMeg/repo/reports/2026-12-10_AM
+완료 → /srv/msr/runs/morning-build.kagMeg/repo/docs/index.html (2026-12-10 AM)
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+/srv/msr/runs/morning-build.kagMeg/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
+/srv/msr/runs/morning-build.kagMeg/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
+포트 -3.59% vs S&P -5.14% · 48거래일 · 빠진 시세 []
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-09)
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+$CFLT: possibly delisted; no timezone found
+
+2 Failed downloads:
+['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-09)
+['CFLT']: possibly delisted; no timezone found
+기본 -3.59% · 킥 -7.48% · 슬리브 -13.27% · 거래 13 · 들고 있는 것 0
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+🗓 빈 종가 채움 0칸 · []
+/srv/msr/runs/morning-build.kagMeg/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  x = d + pd.Timedelta(days=1)
+🎯 집중 🔴 아님(S&P 200일선 -1.6%) · -4.93% vs S&P -5.14% · 기본 -3.59 · 킥 -7.48
+홈 · 성적표 7줄 · 신호 색인 257종목 · 단타 오늘 0건
+push.sh: 올림 (1번째)
+보냄 ☕ 12/10 오늘 한 줄 · 아침판 | ⚡ 연준 2027년 말 금리 전망 4.10→4.60%(더 매파)인데 美 10년 금리 −4.5bp(4.96%)·S&P 장중 −1.…
+🎯 집중 CIBR 1차 경고(−2.6%) · ITA 초입(+2.1%) · 뚜렷한 나라 없음
+💼 비중 변경: 🧭 반도체 1→2 — 예고② 12/9 IGV>SMH ✗(SMH +3.04% vs IGV …
+🎯 어제 예고 보류 ✗ ✓ — 앱에서 결과 보기
+아침 알림 보냄
+✅ 리포트 올림: reports/2026-12-10_AM
