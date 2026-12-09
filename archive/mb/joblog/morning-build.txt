@@ -1,49 +1,25 @@
-20261208T220504Z.log
+20261209T002503Z.log
 ▶ 검산 data/2026-12-09.json
 ⚔️ 1:1 대결 새로움 OK — 골드만삭스 (美 주식전략) vs BofA (AI·인터넷 리서치)
 
 🎯 예고 규칙: 통과
 💬 고객 질문 답 25개 OK
 항목                               입력                 수집                           차이         판정
-S&P500                           7,257              7,257 (4:15 PM EST)          -0         OK
-나스닥 / 美 반도체                      24,026             24,026 (4:15 PM EST)         -0         OK
+S&P500                           7,257              7,257 (4:27 PM EST)          -0         OK
+나스닥 / 美 반도체                      24,026             24,026 (5:15 PM EST)         -0         OK
 美 10년 금리                         5.02%              5.01 (2026-12-08)            +0.01      OK
 코스피 / 코스닥                        5,328              5,328 (12/08/26 JST)         -0         OK
-외국인 코스피 (12/8)                   −10,520억           -10,520 (2026-12-08)         +0         OK
-VIX / 원·달러 / 금                   21.8               21.8 (4:15 PM EST)           -0.0       OK
-series foreign_kospi 2026-12-08  -10520             -10,520 (2026-12-08)         +0         OK
+외국인 코스피 (12/8)                   −10,520억           0 (2026-12-09)               -10520     확인!
+VIX / 원·달러 / 금                   21.8               21.8 (12/08 17:00)           -0.0       OK
+series foreign_kospi 2026-12-08  -10520             0 (2026-12-09)               -10520     확인!
 series us10y 2026-12-08          5.02               5.01 (2026-12-08)            +0.01      OK
 
-어긋남 0건 — 통과
+어긋남 2건 — 입력값이나 수집값 중 어느 쪽이 맞는지 출처를 하나 더 보고 고치세요. 날짜가 다르면(수집은 장중, 입력은 종가) 그 사실을 리포트에 적습니다.
+⚠ 검산에 남은 항목이 있지만 force 로 진행(날짜·장중 차이만 남았을 때 쓰는 것)
 집중: 사이버보안 / 통신·미디어 · 나라 1위 한국 · 성적 33/71
 ▶ 리포트 만들기
-[Market_Strategy_Report_2026_12_09_AM] pages=8 p1:+180px p2:+187px p3:+71px p4:+122px p5:+58px p6:+71px p7:+75px p8:+69px
-[Market_Strategy_Summary_2026_12_09_AM] pages=1 p1:+146px
-장부 갱신: ledger/ledger.json (2026-12-09)
-완료 → /srv/msr/runs/morning-build.NDsxu9/repo/reports/2026-12-09_AM
-완료 → /srv/msr/runs/morning-build.NDsxu9/repo/docs/index.html (2026-12-09 AM)
-/srv/msr/runs/morning-build.NDsxu9/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-/srv/msr/runs/morning-build.NDsxu9/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-포트 -3.87% vs S&P -5.19% · 47거래일 · 빠진 시세 []
-$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-08)
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CFLT"}}}
-$CFLT: possibly delisted; no timezone found
-
-2 Failed downloads:
-['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-08)
-['CFLT']: possibly delisted; no timezone found
-기본 -3.87% · 킥 -7.97% · 슬리브 -13.55% · 거래 13 · 들고 있는 것 0
-🗓 빈 종가 채움 0칸 · []
-/srv/msr/runs/morning-build.NDsxu9/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  x = d + pd.Timedelta(days=1)
-🎯 집중 🔴 아님(S&P 200일선 -1.5%) · -5.05% vs S&P -5.19% · 기본 -3.87 · 킥 -7.97
-홈 · 성적표 7줄 · 신호 색인 261종목 · 단타 오늘 0건
-push.sh: 올림 (1번째)
-보냄 ☕ 12/9 오늘 한 줄 · 아침판 | ⚡ S&P +0.48%·VIX −6.2%인데 미국 전체 종목 중 오른 건 26%(중간값 −1.2%) — 소프트웨어 몇 개가 끈 …
-🎯 집중 CIBR 20일 +18.9%(과열) · XLC 3일째 · 돈은 한국
-💼 비중 변경: 🔴 판정 바뀜 — S&P500 200일선 7,371 아래 3일째(12/4·12/7·12/…
-🎯 어제 예고 보류 ✓ ✓ — 앱에서 결과 보기
-아침 알림 보냄
-✅ 리포트 올림: reports/2026-12-09_AM
+[Market_Strategy_Report_2026_12_09_AM] pages=8 p1:+180px p2:+187px p3:+25px p4:+107px p5:+73px p6:+53px p7:+75px p8:+69px
+  !! page 3: content bottom 3296 vs footer 3321 (여유 25px < 40)
+[Market_Strategy_Summary_2026_12_09_AM] pages=1 p1:+113px
+빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
+✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
