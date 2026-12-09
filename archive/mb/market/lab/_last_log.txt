@@ -1,33 +1,51 @@
-=== src/lab/k1208_nfrob.py 2026-12-08 12:39:06 KST
-000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
-399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
-$^HSTECH: possibly delisted; no timezone found
-
-1 Failed download:
-['^HSTECH']: possibly delisted; no timezone found
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
-$^HSTECH: possibly delisted; no timezone found
-
-1 Failed download:
-['^HSTECH']: possibly delisted; no timezone found
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
-robust {'n': 15, 'pass': 12, 'fail': ['dd16_h100_off0', 'dd16_h126_off0', 'dd16_h150_off0'], 'auc_front_min': 0.544, 'auc_back_min': 0.551, 'spread_front_min': 8, 'spread_back_min': 16, 'dir_same': True} verdict 🟡
+=== src/lab/k1209_kickflow.py 2026-12-09 03:09:06 KST
+CUR 앞 10.16 0.832 -18.9 | 뒤 14.0 -20.4 1.026 9
+BASE_ONLY 앞 10.19 0.847 -18.7 | 뒤 14.13 -20.0 1.046 9
+BASE_CHK 앞 10.19 0.847 -18.7 | 뒤 14.13 -20.0 1.046 9
+CUR_F 앞 14.15 0.981 -20.1 | 뒤 16.64 -18.3 1.147 9
+BASE_F 앞 14.48 1.005 -19.8 | 뒤 17.04 -17.9 1.172 9
+CUR_F_K4 앞 14.63 1.023 -18.7 | 뒤 14.55 -18.7 1.028 9
+CUR_F_K6 앞 13.42 0.92 -23.3 | 뒤 16.77 -17.0 1.128 9
+CUR_F_th0.4 앞 13.87 0.964 -20.2 | 뒤 16.56 -18.4 1.137 9
+CUR_F_th0.6 앞 14.21 0.986 -20.1 | 뒤 16.61 -17.3 1.144 9
+CUR_F_f0.8 앞 13.38 0.972 -19.3 | 뒤 16.14 -18.6 1.139 9
+CUR_F_lag3_하루늦음 앞 13.59 0.948 -20.4 | 뒤 16.35 -16.8 1.133 9
+CUR_F_c25 앞 10.12 0.732 -20.4 | 뒤 11.89 -20.9 0.855 9
+CUR_F_sellonly 앞 11.65 0.94 -18.9 | 뒤 14.71 -20.8 1.086 10
+CUR_F_buyonly 앞 12.62 0.887 -20.1 | 뒤 15.92 -20.5 1.09 10
+CUR_F_EDV 앞 16.34 1.086 -20.1 | 뒤 17.67 -18.5 1.185 10
+CUR_F_IEF 앞 12.12 0.87 -20.1 | 뒤 14.99 -18.4 1.065 10
+CUR_F_kick15 앞 14.22 0.986 -20.0 | 뒤 16.72 -18.2 1.153 10
+CUR_F_kick23 앞 14.07 0.975 -20.1 | 뒤 16.55 -18.4 1.14 10
+CUR_c25 앞 9.88 0.811 -19.0 | 뒤 13.61 -20.9 1.001 10
+격자 끝 27 12
+끝 {'cagr': 16.64, 'mdd': -18.3, 'sharpe': 1.147, 'yrs': 9.9} G_EDV_f100_K4 {'cagr': 15.18, 'mdd': -18.5, 'sharpe': 1.049, 'yrs': 9.9} secs 12
+=== 끝 코드=0
+=== src/lab/k1208_kickqqq.py 2026-12-09 03:09:18 KST
+CUR {'cagr': 14.0, 'mdd': -20.4, 'sharpe': 1.026, 'yrs': 9.9} 8
+qall|0.5|그대로|SPY-C {'cagr': 14.21, 'mdd': -20.6, 'sharpe': 1.03, 'yrs': 9.9} 8
+qall|0.5|그대로|QQQ-C {'cagr': 14.31, 'mdd': -20.5, 'sharpe': 1.035, 'yrs': 9.9} 8
+qall|0.5|변동|SPY-C {'cagr': 14.18, 'mdd': -20.4, 'sharpe': 1.034, 'yrs': 9.9} 8
+qall|0.5|변동|QQQ-C {'cagr': 14.26, 'mdd': -20.3, 'sharpe': 1.038, 'yrs': 9.9} 8
+qall|1.0|그대로|SPY-C {'cagr': 14.28, 'mdd': -21.2, 'sharpe': 1.014, 'yrs': 9.9} 8
+qall|1.0|그대로|QQQ-C {'cagr': 14.48, 'mdd': -21.0, 'sharpe': 1.022, 'yrs': 9.9} 8
+qall|1.0|변동|SPY-C {'cagr': 14.23, 'mdd': -20.9, 'sharpe': 1.022, 'yrs': 9.9} 8
+qall|1.0|변동|QQQ-C {'cagr': 14.38, 'mdd': -20.6, 'sharpe': 1.03, 'yrs': 9.9} 8
+qbrk|0.5|그대로|SPY-C {'cagr': 14.19, 'mdd': -21.1, 'sharpe': 1.014, 'yrs': 9.9} 8
+qbrk|0.5|그대로|QQQ-C {'cagr': 14.29, 'mdd': -20.9, 'sharpe': 1.02, 'yrs': 9.9} 8
+qbrk|0.5|변동|SPY-C {'cagr': 14.17, 'mdd': -20.9, 'sharpe': 1.018, 'yrs': 9.9} 8
+qbrk|0.5|변동|QQQ-C {'cagr': 14.24, 'mdd': -20.7, 'sharpe': 1.024, 'yrs': 9.9} 8
+qbrk|1.0|그대로|SPY-C {'cagr': 14.38, 'mdd': -21.8, 'sharpe': 1.0, 'yrs': 9.9} 8
+qbrk|1.0|그대로|QQQ-C {'cagr': 14.58, 'mdd': -21.3, 'sharpe': 1.011, 'yrs': 9.9} 8
+qbrk|1.0|변동|SPY-C {'cagr': 14.34, 'mdd': -21.4, 'sharpe': 1.008, 'yrs': 9.9} 8
+qbrk|1.0|변동|QQQ-C {'cagr': 14.48, 'mdd': -21.0, 'sharpe': 1.019, 'yrs': 9.9} 8
+park|0.5|그대로|SPY-C {'cagr': 14.04, 'mdd': -20.7, 'sharpe': 1.019, 'yrs': 9.9} 9
+park|0.5|그대로|QQQ-C {'cagr': 14.09, 'mdd': -20.6, 'sharpe': 1.021, 'yrs': 9.9} 9
+park|0.5|변동|SPY-C {'cagr': 14.03, 'mdd': -20.6, 'sharpe': 1.021, 'yrs': 9.9} 9
+park|0.5|변동|QQQ-C {'cagr': 14.06, 'mdd': -20.6, 'sharpe': 1.023, 'yrs': 9.9} 9
+park|1.0|그대로|SPY-C {'cagr': 14.08, 'mdd': -21.0, 'sharpe': 1.012, 'yrs': 9.9} 9
+park|1.0|그대로|QQQ-C {'cagr': 14.18, 'mdd': -20.9, 'sharpe': 1.016, 'yrs': 9.9} 9
+park|1.0|변동|SPY-C {'cagr': 14.05, 'mdd': -20.8, 'sharpe': 1.016, 'yrs': 9.9} 9
+park|1.0|변동|QQQ-C {'cagr': 14.13, 'mdd': -20.7, 'sharpe': 1.02, 'yrs': 9.9} 9
+S&P {'cagr': 14.34, 'mdd': -33.7, 'sharpe': 0.827, 'yrs': 9.9} | 지금 {'cagr': 14.0, 'mdd': -20.4, 'sharpe': 1.026, 'yrs': 9.9} | 고른 qall|1.0|변동|SPY-C {'cagr': 14.23, 'mdd': -20.9, 'sharpe': 1.022, 'yrs': 9.9} | reject shake_ok False secs 9
 === 끝 코드=0
