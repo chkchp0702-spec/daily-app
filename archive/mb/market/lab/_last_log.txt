@@ -1,28 +1,10 @@
-=== src/lab/k1209_eqdial2.py 2026-12-09 03:33:06 KST
-NOFLOW_CUR 앞 10.16 0.832 -18.9 | 뒤 14.0 -20.4 1.026 8
-F1_CUR 앞 14.15 0.981 -20.1 | 뒤 16.64 -18.3 1.147 9
-F1 격자 끝 11
-확인 F1 S0_T22_O80 {'cagr': 17.47, 'mdd': -22.3, 'sharpe': 1.102, 'yrs': 9.9}
-확인 F1 S40_T18_O95 {'cagr': 18.51, 'mdd': -27.3, 'sharpe': 1.029, 'yrs': 9.9}
-확인 F1 S30_T26_O95 {'cagr': 18.25, 'mdd': -29.2, 'sharpe': 0.994, 'yrs': 9.9}
-확인 F1 S40_T18_O63 {'cagr': 18.22, 'mdd': -24.7, 'sharpe': 1.062, 'yrs': 9.9}
-확인 F1 S0_T18_O63 {'cagr': 17.04, 'mdd': -17.9, 'sharpe': 1.172, 'yrs': 9.9}
-F2_CUR 앞 14.37 0.963 -22.2 | 뒤 18.23 -22.2 1.112 11
-F2 격자 끝 13
-F2_p_s×0.8 앞 15.4 0.969 -23.2 | 뒤 18.77 -26.6 1.05 13
-F2_p_s×1.2 앞 15.4 0.969 -23.2 | 뒤 18.77 -26.6 1.05 13
-F2_p_tgt×0.8 앞 15.34 0.986 -22.5 | 뒤 18.65 -23.7 1.084 13
-F2_p_tgt×1.2 앞 15.14 0.958 -23.4 | 뒤 18.28 -28.4 1.016 13
-F2_p_off×0.8 앞 15.15 0.993 -20.1 | 뒤 18.4 -24.1 1.063 13
-F2_p_off×1.2 앞 15.62 0.941 -26.2 | 뒤 19.12 -29.1 1.033 13
-F2_p_c25 앞 10.86 0.719 -23.5 | 뒤 13.44 -29.2 0.793 13
-F2_CUR_c25 앞 10.33 0.724 -22.5 | 뒤 13.42 -24.6 0.856 13
-F2_p_reglag 앞 14.89 0.94 -23.2 | 뒤 18.64 -26.7 1.041 13
-F2_p_flowlag 앞 15.02 0.949 -23.2 | 뒤 18.01 -24.2 1.016 13
-확인 F2 S0_T22_O80 {'cagr': 19.31, 'mdd': -27.3, 'sharpe': 1.064, 'yrs': 9.9}
-확인 F2 S40_T18_O95 {'cagr': 19.69, 'mdd': -29.8, 'sharpe': 1.018, 'yrs': 9.9}
-확인 F2 S30_T26_O95 {'cagr': 19.59, 'mdd': -32.4, 'sharpe': 0.979, 'yrs': 9.9}
-확인 F2 S40_T18_O63 {'cagr': 19.24, 'mdd': -26.8, 'sharpe': 1.043, 'yrs': 9.9}
-확인 F2 S0_T18_O63 {'cagr': 18.78, 'mdd': -22.3, 'sharpe': 1.122, 'yrs': 9.9}
-끝 {'F1': {'pick': None, 'rank_corr_cagr': -0.335, 'oos_sharpe_vs_cagr_corr': -0.522, 'best_oos_sharpe': 'F1_S0_T18_O63', 'n_sharpe_above_cur': 1, 'n_oos_plus3_mdd_ok': 0}, 'F2': {'pick': 'F2_S0_T26_O63', 'rank_corr_cagr': -0.153, 'oos_sharpe_vs_cagr_corr': -0.491, 'best_oos_sharpe': 'F2_S0_T18_O63', 'n_sharpe_above_cur': 1, 'n_oos_plus3_mdd_ok': 0}} secs 13
-=== 끝 코드=0
+=== src/lab/k1209_btcstack.py 2026-12-09 07:09:06 KST
+Traceback (most recent call last):
+  File "/tmp/tmp.aqIwO7MAcQ/r/src/lab/k1209_btcstack.py", line 30, in <module>
+    S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp.aqIwO7MAcQ/r/src/lab/k1207_stack.py'
+=== 끝 코드=1
