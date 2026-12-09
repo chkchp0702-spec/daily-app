@@ -1,18 +1,36 @@
 {
- "id": "20261209-0938-build2",
- "at": "2026-12-09 09:38",
+ "id": "20261210-0705-v1",
+ "at": "2026-12-10 07:05",
  "files": [
-  "data/2026-12-09.json"
+  "data/2026-12-10.json",
+  "ledger/ledger.json",
+  "feeds/used.json"
  ],
- "jobs": [
-  {
-   "name": "morning-build",
-   "args": {
-    "day": "data/2026-12-09.json",
-    "only": "force"
-   }
-  }
+ "jobs": [],
+ "fcbase": [
+  [
+   "XLP",
+   "beat",
+   "SPY"
+  ],
+  [
+   "^GSPC",
+   "above",
+   "7322.49"
+  ],
+  [
+   "GDX",
+   "beat",
+   "SPY"
+  ],
+  [
+   "^GSPC",
+   "up"
+  ],
+  [
+   "^TNX",
+   "down"
+  ]
  ],
- "fcbase": [],
- "note": "3쪽 넘침 25px — 글 줄여 다시"
+ "note": "검산 1 + 기저율"
 }
