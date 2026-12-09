@@ -3,7 +3,7 @@
 → archive/x/pb_today.json   (앱 pb1207.js 가 읽음 · 돈·AI 안 씀 · 비밀 값 없음)
 
   ① hist   — 13곳 + VIX·원달러·미 10년물·금·유가의 최근 260개 종가 (🔦 오늘 딱 하나 다른 것: 앱이 실시간 값을 붙여 1년 순위를 다시 셈)
-  ② odd    — 「1년 중 상위 2%·5% 로 드문 움직임」이 나왔던 날, 지금과 같은 꼴(고점 대비 낙폭 구간)일 때만, 그 뒤 5거래일 성적 (10년 · 5일 안 겹침 빼고 셈)
+  ② odd    — 「1년 중 상위 2%·5% 로 드문 움직임」이 나왔던 날, 지금과 같은 꼴(고점 대비 낙폭 구간)일 때만, 그 뒤 5거래일 성적 (10년 · 같은 움직임 구간은 한 번만 셈 · 12/9)
   ③ chain  — ⛓ 밤사이 미국 업종 ETF 가 크게 움직인 다음 날 한국 같은 업종 ETF 가 같은 쪽으로 간 비율 (코스피 꼴이 지금과 같던 날만)
   ④ events — 📅 이번 주 FOMC·옵션 만기 날 전후, 지금과 같은 꼴이던 때 13곳 성적 (FOMC 날짜는 아래 표 · 만기는 달력 규칙으로 계산)
   ⑤ alert  — 📨 큰 움직임(코스피 ±2% 등)이 나오면 ntfy chkchp-ch-report 로 하루 한 번 「고객 한 장 준비됨」
@@ -153,17 +153,19 @@ def odd_after(rows):
     now_rg = int(rg[-1])
     fwd = np.full(n, np.nan)
     fwd[:-5] = (c[5:] / c[:-5] - 1) * 100
-    out = {"rg": ["top", "corr", "bear"][now_rg]}
+    out = {"rg": ["top", "corr", "bear"][now_rg], "ep": 1}   # ep=1: 구간 한 번 세기 방식 (앱이 이 표시가 있을 때만 성적을 보임)
     for m in (1, 5, 20):
         r = np.full(n, np.nan)
         r[m:] = (c[m:] / c[:-m] - 1) * 100
         W = sw(r, 250)                      # W[j] = r[j..j+249] → 날 i 의 지난 250일 = W[i-250]
         for sgn in (1, -1):
             for lvl in (2, 5):
-                hits, last = [], -99
+                # 🩹 12/9 같은 움직임은 한 번만 (사용자 「이게 맞어?」) — 20일 수익률은 날마다 겹쳐 같은 하락이 5일 간격으로 여러 번 세지던 것
+                #   드문 날이 g(=max(5,m))거래일 안에 이어지면 같은 구간 → 첫날만 셈 (last_q = 마지막 드문 날, 센 날이 아니라)
+                hits, last_q, g = [], -99, max(5, m)
                 for i in range(260 + m, n - 5):
                     x = r[i]
-                    if np.isnan(x) or (x > 0) != (sgn > 0) or i - last < 5 or rg[i] != now_rg:
+                    if np.isnan(x) or (x > 0) != (sgn > 0) or rg[i] != now_rg:
                         continue
                     win = W[i - 250]
                     win = win[~np.isnan(win)]
@@ -172,8 +174,11 @@ def odd_after(rows):
                     k = int((win >= x).sum() if sgn > 0 else (win <= x).sum()) + 1
                     if k / (len(win) + 1) * 100 > lvl:
                         continue
+                    same = i - last_q <= g
+                    last_q = i
+                    if same:
+                        continue
                     hits.append(float(fwd[i]))
-                    last = i
                 if hits:
                     out["r%d%s%d" % (m, "u" if sgn > 0 else "d", lvl)] = {"n": len(hits), "up": round(sum(1 for h in hits if h > 0) / len(hits) * 100), "avg": round(sum(hits) / len(hits), 2)}
     base = fwd[260:n - 5][rg[260:n - 5] == now_rg]

@@ -1679,7 +1679,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261208c";
+var APPV = "20261209a";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1772,7 +1772,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="app.b06.js?v=26d79a3b43"></script>
 <script defer src="app.b07.js?v=2fb83397d2"></script>
 <script defer src="app.b08.js?v=95eeb944b0"></script>
-<script defer src="app.b09.js?v=f6f1f142fb"></script>
+<script defer src="app.b09.js?v=c7406e578d"></script>
 <!--📦list
 <script defer src="views.js?v=37"></script>
 <script defer src="ixchart.js?v=8"></script>
@@ -1873,7 +1873,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <!· 🧹 12/4 사용자 「이거 그냥 없애자 지저분하다」 — fan.js 끔 · <script defer src="fan.js?v=1"></script>    🪭 12/3 A12/3-1 지나온 후보 부채꼴 — 👀 목록 맨 위 · 앱 컵 신호가 실제로 간 길(perf_cup.json path) · 오늘 후보 굵은 선 (pick.js 뒤) ·>
 <!· 🧹 12/3 사용자 「오늘 바뀔 수 있는 거 빼자」 — dial.js 끔 · <script defer src="dial.js?v=1"></script>    🎚 12/2 A12/2-1 종가 다이얼 — 🚧 카드 안 −5~+5% 를 끌면 13곳이 다시 줄 서고 선 넘는 곳에 불 · 💰 100만원 다시 셈 (say.js 뒤 · window.__ezE)  ·>
 <script defer src="ux1207.js?v=1"></script>   <!· 👯 12/7 A12/7-1 같은 기초자산 형제 — 이자가 왜 다를까 (🟢 청약 중 맨 위 · els_design.js replayFor · 📨 두 개 비교 한 장) ·>
-<script defer src="pb1207.js?v=6"></script>   <!· 🧊 12/7 냉정 분석 9차 — 오늘: 🤝 두 목소리 · 🔦 딱 하나 다른 것 · ☎️ 질문 예보 · 📨 큰 움직임 날 고객 한 장 · 📌 세 칸 자리 고정(3월까지) / 시황: 🪞 어제 한 말 · ⏱ 30초·3분·30분 · ⛓ 사슬 · 📅 달력 / 🩹 선 숫자 맞추기 (say.js 뒤 · pb_today.json) ·>
+<script defer src="pb1207.js?v=7"></script>   <!· 🧊 12/7 냉정 분석 9차 — 오늘: 🤝 두 목소리 · 🔦 딱 하나 다른 것 · ☎️ 질문 예보 · 📨 큰 움직임 날 고객 한 장 · 📌 세 칸 자리 고정(3월까지) / 시황: 🪞 어제 한 말 · ⏱ 30초·3분·30분 · ⛓ 사슬 · 📅 달력 / 🩹 선 숫자 맞추기 (say.js 뒤 · pb_today.json) ·>
 <script defer src="split.js?v=3"></script>   <!· 🧩 12/02 오늘 화면 나누기 — 오늘·시장·종목 칸 ·>
 <script defer src="stab.js?v=2"></script>   <!· 🛡 11/18 안정도 — 화면 그리기 보호 · 끝없는 「불러오는 중」 막기 (맨 끝에 둘 것) ·>
 📦list-->

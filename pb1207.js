@@ -94,7 +94,19 @@
       if (w.length < 200) return;
       var k1 = 1; w.forEach(function(v){ if (x > 0 ? v >= x : v <= x) k1++; });
       var sd = Math.sqrt(w.reduce(function(s, v){ return s + v * v; }, 0) / w.length) || 1;
-      out.push({k: k, m: m, x: x, rank: k1, tail: k1 / (w.length + 1) * 100, z: Math.abs(x) / sd});
+      /* 🩹 12/9 겹친 날 한 번으로 (사용자 「이게 맞어?」 — 20일 수익률은 날마다 겹쳐서 같은 하락이 10번씩 세지던 것)
+         오늘보다 크거나 같았던 날들을 g(=max(m,5))거래일 안에 붙어 있으면 한 「구간」으로 묶음
+         · 오늘과 이어진 구간(오늘 크기의 60% 넘는 같은 쪽 움직임이 5거래일 넘게 끊기지 않고 이어진 날들 = 지금 진행 중인 같은 하락)은 순위에서 빼고 → 「이보다 컸던 때 n번」
+         · 그 구간 안에 오늘보다 깊던 날이 있으면 fresh=false (며칠째 이어지는 같은 움직임 · 오늘 새로 생긴 게 아님) */
+      var g = Math.max(m, 5), q = [];
+      for (var j = N - 251; j < N - 1; j++){ var vj = rr(j, m); if (vj != null && (x > 0 ? vj >= x : vj <= x)) q.push({i: j, v: vj}); }
+      var near = []; for (var j2 = N - 2; j2 >= N - 251; j2--){ var v2 = rr(j2, m); if (v2 == null) break; var lastI = near.length ? near[near.length - 1] : N - 1; if (lastI - j2 > 5) break; if (x > 0 ? v2 > 0 : v2 < 0){ if (Math.abs(v2) >= Math.abs(x) * 0.6) near.push(j2); } }
+      var runFrom = near.length ? near[near.length - 1] : N - 1;
+      var ep = 0, prevI = -99;
+      q.forEach(function(h){ if (h.i >= runFrom) return; if (h.i - prevI > g) ep++; prevI = h.i; });
+      var worst = x; near.forEach(function(j3){ var v3 = rr(j3, m); if (x > 0 ? v3 > worst : v3 < worst) worst = v3; });
+      out.push({k: k, m: m, x: x, rank: ep + 1, ep: ep, tail: k1 / (w.length + 1) * 100, z: Math.abs(x) / sd,
+        run: N - 1 - runFrom + 1, fresh: worst === x, worst: worst});
     });
     var hi = Math.max.apply(null, c.slice(N - 251, N - 1)), lo = Math.min.apply(null, c.slice(N - 251, N - 1));
     if (c[N - 1] > hi) out.push({k: k, m: "hi", x: rr(N - 1, 1), rank: 1, tail: 100 / 251, z: 9});
@@ -115,7 +127,9 @@
     Object.keys(PB.hist).forEach(function(k){ var S = series(k); if (S && dGap(today(), S.asof) <= 4){ var g = grp(k); if (!NEW[g] || S.asof > NEW[g]) NEW[g] = S.asof; } });
     L = L.filter(function(o){ return o.asof >= NEW[grp(o.k)]; });
     if (!L.length) return null;
-    L.sort(function(a, b){ return a.tail - b.tail || b.z - a.z; });
+    /* 🩹 12/9 「오늘 딱 하나 다른 것」인데 며칠째 같은 하락이 1등 하던 것 — 오늘 새로 깊어진(fresh) 것을 앞에, 며칠째 이어지는 건 드문 정도를 절반으로 봄 */
+    function eff(o){ return o.tail * (o.fresh === false ? 2 : 1); }
+    L.sort(function(a, b){ return eff(a) - eff(b) || b.z - a.z; });
     var seen = {}, top = []; L.forEach(function(o){ if (!seen[o.k] && top.length < 3){ seen[o.k] = 1; top.push(o); } });
     ODD = top; window.__pbOdd = top;
     return top;
@@ -129,15 +143,23 @@
   function oddSub(o){
     if (o.m === "hi" || o.m === "lo") return "지난 250거래일 어느 날보다 " + (o.m === "hi" ? "높게" : "낮게") + " 끝났어요" + (o.k === "usdkrw" ? (o.m === "lo" ? " — 원화가 1년 중 가장 강해요(1달러를 사는 데 드는 원화가 가장 적음)" : " — 원화가 1년 중 가장 약해요(1달러를 사는 데 드는 원화가 가장 많음)") : "");
     var what = (o.m === 1 ? "하루 " : o.m + "일 ") + (o.x > 0 ? "상승" : "하락");
-    return "지난 1년(250거래일) 중 " + (o.rank === 1 ? "가장 큰 " : o.rank + "번째로 큰 ") + what + " · 상위 " + (o.tail < 1 ? o.tail.toFixed(1) : Math.round(o.tail)) + "%";
+    var side = o.x > 0 ? "상승" : "하락", pct = (o.tail < 1 ? o.tail.toFixed(1) : Math.round(o.tail)) + "%";
+    var a = "지난 1년(250거래일) " + (o.m === 1 ? "하루" : o.m + "일") + " 흐름 중 " + side + " 큰 쪽 " + pct + " · " +
+      (o.ep ? "이보다 컸던 때 " + o.ep + "번 (같은 " + side + "은 한 번으로 셈)" : "1년 중 이번이 가장 큼");
+    if (o.run > 1) a += " · " + o.run + "거래일째 비슷한 " + side + " 이어지는 중" + (o.fresh ? " · 오늘이 가장 큼" : " · 가장 컸던 날 " + xTxt({x: o.worst, rate: o.rate}));
+    return a;
   }
   function oddAfter(o){
     var T = PB && PB.odd && PB.odd[o.k]; if (!T || typeof o.m !== "number") return "";
     var lv = o.tail <= 2 ? 2 : o.tail <= 5 ? 5 : 0; if (!lv) return "";
     var r = T["r" + o.m + (o.x > 0 ? "u" : "d") + lv] || (lv === 2 ? T["r" + o.m + (o.x > 0 ? "u" : "d") + "5"] : null); if (!r || !r.n) return "";
     var b = T.base;
-    return "지금처럼 「" + (RGT[T.rg] || "") + "」이던 때 이런 날 뒤 5거래일: " + r.n + "번 중 " + Math.round(r.up * r.n / 100) + "번 올랐어요 (평균 " + sg(r.avg, 1) + ")" +
-      (b ? " · 그 꼴 평소엔 " + b.up + "%" : "") + (r.n < 8 ? " · 사례가 적어요" : "");
+    /* 🩹 12/9 표본 정직하게 — pb_today.py 가 같은 움직임 구간을 한 번으로 셈(T.ep=1) · 5번 미만이면 확률처럼 안 보임 · 「평소엔」을 풀어 씀 */
+    var rgn = RGT[T.rg] || "";
+    if (!T.ep) return "";   // 옛 방식(겹친 날 따로 셈) 숫자는 안 보임 — 새 계산이 올 때까지 칸 숨김
+    if (r.n < 5) return "지금처럼 「" + rgn + "」이던 때 이런 움직임은 지난 10년 " + r.n + "번뿐 — 확률로 보긴 일러요";
+    return "지금처럼 「" + rgn + "」이던 때 이런 움직임 뒤 5거래일: " + r.n + "번 중 " + Math.round(r.up * r.n / 100) + "번 올랐어요 (평균 " + sg(r.avg, 1) + ")" +
+      (b ? " · 「" + rgn + "」 아무 날이나 5일 뒤 오른 비율은 " + b.up + "%" : "") + (r.n < 10 ? " · 사례 적어 참고만" : "");
   }
 
   /* ───────────── ② 🤝 두 목소리 ───────────── */
@@ -305,7 +327,7 @@
     if (O && O.length){ var o = O[0], top = o.tail <= 5, af = oddAfter(o);
       h += '<button type="button" class="pb-c pb-odd" data-pbgo="mkt"><span class="pb-hd"><b>🔦 오늘 딱 하나 다른 것</b><span>' + (top ? (o.m === "hi" || o.m === "lo" ? "1년 중 드문 자리" : "1년 중 드문 움직임") : "오늘은 크게 튀는 곳 없음") + (o.asof !== today() ? " · " + (grp(o.k) === "us" ? "미국 " : "") + md(o.asof) + " 종가" : o.live ? " · 실시간" : "") + '</span></span>' +
         '<span class="pb-big ' + cl(o.x) + '">' + (o.x > 0 ? "📈 " : "📉 ") + e(oddHead(o)) + '</span><span class="pb-s">' + e(oddSub(o)) + '</span>' + (af ? '<span class="pb-s pb-af">' + e(af) + '</span>' : '') +
-        (O.length > 1 ? '<span class="pb-nx">다음으로 드문 것: ' + O.slice(1).map(function(x){ return e(NM[x.k] + " " + (typeof x.m === "number" ? mTxt(x) + " " + xTxt(x) : mTxt(x)) + " (상위 " + (x.tail < 1 ? x.tail.toFixed(1) : Math.round(x.tail)) + "%)"); }).join(" · ") + '</span>' : '') + '</button>'; }
+        (O.length > 1 ? '<span class="pb-nx">다음으로 드문 것: ' + O.slice(1).map(function(x){ return e(NM[x.k] + " " + (typeof x.m === "number" ? mTxt(x) + " " + xTxt(x) : mTxt(x)) + " (" + (x.x > 0 ? "상승" : "하락") + " 큰 쪽 " + (x.tail < 1 ? x.tail.toFixed(1) : Math.round(x.tail)) + "%" + (x.fresh === false && x.run > 1 ? " · " + x.run + "일째" : "") + ")"); }).join(" · ") + '</span>' : '') + '</button>'; }
     if (QP.length) h += '<div class="pb-c pb-q"><span class="pb-hd"><b>☎️ 오늘 고객이 물을 질문</b><span>누르면 오늘 답이 열려요</span></span>' + QP.map(function(x, i){
       return '<button type="button" class="pb-qr" data-pbq="' + i + '"><i>' + (i + 1) + '</i><span><b>' + e(x.q) + '</b><small>' + (x.why ? "왜 오늘: " + e(x.why) : "") + '</small></span><em>›</em></button>'; }).join("") + '</div>';
     if (TR.length){ TR.sort(function(a, b){ return Math.abs(b.chg) - Math.abs(a.chg); });
