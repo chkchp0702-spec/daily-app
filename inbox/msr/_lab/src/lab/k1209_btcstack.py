@@ -26,9 +26,35 @@ try:
 except Exception:
     pass
 
-spec = importlib.util.spec_from_file_location('st', HERE / 'k1207_stack.py')
-S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
-F = S.F
+spec = importlib.util.spec_from_file_location('pt', HERE / 'k1204_pittop.py')
+P = importlib.util.module_from_spec(spec); spec.loader.exec_module(P)
+F = P.F; T = P.T
+
+
+def baskets(out):
+    C, A, V, sh, src = F.load_all()
+    names_all = [t for t in F.ALL if t in A.columns and A[t].notna().sum() > 250]
+    R = A[names_all].pct_change(fill_method=None)
+    capn = [t for t in names_all if t in sh]
+    n55c = [t for t in F.N55 if t in capn]
+    g = sh.get('GOOGL')
+    lastg = float(C['GOOGL'].dropna().iloc[-1]) if 'GOOGL' in C else None
+    out['googl'] = {'shares_bn_raw': round(g / 1e9, 2) if g else None, 'mcap_bn_raw': round(g * lastg / 1e9, 1) if g else None,
+                    'fix_rule': '주식 수 > 180억이면 ÷2'}
+    B = {}
+    for tag in ('RAW', 'HALF', 'FIX'):
+        s2 = dict(sh)
+        if g:
+            if tag == 'HALF' or (tag == 'FIX' and g > 18e9):
+                s2['GOOGL'] = g / 2.0
+        CAP = C[capn] * pd.Series({t: s2[t] for t in capn})
+        lg = {}
+        b = T.basket(R[n55c], CAP[n55c], 5, 'ew', 'Q', 0.001, start='2008-06-02', log=lg)
+        B[f'N55_{tag}'] = b.pct_change().fillna(0.0)
+        out.setdefault('picks', {})[f'N55_{tag}'] = {k: v for k, v in lg.items() if k[5:7] == '12'}
+    out['googl']['fix_applied_half'] = bool(g and g > 18e9)
+    return B, C, A
+
 OUT = Path("market/lab/k1209_btcstack.json")
 
 
@@ -58,7 +84,7 @@ def main():
     out = {"at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M"), "res": res,
            "note": "k1209_btcstack · BASE = N55_FIX_h50(Q12/1-1 적용 판) · B<b>_H<문턱> = 코어 b% BTC(김프 5일 평균 이틀 전 > 문턱이면 0) · _NOG 끄개 없음 · "
                    "_c25 비용 0.25% · _s0 흐름 하루 늦음 · P_ 💼 판 · h1 = 2015-07~2020 · h2 = 2021~ · 레버리지 없음 · 매수 추천 아님"}
-    B0, Cx, Ax = S.baskets(out)
+    B0, Cx, Ax = baskets(out)
     from src.conc_bt import SECT, START, IS_END, OOS_START, regimes
     from k1011_size import load, seg
     from src.kick_ideas_bt import ydl, cash_daily, trend_run, TREND_U
