@@ -1,6 +1,6 @@
 /* 📦 app.b03.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 3/9 (pbcard.js … feed.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(3,17,["pbcard.js", "plus2.js", "plus3.js", "plus4.js", "plus5.js", "plus6.js", "plus7.js", "plus8.js", "gsearch.js", "brain.js", "feed.js"],[4, 52, 376, 1022, 1342, 1732, 1961, 2137, 2324, 2574, 2639]);
+__bs(3,17,["pbcard.js", "plus2.js", "plus3.js", "plus4.js", "plus5.js", "plus6.js", "plus7.js", "plus8.js", "gsearch.js", "brain.js", "feed.js"],[4, 52, 376, 1022, 1343, 1733, 1962, 2138, 2325, 2575, 2640]);
 /* ======== pbcard.js ======== */
 /* ☀️ 오늘 한 장 카드 (10/28 사용자 「PB 한 장 → 오늘 한 장」으로 이름 바꿈) · 옛 이름 👔 PB 한 장 (10/28 사용자 「1·2번 내용은 장중 한 시간마다 갱신 · 알람은 그대로」)
    pbbrief.py 가 아침 1번 + 장중 매시간 쓰는 archive/x/pbbrief.json → 🏠 오늘 날씨판 바로 아래 카드. 10분마다 새 글이면 바꿔 그림.
@@ -1170,6 +1170,7 @@ __bk(19);
         var fx = r[0].USD || 1350, used = 0;
         var rows = it.map(function(x, i){ var p = r[i + 1], won = amt * x.w / tw, pr = p ? p[1] * fx : null, n = pr ? Math.floor(won / pr) : 0; used += n * (pr || 0);
           return '<div class="xr">' + opA(x.t, '<b>' + e(x.nm) + '</b> <em class="tk">' + e(x.t) + '</em>') + '<span class="mut">' + (x.w / tw * 100).toFixed(1) + '%</span><b>' + (pr ? n.toLocaleString() + "주" : "가격 없음") + '</b><span class="mut">' + (pr ? fmtKRW(n * pr, "m") : "") + '</span></div>'; });
+        if (!$("ccout")) return;   // 🛡 12/9 가격 받는 사이 화면을 옮기면 칸 없음
         $("ccout").innerHTML = '<div class="xt" style="margin-top:8px">' + rows.join("") + '</div><p class="note">살 수 있는 금액 ' + fmtKRW(used, "m") + ' · 남는 돈 ' + fmtKRW(amt - used, "m") + ' (1주 단위로 내림). 환율 1달러 = ' + Math.round(fx).toLocaleString() + '원. ' + e(m.q) + ' 13F 기준이라 지금 보유와 다를 수 있어요.</p>';
       });
     };

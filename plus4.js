@@ -148,6 +148,7 @@
         var fx = r[0].USD || 1350, used = 0;
         var rows = it.map(function(x, i){ var p = r[i + 1], won = amt * x.w / tw, pr = p ? p[1] * fx : null, n = pr ? Math.floor(won / pr) : 0; used += n * (pr || 0);
           return '<div class="xr">' + opA(x.t, '<b>' + e(x.nm) + '</b> <em class="tk">' + e(x.t) + '</em>') + '<span class="mut">' + (x.w / tw * 100).toFixed(1) + '%</span><b>' + (pr ? n.toLocaleString() + "주" : "가격 없음") + '</b><span class="mut">' + (pr ? fmtKRW(n * pr, "m") : "") + '</span></div>'; });
+        if (!$("ccout")) return;   // 🛡 12/9 가격 받는 사이 화면을 옮기면 칸 없음
         $("ccout").innerHTML = '<div class="xt" style="margin-top:8px">' + rows.join("") + '</div><p class="note">살 수 있는 금액 ' + fmtKRW(used, "m") + ' · 남는 돈 ' + fmtKRW(amt - used, "m") + ' (1주 단위로 내림). 환율 1달러 = ' + Math.round(fx).toLocaleString() + '원. ' + e(m.q) + ' 13F 기준이라 지금 보유와 다를 수 있어요.</p>';
       });
     };

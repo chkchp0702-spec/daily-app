@@ -77,6 +77,7 @@
     };
     if (!has("data.json")) return;
     Promise.all([getJSON(file("market", it.id, "data.json")), ledger()]).then(function(r){
+      if (!$("mhead") || !$("mbody")) return;   // 🛡 12/9 받는 사이 다른 탭으로 옮기면 칸 없음(같은 꼴 「null」 오류 앱 전체 훑기)
       var d = r[0], L = r[1];
       // 1) 오늘의 한 줄
       // A10-4 (10/14): 오늘 결론 한 줄은 얇은 띠로 화면 맨 위(날짜 칩 바로 아래)에 — 판단 칩은 ✅ 할 일 카드에 이미 있어 뺌
@@ -249,6 +250,7 @@
       getJSON("archive/whale/hero_log.json?" + (M.updated || "")).catch(function(){ return null; }),
       getJSON("archive/x/whale_pick.json?" + Math.floor(Date.now() / 300000)).catch(function(){ return null; })
     ]).then(function(r){
+      if (!$("wbody")) return;   // 🛡 12/9 받는 사이 다른 탭으로 옮기면 칸 없음(12/3·12/8 같은 꼴 「null」 오류 막기)
       var d = r[0], idx = r[1], rk = r[2], BT = r[3], HERO = r[4], WP = r[5], sg = d.signals || {}, h = "";
       // 10/14 사용자 「고래 픽 기준이 뭐야? 차트·수급·흐름·뉴스로 고래 원픽을」 → 🐋 고래 원픽 (prob_sec.py) · 옛 13F 기준 픽은 아래 한 줄로
       var wp = WP && WP.pick;
@@ -339,7 +341,7 @@
       [].forEach.call(document.querySelectorAll("#herolog .hl"), function(row){
         V.price(row.getAttribute("data-sym")).then(function(p){ var el = row.querySelector(".hl-r"); if (!p){ el.textContent = "–"; return; }
           var r_ = (p[1] / +row.getAttribute("data-px") - 1) * 100; el.textContent = sgn(r_) + "%"; el.className = "hl-r " + cls(r_); }); });
-    }).catch(function(){ $("wbody").innerHTML = ""; });
+    }).catch(function(){ if ($("wbody")) $("wbody").innerHTML = ""; });
   };
 
   /* ======================= 컵·갭 공통 ======================= */
