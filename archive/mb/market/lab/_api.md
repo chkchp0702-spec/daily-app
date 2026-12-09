@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1117_attack2.json
 - market/lab/k1117_macro.json
 - market/lab/k1118_fastback.json
 - market/lab/k1118_holdband.json
@@ -190,6 +189,7 @@
 - market/lab/k1208_kickqqq.json
 - market/lab/k1208_nfrob.json
 - market/lab/k1209_eqdial2.json
+- market/lab/k1209_floorev.json
 - market/lab/k1209_kickflow.json
 - market/lab/kr_flow_hist.json
 - market/lab/nt_shadow.json

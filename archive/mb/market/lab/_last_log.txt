@@ -1,4 +1,4 @@
-=== src/lab/k1209_floorev.py 2026-12-09 12:27:06 KST
+=== src/lab/k1209_floorrob.py 2026-12-09 12:33:06 KST
 000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
 
 1 Failed download:
@@ -29,16 +29,15 @@ HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
 
 1 Failed download:
 ['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
-skip {}
-verdict {"pick": "thr", "score_h63": false, "robust_h63": {"win16": false, "win24": false, "dd16": false, "dd24": false}, "robust_all_h63": false, "score_h126": false, "robust_h126": {"win16": false, "win24": false, "dd16": false, "dd24": false}, "robust_all_h126": false, "strategy": true, "pass": false, "half": false}
-ftd {'h63': {'front': 0.487, 'back': 0.514}, 'h126': {'front': 0.479, 'back': 0.522}}
-cap {'h63': {'front': 0.485, 'back': 0.546}, 'h126': {'front': 0.492, 'back': 0.534}}
-thr {'h63': {'front': 0.504, 'back': 0.527}, 'h126': {'front': 0.491, 'back': 0.525}}
-hl2 {'h63': {'front': 0.492, 'back': 0.531}, 'h126': {'front': 0.483, 'back': 0.535}}
-nh20 {'h63': {'front': 0.483, 'back': 0.517}, 'h126': {'front': 0.491, 'back': 0.491}}
-nh50 {'h63': {'front': 0.498, 'back': 0.531}, 'h126': {'front': 0.496, 'back': 0.534}}
+{"back_all": true, "front_all": false, "oks": {"front_base": false, "front_win16": false, "front_win24": false, "front_dd16": false, "front_dd24": false, "back_base": true, "back_win16": true, "back_win24": true, "back_dd16": true, "back_dd24": true}}
+ftd {'front_base': ([1, 11], [8.99, 11.36], [-58.4, -41.3], [2, 10], -6.3), 'back_base': ([6, 13], [4.22, 4.31], [-42.8, -37.3], [10, 13], -1.4)}
+cap {'front_base': ([2, 11], [10.55, 11.36], [-45.4, -41.3], [3, 10], -1.4), 'back_base': ([10, 13], [5.16, 4.31], [-36.7, -37.3], [10, 13], -0.2)}
+thr {'front_base': ([4, 11], [11.66, 11.36], [-43.3, -41.3], [7, 10], -1.7), 'front_win16': ([3, 11], [11.46, 11.36], [-43.7, -41.3], [7, 10], -1.5), 'front_win24': ([5, 11], [11.89, 11.36], [-43.5, -41.3], [8, 10], -2.1), 'front_dd16': ([5, 11], [11.83, 11.36], [-43.1, -41.3], [7, 10], -1.7), 'front_dd24': ([5, 11], [11.58, 11.36], [-42.8, -41.3], [7, 10], -1.7), 'back_base': ([10, 13], [5.24, 4.31], [-38.4, -37.3], [11, 13], -0.1), 'back_win16': ([9, 13], [4.93, 4.31], [-38.6, -37.3], [11, 13], -0.2), 'back_win24': ([8, 13], [5.15, 4.31], [-39.5, -37.3], [10, 13], -0.3), 'back_dd16': ([10, 13], [5.3, 4.31], [-37.7, -37.3], [11, 13], -0.1), 'back_dd24': ([10, 13], [5.13, 4.31], [-38.6, -37.3], [11, 13], -0.2)}
+hl2 {'front_base': ([1, 11], [10.74, 11.36], [-50.6, -41.3], [5, 10], -1.9), 'back_base': ([4, 13], [3.66, 4.31], [-42.9, -37.3], [6, 13], -1.8)}
+nh20 {'front_base': ([3, 11], [11.6, 11.36], [-48.1, -41.3], [4, 10], -3.0), 'back_base': ([6, 13], [4.2, 4.31], [-41.0, -37.3], [7, 13], -1.4)}
+nh50 {'front_base': ([5, 11], [11.82, 11.36], [-41.7, -41.3], [6, 10], -0.7), 'back_base': ([3, 13], [3.56, 4.31], [-42.2, -37.3], [4, 13], -1.4)}
 === 끝 코드=0
-=== src/lab/k1130_shadow13.py 2026-12-09 12:27:22 KST
+=== src/lab/k1130_shadow13.py 2026-12-09 12:33:20 KST
 000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
 
 1 Failed download:
