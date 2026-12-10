@@ -456,13 +456,14 @@
   }
 
   /* ───────────── 🩹 선 숫자 맞추기 ───────────── */
-  var FIX = {n: 0, last: []}; window.__lineFix = FIX;
+  var FIX = {n: 0, last: [], map: {}}; window.__lineFix = FIX;
   var MKRE = /(코스피|코스닥|S&P500|S&P|에스앤피)/g, LNRE = /(20|50|200)일선\s*\(?\s*([0-9][0-9,]*(?:\.[0-9]+)?)/g;
   function mkKey(s){ return /코스피/.test(s) ? "kospi" : /코스닥/.test(s) ? "kosdaq" : "sp500"; }
   function fmt(v, orig){ var dp = (orig.split(".")[1] || "").length; var s = v.toFixed(dp); if (orig.indexOf(",") >= 0 || (v >= 1000 && orig.indexOf(".") < 0 && orig.length > 4)) { var p = s.split("."); p[0] = (+p[0]).toLocaleString("en-US"); s = p.join("."); } return s; }
   function fixText(t, F){
-    if (t.indexOf("일선") < 0) return t;
-    return t.replace(LNRE, function(all, n, num, off){
+    var done = [];
+    if (t.indexOf("일선") < 0 && !Object.keys(FIX.map).some(function(k){ return t.indexOf(k) >= 0; })) return t;
+    t = t.replace(LNRE, function(all, n, num, off){
       var before = t.slice(Math.max(0, off - 60), off), mm = null, m; MKRE.lastIndex = 0;
       while ((m = MKRE.exec(before))) mm = m[1];
       if (!mm) return all;
@@ -471,15 +472,35 @@
       var r = Math.abs(o / v - 1); if (r < 0.0005 || r > 0.03) return all;
       var nv = fmt(v, num); if (nv === num) return all;
       FIX.n++; FIX.last.unshift(mm + " " + n + "일선 " + num + "→" + nv); FIX.last = FIX.last.slice(0, 10);
+      if (num.replace(/[^0-9]/g, "").length >= 4) FIX.map[num] = [num, nv, o, v];   // 다른 글(같은 화면)에서 같은 옛 숫자를 다시 쓴 곳도 맞추게
+      done.push([num, nv, o, v]);
       return all.replace(num, nv);
     });
+    // 🩹 12/10 자가 업그레이드: 선 숫자만 바뀌고 옆 거리(%)·같은 숫자 다시 쓴 곳은 옛 선 그대로였음
+    //   「50일선 5,573까지 +4.7% 남아」(옛 5,603 기준) · 「코스닥 … 744.6까지 +1.5%」 → 같은 글 안에서 함께 맞춤
+    //   거리는 글이 쓴 기준 값(옛 선 ÷ (1+옛 %))을 그대로 두고 새 선까지로 다시 셈 — 기준 값을 지어내지 않음
+    Object.keys(FIX.map).forEach(function(k){ if (t.indexOf(k) >= 0 && !done.some(function(d){ return d[0] === k; })) done.push(FIX.map[k]); });
+    done.forEach(function(d){
+      var esc = d[0].replace(/[.]/g, "\\.");
+      t = t.replace(new RegExp("(^|[^0-9,.])" + esc + "(?![0-9])", "g"), function(a, pre){ return pre + d[1]; });
+      var nesc = d[1].replace(/[.]/g, "\\.");
+      t = t.replace(new RegExp("(" + nesc + "[^%0-9]{0,12}?(?:까지|에서)\\s*)([+−-]?)(\\d+(?:\\.\\d+)?)%", "g"), function(a, head, sg, pc){
+        var p0 = (sg === "−" || sg === "-" ? -1 : 1) * parseFloat(pc) / 100;
+        if (!(p0 > -0.5 && p0 < 0.5)) return a;
+        var base = d[2] / (1 + p0), p1 = (d[3] / base - 1) * 100;
+        var dp = (pc.split(".")[1] || "").length || 1, out = Math.abs(p1).toFixed(dp);
+        var sign = p1 < 0 ? (sg === "-" ? "-" : "−") : (sg ? "+" : "");
+        return head + sign + out + "%";
+      });
+    });
+    return t;
   }
   var FQ = 0;
   function fixAll(){
     FQ = 0; var S = sayNow(); if (!S || !S.facts) return;
     var F = S.facts, root = D.getElementById("main"), roots = [root, D.getElementById("qasheet"), D.getElementById("opready")].filter(Boolean);
     roots.forEach(function(r){
-      var w = D.createTreeWalker(r, NodeFilter.SHOW_TEXT, {acceptNode: function(n){ return n.nodeValue.indexOf("일선") >= 0 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; }}), n, L = [];
+      var w = D.createTreeWalker(r, NodeFilter.SHOW_TEXT, {acceptNode: function(n){ var v = n.nodeValue; return v.indexOf("일선") >= 0 || Object.keys(FIX.map).some(function(k){ return v.indexOf(k) >= 0; }) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; }}), n, L = [];
       while ((n = w.nextNode())) L.push(n);
       L.forEach(function(n){ var p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.nodeName)) return; var t = fixText(n.nodeValue, F); if (t !== n.nodeValue) n.nodeValue = t; });
     });

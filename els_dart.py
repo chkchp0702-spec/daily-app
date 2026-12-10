@@ -60,6 +60,10 @@ def parse(ov, rt):
     return o
 
 
+class DartDown(Exception):
+    pass
+
+
 async def main():
     from playwright.async_api import async_playwright
     try: old = json.load(open(OUT, encoding="utf-8"))
@@ -70,7 +74,17 @@ async def main():
     items, err = [], []
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page()
-        await pg.goto(B + "/dsab007/main.do", timeout=90000); await pg.wait_for_timeout(1500)
+        for k in range(4):   # 12/10 자가 업그레이드: DART 첫 화면 90초 멈춤으로 12/9 실패 → pv_hold 와 같은 버티기(새 창·60초 쉼·domcontentloaded)
+            try:
+                await pg.goto(B + "/dsab007/main.do", timeout=90000, wait_until="domcontentloaded"); await pg.wait_for_function("!!document.searchForm", timeout=30000); break
+            except Exception as e:
+                print(f"DART 첫 화면 {k+1}/4 실패:", str(e)[:80])
+                if k == 3:
+                    await b.close(); raise DartDown(str(e)[:120])
+                try: await pg.close()
+                except Exception: pass
+                await asyncio.sleep(60); pg = await (await b.new_context()).new_page()
+        await pg.wait_for_timeout(1500)
         rows = []
         for k in KINDS:
             for page in range(1, 6):
@@ -123,5 +137,20 @@ async def main():
     print("items", len(keep), "errors", err[:3])
 
 
+def run():
+    try:
+        asyncio.run(main())
+    except DartDown as e:
+        # DART 가 통째로 안 열리는 날은 전 자료를 그대로 두고 성공. 단 72시간 넘게 못 받았으면 실패(🩺 건강검진이 잡게)
+        KST = datetime.timezone(datetime.timedelta(hours=9))
+        try:
+            old = json.load(open(OUT, encoding="utf-8"))
+            age = (datetime.datetime.now(KST) - datetime.datetime.strptime(old.get("updated", "")[:16], "%Y-%m-%d %H:%M").replace(tzinfo=KST)).total_seconds() / 3600
+        except Exception: age = 999
+        print(f"DART 안 열림 — 마지막 자료 {age:.0f}시간 전:", e)
+        if age > 72: raise
+        print("전 자료 그대로 둠 (다음 회차에 다시)")
+
+
 if __name__ == "__main__":
-    asyncio.run(main())
+    run()
