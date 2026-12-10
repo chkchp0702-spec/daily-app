@@ -45,11 +45,16 @@ tr.row{cursor:pointer}tr.row:active{background:var(--chip)}
 .canvas{position:relative;height:260px}
 .scroll{overflow-x:auto}
 .back{display:inline-block;color:var(--sub);text-decoration:none;font-size:13px;margin-bottom:6px}
+/* 🔙 12/10 「뒤로도 없어」 — 「‹ 앱으로」가 아이폰 시계 줄 밑에 깔려 안 보였음(viewport-fit=cover 인데 위 여백 없음) → 위 여백 + 늘 보이는 뒤로 줄 */
+.wrap{padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+.topbar{position:sticky;top:0;z-index:20;margin:0 -16px 6px;padding:calc(env(safe-area-inset-top,0px) + 6px) 16px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar a{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:6px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
+.wrap{padding-top:0}
 </style>
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="./">‹ 앱으로</a>
+<div class="topbar"><a href="./" onclick="if(history.length>1&&document.referrer.indexOf(location.host)>-1){history.back();return false}">‹ 뒤로</a></div>
 <h1>📏 40주 이동평균선 검증</h1>
 <div class="made" id="made">불러오는 중…</div>
 
