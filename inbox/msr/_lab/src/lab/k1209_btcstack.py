@@ -92,8 +92,9 @@ def main():
     from k1106_exectime3 import run, KEYS
     from k1112_strongcore import yearly
     C = load()
-    px = ydl(["^IRX", "SPY", "QQQ", "GLD", "BTC-USD", "KRW=X"] + TREND_U, start="2006-01-01")
+    px = ydl(["^IRX", "IEF", "SPY", "QQQ", "GLD", "BTC-USD", "KRW=X"] + TREND_U, start="2006-01-01")
     irx = px.pop("^IRX")["close"]
+    C["IEF"] = px.pop("IEF")["close"].reindex(C.index).ffill()
     btc_raw = px.pop("BTC-USD")["close"]
     krw = px.pop("KRW=X")["close"]
     for k in ["SPY", "QQQ", "GLD"]:
