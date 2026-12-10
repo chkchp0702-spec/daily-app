@@ -24,4 +24,4 @@ jobs:
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
-          bash scripts/push.sh "bt40 $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/bt40.json archive/x/bt40_log.txt
+          bash scripts/push.sh "bt40 $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/bt40.json archive/x/bt40_lite.json archive/x/bt40_d archive/x/bt40_log.txt

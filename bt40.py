@@ -394,6 +394,10 @@ def main():
     log("저장", OUT, f"{len(rows)}개 성공 · 실패 {fails}", f"{res['secs']}초")
     for l in res["verdict"]:
         log(" ·", l)
+    try:   # 📏 12/10 휴대폰용 가벼운 파일 + 종목별 파일로 나눔(1.5MB 한 번에 받다 멈추던 것)
+        sys.path.insert(0, "tools"); import bt40_split; bt40_split.split(OUT)
+    except Exception as e:
+        log("나누기 실패", e)
 
 
 if __name__ == "__main__":
