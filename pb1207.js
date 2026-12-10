@@ -294,15 +294,16 @@
     h += sec.length ? '<div class="pb-fl">' + sec.map(function(x){ return '<p><span>' + x.f + ' <b>' + e(x.n) + '</b>' + (x.sym ? '<small class="tk">' + e(x.sym) + '</small>' : '') + '</span><em>' + e(x.t) + '</em></p>'; }).join("") + '</div>'
       : '<p class="pb-note">업종 자료는 한국·미국만 있어요 — 다른 시장은 지수 그대로</p>';
     // 3 종목 — 컵 돌파(👀 눈여겨볼 종목과 같은 후보 · 같은 문)
-    var PC = window.__pickCups ? __pickCups() : null, cand = PC ? PC.list.filter(function(x){ return x.share != null && x.share > 0; }).slice(0, 3) : [];
+    var PC = window.__pickCups ? __pickCups() : null, cand = PC ? PC.list.filter(function(x){ return !x.fail && x.share != null && x.share > 0; }).slice(0, 3) : [], gone = PC ? PC.list.filter(function(x){ return x.fail && x.share != null && x.share > 0; }) : [];   // 🩹 12/11 기준가 아래 종가 = 돌파 실패 → 후보에서 뺌
     h += '<p class="pb-fs"><i>3</i><b>종목</b><small>규칙상 담는 시장의 ☕ 컵 차트 돌파 후보 · 앱 컵 차트 신호 성적은 👀 종목 탭</small></p>';
     if (!PC) h += '<p class="pb-note">종목 자료를 받는 중이에요 — 👀 종목 탭을 한 번 열면 채워져요</p>';
     else if (!cand.length) h += '<p class="pb-note">오늘은 담는 시장 안에 막 돌파한 컵 차트 종목이 없어요 — 지수로 담아요</p>';
     else h += '<div class="pb-fl">' + cand.map(function(x){
       var us = x.key === "sp500", nm = String(x.name || "").replace(/\s+-\s+.*$/, "").replace(/,?\s+(Inc\.?|Corp\.?|Corporation|Company|Ltd\.?|plc|Holdings?|Group)\b.*$/i, "").replace(/\s+(Common|Class [A-Z]|Ordinary|American Depositary).*$/i, "");
       return '<p class="pb-st"><span><b>' + e(nm) + '</b>' + (us ? '<small class="tk">' + e(x.code) + '</small>' : '<small class="tk">' + e(String(x.code).replace(/\.(KS|KQ|T|HK|SS|SZ)$/, "")) + ' · ' + e(MK1[x.key] || "") + '</small>') + '</span>' +
-        '<em>' + (x.ath ? "★ 사상최고가 " : "") + '돌파 ' + md(x.brkday) + (x.dist != null ? ' · 기준가 ' + sg(x.dist) : '') + '</em>' +
-        (x.pivot ? '<small class="pb-stop">🛑 ' + n0(x.pivot) + '(기준가) 아래로 종가가 나면 돌파 실패로 보고 정리 — 컵 차트 방식 기본 규칙</small>' : '') + '</p>'; }).join("") + '</div>';
+        '<em>' + (x.ath ? "★ 사상최고가 " : "") + '돌파 ' + md(x.brkday) + (x.dist != null ? ' · 기준가 ' + sg(x.dist) + (x.liveAt ? ' (' + e(x.liveAt) + ')' : '') : '') + '</em>' +
+        (x.pivot ? '<small class="pb-stop">🛑 ' + n0(x.pivot) + '(기준가) 아래로 종가가 나면 돌파 실패로 보고 정리 — 컵 차트 방식 기본 규칙' + (x.dist != null && x.dist >= 0 && x.dist < 2 ? ' · ⚠️ 지금 ' + x.dist.toFixed(1) + '%만 남음' : '') + '</small>' : '') + '</p>'; }).join("") + '</div>';
+    if (PC && gone.length) h += '<p class="pb-note">❌ 돌파 실패로 뺀 종목 · ' + e(gone.map(function(x){ return String(x.name || x.code).replace(/,?\s+(Inc\.?|Corp\.?|Corporation|Company|Ltd\.?|plc).*$/i, "") + "(" + (x.failTxt || md(x.fail) + " 종가가 기준가 아래") + ")"; }).join(" · ")) + '</p>';
     return h + '<p class="pb-note">규칙대로 나눈 예시 · 고객 성향·기간에 맞춰 조절 · 매수 추천 아님</p></div>';
   }
   function ladderHtml(){

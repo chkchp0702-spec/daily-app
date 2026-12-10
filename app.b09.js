@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … stab.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "split.js", "stab.js"],[4, 174, 231, 444, 1028, 1197, 1312]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "split.js", "stab.js"],[4, 184, 241, 454, 1039, 1208, 1323]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -58,11 +58,16 @@ __bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "spli
       if (!x || !x.code || seen[x.code]) return; seen[x.code] = 1;
       var lv = D.live && D.live.items && D.live.items[x.code], dist = lv && lv.d != null ? lv.d : x.dist;
       if (dist != null && dist < -10) return;   // 기준가 −10% 아래로 밀렸으면 이미 실패 쪽 — 안 보임
-      out.push({code: x.code, name: x.name, key: keyOf(x.code), ath: x.tag === "사상최고가 돌파", brkday: x.brkday, dist: dist, liveAt: lv && lv.d != null ? (lv.s || "") : "", score: x.score || 0, pt: pts(x.point), pivot: x.pivot, sector: x.sector || ""});
+      // 🩹 12/11 사용자 「이게 지금 맞는겨?」→「어캐든 고쳐」: 기준가 아래 종가가 나면 컵 차트 규칙상 돌파 실패 — 후보에서 빼고 ❌ 로 따로
+      //   cup_live.json 의 fail(기준가 아래 첫 종가 날) · 없으면 스캔 종가(x.dist = 스캔 날 종가 기준)가 기준가 아래인지로
+      var fail = lv && lv.k === "brk" ? (lv.fail || null) : (x.brk && x.dist != null && x.dist < 0 ? day : null);
+      var failTxt = fail ? (lv && lv.k === "brk" ? md(fail) + " 종가가" : md(day) + " 스캔 값이") + " 기준가 아래" : "";
+      var basis = lv && lv.d != null ? (lv.s === "장중" || lv.s === "시간외" ? lv.s + " " + String(lv.at || "").slice(11, 16) : (lv.cd ? md(lv.cd) + " 종가" : lv.s || "")) : (day ? md(day) + " 스캔" : "");
+      out.push({code: x.code, name: x.name, key: keyOf(x.code), ath: x.tag === "사상최고가 돌파", brkday: x.brkday, dist: dist, liveAt: basis, fail: fail, failTxt: failTxt, score: x.score || 0, pt: pts(x.point), pivot: x.pivot, sector: x.sector || ""});
     });
     var S = shares();
-    out.forEach(function(x){ x.share = S[x.key] != null ? S[x.key] : null; x.open = x.share == null || x.share > 0; });
-    out.sort(function(a, b){ return (b.open - a.open) || (b.ath - a.ath) || (b.score - a.score); });
+    out.forEach(function(x){ x.share = S[x.key] != null ? S[x.key] : null; x.open = !x.fail && (x.share == null || x.share > 0); });
+    out.sort(function(a, b){ return (!a.fail - !b.fail) * -1 || (b.open - a.open) || (b.ath - a.ath) || (b.score - a.score); });
     return out;
   }
   function perfLine(keys){   // 실제 앱 컵 신호 20거래일 뒤 성적 — 시장별
@@ -105,9 +110,13 @@ __bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "spli
 
   function rowCup(x){
     var sub = (x.ath ? "★ 사상최고가 돌파" : "돌파") + " " + md(x.brkday) + (x.dist != null ? " · 기준가 " + sg(x.dist) + (x.liveAt ? " <small>(" + e(x.liveAt) + ")</small>" : "") : "");
+    if (x.fail) return '<button type="button" class="pk-r off" data-op="' + e(x.code) + '">' +
+      '<span class="pk-n"><b>' + e(nm(x.name)) + '</b><em>' + (FLAG[x.key] || "") + " " + e(MKN[x.key] || "") + '</em></span>' +
+      '<span class="pk-s">' + sub + '</span><span class="pk-w">❌ 돌파 실패 — ' + e(x.failTxt) + '(' + e(x.pivot) + ') · 컵 차트 규칙상 정리</span></button>';
+    var warn = !x.fail && x.dist != null && x.dist >= 0 && x.dist < 2 ? '<span class="pk-w">⚠️ 기준가까지 ' + x.dist.toFixed(1) + '% — 오늘 종가가 ' + e(x.pivot) + ' 아래면 정리</span>' : '';
     return '<button type="button" class="pk-r' + (x.open ? "" : " off") + '" data-op="' + e(x.code) + '">' +
       '<span class="pk-n"><b>' + e(nm(x.name)) + '</b><em>' + (FLAG[x.key] || "") + " " + e(MKN[x.key] || "") + '</em></span>' +
-      '<span class="pk-s">' + sub + '</span>' + (x.pt ? '<span class="pk-p">' + e(x.pt) + '</span>' : '') +
+      '<span class="pk-s">' + sub + '</span>' + (x.pt ? '<span class="pk-p">' + e(x.pt) + '</span>' : '') + warn +
       (x.open ? '' : '<span class="pk-w">⏸ 이 시장은 아직 기다리는 중 (주식 ' + x.share + '%) — 시장이 쉴 때 돌파는 실패가 많았어요(아래 성적)</span>') + '</button>';
   }
   function rowBtm(x){
@@ -118,14 +127,15 @@ __bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "spli
       (x.share === 0 ? '<span class="pk-w">⏸ 이 시장은 아직 기다리는 중 (주식 0%)</span>' : '') + '</button>';
   }
   function html(){
-    var C = cups(), on = C.filter(function(x){ return x.open; }), off = C.filter(function(x){ return !x.open; }), B = bottom();
-    var sum = "☕ 컵 돌파 " + (C.length ? on.length + (off.length ? " · 대기 " + off.length : "") : "없음") + " · 🪃 바닥 반등 " + (B.state === "pass" ? (B.c.length + "") : "검증 중");
+    var C = cups(), on = C.filter(function(x){ return x.open; }), off = C.filter(function(x){ return !x.open && !x.fail; }), bad = C.filter(function(x){ return x.fail; }), B = bottom();
+    var sum = "☕ 컵 돌파 " + (C.length ? on.length + (off.length ? " · 대기 " + off.length : "") + (bad.length ? " · 실패 " + bad.length : "") : "없음") + " · 🪃 바닥 반등 " + (B.state === "pass" ? (B.c.length + "") : "검증 중");
     var h = '<button type="button" class="say-l pk-h' + (OPEN ? " on" : "") + '" data-pkopen="1" aria-expanded="' + OPEN + '"><b>👀 오늘 눈여겨볼 종목</b><span>' + e(sum) + '</span><i>' + (OPEN ? "▴" : "▾") + '</i></button>';
     if (!OPEN) return h;
     h += '<div class="pk-b"><p class="pk-nt">후보일 뿐 · 사라는 뜻 아님 · 시장 판정(주식 몫)이 먼저예요</p>';
     h += '<div class="pk-k">☕ 컵 완성 후 돌파 <small>' + (D.cid ? md(D.cid) + " 스캔 · 눈 검사 통과" : "") + '</small></div>';
     if (!C.length) h += '<p class="pk-e">최근 10일 안에 돌파한 컵이 없어요' + (D.cards && D.cards.top ? " · 돌파 직전 그릇 " + D.cards.top.length + "개는 신호 탭에서" : "") + '</p>';
-    else h += on.slice(0, 5).map(rowCup).join("") + (off.length ? '<details class="pk-d"><summary>⏸ 시장이 기다리는 곳 ' + off.length + '개</summary>' + off.slice(0, 6).map(rowCup).join("") + '</details>' : '');
+    else h += on.slice(0, 5).map(rowCup).join("") + (off.length ? '<details class="pk-d"><summary>⏸ 시장이 기다리는 곳 ' + off.length + '개</summary>' + off.slice(0, 6).map(rowCup).join("") + '</details>' : '') +
+      (bad.length ? '<details class="pk-d"><summary>❌ 돌파 실패로 뺀 곳 ' + bad.length + '개</summary>' + bad.slice(0, 6).map(rowCup).join("") + '</details>' : '');
     var pl = perfLine(C.map(function(x){ return x.key; })), gl = gateLine();
     if (pl) h += '<p class="pk-f">' + e(pl) + '</p>'; if (gl) h += '<p class="pk-f">' + e(gl) + '</p>';
     h += '<div class="pk-k">🪃 크게 빠졌는데 실적 버티고 바닥에서 거래량 터진 종목</div>';
@@ -738,15 +748,16 @@ __bk(95);
     h += sec.length ? '<div class="pb-fl">' + sec.map(function(x){ return '<p><span>' + x.f + ' <b>' + e(x.n) + '</b>' + (x.sym ? '<small class="tk">' + e(x.sym) + '</small>' : '') + '</span><em>' + e(x.t) + '</em></p>'; }).join("") + '</div>'
       : '<p class="pb-note">업종 자료는 한국·미국만 있어요 — 다른 시장은 지수 그대로</p>';
     // 3 종목 — 컵 돌파(👀 눈여겨볼 종목과 같은 후보 · 같은 문)
-    var PC = window.__pickCups ? __pickCups() : null, cand = PC ? PC.list.filter(function(x){ return x.share != null && x.share > 0; }).slice(0, 3) : [];
+    var PC = window.__pickCups ? __pickCups() : null, cand = PC ? PC.list.filter(function(x){ return !x.fail && x.share != null && x.share > 0; }).slice(0, 3) : [], gone = PC ? PC.list.filter(function(x){ return x.fail && x.share != null && x.share > 0; }) : [];   // 🩹 12/11 기준가 아래 종가 = 돌파 실패 → 후보에서 뺌
     h += '<p class="pb-fs"><i>3</i><b>종목</b><small>규칙상 담는 시장의 ☕ 컵 차트 돌파 후보 · 앱 컵 차트 신호 성적은 👀 종목 탭</small></p>';
     if (!PC) h += '<p class="pb-note">종목 자료를 받는 중이에요 — 👀 종목 탭을 한 번 열면 채워져요</p>';
     else if (!cand.length) h += '<p class="pb-note">오늘은 담는 시장 안에 막 돌파한 컵 차트 종목이 없어요 — 지수로 담아요</p>';
     else h += '<div class="pb-fl">' + cand.map(function(x){
       var us = x.key === "sp500", nm = String(x.name || "").replace(/\s+-\s+.*$/, "").replace(/,?\s+(Inc\.?|Corp\.?|Corporation|Company|Ltd\.?|plc|Holdings?|Group)\b.*$/i, "").replace(/\s+(Common|Class [A-Z]|Ordinary|American Depositary).*$/i, "");
       return '<p class="pb-st"><span><b>' + e(nm) + '</b>' + (us ? '<small class="tk">' + e(x.code) + '</small>' : '<small class="tk">' + e(String(x.code).replace(/\.(KS|KQ|T|HK|SS|SZ)$/, "")) + ' · ' + e(MK1[x.key] || "") + '</small>') + '</span>' +
-        '<em>' + (x.ath ? "★ 사상최고가 " : "") + '돌파 ' + md(x.brkday) + (x.dist != null ? ' · 기준가 ' + sg(x.dist) : '') + '</em>' +
-        (x.pivot ? '<small class="pb-stop">🛑 ' + n0(x.pivot) + '(기준가) 아래로 종가가 나면 돌파 실패로 보고 정리 — 컵 차트 방식 기본 규칙</small>' : '') + '</p>'; }).join("") + '</div>';
+        '<em>' + (x.ath ? "★ 사상최고가 " : "") + '돌파 ' + md(x.brkday) + (x.dist != null ? ' · 기준가 ' + sg(x.dist) + (x.liveAt ? ' (' + e(x.liveAt) + ')' : '') : '') + '</em>' +
+        (x.pivot ? '<small class="pb-stop">🛑 ' + n0(x.pivot) + '(기준가) 아래로 종가가 나면 돌파 실패로 보고 정리 — 컵 차트 방식 기본 규칙' + (x.dist != null && x.dist >= 0 && x.dist < 2 ? ' · ⚠️ 지금 ' + x.dist.toFixed(1) + '%만 남음' : '') + '</small>' : '') + '</p>'; }).join("") + '</div>';
+    if (PC && gone.length) h += '<p class="pb-note">❌ 돌파 실패로 뺀 종목 · ' + e(gone.map(function(x){ return String(x.name || x.code).replace(/,?\s+(Inc\.?|Corp\.?|Corporation|Company|Ltd\.?|plc).*$/i, "") + "(" + (x.failTxt || md(x.fail) + " 종가가 기준가 아래") + ")"; }).join(" · ")) + '</p>';
     return h + '<p class="pb-note">규칙대로 나눈 예시 · 고객 성향·기간에 맞춰 조절 · 매수 추천 아님</p></div>';
   }
   function ladderHtml(){
