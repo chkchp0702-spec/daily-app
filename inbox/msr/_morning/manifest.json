@@ -1,8 +1,17 @@
 {
- "id": "20261211-0700-build",
- "at": "2026-12-11 07:00",
- "files": [],
- "jobs": [{"name": "morning-build", "args": {"day": "data/2026-12-11.json"}}],
+ "id": "20261211-0710-build2",
+ "at": "2026-12-11 07:10",
+ "files": [
+  "data/2026-12-11.json"
+ ],
+ "jobs": [
+  {
+   "name": "morning-build",
+   "args": {
+    "day": "data/2026-12-11.json"
+   }
+  }
+ ],
  "fcbase": [],
- "note": "12/11 아침판 만들기 (검산 v2 통과)"
+ "note": "쪽 넘침(3·7쪽) 줄여 다시"
 }
