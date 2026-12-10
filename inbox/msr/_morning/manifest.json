@@ -1,12 +1,8 @@
 {
- "id": "20261211-0655-v2",
- "at": "2026-12-11 06:55",
- "files": [
-  "data/2026-12-11.json",
-  "ledger/ledger.json",
-  "feeds/used.json"
- ],
- "jobs": [],
+ "id": "20261211-0700-build",
+ "at": "2026-12-11 07:00",
+ "files": [],
+ "jobs": [{"name": "morning-build", "args": {"day": "data/2026-12-11.json"}}],
  "fcbase": [],
- "note": "12/11 아침판 검산 2회차(검산자 지적 반영)"
+ "note": "12/11 아침판 만들기 (검산 v2 통과)"
 }
