@@ -2507,6 +2507,7 @@ __bk(91);
           (r.big && Math.abs(r.big.h - r.big.r) >= 3 ? '<small>같은 꼴 장에서 2년 안에 크게 잃은 비율 — 그냥 보유 ' + r.big.h + '% · 규칙 ' + r.big.r + '%</small>' : '') + '</div>'; }).join("") +
         '<span class="ez-nt">뒤진 것도 그대로 적어요 · 규칙은 더 벌기보다 크게 잃지 않으려는 것 · 현금 이자는 뺀 숫자 · 지금까지의 결과이며 앞날 보장 아님 · 다른 시장은 바꾼 날 종가 기록이 쌓이면 추가</span>';
     }
+    h += '<button type="button" class="say-l" data-go="tm"><b>📼 타임머신으로 되감기</b><span>그날 한 말 → 그 뒤 실제</span><i>›</i></button>';
     h += '</div>';
     return h;
   }

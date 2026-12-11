@@ -508,6 +508,7 @@ var CATS = [
   {key:"diag",   name:"포트 진단", short:"진단", icon:"🩻", color:"#3182f6", desc:"고객 보유 종목을 넣으면 쏠림 · 배당 · 고점 대비를 그림 한 장으로"},   // 🩻 11/16 ux1116.js
   {key:"sigall", name:"신호 한눈에", short:"신호", icon:"🎯", color:"#3dd6c6", desc:"큰손 · 컵 · 갭 · 오를 확률을 한 화면에"},   // 🧊 11/16 ux1116.js
   {key:"tax",    name:"세무계산기", short:"세금", icon:"🧾", color:"#3182f6", desc:"항목을 고르고 숫자만 넣으면 — 금융소득·건보료 · 연금 · 퇴직 · 해외주식 · ISA"},   // 🧾 11/16 tax.js
+  {key:"tm",     name:"타임머신", short:"되감기", icon:"📼", color:"#7c9cff", desc:"그날 앱이 한 말 → 그 뒤 실제 · 지킨 돈·놓친 돈 · 확률 성적표"},   // 📼 12/11 tm.js
   {key:"lab",    name:"연구실", short:"연구실", icon:"🔬", color:"#a0a8b8", desc:"포트 · 성적표 · 신호 · 확률 · 운세 — 깊이 보는 것 모음"},
   {key:"feed",   name:"내 피드", short:"피드",  icon:"📰", color:"#f4a261", desc:"매일 보는 블로그·텔레그램 한곳에 · 시황리포트 재료"},
   // 🛍️ 상품 (10/16): 미래에셋증권이 지금 파는 것 — 채권 · 펀드 · ELS (products.js · archive/x/products.json)
@@ -675,9 +676,9 @@ function go(key, id){
   var items = (M.cats[key] || []);
   curDate = id || (items[0] && items[0].id);
   var h = '<section class="hero"><h1>' + c.icon + " " + c.name + '</h1><p>' + c.desc + '</p><div class="meta">' +
-          (key === "onepager" ? '<span class="chip">🇺🇸 🇰🇷 🇯🇵 🇨🇳 🇭🇰</span>' : key === "alarm" ? '<span class="chip">켜기 · 끄기만</span>' : key === "idea" ? '<span class="chip">매시간 모아서 반영</span>' : key === "port" ? '<span class="chip">10/2부터 · 매일 갱신</span>' : key === "home" ? '<span class="chip">매시간 갱신</span><span class="chip">누르면 그 탭으로</span>' : key === "score" ? '<span class="chip">매시간 자동 채점</span>' : key === "sigmore" ? '<span class="chip">한 단계 아래 · 참고</span>' : key === "prob" ? '<span class="chip">매시간 계산</span><span class="chip">마감 뒤 채점</span>' : key === "flow" ? '<span class="chip">매일 마감 뒤</span><span class="chip">사는 신호 아님</span>' : key === "divc" ? '<span class="chip">🇺🇸 🇰🇷 🇯🇵 🇨🇳 🇭🇰 종목·ETF</span><span class="chip">100만원 기준</span>' : (key === "bond" || key === "fund" || key === "els") ? '<span class="chip">미래에셋증권</span><span class="chip">하루 3번 갱신</span>' : key === "prop" ? '<span class="chip">매일 아침 + 장중 갱신</span><span class="chip">AI 안 씀 · 0원</span>' : key === "feed" ? '<span class="chip">블로그 5 · 텔레그램 8 · 뉴스 47</span><span class="chip">15분마다</span>' : key === "luck" ? '<span class="chip">매일 0시 새로</span><span class="chip">🔒 생일은 이 휴대폰에만</span>' : key === "saju" ? '<span class="chip">휴대폰 안에서 계산</span><span class="chip">📄 PDF 저장</span>' : key === "tarot" ? '<span class="chip">질문 맞춤 해석</span><span class="chip">78장 · 10가지 주제</span>' : key === "lotto" ? '<span class="chip">전 회차 분석</span><span class="chip">토요일 밤 자동 갱신</span>' : '<span class="chip">누적 ' + items.length + '일</span>') +
+          (key === "onepager" ? '<span class="chip">🇺🇸 🇰🇷 🇯🇵 🇨🇳 🇭🇰</span>' : key === "alarm" ? '<span class="chip">켜기 · 끄기만</span>' : key === "idea" ? '<span class="chip">매시간 모아서 반영</span>' : key === "port" ? '<span class="chip">10/2부터 · 매일 갱신</span>' : key === "home" ? '<span class="chip">매시간 갱신</span><span class="chip">누르면 그 탭으로</span>' : key === "score" ? '<span class="chip">매시간 자동 채점</span>' : key === "sigmore" ? '<span class="chip">한 단계 아래 · 참고</span>' : key === "prob" ? '<span class="chip">매시간 계산</span><span class="chip">마감 뒤 채점</span>' : key === "flow" ? '<span class="chip">매일 마감 뒤</span><span class="chip">사는 신호 아님</span>' : key === "divc" ? '<span class="chip">🇺🇸 🇰🇷 🇯🇵 🇨🇳 🇭🇰 종목·ETF</span><span class="chip">100만원 기준</span>' : (key === "bond" || key === "fund" || key === "els") ? '<span class="chip">미래에셋증권</span><span class="chip">하루 3번 갱신</span>' : key === "prop" ? '<span class="chip">매일 아침 + 장중 갱신</span><span class="chip">AI 안 씀 · 0원</span>' : key === "feed" ? '<span class="chip">블로그 5 · 텔레그램 8 · 뉴스 47</span><span class="chip">15분마다</span>' : key === "luck" ? '<span class="chip">매일 0시 새로</span><span class="chip">🔒 생일은 이 휴대폰에만</span>' : key === "saju" ? '<span class="chip">휴대폰 안에서 계산</span><span class="chip">📄 PDF 저장</span>' : key === "tarot" ? '<span class="chip">질문 맞춤 해석</span><span class="chip">78장 · 10가지 주제</span>' : key === "lotto" ? '<span class="chip">전 회차 분석</span><span class="chip">토요일 밤 자동 갱신</span>' : key === "tm" ? '<span class="chip">11/20부터 · 매일 쌓임</span>' : '<span class="chip">누적 ' + items.length + '일</span>') +
           (items[0] && key !== "onepager" && key !== "alarm" && key !== "idea" && key !== "feed" && key !== "port" && key !== "home" && key !== "score" && key !== "sigmore" && key !== "prob" && key !== "flow" && key !== "divc" && key !== "bond" && key !== "fund" && key !== "els" && key !== "prop" && key !== "luck" && key !== "saju" && key !== "tarot" && key !== "lotto" ? '<span class="chip">최신 ' + items[0].id.slice(0, 10) + '</span>' : '') + '</div></section>';
-  if (key === "send" || key === "lab" || key === "diag" || key === "sigall" || key === "tax") { $("main").innerHTML = h + (window.hubView ? hubView(key) : ""); if (window.hubInit) hubInit(key); window.scrollTo(0, 0); return; }   // 🧊 11/12
+  if (key === "send" || key === "lab" || key === "diag" || key === "sigall" || key === "tax" || key === "tm") { $("main").innerHTML = h + (window.hubView ? hubView(key) : ""); if (window.hubInit) hubInit(key); window.scrollTo(0, 0); return; }   // 🧊 11/12
   if (key === "onepager") { $("main").innerHTML = h + opView(); opInit(id); window.scrollTo(0, 0); return; }
   if (key === "alarm") { $("main").innerHTML = h + alarmView(); alarmInit(); window.scrollTo(0, 0); return; }
   if (key === "idea") { $("main").innerHTML = h + ideaView(); ideaInit(); window.scrollTo(0, 0); return; }
@@ -1680,7 +1681,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261211b";
+var APPV = "20261211c";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1765,15 +1766,15 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <!-- 10/11: defer = 순서는 그대로, 화면 글을 다 읽은 뒤 실행 · 첫 화면은 DOMREADY 뒤에 그림 -->
 <!-- 📦JS -->
 <!-- 📦 JS 묶음 (tools/bundle.py) — 아래 📦list 주석 안 목록 순서대로 합쳐 약 320KB 씩 나눈 조각들. 새 .js 는 목록에 줄을 넣고 python3 tools/bundle.py (push 때 Actions 가 자동으로도 돌림) -->
-<script defer src="app.b01.js?v=5f50ec6550"></script>
-<script defer src="app.b02.js?v=aba404b11f"></script>
-<script defer src="app.b03.js?v=5a3be2f6a1"></script>
-<script defer src="app.b04.js?v=c00ff28d89"></script>
+<script defer src="app.b01.js?v=c2c46654a0"></script>
+<script defer src="app.b02.js?v=3daa4695a1"></script>
+<script defer src="app.b03.js?v=7231a0b5a9"></script>
+<script defer src="app.b04.js?v=b939aad74b"></script>
 <script defer src="app.b05.js?v=4dd6212561"></script>
 <script defer src="app.b06.js?v=26d79a3b43"></script>
-<script defer src="app.b07.js?v=2fb83397d2"></script>
-<script defer src="app.b08.js?v=95eeb944b0"></script>
-<script defer src="app.b09.js?v=a53bdfe712"></script>
+<script defer src="app.b07.js?v=30e94451f1"></script>
+<script defer src="app.b08.js?v=74ed4a00df"></script>
+<script defer src="app.b09.js?v=3436ec578e"></script>
 <!--📦list
 <script defer src="views.js?v=38"></script>
 <script defer src="ixchart.js?v=8"></script>
@@ -1878,7 +1879,8 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="ux1210.js?v=2"></script>   <!· 🛗 12/10 A12/10-1 선 엘리베이터 — 🧾 주문서 「다음 주문 후보」 끝 단추 → 지금·20·50·200일선·규칙선·고점·(미국) 감마 전환선 세로로 · 0.3% 안 겹치면 🧲 (pb1207.js 뒤 · say.json facts · __ezE.grid · archive/x/gex.json) ·>
 <script defer src="ux1211.js?v=1"></script>   <!· 🧾 12/11 A12/11-1 주문마다 「그 뒤」 꼬리표 — 🧾 주문서 「최근 주문」 줄 → 주문 날 종가 → 지금 · 100만원이면 바꾼 덕/탓 · 코스피·S&P ±2% 날엔 주문서 맨 위로 · 📋 고객에게 보내기 ·>
 <script defer src="split.js?v=3"></script>   <!· 🧩 12/02 오늘 화면 나누기 — 오늘·시장·종목 칸 ·>
-<script defer src="stab.js?v=2"></script>   <!· 🛡 11/18 안정도 — 화면 그리기 보호 · 끝없는 「불러오는 중」 막기 (맨 끝에 둘 것) ·>
+<script defer src="stab.js?v=2"></script>
+<script defer src="tm.js?v=1"></script>   <!· 🛡 11/18 안정도 — 화면 그리기 보호 · 끝없는 「불러오는 중」 막기 (맨 끝에 둘 것) ·>
 📦list-->
 <!-- 📦/JS -->
 <button id="backbtn" onclick="goBack()" aria-label="뒤로">←<span>뒤로</span></button>
