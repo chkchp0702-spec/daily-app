@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1120_krwbtc2.json
 - market/lab/k1120_n100mix.json
 - market/lab/k1120_n100pit.json
 - market/lab/k1120_seasonal.json
@@ -190,6 +189,7 @@
 - market/lab/k1210_lead.json
 - market/lab/k1210_triple.json
 - market/lab/k1211_krwk4.json
+- market/lab/k1211_shelter.json
 - market/lab/k1211_vote.json
 - market/lab/kr_flow_hist.json
 - market/lab/nt_shadow.json
