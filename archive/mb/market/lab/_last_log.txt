@@ -1,41 +1,17 @@
-=== src/lab/k1211_krwk4.py 2026-12-11 07:06:06 KST
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
-$WBA: possibly delisted; no timezone found
-$BK: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-11)
+=== src/lab/k1211_vote.py 2026-12-11 07:30:06 KST
+/tmp/tmp.utnRX7UnUS/r/src/lab/k1211_vote.py:65: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  R = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "markets": {}, "skip": {}}
+000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
 
-2 Failed downloads:
-['WBA']: possibly delisted; no timezone found
-['BK']: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-11)
-/tmp/tmp.U5KCoHR7Ay/r/src/lab/k1211_krwk4.py:133: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
-  dd = pd.concat({'up': up, 'usd': btc_raw, 'fx': krw.reindex(btc_raw.index, method='ffill')}, axis=1).dropna()
-BASE 앞 17.95 | 뒤 24.92 -23.2 1.28 | h1 26.76 h2 20.07 -23.2 최악 -19.3
-B20_H8_EDV 앞 22.17 | 뒤 35.54 -26.4 1.58 | h1 45.89 h2 24.73 -26.4 최악 -20.7
-B20_H8_EDV_KRW 앞 22.17 | 뒤 36.81 -27.3 1.67 | h1 47.87 h2 24.96 -27.3 최악 -21.2
-B20_H8 앞 19.31 | 뒤 34.14 -26.6 1.55 | h1 44.32 h2 23.66 -26.6 최악 -21.3
-B20_H8_KRW 앞 19.31 | 뒤 35.39 -27.4 1.64 | h1 46.29 h2 23.88 -27.4 최악 -21.8
-B20_H8_NOG_KRW 앞 22.17 | 뒤 33.9 -27.3 1.53 | h1 45.45 h2 22.41 -27.3 최악 -21.2
-BASE_K4 앞 19.11 | 뒤 22.16 -23.8 1.16 | h1 24.03 h2 18.46 -23.8 최악 -19.1
-BASE_EDV_K4 앞 21.51 | 뒤 22.95 -23.9 1.18 | h1 24.96 h2 19.12 -23.9 최악 -18.6
-B20_H8_K4 앞 20.56 | 뒤 31.51 -26.1 1.45 | h1 43.22 h2 21.28 -26.1 최악 -21.4
-B20_H8_EDV_K4 앞 22.99 | 뒤 32.35 -26.0 1.46 | h1 44.3 h2 21.96 -26.0 최악 -20.9
-B10_H8_EDV_K4 앞 22.31 | 뒤 27.75 -24.2 1.38 | h1 34.54 h2 20.64 -24.2 최악 -19.7
-BASE_K6 앞 18.16 | 뒤 25.17 -24.2 1.28 | h1 27.47 h2 20.64 -24.2 최악 -19.0
-BASE_EDV_K6 앞 21.22 | 뒤 26.47 -24.3 1.31 | h1 29.0 h2 21.71 -24.3 최악 -18.5
-B20_H8_K6 앞 18.94 | 뒤 33.62 -27.5 1.52 | h1 44.36 h2 23.16 -27.5 최악 -20.5
-B20_H8_EDV_K6 앞 22.01 | 뒤 35.01 -27.6 1.55 | h1 46.1 h2 24.25 -27.6 최악 -20.0
-B10_H8_EDV_K6 앞 21.67 | 뒤 30.85 -25.9 1.48 | h1 37.55 h2 23.09 -25.9 최악 -19.2
-B10_H8_EDV 앞 21.53 | 뒤 30.99 -24.7 1.5 | h1 36.99 h2 23.03 -24.7 최악 -19.7
-B10_H8_EDV_KRW 앞 21.53 | 뒤 31.58 -25.2 1.55 | h1 37.91 h2 23.12 -25.2 최악 -19.9
-B08_H8_EDV 앞 21.39 | 뒤 30.05 -24.4 1.48 | h1 35.21 h2 22.66 -24.4 최악 -19.5
-B12_H8_EDV 앞 21.67 | 뒤 31.92 -25.0 1.53 | h1 38.77 h2 23.39 -25.0 최악 -19.9
-B10_H8_ZROZ 앞 22.14 | 뒤 31.43 -24.0 1.51 | h1 37.38 h2 23.44 -24.0 최악 -19.3
-BASE_c25 앞 15.16 | 뒤 21.71 -25.2 1.14 | h1 23.67 h2 17.02 -25.2 최악 -21.1
-B10_H8_EDV_c25 앞 18.65 | 뒤 27.62 -26.6 1.37 | h1 33.65 h2 19.9 -26.6 최악 -21.5
-B20_H8_EDV_KRW_c25 앞 19.27 | 뒤 33.29 -29.1 1.54 | h1 44.27 h2 21.79 -29.1 최악 -22.9
-BASE_s0 앞 12.53 | 뒤 18.59 -23.9 1.0 | h1 17.97 h2 16.33 -23.9 최악 -19.3
-B10_H8_EDV_s0 앞 13.96 | 뒤 23.97 -24.4 1.21 | h1 27.5 h2 18.72 -24.4 최악 -20.0
-B20_H8_EDV_KRW_s0 앞 14.75 | 뒤 30.06 -25.1 1.41 | h1 39.09 h2 20.79 -25.1 최악 -21.5
-P_BASE 앞 16.9 | 뒤 23.03 -18.8 1.38 | h1 23.77 h2 19.44 -18.8 최악 -11.3
-P_B10_H8_EDV 앞 19.99 | 뒤 28.06 -18.7 1.61 | h1 32.8 h2 21.59 -18.7 최악 -11.3
-P_B20_H8_EDV_KRW 앞 20.64 | 뒤 32.95 -18.8 1.76 | h1 42.53 h2 22.84 -18.8 최악 -12.2
+1 Failed download:
+['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
+399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
+HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
+{"verdict": {"main": false, "robust_n": 0, "pass": false}, "all5": {"front": {"n": 10, "sharpe_win": 2, "cagr_vote": 2.95, "cagr_now": 7.38, "mdd_vote": -24.9, "mdd_now": -30.1, "turn_vote": 6.7, "turn_now": 10.0, "c1": false, "c2": false, "c3": true, "pass": false}, "back": {"n": 8, "sharpe_win": 3, "cagr_vote": 1.55, "cagr_now": 1.61, "mdd_vote": -10.3, "mdd_now": -15.7, "turn_vote": 6.8, "turn_now": 11.9, "c1": false, "c2": false, "c3": true, "pass": false}, "front_all": {"n": 10, "sharpe_win": 2, "cagr_vote": 7.64, "cagr_now": 10.62, "mdd_vote": -43.3, "mdd_now": -44.7, "turn_vote": 7.6, "turn_now": 12.1, "c1": false, "c2": false, "c3": true, "pass": false}, "back_all": {"n": 10, "sharpe_win": 5, "cagr_vote": 4.46, "cagr_now": 3.82, "mdd_vote": -29.9, "mdd_now": -36.3, "turn_vote": 8.3, "turn_now": 15.1, "c1": false, "c2": true, "c3": true, "pass": false}}}
 === 끝 코드=0
