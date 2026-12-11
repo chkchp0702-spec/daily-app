@@ -1,6 +1,6 @@
 /* 📦 app.b02.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 2/9 (products.js … onepage.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "plus.js", "cpin.js", "onepage.js"],[4, 994, 1226, 1591, 1653, 1787, 1989, 2091]);
+__bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "plus.js", "cpin.js", "onepage.js"],[4, 994, 1226, 1591, 1653, 1788, 1990, 2092]);
 /* ======== products.js ======== */
 /* CH Investing — 🛍️ 상품: 미래에셋증권이 지금 파는 채권 · 펀드 · ELS (archive/x/products.json, products.yml 하루 3번 · 🇧🇷 브라질 실시간 금리·달러채 archive/x/brl_live.json 평일 20분마다)
    10/16 사용자: 「상품 카테고리 — 국채·미국채·브라질국채 / 펀드·사모펀드(수익률 순위) / ELS — 하위 3개 · 기존 카테고리 형식과 비슷하게」
@@ -1711,6 +1711,7 @@ __bk(12);
     var c = (typeof cur !== "undefined" && cur) || ""; return (NAMES[c] || c) + " · " + tx.slice(0, 20).replace(/[\ud800-\udbff]$/, "");
   }
   document.addEventListener("click", function(ev){ try { var t = ev.target; if (!t || !t.closest) return; add("t", labelOf(t)); } catch(x) {} }, true);
+  window.__usAdd = function(label){ try { add("t", label); } catch(x) {} };   // 🍂 12/11 접힌 카드 펼치기(calm.js)는 단추가 아니라 지금까지 안 세어졌음 → 「카드 · 화면:제목」으로 셈(가을걷이 harvest.js 의 근거)
   function flush(){
     var b = bag(); if (!b.n) return;
     var body = {k: "tap", d: dev(), day: b.day, v: (typeof APPV !== "undefined" ? APPV : ""), taps: b.taps, views: b.views};

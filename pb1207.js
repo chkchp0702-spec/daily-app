@@ -323,17 +323,22 @@
   var QP = [], TR = [];
   function homeHtml(){
     var h = ordHtml(), V = voices(), O = oddAll(); QP = qPick(); TR = trig();
-    if (V) h += '<div class="pb-v"><div class="pb-hd"><b>🤝 두 목소리</b><span>' + e(V.sum) + '</span></div>' + V.rows.map(function(r){
-      return '<p class="pb-vr"><b>' + e(r.name) + '</b><span>길게: 규칙 ' + e(r.rule) + '</span><span>짧게: ' + e(r.stxt) + '</span><em class="pb-' + r.st + '">' + VI[r.st] + '</em></p>'; }).join("") + '</div>';
+    /* 🧱 12/11 냉정 분석 10차 C15 「첫 화면 4칸」 — 12/1~12/11 누른 횟수: 주문서(새 돈 21·힘 순서 17) · 질문 TOP 3(15+) ≫ 딱 하나 다른 것 2 · 두 목소리 0(대부분 날 「규칙만」)
+       → 덜 쓰인 두 칸은 한 줄로 접음(누르면 그대로 펼쳐짐 · 지운 것 없음). 두 목소리는 🟢 같은 쪽·🟠 엇갈림이 있는 날엔 저절로 펼쳐져 나옴 */
+    var low = "";
+    var vNews = V && V.rows.some(function(r){ return r.st !== "rule"; });
+    if (V) low += '<details class="pb-fold"' + (vNews ? " open" : "") + '><summary><b>🤝 두 목소리</b><span>' + e(V.sum) + '</span><i>▾</i></summary><div class="pb-v"><div class="pb-hd"><b>🤝 두 목소리</b><span>' + e(V.sum) + '</span></div>' + V.rows.map(function(r){
+      return '<p class="pb-vr"><b>' + e(r.name) + '</b><span>길게: 규칙 ' + e(r.rule) + '</span><span>짧게: ' + e(r.stxt) + '</span><em class="pb-' + r.st + '">' + VI[r.st] + '</em></p>'; }).join("") + '</div></details>';
     if (O && O.length){ var o = O[0], top = o.tail <= 5, af = oddAfter(o);
-      h += '<button type="button" class="pb-c pb-odd" data-pbgo="mkt"><span class="pb-hd"><b>🔦 오늘 딱 하나 다른 것</b><span>' + (top ? (o.m === "hi" || o.m === "lo" ? "1년 중 드문 자리" : "1년 중 드문 움직임") : "오늘은 크게 튀는 곳 없음") + (o.asof !== today() ? " · " + (grp(o.k) === "us" ? "미국 " : "") + md(o.asof) + " 종가" : o.live ? " · 실시간" : "") + '</span></span>' +
+      low += '<details class="pb-fold"><summary><b>🔦 오늘 딱 하나 다른 것</b><span>' + e(oddHead(o)) + '</span><i>▾</i></summary><button type="button" class="pb-c pb-odd" data-pbgo="mkt"><span class="pb-hd"><b>🔦 오늘 딱 하나 다른 것</b><span>' + (top ? (o.m === "hi" || o.m === "lo" ? "1년 중 드문 자리" : "1년 중 드문 움직임") : "오늘은 크게 튀는 곳 없음") + (o.asof !== today() ? " · " + (grp(o.k) === "us" ? "미국 " : "") + md(o.asof) + " 종가" : o.live ? " · 실시간" : "") + '</span></span>' +
         '<span class="pb-big ' + cl(o.x) + '">' + (o.x > 0 ? "📈 " : "📉 ") + e(oddHead(o)) + '</span><span class="pb-s">' + e(oddSub(o)) + '</span>' + (af ? '<span class="pb-s pb-af">' + e(af) + '</span>' : '') +
-        (O.length > 1 ? '<span class="pb-nx">다음으로 드문 것: ' + O.slice(1).map(function(x){ return e(NM[x.k] + " " + (typeof x.m === "number" ? mTxt(x) + " " + xTxt(x) : mTxt(x)) + " (" + (x.x > 0 ? "상승" : "하락") + " 큰 쪽 " + (x.tail < 1 ? x.tail.toFixed(1) : Math.round(x.tail)) + "%" + (x.fresh === false && x.run > 1 ? " · " + x.run + "일째" : "") + ")"); }).join(" · ") + '</span>' : '') + '</button>'; }
+        (O.length > 1 ? '<span class="pb-nx">다음으로 드문 것: ' + O.slice(1).map(function(x){ return e(NM[x.k] + " " + (typeof x.m === "number" ? mTxt(x) + " " + xTxt(x) : mTxt(x)) + " (" + (x.x > 0 ? "상승" : "하락") + " 큰 쪽 " + (x.tail < 1 ? x.tail.toFixed(1) : Math.round(x.tail)) + "%" + (x.fresh === false && x.run > 1 ? " · " + x.run + "일째" : "") + ")"); }).join(" · ") + '</span>' : '') + '</button></details>'; }
     if (QP.length) h += '<div class="pb-c pb-q"><span class="pb-hd"><b>☎️ 오늘 고객이 물을 질문</b><span>누르면 오늘 답이 열려요</span></span>' + QP.map(function(x, i){
       return '<button type="button" class="pb-qr" data-pbq="' + i + '"><i>' + (i + 1) + '</i><span><b>' + e(x.q) + '</b><small>' + (x.why ? "왜 오늘: " + e(x.why) : "") + '</small></span><em>›</em></button>'; }).join("") + '</div>';
     if (TR.length){ TR.sort(function(a, b){ return Math.abs(b.chg) - Math.abs(a.chg); });
       h += '<button type="button" class="pb-c pb-ev" data-pbev="1"><span class="pb-hd"><b>📨 오늘 같은 날 고객 한 장</b><span>이름만 넣고 보내요</span></span><span class="pb-big ' + cl(TR[0].chg) + '">' + TR.map(function(t){ return e(NM[t.k] + " " + sg(t.chg)) + (t.d !== today() ? '<small> (' + md(t.d) + ')</small>' : ''); }).join(" · ") + '</span><span class="pb-s">큰 움직임이 나온 날 — 규칙·숫자는 이 화면과 같아요</span></button>'; }
-    if (h && today() <= PIN_UNTIL) h += '<p class="pb-pin">📌 맨 위 칸들(한 문장 · 주문서 · 다른 것 · 질문)은 3월 첫 주까지 이 자리 그대로예요</p>';
+    h += low;
+    if (h) h += '<p class="pb-pin">🧱 첫 화면은 4칸까지 — 한 문장 · 주문서 · 고객 질문 · 100만원. 덜 눌린 칸은 한 줄로 접어 둬요(누르면 펼쳐짐)</p>';
     return h;
   }
   var HLAST = "";
@@ -551,7 +556,7 @@
     ".pb-qr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:9px 0;cursor:pointer;min-height:48px}.pb-qr:first-of-type{border-top:0}" +
     ".pb-qr>i{flex:0 0 26px;height:26px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:13px;background:rgba(37,99,235,.12);color:var(--acc)}.pb-qr>span{flex:1;min-width:0}.pb-qr b{display:block;font-size:14.5px;font-weight:800;line-height:1.4}.pb-qr small{display:block;font-size:12px;color:var(--sub);margin-top:1px}.pb-qr>em{font-style:normal;color:var(--sub);font-size:18px}" +
     ".pb-ev{border:1.5px solid var(--acc)!important;background:rgba(37,99,235,.06)!important}" +
-    ".pb-pin{margin:-2px 2px 0;font-size:11.5px;color:var(--sub)}" +
+    ".pb-fold{margin:8px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}.pb-fold>summary{display:flex;align-items:baseline;gap:8px;padding:13px 14px;list-style:none;cursor:pointer;font-size:14px}.pb-fold>summary::-webkit-details-marker{display:none}.pb-fold>summary b{flex:none;font-weight:800;white-space:nowrap}.pb-fold>summary span{flex:1;min-width:0;color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}.pb-fold>summary i{flex:none;font-style:normal;color:var(--dim);font-size:12px}.pb-fold[open]>summary i{transform:rotate(180deg)}.pb-fold>.pb-v,.pb-fold>.pb-c{margin:0;border:0;border-top:1px solid var(--line);border-radius:0}.pb-pin{margin:-2px 2px 0;font-size:11.5px;color:var(--sub)}" +
     ".pb-or{border:1.5px solid var(--text)!important}.pb-o0{margin:4px 0 6px;font-size:19px;font-weight:900;line-height:1.3}.pb-o0 small{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:2px}" +
     ".pb-ol{display:flex;gap:8px;align-items:flex-start;margin:0;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.55}.pb-ol>i{flex:0 0 auto;font-style:normal;font-weight:900;font-size:13px;white-space:nowrap}.pb-ol>span{min-width:0;word-break:keep-all}.pb-ol em{font-style:normal;font-weight:800;margin-left:4px}.pb-ol.up em{color:var(--up,#e03131)}.pb-ol.dn em{color:var(--down,#1971c2)}.pb-ol.up>span,.pb-ol.dn>span{font-size:15px;font-weight:700}.pb-ol.keep>span{color:var(--sub);font-size:12.5px}.pb-ol.keep b{color:var(--text)}" +
     ".pb-onx{margin:2px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:var(--sub);line-height:1.5}" +

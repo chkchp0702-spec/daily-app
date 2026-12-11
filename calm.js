@@ -79,6 +79,7 @@
   // 펼치기·접기 — 한 곳에서만 받음(10/21: 예전엔 여기서 가로챈 뒤 제목 줄 click() 을 다시 불러 아무것도 안 열렸음)
   function czOpen(c, o){
     var key = c.dataset.czk; c.classList.toggle("cz-on", !o);
+    if (o && key && window.__usAdd) __usAdd("카드 · " + key);   // 🍂 12/11 카드 펼친 횟수(이름만 · 값 없음)
     if (key){ if (o) OPEN[key] = 1; else delete OPEN[key]; keepOpen(); }
     if (!o){ var y = c.getBoundingClientRect().top; if (y < 0) window.scrollBy(0, y - 80); }
   }

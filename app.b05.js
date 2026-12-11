@@ -1,6 +1,6 @@
 /* 📦 app.b05.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 5/9 (vvfix.js … ux1022.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(5,35,["vvfix.js", "clamp.js", "ticker.js", "ux1013.js", "story.js", "ux1014.js", "ux1014b.js", "ux1014c.js", "ux1015.js", "ux1015b.js", "ux1015c.js", "ux1019.js", "ux1019b.js", "port_design.js", "twin.js", "threeway.js", "tidy.js", "smooth.js", "calm.js", "ux1022.js"],[4, 54, 135, 197, 426, 494, 653, 801, 973, 1115, 1362, 1502, 1722, 1808, 2577, 2700, 2827, 2961, 3110, 3327]);
+__bs(5,35,["vvfix.js", "clamp.js", "ticker.js", "ux1013.js", "story.js", "ux1014.js", "ux1014b.js", "ux1014c.js", "ux1015.js", "ux1015b.js", "ux1015c.js", "ux1019.js", "ux1019b.js", "port_design.js", "twin.js", "threeway.js", "tidy.js", "smooth.js", "calm.js", "ux1022.js"],[4, 54, 135, 197, 426, 494, 653, 801, 973, 1115, 1362, 1502, 1722, 1808, 2577, 2700, 2827, 2961, 3110, 3328]);
 /* ======== vvfix.js ======== */
 /* 📱 11/02 사용자 「밑에 메뉴 화면이 왜 고정 안 되고 떠 있니」
    iOS 26 사파리·홈 화면 앱 버그: 글자 칸(검색·제안서 입력 등)에서 키보드를 열었다 닫으면 visualViewport.offsetTop 이 0으로 안 돌아와
@@ -3189,6 +3189,7 @@ __bk(52);
   // 펼치기·접기 — 한 곳에서만 받음(10/21: 예전엔 여기서 가로챈 뒤 제목 줄 click() 을 다시 불러 아무것도 안 열렸음)
   function czOpen(c, o){
     var key = c.dataset.czk; c.classList.toggle("cz-on", !o);
+    if (o && key && window.__usAdd) __usAdd("카드 · " + key);   // 🍂 12/11 카드 펼친 횟수(이름만 · 값 없음)
     if (key){ if (o) OPEN[key] = 1; else delete OPEN[key]; keepOpen(); }
     if (!o){ var y = c.getBoundingClientRect().top; if (y < 0) window.scrollBy(0, y - 80); }
   }

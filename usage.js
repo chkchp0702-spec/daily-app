@@ -58,6 +58,7 @@
     var c = (typeof cur !== "undefined" && cur) || ""; return (NAMES[c] || c) + " · " + tx.slice(0, 20).replace(/[\ud800-\udbff]$/, "");
   }
   document.addEventListener("click", function(ev){ try { var t = ev.target; if (!t || !t.closest) return; add("t", labelOf(t)); } catch(x) {} }, true);
+  window.__usAdd = function(label){ try { add("t", label); } catch(x) {} };   // 🍂 12/11 접힌 카드 펼치기(calm.js)는 단추가 아니라 지금까지 안 세어졌음 → 「카드 · 화면:제목」으로 셈(가을걷이 harvest.js 의 근거)
   function flush(){
     var b = bag(); if (!b.n) return;
     var body = {k: "tap", d: dev(), day: b.day, v: (typeof APPV !== "undefined" ? APPV : ""), taps: b.taps, views: b.views};

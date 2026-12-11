@@ -1,6 +1,6 @@
-/* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … selfcheck.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
+/* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … harvest.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "split.js", "stab.js", "tm.js", "selfcheck.js"],[4, 184, 241, 454, 1039, 1228, 1372, 1487, 1535, 1754]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js"],[4, 184, 241, 454, 1044, 1233, 1377, 1492, 1540, 1759, 1816]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -777,17 +777,22 @@ __bk(95);
   var QP = [], TR = [];
   function homeHtml(){
     var h = ordHtml(), V = voices(), O = oddAll(); QP = qPick(); TR = trig();
-    if (V) h += '<div class="pb-v"><div class="pb-hd"><b>🤝 두 목소리</b><span>' + e(V.sum) + '</span></div>' + V.rows.map(function(r){
-      return '<p class="pb-vr"><b>' + e(r.name) + '</b><span>길게: 규칙 ' + e(r.rule) + '</span><span>짧게: ' + e(r.stxt) + '</span><em class="pb-' + r.st + '">' + VI[r.st] + '</em></p>'; }).join("") + '</div>';
+    /* 🧱 12/11 냉정 분석 10차 C15 「첫 화면 4칸」 — 12/1~12/11 누른 횟수: 주문서(새 돈 21·힘 순서 17) · 질문 TOP 3(15+) ≫ 딱 하나 다른 것 2 · 두 목소리 0(대부분 날 「규칙만」)
+       → 덜 쓰인 두 칸은 한 줄로 접음(누르면 그대로 펼쳐짐 · 지운 것 없음). 두 목소리는 🟢 같은 쪽·🟠 엇갈림이 있는 날엔 저절로 펼쳐져 나옴 */
+    var low = "";
+    var vNews = V && V.rows.some(function(r){ return r.st !== "rule"; });
+    if (V) low += '<details class="pb-fold"' + (vNews ? " open" : "") + '><summary><b>🤝 두 목소리</b><span>' + e(V.sum) + '</span><i>▾</i></summary><div class="pb-v"><div class="pb-hd"><b>🤝 두 목소리</b><span>' + e(V.sum) + '</span></div>' + V.rows.map(function(r){
+      return '<p class="pb-vr"><b>' + e(r.name) + '</b><span>길게: 규칙 ' + e(r.rule) + '</span><span>짧게: ' + e(r.stxt) + '</span><em class="pb-' + r.st + '">' + VI[r.st] + '</em></p>'; }).join("") + '</div></details>';
     if (O && O.length){ var o = O[0], top = o.tail <= 5, af = oddAfter(o);
-      h += '<button type="button" class="pb-c pb-odd" data-pbgo="mkt"><span class="pb-hd"><b>🔦 오늘 딱 하나 다른 것</b><span>' + (top ? (o.m === "hi" || o.m === "lo" ? "1년 중 드문 자리" : "1년 중 드문 움직임") : "오늘은 크게 튀는 곳 없음") + (o.asof !== today() ? " · " + (grp(o.k) === "us" ? "미국 " : "") + md(o.asof) + " 종가" : o.live ? " · 실시간" : "") + '</span></span>' +
+      low += '<details class="pb-fold"><summary><b>🔦 오늘 딱 하나 다른 것</b><span>' + e(oddHead(o)) + '</span><i>▾</i></summary><button type="button" class="pb-c pb-odd" data-pbgo="mkt"><span class="pb-hd"><b>🔦 오늘 딱 하나 다른 것</b><span>' + (top ? (o.m === "hi" || o.m === "lo" ? "1년 중 드문 자리" : "1년 중 드문 움직임") : "오늘은 크게 튀는 곳 없음") + (o.asof !== today() ? " · " + (grp(o.k) === "us" ? "미국 " : "") + md(o.asof) + " 종가" : o.live ? " · 실시간" : "") + '</span></span>' +
         '<span class="pb-big ' + cl(o.x) + '">' + (o.x > 0 ? "📈 " : "📉 ") + e(oddHead(o)) + '</span><span class="pb-s">' + e(oddSub(o)) + '</span>' + (af ? '<span class="pb-s pb-af">' + e(af) + '</span>' : '') +
-        (O.length > 1 ? '<span class="pb-nx">다음으로 드문 것: ' + O.slice(1).map(function(x){ return e(NM[x.k] + " " + (typeof x.m === "number" ? mTxt(x) + " " + xTxt(x) : mTxt(x)) + " (" + (x.x > 0 ? "상승" : "하락") + " 큰 쪽 " + (x.tail < 1 ? x.tail.toFixed(1) : Math.round(x.tail)) + "%" + (x.fresh === false && x.run > 1 ? " · " + x.run + "일째" : "") + ")"); }).join(" · ") + '</span>' : '') + '</button>'; }
+        (O.length > 1 ? '<span class="pb-nx">다음으로 드문 것: ' + O.slice(1).map(function(x){ return e(NM[x.k] + " " + (typeof x.m === "number" ? mTxt(x) + " " + xTxt(x) : mTxt(x)) + " (" + (x.x > 0 ? "상승" : "하락") + " 큰 쪽 " + (x.tail < 1 ? x.tail.toFixed(1) : Math.round(x.tail)) + "%" + (x.fresh === false && x.run > 1 ? " · " + x.run + "일째" : "") + ")"); }).join(" · ") + '</span>' : '') + '</button></details>'; }
     if (QP.length) h += '<div class="pb-c pb-q"><span class="pb-hd"><b>☎️ 오늘 고객이 물을 질문</b><span>누르면 오늘 답이 열려요</span></span>' + QP.map(function(x, i){
       return '<button type="button" class="pb-qr" data-pbq="' + i + '"><i>' + (i + 1) + '</i><span><b>' + e(x.q) + '</b><small>' + (x.why ? "왜 오늘: " + e(x.why) : "") + '</small></span><em>›</em></button>'; }).join("") + '</div>';
     if (TR.length){ TR.sort(function(a, b){ return Math.abs(b.chg) - Math.abs(a.chg); });
       h += '<button type="button" class="pb-c pb-ev" data-pbev="1"><span class="pb-hd"><b>📨 오늘 같은 날 고객 한 장</b><span>이름만 넣고 보내요</span></span><span class="pb-big ' + cl(TR[0].chg) + '">' + TR.map(function(t){ return e(NM[t.k] + " " + sg(t.chg)) + (t.d !== today() ? '<small> (' + md(t.d) + ')</small>' : ''); }).join(" · ") + '</span><span class="pb-s">큰 움직임이 나온 날 — 규칙·숫자는 이 화면과 같아요</span></button>'; }
-    if (h && today() <= PIN_UNTIL) h += '<p class="pb-pin">📌 맨 위 칸들(한 문장 · 주문서 · 다른 것 · 질문)은 3월 첫 주까지 이 자리 그대로예요</p>';
+    h += low;
+    if (h) h += '<p class="pb-pin">🧱 첫 화면은 4칸까지 — 한 문장 · 주문서 · 고객 질문 · 100만원. 덜 눌린 칸은 한 줄로 접어 둬요(누르면 펼쳐짐)</p>';
     return h;
   }
   var HLAST = "";
@@ -1005,7 +1010,7 @@ __bk(95);
     ".pb-qr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:9px 0;cursor:pointer;min-height:48px}.pb-qr:first-of-type{border-top:0}" +
     ".pb-qr>i{flex:0 0 26px;height:26px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:13px;background:rgba(37,99,235,.12);color:var(--acc)}.pb-qr>span{flex:1;min-width:0}.pb-qr b{display:block;font-size:14.5px;font-weight:800;line-height:1.4}.pb-qr small{display:block;font-size:12px;color:var(--sub);margin-top:1px}.pb-qr>em{font-style:normal;color:var(--sub);font-size:18px}" +
     ".pb-ev{border:1.5px solid var(--acc)!important;background:rgba(37,99,235,.06)!important}" +
-    ".pb-pin{margin:-2px 2px 0;font-size:11.5px;color:var(--sub)}" +
+    ".pb-fold{margin:8px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}.pb-fold>summary{display:flex;align-items:baseline;gap:8px;padding:13px 14px;list-style:none;cursor:pointer;font-size:14px}.pb-fold>summary::-webkit-details-marker{display:none}.pb-fold>summary b{flex:none;font-weight:800;white-space:nowrap}.pb-fold>summary span{flex:1;min-width:0;color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}.pb-fold>summary i{flex:none;font-style:normal;color:var(--dim);font-size:12px}.pb-fold[open]>summary i{transform:rotate(180deg)}.pb-fold>.pb-v,.pb-fold>.pb-c{margin:0;border:0;border-top:1px solid var(--line);border-radius:0}.pb-pin{margin:-2px 2px 0;font-size:11.5px;color:var(--sub)}" +
     ".pb-or{border:1.5px solid var(--text)!important}.pb-o0{margin:4px 0 6px;font-size:19px;font-weight:900;line-height:1.3}.pb-o0 small{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:2px}" +
     ".pb-ol{display:flex;gap:8px;align-items:flex-start;margin:0;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.55}.pb-ol>i{flex:0 0 auto;font-style:normal;font-weight:900;font-size:13px;white-space:nowrap}.pb-ol>span{min-width:0;word-break:keep-all}.pb-ol em{font-style:normal;font-weight:800;margin-left:4px}.pb-ol.up em{color:var(--up,#e03131)}.pb-ol.dn em{color:var(--down,#1971c2)}.pb-ol.up>span,.pb-ol.dn>span{font-size:15px;font-weight:700}.pb-ol.keep>span{color:var(--sub);font-size:12.5px}.pb-ol.keep b{color:var(--text)}" +
     ".pb-onx{margin:2px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:var(--sub);line-height:1.5}" +
@@ -1808,4 +1813,48 @@ __bk(101);
 })();
 ;
 __bk(102);
+/* ======== harvest.js ======== */
+/* CH Investing — 🍂 30일 가을걷이 (12/11 냉정 분석 10차 C14 — 사용자 「C 14 진행」)
+   30일 동안 앱 전체에서 2번 이하로 펼쳐진 카드는 그 화면 맨 아래 「🍂 덜 쓰는 카드」 줄 뒤로 접어 둠 — 지우지 않음 · 한 번 누르면 다 보임(그 화면은 계속 다 보임).
+   근거 = archive/x/usage_pub.json 의 「카드 · 화면:제목」 횟수(12/11부터 셈 · 기기 번호·이름 없음).
+   ⚠ 카드 펼치기는 12/11 전엔 세지 않았음 → 28일치가 쌓이기 전에는 아무것도 안 접음(느낌이 아니라 숫자로만). 가장 이르면 2027-01-08부터 작동.
+   안 건드리는 것: 🏠 오늘 첫 화면(🧱 4칸 약속이 따로 있음) · 연구실 목록(운세·단타 포함) · 사용자가 펼쳐 둔 카드 · 생긴 지 14일 안 된 카드(이 휴대폰이 처음 본 날 기준) */
+(function(){
+  var MIN_DAYS = 28, MAX_N = 2, NEW_DAYS = 14, U = null, T0 = 0;
+  var SKIP = {home: 1, lab: 1, send: 1, tm: 1, tax: 1, prop: 1};
+  function day(){ return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+  function dd(a, b){ return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }
+  function lab(k){ return ("카드 · " + k).replace(/\s+/g, " ").trim().slice(0, 28).replace(/[\ud800-\udbff]$/, ""); }
+  function store(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "{}") || {}; localStorage.setItem(k, JSON.stringify(v)); } catch(_) { return {}; } }
+  function stats(P){
+    var D = P && P.days || {}, ks = Object.keys(D).sort(), first = null, cnt = {}, t = day();
+    ks.forEach(function(d){ var tp = D[d].taps || {}, has = false; for (var k in tp) if (k.indexOf("카드 · ") === 0){ has = true; if (dd(d, t) <= 30) cnt[k] = (cnt[k] || 0) + tp[k]; } if (has && !first) first = d; });
+    return {first: first, span: first ? dd(first, t) : 0, cnt: cnt};
+  }
+  function run(){
+    var tab = window.cur, main = document.getElementById("main"); if (!U || !tab || SKIP[tab] || !main) return;
+    if (U.span < MIN_DAYS) return;
+    var all = store("hv_all"), seen = store("hv_seen"), t = day(), ch = false, hid = [];
+    [].forEach.call(main.querySelectorAll(".cz[data-czk]"), function(c){
+      var k = c.dataset.czk; if (!seen[k]){ seen[k] = t; ch = true; }
+      var off = !all[tab] && c.classList.contains("cz-on") && dd(seen[k], t) >= NEW_DAYS && (U.cnt[lab(k)] || 0) <= MAX_N;
+      c.classList.toggle("hv-off", off); if (off) hid.push(c);
+    });
+    if (ch) store("hv_seen", seen);
+    var bar = document.getElementById("hvbar");
+    if (!hid.length){ if (bar) bar.remove(); return; }
+    if (!bar){ bar = document.createElement("button"); bar.type = "button"; bar.id = "hvbar"; bar.className = "hv-bar"; main.appendChild(bar);
+      bar.addEventListener("click", function(){ var a = store("hv_all"); a[window.cur] = 1; store("hv_all", a); run(); }); }
+    else if (bar !== main.lastElementChild) main.appendChild(bar);
+    var tx = "🍂 30일 동안 거의 안 열린 카드 " + hid.length + "개는 접어 뒀어요 · 모두 보기 ▾"; if (bar.textContent !== tx) bar.textContent = tx;
+  }
+  function load(){ if (U && Date.now() - T0 < 3600e3) return; T0 = Date.now();
+    if (!window.getJSON) return; getJSON("archive/x/usage_pub.json?" + Math.floor(Date.now() / 3600e3), {ttl: 3600e3}).then(function(P){ U = stats(P); window.__hv = {span: U.span, first: U.first, n: Object.keys(U.cnt).length}; run(); }).catch(function(){}); }
+  var s = document.createElement("style"); s.textContent = ".cz.hv-off{display:none!important}.hv-bar{display:block;width:100%;margin:6px 0 14px;padding:13px 12px;border:1px dashed var(--line);border-radius:14px;background:none;color:var(--sub);font:inherit;font-size:13px;line-height:1.45;text-align:center;word-break:keep-all}";
+  document.head.appendChild(s);
+  setTimeout(load, 5000); setInterval(function(){ load(); run(); }, 4000);
+  window.__harvest = {run: run, stats: stats, set: function(u){ U = u; run(); }};
+})();
+;
+__bk(103);
 __be(9);
