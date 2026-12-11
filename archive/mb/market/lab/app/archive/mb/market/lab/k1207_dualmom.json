@@ -1,0 +1,2422 @@
+{
+ "at": "2026-12-07 23:48 KST",
+ "to": "2026-12-07",
+ "topic": "#44 듀얼 모멘텀 기본 칸",
+ "is": [
+  "2008-07-01",
+  "2016-12-31"
+ ],
+ "oos": [
+  "2017-01-01",
+  "2026-12-07"
+ ],
+ "frame": "닮은꼴 틀(k1204_parktrend 와 같음) — 기본 칸 81% + 킥 돌파 칸 19%·E24·252일·자리 5·−5%·+15% 절반·15일·빈 자리 = 기본 칸 · 기본 칸만 바꿈 · 달 끝 판단·다음 날 종가 체결 · 비용 0.1%",
+ "grid": "주식 후보 SPY·EFA / SPY·QQQ·EFA / SPY·QQQ × 기간 126·189·252일 × 지킴 IEF·BIL × 변동성 배율 그대로·곱함 × 듀얼 전부(100)·지금 기본 칸과 반반(50) = 72",
+ "missing": [],
+ "like_doc": "S&P 3년 +30%↑ · 미 10년 금리 4%↑",
+ "like_from": "2022-10-21",
+ "like_to": "2026-12-07",
+ "spy": {
+  "is": {
+   "cagr": 9.06,
+   "mdd": -47.2,
+   "sharpe": 0.513,
+   "yrs": 8.5
+  },
+  "oos": {
+   "cagr": 14.33,
+   "mdd": -33.7,
+   "sharpe": 0.827,
+   "yrs": 9.9
+  },
+  "like": {
+   "cagr": 22.71,
+   "mdd": -11.5,
+   "sharpe": 1.594,
+   "yrs": 2.8
+  },
+  "y2022": -18.18,
+  "y2020": 18.33
+ },
+ "cur": "지금(기본 칸 국면 C)",
+ "pick": "SPY·QQQ|252|IEF|변동|50",
+ "best_oos": "SPY·QQQ|252|BIL|변동|50",
+ "res": {
+  "지금(기본 칸 국면 C)": {
+   "is": {
+    "cagr": 10.16,
+    "mdd": -18.9,
+    "sharpe": 0.832,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.01,
+    "mdd": -20.4,
+    "sharpe": 1.027,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 18.96,
+    "mdd": -11.7,
+    "sharpe": 1.355,
+    "yrs": 2.8
+   },
+   "y2022": -17.01,
+   "y2020": 20.44,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|126|IEF|그대로|100": {
+   "is": {
+    "cagr": 9.51,
+    "mdd": -18.3,
+    "sharpe": 0.725,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 6.99,
+    "mdd": -34.3,
+    "sharpe": 0.51,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.7,
+    "mdd": -11.0,
+    "sharpe": 1.109,
+    "yrs": 2.8
+   },
+   "y2022": -23.4,
+   "y2020": -3.79,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|126|IEF|그대로|50": {
+   "is": {
+    "cagr": 9.99,
+    "mdd": -14.3,
+    "sharpe": 0.848,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 10.56,
+    "mdd": -27.2,
+    "sharpe": 0.786,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 17.39,
+    "mdd": -11.2,
+    "sharpe": 1.269,
+    "yrs": 2.8
+   },
+   "y2022": -20.14,
+   "y2020": 8.1,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|126|IEF|변동|100": {
+   "is": {
+    "cagr": 8.73,
+    "mdd": -15.8,
+    "sharpe": 0.719,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 7.26,
+    "mdd": -25.2,
+    "sharpe": 0.601,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 14.66,
+    "mdd": -11.0,
+    "sharpe": 1.098,
+    "yrs": 2.8
+   },
+   "y2022": -21.56,
+   "y2020": 2.61,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|126|IEF|변동|50": {
+   "is": {
+    "cagr": 9.59,
+    "mdd": -13.4,
+    "sharpe": 0.846,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 10.65,
+    "mdd": -22.3,
+    "sharpe": 0.849,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 16.85,
+    "mdd": -10.2,
+    "sharpe": 1.264,
+    "yrs": 2.8
+   },
+   "y2022": -19.19,
+   "y2020": 11.3,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|126|BIL|그대로|100": {
+   "is": {
+    "cagr": 7.15,
+    "mdd": -21.2,
+    "sharpe": 0.589,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 7.3,
+    "mdd": -34.3,
+    "sharpe": 0.536,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 13.26,
+    "mdd": -11.0,
+    "sharpe": 0.965,
+    "yrs": 2.8
+   },
+   "y2022": -15.29,
+   "y2020": -5.14,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|126|BIL|그대로|50": {
+   "is": {
+    "cagr": 8.74,
+    "mdd": -14.3,
+    "sharpe": 0.749,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 10.71,
+    "mdd": -27.2,
+    "sharpe": 0.801,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 16.14,
+    "mdd": -11.2,
+    "sharpe": 1.194,
+    "yrs": 2.8
+   },
+   "y2022": -16.05,
+   "y2020": 7.32,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|126|BIL|변동|100": {
+   "is": {
+    "cagr": 6.44,
+    "mdd": -18.5,
+    "sharpe": 0.577,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 7.64,
+    "mdd": -23.4,
+    "sharpe": 0.643,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 12.31,
+    "mdd": -11.0,
+    "sharpe": 0.951,
+    "yrs": 2.8
+   },
+   "y2022": -13.08,
+   "y2020": 1.27,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|126|BIL|변동|50": {
+   "is": {
+    "cagr": 8.37,
+    "mdd": -13.4,
+    "sharpe": 0.745,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 10.84,
+    "mdd": -21.6,
+    "sharpe": 0.869,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.64,
+    "mdd": -10.2,
+    "sharpe": 1.191,
+    "yrs": 2.8
+   },
+   "y2022": -14.97,
+   "y2020": 10.55,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|189|IEF|그대로|100": {
+   "is": {
+    "cagr": 4.92,
+    "mdd": -23.6,
+    "sharpe": 0.406,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 7.62,
+    "mdd": -34.3,
+    "sharpe": 0.528,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 12.83,
+    "mdd": -13.3,
+    "sharpe": 0.925,
+    "yrs": 2.8
+   },
+   "y2022": -17.5,
+   "y2020": 2.05,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|189|IEF|그대로|50": {
+   "is": {
+    "cagr": 7.66,
+    "mdd": -15.0,
+    "sharpe": 0.655,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 10.88,
+    "mdd": -27.2,
+    "sharpe": 0.786,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.93,
+    "mdd": -12.0,
+    "sharpe": 1.174,
+    "yrs": 2.8
+   },
+   "y2022": -17.13,
+   "y2020": 11.31,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|189|IEF|변동|100": {
+   "is": {
+    "cagr": 4.96,
+    "mdd": -20.5,
+    "sharpe": 0.436,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 7.37,
+    "mdd": -23.4,
+    "sharpe": 0.59,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 11.81,
+    "mdd": -11.8,
+    "sharpe": 0.906,
+    "yrs": 2.8
+   },
+   "y2022": -16.63,
+   "y2020": 6.55,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|189|IEF|변동|50": {
+   "is": {
+    "cagr": 7.66,
+    "mdd": -13.7,
+    "sharpe": 0.682,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 10.71,
+    "mdd": -21.6,
+    "sharpe": 0.835,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.39,
+    "mdd": -11.0,
+    "sharpe": 1.169,
+    "yrs": 2.8
+   },
+   "y2022": -16.71,
+   "y2020": 13.38,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|189|BIL|그대로|100": {
+   "is": {
+    "cagr": 3.61,
+    "mdd": -24.8,
+    "sharpe": 0.327,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 7.66,
+    "mdd": -34.3,
+    "sharpe": 0.536,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 12.3,
+    "mdd": -13.3,
+    "sharpe": 0.893,
+    "yrs": 2.8
+   },
+   "y2022": -12.15,
+   "y2020": 1.45,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|189|BIL|그대로|50": {
+   "is": {
+    "cagr": 6.93,
+    "mdd": -15.4,
+    "sharpe": 0.599,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 10.9,
+    "mdd": -27.2,
+    "sharpe": 0.792,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.65,
+    "mdd": -12.0,
+    "sharpe": 1.157,
+    "yrs": 2.8
+   },
+   "y2022": -14.5,
+   "y2020": 10.97,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|189|BIL|변동|100": {
+   "is": {
+    "cagr": 3.69,
+    "mdd": -21.7,
+    "sharpe": 0.355,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 7.46,
+    "mdd": -23.4,
+    "sharpe": 0.607,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 11.28,
+    "mdd": -11.8,
+    "sharpe": 0.872,
+    "yrs": 2.8
+   },
+   "y2022": -11.18,
+   "y2020": 6.04,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|189|BIL|변동|50": {
+   "is": {
+    "cagr": 6.95,
+    "mdd": -14.0,
+    "sharpe": 0.624,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 10.74,
+    "mdd": -21.6,
+    "sharpe": 0.844,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.12,
+    "mdd": -11.0,
+    "sharpe": 1.151,
+    "yrs": 2.8
+   },
+   "y2022": -14.05,
+   "y2020": 13.09,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|252|IEF|그대로|100": {
+   "is": {
+    "cagr": 7.48,
+    "mdd": -19.9,
+    "sharpe": 0.546,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 8.01,
+    "mdd": -34.3,
+    "sharpe": 0.547,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.92,
+    "mdd": -12.0,
+    "sharpe": 1.153,
+    "yrs": 2.8
+   },
+   "y2022": -17.82,
+   "y2020": 2.05,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|252|IEF|그대로|50": {
+   "is": {
+    "cagr": 8.96,
+    "mdd": -15.5,
+    "sharpe": 0.723,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 11.09,
+    "mdd": -27.2,
+    "sharpe": 0.797,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 17.5,
+    "mdd": -11.3,
+    "sharpe": 1.298,
+    "yrs": 2.8
+   },
+   "y2022": -17.28,
+   "y2020": 11.31,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|252|IEF|변동|100": {
+   "is": {
+    "cagr": 6.77,
+    "mdd": -18.9,
+    "sharpe": 0.551,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 7.96,
+    "mdd": -24.6,
+    "sharpe": 0.634,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 14.82,
+    "mdd": -11.4,
+    "sharpe": 1.129,
+    "yrs": 2.8
+   },
+   "y2022": -16.94,
+   "y2020": 6.55,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|252|IEF|변동|50": {
+   "is": {
+    "cagr": 8.57,
+    "mdd": -14.9,
+    "sharpe": 0.733,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 11.01,
+    "mdd": -21.6,
+    "sharpe": 0.86,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 16.94,
+    "mdd": -10.2,
+    "sharpe": 1.288,
+    "yrs": 2.8
+   },
+   "y2022": -16.89,
+   "y2020": 13.38,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|252|BIL|그대로|100": {
+   "is": {
+    "cagr": 6.31,
+    "mdd": -19.9,
+    "sharpe": 0.486,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 8.56,
+    "mdd": -34.3,
+    "sharpe": 0.585,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.54,
+    "mdd": -12.0,
+    "sharpe": 1.131,
+    "yrs": 2.8
+   },
+   "y2022": -12.03,
+   "y2020": 1.45,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|252|BIL|그대로|50": {
+   "is": {
+    "cagr": 8.32,
+    "mdd": -15.5,
+    "sharpe": 0.677,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 11.36,
+    "mdd": -27.2,
+    "sharpe": 0.82,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 17.31,
+    "mdd": -11.3,
+    "sharpe": 1.287,
+    "yrs": 2.8
+   },
+   "y2022": -14.43,
+   "y2020": 10.97,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|252|BIL|변동|100": {
+   "is": {
+    "cagr": 5.62,
+    "mdd": -18.4,
+    "sharpe": 0.486,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 8.54,
+    "mdd": -23.4,
+    "sharpe": 0.69,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 14.44,
+    "mdd": -11.1,
+    "sharpe": 1.106,
+    "yrs": 2.8
+   },
+   "y2022": -11.01,
+   "y2020": 6.04,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·EFA|252|BIL|변동|50": {
+   "is": {
+    "cagr": 7.94,
+    "mdd": -14.7,
+    "sharpe": 0.685,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 11.3,
+    "mdd": -21.6,
+    "sharpe": 0.887,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 16.74,
+    "mdd": -10.2,
+    "sharpe": 1.276,
+    "yrs": 2.8
+   },
+   "y2022": -13.98,
+   "y2020": 13.09,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|126|IEF|그대로|100": {
+   "is": {
+    "cagr": 8.22,
+    "mdd": -24.1,
+    "sharpe": 0.571,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 11.3,
+    "mdd": -30.1,
+    "sharpe": 0.664,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 11.7,
+    "mdd": -15.9,
+    "sharpe": 0.73,
+    "yrs": 2.8
+   },
+   "y2022": -26.07,
+   "y2020": 45.36,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|126|IEF|그대로|50": {
+   "is": {
+    "cagr": 9.34,
+    "mdd": -17.4,
+    "sharpe": 0.731,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.77,
+    "mdd": -24.9,
+    "sharpe": 0.842,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.34,
+    "mdd": -13.8,
+    "sharpe": 1.025,
+    "yrs": 2.8
+   },
+   "y2022": -21.54,
+   "y2020": 32.94,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|126|IEF|변동|100": {
+   "is": {
+    "cagr": 7.71,
+    "mdd": -19.7,
+    "sharpe": 0.59,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 10.16,
+    "mdd": -28.7,
+    "sharpe": 0.686,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 10.92,
+    "mdd": -14.0,
+    "sharpe": 0.718,
+    "yrs": 2.8
+   },
+   "y2022": -24.3,
+   "y2020": 34.73,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|126|IEF|변동|50": {
+   "is": {
+    "cagr": 9.05,
+    "mdd": -15.5,
+    "sharpe": 0.747,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.13,
+    "mdd": -24.0,
+    "sharpe": 0.864,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 14.92,
+    "mdd": -12.9,
+    "sharpe": 1.025,
+    "yrs": 2.8
+   },
+   "y2022": -20.62,
+   "y2020": 27.46,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|126|BIL|그대로|100": {
+   "is": {
+    "cagr": 6.35,
+    "mdd": -24.6,
+    "sharpe": 0.472,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.27,
+    "mdd": -29.1,
+    "sharpe": 0.717,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 11.08,
+    "mdd": -15.9,
+    "sharpe": 0.699,
+    "yrs": 2.8
+   },
+   "y2022": -18.25,
+   "y2020": 45.36,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|126|BIL|그대로|50": {
+   "is": {
+    "cagr": 8.35,
+    "mdd": -18.9,
+    "sharpe": 0.661,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.26,
+    "mdd": -24.4,
+    "sharpe": 0.874,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.02,
+    "mdd": -13.8,
+    "sharpe": 1.007,
+    "yrs": 2.8
+   },
+   "y2022": -17.52,
+   "y2020": 32.94,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|126|BIL|변동|100": {
+   "is": {
+    "cagr": 5.93,
+    "mdd": -20.2,
+    "sharpe": 0.485,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 11.18,
+    "mdd": -20.8,
+    "sharpe": 0.755,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 10.37,
+    "mdd": -14.0,
+    "sharpe": 0.689,
+    "yrs": 2.8
+   },
+   "y2022": -16.12,
+   "y2020": 34.73,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|126|BIL|변동|50": {
+   "is": {
+    "cagr": 8.09,
+    "mdd": -17.1,
+    "sharpe": 0.675,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.64,
+    "mdd": -20.3,
+    "sharpe": 0.901,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 14.63,
+    "mdd": -12.9,
+    "sharpe": 1.009,
+    "yrs": 2.8
+   },
+   "y2022": -16.47,
+   "y2020": 27.46,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|189|IEF|그대로|100": {
+   "is": {
+    "cagr": 7.54,
+    "mdd": -23.8,
+    "sharpe": 0.541,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 9.33,
+    "mdd": -29.1,
+    "sharpe": 0.562,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 12.04,
+    "mdd": -23.4,
+    "sharpe": 0.736,
+    "yrs": 2.8
+   },
+   "y2022": -20.38,
+   "y2020": 28.04,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|189|IEF|그대로|50": {
+   "is": {
+    "cagr": 8.99,
+    "mdd": -16.3,
+    "sharpe": 0.716,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 11.77,
+    "mdd": -24.4,
+    "sharpe": 0.776,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.53,
+    "mdd": -16.7,
+    "sharpe": 1.026,
+    "yrs": 2.8
+   },
+   "y2022": -18.58,
+   "y2020": 24.71,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|189|IEF|변동|100": {
+   "is": {
+    "cagr": 7.16,
+    "mdd": -21.5,
+    "sharpe": 0.559,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 8.58,
+    "mdd": -24.7,
+    "sharpe": 0.59,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 11.11,
+    "mdd": -21.2,
+    "sharpe": 0.731,
+    "yrs": 2.8
+   },
+   "y2022": -19.54,
+   "y2020": 26.21,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|189|IEF|변동|50": {
+   "is": {
+    "cagr": 8.77,
+    "mdd": -15.4,
+    "sharpe": 0.733,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 11.32,
+    "mdd": -21.9,
+    "sharpe": 0.806,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.02,
+    "mdd": -15.6,
+    "sharpe": 1.031,
+    "yrs": 2.8
+   },
+   "y2022": -18.18,
+   "y2020": 23.39,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|189|BIL|그대로|100": {
+   "is": {
+    "cagr": 6.25,
+    "mdd": -22.9,
+    "sharpe": 0.475,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 9.52,
+    "mdd": -29.1,
+    "sharpe": 0.575,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 11.51,
+    "mdd": -23.4,
+    "sharpe": 0.709,
+    "yrs": 2.8
+   },
+   "y2022": -15.22,
+   "y2020": 27.69,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|189|BIL|그대로|50": {
+   "is": {
+    "cagr": 8.29,
+    "mdd": -16.1,
+    "sharpe": 0.666,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 11.86,
+    "mdd": -24.4,
+    "sharpe": 0.785,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.25,
+    "mdd": -16.7,
+    "sharpe": 1.011,
+    "yrs": 2.8
+   },
+   "y2022": -16.0,
+   "y2020": 24.53,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|189|BIL|변동|100": {
+   "is": {
+    "cagr": 5.92,
+    "mdd": -22.4,
+    "sharpe": 0.492,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 8.81,
+    "mdd": -21.2,
+    "sharpe": 0.611,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 10.58,
+    "mdd": -21.2,
+    "sharpe": 0.702,
+    "yrs": 2.8
+   },
+   "y2022": -14.28,
+   "y2020": 26.09,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|189|BIL|변동|50": {
+   "is": {
+    "cagr": 8.09,
+    "mdd": -16.3,
+    "sharpe": 0.682,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 11.43,
+    "mdd": -20.3,
+    "sharpe": 0.819,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 14.74,
+    "mdd": -15.6,
+    "sharpe": 1.016,
+    "yrs": 2.8
+   },
+   "y2022": -15.56,
+   "y2020": 23.32,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|252|IEF|그대로|100": {
+   "is": {
+    "cagr": 12.02,
+    "mdd": -16.5,
+    "sharpe": 0.783,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 15.98,
+    "mdd": -29.1,
+    "sharpe": 0.85,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 24.09,
+    "mdd": -14.8,
+    "sharpe": 1.389,
+    "yrs": 2.8
+   },
+   "y2022": -17.97,
+   "y2020": 45.36,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|252|IEF|그대로|50": {
+   "is": {
+    "cagr": 11.24,
+    "mdd": -13.9,
+    "sharpe": 0.855,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 15.13,
+    "mdd": -24.4,
+    "sharpe": 0.947,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 21.56,
+    "mdd": -13.1,
+    "sharpe": 1.4,
+    "yrs": 2.8
+   },
+   "y2022": -17.36,
+   "y2020": 32.94,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|252|IEF|변동|100": {
+   "is": {
+    "cagr": 11.0,
+    "mdd": -16.0,
+    "sharpe": 0.802,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.47,
+    "mdd": -22.4,
+    "sharpe": 0.909,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 22.61,
+    "mdd": -12.4,
+    "sharpe": 1.372,
+    "yrs": 2.8
+   },
+   "y2022": -17.07,
+   "y2020": 34.73,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|252|IEF|변동|50": {
+   "is": {
+    "cagr": 10.7,
+    "mdd": -13.2,
+    "sharpe": 0.865,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.3,
+    "mdd": -20.7,
+    "sharpe": 0.982,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 20.82,
+    "mdd": -12.0,
+    "sharpe": 1.39,
+    "yrs": 2.8
+   },
+   "y2022": -16.95,
+   "y2020": 27.46,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|252|BIL|그대로|100": {
+   "is": {
+    "cagr": 10.9,
+    "mdd": -16.5,
+    "sharpe": 0.738,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 16.45,
+    "mdd": -29.1,
+    "sharpe": 0.88,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 23.68,
+    "mdd": -14.8,
+    "sharpe": 1.371,
+    "yrs": 2.8
+   },
+   "y2022": -12.19,
+   "y2020": 45.36,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|252|BIL|그대로|50": {
+   "is": {
+    "cagr": 10.63,
+    "mdd": -13.9,
+    "sharpe": 0.815,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 15.35,
+    "mdd": -24.4,
+    "sharpe": 0.965,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 21.36,
+    "mdd": -13.1,
+    "sharpe": 1.39,
+    "yrs": 2.8
+   },
+   "y2022": -14.5,
+   "y2020": 32.94,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|252|BIL|변동|100": {
+   "is": {
+    "cagr": 9.9,
+    "mdd": -15.9,
+    "sharpe": 0.756,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.96,
+    "mdd": -20.8,
+    "sharpe": 0.95,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 22.2,
+    "mdd": -12.4,
+    "sharpe": 1.353,
+    "yrs": 2.8
+   },
+   "y2022": -11.15,
+   "y2020": 34.73,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ·EFA|252|BIL|변동|50": {
+   "is": {
+    "cagr": 10.1,
+    "mdd": -13.2,
+    "sharpe": 0.822,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.54,
+    "mdd": -20.3,
+    "sharpe": 1.003,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 20.62,
+    "mdd": -12.0,
+    "sharpe": 1.379,
+    "yrs": 2.8
+   },
+   "y2022": -14.04,
+   "y2020": 27.46,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|126|IEF|그대로|100": {
+   "is": {
+    "cagr": 10.03,
+    "mdd": -21.6,
+    "sharpe": 0.684,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.41,
+    "mdd": -30.1,
+    "sharpe": 0.721,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 11.77,
+    "mdd": -15.9,
+    "sharpe": 0.757,
+    "yrs": 2.8
+   },
+   "y2022": -26.07,
+   "y2020": 45.36,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|126|IEF|그대로|50": {
+   "is": {
+    "cagr": 10.24,
+    "mdd": -17.4,
+    "sharpe": 0.798,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.33,
+    "mdd": -24.9,
+    "sharpe": 0.876,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.36,
+    "mdd": -13.8,
+    "sharpe": 1.04,
+    "yrs": 2.8
+   },
+   "y2022": -21.54,
+   "y2020": 32.94,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|126|IEF|변동|100": {
+   "is": {
+    "cagr": 9.43,
+    "mdd": -18.8,
+    "sharpe": 0.713,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 11.5,
+    "mdd": -28.7,
+    "sharpe": 0.768,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 11.63,
+    "mdd": -14.0,
+    "sharpe": 0.781,
+    "yrs": 2.8
+   },
+   "y2022": -24.3,
+   "y2020": 34.73,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|126|IEF|변동|50": {
+   "is": {
+    "cagr": 9.9,
+    "mdd": -15.5,
+    "sharpe": 0.816,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.81,
+    "mdd": -24.0,
+    "sharpe": 0.908,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.27,
+    "mdd": -12.9,
+    "sharpe": 1.059,
+    "yrs": 2.8
+   },
+   "y2022": -20.62,
+   "y2020": 27.46,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|126|BIL|그대로|100": {
+   "is": {
+    "cagr": 8.13,
+    "mdd": -22.6,
+    "sharpe": 0.586,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.31,
+    "mdd": -29.1,
+    "sharpe": 0.774,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 12.04,
+    "mdd": -15.9,
+    "sharpe": 0.775,
+    "yrs": 2.8
+   },
+   "y2022": -18.25,
+   "y2020": 45.36,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|126|BIL|그대로|50": {
+   "is": {
+    "cagr": 9.24,
+    "mdd": -18.9,
+    "sharpe": 0.728,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.77,
+    "mdd": -24.4,
+    "sharpe": 0.907,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.49,
+    "mdd": -13.8,
+    "sharpe": 1.05,
+    "yrs": 2.8
+   },
+   "y2022": -17.52,
+   "y2020": 32.94,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|126|BIL|변동|100": {
+   "is": {
+    "cagr": 7.61,
+    "mdd": -20.0,
+    "sharpe": 0.611,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.44,
+    "mdd": -20.8,
+    "sharpe": 0.838,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 11.93,
+    "mdd": -14.0,
+    "sharpe": 0.803,
+    "yrs": 2.8
+   },
+   "y2022": -16.12,
+   "y2020": 34.73,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|126|BIL|변동|50": {
+   "is": {
+    "cagr": 8.94,
+    "mdd": -17.1,
+    "sharpe": 0.743,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.27,
+    "mdd": -20.3,
+    "sharpe": 0.945,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.42,
+    "mdd": -12.9,
+    "sharpe": 1.071,
+    "yrs": 2.8
+   },
+   "y2022": -16.47,
+   "y2020": 27.46,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|189|IEF|그대로|100": {
+   "is": {
+    "cagr": 10.19,
+    "mdd": -23.0,
+    "sharpe": 0.707,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.18,
+    "mdd": -29.1,
+    "sharpe": 0.708,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 16.21,
+    "mdd": -18.3,
+    "sharpe": 0.955,
+    "yrs": 2.8
+   },
+   "y2022": -20.38,
+   "y2020": 28.04,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|189|IEF|그대로|50": {
+   "is": {
+    "cagr": 10.32,
+    "mdd": -16.3,
+    "sharpe": 0.814,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.21,
+    "mdd": -24.4,
+    "sharpe": 0.866,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 17.63,
+    "mdd": -15.1,
+    "sharpe": 1.146,
+    "yrs": 2.8
+   },
+   "y2022": -18.58,
+   "y2020": 24.71,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|189|IEF|변동|100": {
+   "is": {
+    "cagr": 9.65,
+    "mdd": -20.9,
+    "sharpe": 0.734,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 11.67,
+    "mdd": -24.7,
+    "sharpe": 0.773,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.52,
+    "mdd": -16.3,
+    "sharpe": 0.981,
+    "yrs": 2.8
+   },
+   "y2022": -19.54,
+   "y2020": 26.21,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|189|IEF|변동|50": {
+   "is": {
+    "cagr": 10.02,
+    "mdd": -15.4,
+    "sharpe": 0.831,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.89,
+    "mdd": -21.9,
+    "sharpe": 0.909,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 17.26,
+    "mdd": -14.1,
+    "sharpe": 1.163,
+    "yrs": 2.8
+   },
+   "y2022": -18.18,
+   "y2020": 23.39,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|189|BIL|그대로|100": {
+   "is": {
+    "cagr": 8.86,
+    "mdd": -22.2,
+    "sharpe": 0.646,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.5,
+    "mdd": -29.1,
+    "sharpe": 0.732,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 16.09,
+    "mdd": -18.3,
+    "sharpe": 0.952,
+    "yrs": 2.8
+   },
+   "y2022": -15.22,
+   "y2020": 27.69,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|189|BIL|그대로|50": {
+   "is": {
+    "cagr": 9.6,
+    "mdd": -16.1,
+    "sharpe": 0.763,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.36,
+    "mdd": -24.4,
+    "sharpe": 0.88,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 17.57,
+    "mdd": -15.1,
+    "sharpe": 1.144,
+    "yrs": 2.8
+   },
+   "y2022": -16.0,
+   "y2020": 24.53,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|189|BIL|변동|100": {
+   "is": {
+    "cagr": 8.38,
+    "mdd": -22.4,
+    "sharpe": 0.674,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.05,
+    "mdd": -20.8,
+    "sharpe": 0.808,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.4,
+    "mdd": -16.3,
+    "sharpe": 0.978,
+    "yrs": 2.8
+   },
+   "y2022": -14.28,
+   "y2020": 26.09,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|189|BIL|변동|50": {
+   "is": {
+    "cagr": 9.33,
+    "mdd": -16.3,
+    "sharpe": 0.779,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.07,
+    "mdd": -20.3,
+    "sharpe": 0.927,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 17.2,
+    "mdd": -14.1,
+    "sharpe": 1.16,
+    "yrs": 2.8
+   },
+   "y2022": -15.56,
+   "y2020": 23.32,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|252|IEF|그대로|100": {
+   "is": {
+    "cagr": 13.21,
+    "mdd": -16.5,
+    "sharpe": 0.852,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 16.2,
+    "mdd": -29.1,
+    "sharpe": 0.856,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 23.86,
+    "mdd": -15.9,
+    "sharpe": 1.34,
+    "yrs": 2.8
+   },
+   "y2022": -17.97,
+   "y2020": 45.36,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|252|IEF|그대로|50": {
+   "is": {
+    "cagr": 11.82,
+    "mdd": -13.9,
+    "sharpe": 0.896,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 15.23,
+    "mdd": -24.4,
+    "sharpe": 0.949,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 21.43,
+    "mdd": -13.8,
+    "sharpe": 1.359,
+    "yrs": 2.8
+   },
+   "y2022": -17.36,
+   "y2020": 32.94,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|252|IEF|변동|100": {
+   "is": {
+    "cagr": 12.14,
+    "mdd": -16.0,
+    "sharpe": 0.879,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.53,
+    "mdd": -22.4,
+    "sharpe": 0.909,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 21.8,
+    "mdd": -14.0,
+    "sharpe": 1.306,
+    "yrs": 2.8
+   },
+   "y2022": -17.07,
+   "y2020": 34.73,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|252|IEF|변동|50": {
+   "is": {
+    "cagr": 11.26,
+    "mdd": -13.2,
+    "sharpe": 0.907,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.32,
+    "mdd": -20.7,
+    "sharpe": 0.979,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 20.4,
+    "mdd": -12.9,
+    "sharpe": 1.338,
+    "yrs": 2.8
+   },
+   "y2022": -16.95,
+   "y2020": 27.46,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|252|BIL|그대로|100": {
+   "is": {
+    "cagr": 12.08,
+    "mdd": -16.5,
+    "sharpe": 0.81,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 16.87,
+    "mdd": -29.1,
+    "sharpe": 0.895,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 23.45,
+    "mdd": -15.9,
+    "sharpe": 1.322,
+    "yrs": 2.8
+   },
+   "y2022": -12.19,
+   "y2020": 45.36,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|252|BIL|그대로|50": {
+   "is": {
+    "cagr": 11.22,
+    "mdd": -13.9,
+    "sharpe": 0.855,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 15.56,
+    "mdd": -24.4,
+    "sharpe": 0.972,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 21.22,
+    "mdd": -13.8,
+    "sharpe": 1.349,
+    "yrs": 2.8
+   },
+   "y2022": -14.5,
+   "y2020": 32.94,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|252|BIL|변동|100": {
+   "is": {
+    "cagr": 11.03,
+    "mdd": -15.9,
+    "sharpe": 0.836,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 15.21,
+    "mdd": -20.8,
+    "sharpe": 0.96,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 21.4,
+    "mdd": -14.0,
+    "sharpe": 1.287,
+    "yrs": 2.8
+   },
+   "y2022": -11.15,
+   "y2020": 34.73,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  },
+  "SPY·QQQ|252|BIL|변동|50": {
+   "is": {
+    "cagr": 10.66,
+    "mdd": -13.2,
+    "sharpe": 0.864,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.65,
+    "mdd": -20.3,
+    "sharpe": 1.006,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 20.2,
+    "mdd": -12.9,
+    "sharpe": 1.328,
+    "yrs": 2.8
+   },
+   "y2022": -14.04,
+   "y2020": 27.46,
+   "slot_used_oos_pct": 50.0,
+   "trades": 102,
+   "avg_trade": -0.15
+  }
+ },
+ "base_alone": {
+  "지금 기본 칸": {
+   "is": {
+    "cagr": 10.19,
+    "mdd": -18.7,
+    "sharpe": 0.847,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 14.12,
+    "mdd": -20.0,
+    "sharpe": 1.046,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 18.58,
+    "mdd": -12.7,
+    "sharpe": 1.304,
+    "yrs": 2.8
+   },
+   "y2022": -17.22,
+   "y2020": 20.4
+  },
+  "SPY·EFA|126|IEF|그대로": {
+   "is": {
+    "cagr": 9.28,
+    "mdd": -18.2,
+    "sharpe": 0.709,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 6.38,
+    "mdd": -33.7,
+    "sharpe": 0.472,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.02,
+    "mdd": -11.5,
+    "sharpe": 1.05,
+    "yrs": 2.8
+   },
+   "y2022": -24.33,
+   "y2020": -5.97,
+   "eq_days_oos_pct": 82.8
+  },
+  "SPY·EFA|126|BIL|그대로": {
+   "is": {
+    "cagr": 6.79,
+    "mdd": -21.3,
+    "sharpe": 0.565,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 6.72,
+    "mdd": -33.7,
+    "sharpe": 0.501,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 12.34,
+    "mdd": -11.5,
+    "sharpe": 0.893,
+    "yrs": 2.8
+   },
+   "y2022": -15.44,
+   "y2020": -7.39,
+   "eq_days_oos_pct": 82.8
+  },
+  "SPY·EFA|189|IEF|그대로": {
+   "is": {
+    "cagr": 4.47,
+    "mdd": -24.4,
+    "sharpe": 0.375,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 7.09,
+    "mdd": -33.7,
+    "sharpe": 0.498,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 11.87,
+    "mdd": -13.8,
+    "sharpe": 0.853,
+    "yrs": 2.8
+   },
+   "y2022": -17.83,
+   "y2020": 0.43,
+   "eq_days_oos_pct": 88.3
+  },
+  "SPY·EFA|189|BIL|그대로": {
+   "is": {
+    "cagr": 3.09,
+    "mdd": -25.8,
+    "sharpe": 0.291,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 7.14,
+    "mdd": -33.7,
+    "sharpe": 0.506,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 11.29,
+    "mdd": -13.8,
+    "sharpe": 0.818,
+    "yrs": 2.8
+   },
+   "y2022": -11.95,
+   "y2020": -0.21,
+   "eq_days_oos_pct": 88.3
+  },
+  "SPY·EFA|252|IEF|그대로": {
+   "is": {
+    "cagr": 6.99,
+    "mdd": -20.1,
+    "sharpe": 0.515,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 7.53,
+    "mdd": -33.7,
+    "sharpe": 0.518,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.27,
+    "mdd": -12.4,
+    "sharpe": 1.098,
+    "yrs": 2.8
+   },
+   "y2022": -18.15,
+   "y2020": 0.43,
+   "eq_days_oos_pct": 86.7
+  },
+  "SPY·EFA|252|BIL|그대로": {
+   "is": {
+    "cagr": 5.8,
+    "mdd": -20.1,
+    "sharpe": 0.453,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 8.13,
+    "mdd": -33.7,
+    "sharpe": 0.56,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 14.84,
+    "mdd": -12.4,
+    "sharpe": 1.074,
+    "yrs": 2.8
+   },
+   "y2022": -11.78,
+   "y2020": -0.21,
+   "eq_days_oos_pct": 86.7
+  },
+  "SPY·QQQ·EFA|126|IEF|그대로": {
+   "is": {
+    "cagr": 8.14,
+    "mdd": -24.3,
+    "sharpe": 0.564,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 11.1,
+    "mdd": -30.8,
+    "sharpe": 0.643,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 10.58,
+    "mdd": -17.2,
+    "sharpe": 0.65,
+    "yrs": 2.8
+   },
+   "y2022": -27.25,
+   "y2020": 48.41,
+   "eq_days_oos_pct": 88.0
+  },
+  "SPY·QQQ·EFA|126|BIL|그대로": {
+   "is": {
+    "cagr": 6.18,
+    "mdd": -25.0,
+    "sharpe": 0.459,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.18,
+    "mdd": -28.6,
+    "sharpe": 0.7,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 9.9,
+    "mdd": -17.2,
+    "sharpe": 0.617,
+    "yrs": 2.8
+   },
+   "y2022": -18.7,
+   "y2020": 48.41,
+   "eq_days_oos_pct": 88.0
+  },
+  "SPY·QQQ·EFA|189|IEF|그대로": {
+   "is": {
+    "cagr": 7.14,
+    "mdd": -24.6,
+    "sharpe": 0.514,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 8.93,
+    "mdd": -28.6,
+    "sharpe": 0.534,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 10.94,
+    "mdd": -25.6,
+    "sharpe": 0.657,
+    "yrs": 2.8
+   },
+   "y2022": -21.0,
+   "y2020": 28.91,
+   "eq_days_oos_pct": 89.9
+  },
+  "SPY·QQQ·EFA|189|BIL|그대로": {
+   "is": {
+    "cagr": 5.78,
+    "mdd": -23.6,
+    "sharpe": 0.444,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 9.14,
+    "mdd": -28.6,
+    "sharpe": 0.547,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 10.36,
+    "mdd": -25.6,
+    "sharpe": 0.629,
+    "yrs": 2.8
+   },
+   "y2022": -15.35,
+   "y2020": 28.53,
+   "eq_days_oos_pct": 89.9
+  },
+  "SPY·QQQ·EFA|252|IEF|그대로": {
+   "is": {
+    "cagr": 12.02,
+    "mdd": -16.5,
+    "sharpe": 0.779,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 16.28,
+    "mdd": -28.6,
+    "sharpe": 0.847,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 24.21,
+    "mdd": -16.3,
+    "sharpe": 1.342,
+    "yrs": 2.8
+   },
+   "y2022": -18.32,
+   "y2020": 48.41,
+   "eq_days_oos_pct": 89.2
+  },
+  "SPY·QQQ·EFA|252|BIL|그대로": {
+   "is": {
+    "cagr": 10.88,
+    "mdd": -16.5,
+    "sharpe": 0.734,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 16.8,
+    "mdd": -28.6,
+    "sharpe": 0.878,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 23.75,
+    "mdd": -16.3,
+    "sharpe": 1.323,
+    "yrs": 2.8
+   },
+   "y2022": -11.96,
+   "y2020": 48.41,
+   "eq_days_oos_pct": 89.2
+  },
+  "SPY·QQQ|126|IEF|그대로": {
+   "is": {
+    "cagr": 10.13,
+    "mdd": -21.6,
+    "sharpe": 0.688,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.32,
+    "mdd": -30.8,
+    "sharpe": 0.703,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 10.64,
+    "mdd": -17.2,
+    "sharpe": 0.672,
+    "yrs": 2.8
+   },
+   "y2022": -27.25,
+   "y2020": 48.41,
+   "eq_days_oos_pct": 83.8
+  },
+  "SPY·QQQ|126|BIL|그대로": {
+   "is": {
+    "cagr": 8.13,
+    "mdd": -22.6,
+    "sharpe": 0.585,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 13.31,
+    "mdd": -28.6,
+    "sharpe": 0.76,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 10.94,
+    "mdd": -17.2,
+    "sharpe": 0.69,
+    "yrs": 2.8
+   },
+   "y2022": -18.7,
+   "y2020": 48.41,
+   "eq_days_oos_pct": 83.8
+  },
+  "SPY·QQQ|189|IEF|그대로": {
+   "is": {
+    "cagr": 10.1,
+    "mdd": -23.3,
+    "sharpe": 0.698,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.05,
+    "mdd": -28.6,
+    "sharpe": 0.687,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.5,
+    "mdd": -19.9,
+    "sharpe": 0.884,
+    "yrs": 2.8
+   },
+   "y2022": -21.0,
+   "y2020": 28.91,
+   "eq_days_oos_pct": 86.6
+  },
+  "SPY·QQQ|189|BIL|그대로": {
+   "is": {
+    "cagr": 8.7,
+    "mdd": -22.9,
+    "sharpe": 0.634,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 12.41,
+    "mdd": -28.6,
+    "sharpe": 0.713,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 15.37,
+    "mdd": -19.9,
+    "sharpe": 0.88,
+    "yrs": 2.8
+   },
+   "y2022": -15.35,
+   "y2020": 28.53,
+   "eq_days_oos_pct": 86.6
+  },
+  "SPY·QQQ|252|IEF|그대로": {
+   "is": {
+    "cagr": 13.35,
+    "mdd": -16.5,
+    "sharpe": 0.856,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 16.52,
+    "mdd": -28.6,
+    "sharpe": 0.853,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 23.94,
+    "mdd": -17.2,
+    "sharpe": 1.291,
+    "yrs": 2.8
+   },
+   "y2022": -18.32,
+   "y2020": 48.41,
+   "eq_days_oos_pct": 88.3
+  },
+  "SPY·QQQ|252|BIL|그대로": {
+   "is": {
+    "cagr": 12.19,
+    "mdd": -16.5,
+    "sharpe": 0.814,
+    "yrs": 8.5
+   },
+   "oos": {
+    "cagr": 17.26,
+    "mdd": -28.6,
+    "sharpe": 0.894,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 23.49,
+    "mdd": -17.2,
+    "sharpe": 1.272,
+    "yrs": 2.8
+   },
+   "y2022": -11.96,
+   "y2020": 48.41,
+   "eq_days_oos_pct": 88.3
+  }
+ },
+ "agree_with_regC_pct": {
+  "SPY·EFA|126|IEF|그대로": 89.2,
+  "SPY·EFA|126|BIL|그대로": 89.2,
+  "SPY·EFA|189|IEF|그대로": 88.0,
+  "SPY·EFA|189|BIL|그대로": 88.0,
+  "SPY·EFA|252|IEF|그대로": 85.1,
+  "SPY·EFA|252|BIL|그대로": 85.1,
+  "SPY·QQQ·EFA|126|IEF|그대로": 86.6,
+  "SPY·QQQ·EFA|126|BIL|그대로": 86.6,
+  "SPY·QQQ·EFA|189|IEF|그대로": 86.4,
+  "SPY·QQQ·EFA|189|BIL|그대로": 86.4,
+  "SPY·QQQ·EFA|252|IEF|그대로": 83.8,
+  "SPY·QQQ·EFA|252|BIL|그대로": 83.8,
+  "SPY·QQQ|126|IEF|그대로": 88.0,
+  "SPY·QQQ|126|BIL|그대로": 88.0,
+  "SPY·QQQ|189|IEF|그대로": 88.1,
+  "SPY·QQQ|189|BIL|그대로": 88.1,
+  "SPY·QQQ|252|IEF|그대로": 83.3,
+  "SPY·QQQ|252|BIL|그대로": 83.3
+ },
+ "shakes": {
+  "기간×0.8": {
+   "oos": {
+    "cagr": 13.52,
+    "mdd": -21.6,
+    "sharpe": 0.926,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 17.28,
+    "mdd": -14.1,
+    "sharpe": 1.147,
+    "yrs": 2.8
+   }
+  },
+  "기간×1.2": {
+   "oos": {
+    "cagr": 13.7,
+    "mdd": -23.4,
+    "sharpe": 0.931,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 19.51,
+    "mdd": -14.1,
+    "sharpe": 1.264,
+    "yrs": 2.8
+   }
+  },
+  "칸×0.8": {
+   "oos": {
+    "cagr": 14.35,
+    "mdd": -20.7,
+    "sharpe": 0.981,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 20.35,
+    "mdd": -13.1,
+    "sharpe": 1.328,
+    "yrs": 2.8
+   }
+  },
+  "칸×1.2": {
+   "oos": {
+    "cagr": 14.29,
+    "mdd": -20.8,
+    "sharpe": 0.977,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 20.45,
+    "mdd": -12.6,
+    "sharpe": 1.348,
+    "yrs": 2.8
+   }
+  },
+  "섞는 몫 40%": {
+   "oos": {
+    "cagr": 14.27,
+    "mdd": -20.4,
+    "sharpe": 0.991,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 20.11,
+    "mdd": -12.6,
+    "sharpe": 1.343,
+    "yrs": 2.8
+   }
+  },
+  "섞는 몫 60%": {
+   "oos": {
+    "cagr": 14.37,
+    "mdd": -21.0,
+    "sharpe": 0.966,
+    "yrs": 9.9
+   },
+   "like": {
+    "cagr": 20.68,
+    "mdd": -13.1,
+    "sharpe": 1.333,
+    "yrs": 2.8
+   }
+  }
+ },
+ "shake_ok": false,
+ "n_beat_sharpe": 0,
+ "n_beat_spy_cagr": 14,
+ "n_all3": 0,
+ "verdict": "reject",
+ "rank_corr_is_oos": 0.83,
+ "secs": 14
+}

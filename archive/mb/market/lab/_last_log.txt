@@ -1,17 +1,5 @@
-=== src/lab/k1211_vote.py 2026-12-11 07:30:06 KST
-/tmp/tmp.utnRX7UnUS/r/src/lab/k1211_vote.py:65: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  R = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "markets": {}, "skip": {}}
-000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
-399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
-HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
-{"verdict": {"main": false, "robust_n": 0, "pass": false}, "all5": {"front": {"n": 10, "sharpe_win": 2, "cagr_vote": 2.95, "cagr_now": 7.38, "mdd_vote": -24.9, "mdd_now": -30.1, "turn_vote": 6.7, "turn_now": 10.0, "c1": false, "c2": false, "c3": true, "pass": false}, "back": {"n": 8, "sharpe_win": 3, "cagr_vote": 1.55, "cagr_now": 1.61, "mdd_vote": -10.3, "mdd_now": -15.7, "turn_vote": 6.8, "turn_now": 11.9, "c1": false, "c2": false, "c3": true, "pass": false}, "front_all": {"n": 10, "sharpe_win": 2, "cagr_vote": 7.64, "cagr_now": 10.62, "mdd_vote": -43.3, "mdd_now": -44.7, "turn_vote": 7.6, "turn_now": 12.1, "c1": false, "c2": false, "c3": true, "pass": false}, "back_all": {"n": 10, "sharpe_win": 5, "cagr_vote": 4.46, "cagr_now": 3.82, "mdd_vote": -29.9, "mdd_now": -36.3, "turn_vote": 8.3, "turn_now": 15.1, "c1": false, "c2": true, "c3": true, "pass": false}}}
+=== src/lab/k1211_shelter.py 2026-12-11 07:42:05 KST
+/tmp/tmp.wLHmgs9KTL/r/src/lab/k1211_shelter.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  R = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "ok": False, "steps": []}
+{"at": "2026-12-11 07:42 UTC", "ok": true, "steps": [["clone", 0, "dating files:  97% (181/186)\nUpdating files:  98% (183/186)\nUpdating files:  99% (185/186)\nUpdating files: 100% (186/186)\nUpdating files: 100% (186/186), done.\n"], ["sparse", 0, ""]], "free_gb": 42.4, "sha": "51c87f5", "files": 981, "mb": 60.7, "ver": "20261211c"}
 === 끝 코드=0

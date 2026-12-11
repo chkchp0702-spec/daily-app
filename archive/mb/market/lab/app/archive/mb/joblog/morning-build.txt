@@ -1,0 +1,49 @@
+20261210T220804Z.log
+▶ 검산 data/2026-12-11.json
+⚔️ 1:1 대결 새로움 OK — 씨티 (美 반도체 리서치) vs 골드만삭스 (AI 업종 전략)
+
+🎯 예고 규칙: 통과
+💬 고객 질문 답 25개 OK
+항목                               입력                 수집                           차이         판정
+S&P500                           7,047              7,047 (4:15 PM EST)          +0         OK
+나스닥 / 美 반도체                      23,334             23,334 (12/10 23:30)         -0         OK
+美 10년 금리                         4.93%              4.93 (2026-12-10)            +0.00      OK
+코스피 / 코스닥 (12/10)                5,351              5,351 (12/10/26 JST)         -0         OK
+외국인 코스피 (12/10)                  −5,429억            -5,429 (2026-12-10)          +0         OK
+VIX / 원·달러 / 달러지수                26.3               26.3 (12/10 17:00)           +0.0       OK
+series foreign_kospi 2026-12-10  -5429              -5,429 (2026-12-10)          +0         OK
+series us10y 2026-12-10          4.93               4.93 (2026-12-10)            +0.00      OK
+
+어긋남 0건 — 통과
+집중: 통신·미디어 · 나라 1위 중국 · 성적 36/75
+▶ 리포트 만들기
+[Market_Strategy_Report_2026_12_11_AM] pages=8 p1:+105px p2:+240px p3:+56px p4:+141px p5:+214px p6:+103px p7:+41px p8:+89px
+[Market_Strategy_Summary_2026_12_11_AM] pages=1 p1:+124px
+장부 갱신: ledger/ledger.json (2026-12-11)
+완료 → /srv/msr/runs/morning-build.GnAanm/repo/reports/2026-12-11_AM
+완료 → /srv/msr/runs/morning-build.GnAanm/repo/docs/index.html (2026-12-11 AM)
+/srv/msr/runs/morning-build.GnAanm/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
+/srv/msr/runs/morning-build.GnAanm/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
+포트 -3.95% vs S&P -7.92% · 49거래일 · 빠진 시세 []
+$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-10)
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CFLT"}}}
+$CFLT: possibly delisted; no timezone found
+
+2 Failed downloads:
+['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-10)
+['CFLT']: possibly delisted; no timezone found
+기본 -3.95% · 킥 -8.64% · 슬리브 -13.95% · 거래 13 · 들고 있는 것 0
+🗓 빈 종가 채움 0칸 · []
+/srv/msr/runs/morning-build.GnAanm/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  x = d + pd.Timedelta(days=1)
+🎯 집중 🔴 아님(S&P 200일선 -4.4%) · -5.67% vs S&P -7.92% · 기본 -3.95 · 킥 -8.64
+홈 · 성적표 7줄 · 신호 색인 256종목 · 단타 오늘 0건
+push.sh: 올림 (1번째)
+보냄 ☕ 12/11 오늘 한 줄 · 아침판 | ⚡ 11월 CPI 예상 그대로(3.7%·근원 2.9%)·美 10년 금리 제자리(4.92~4.93%)인데 S&P −2.9%·VIX…
+🎯 집중 XLC(20일 S&P보다 +8.2%p) · 돈 들어오는 나라 중국
+💼 비중 변경: 🧭 반도체 2→1 — 예고② 12/10 S&P 20일선 7,322 위 ✗(7,046.57…
+🎯 어제 예고 보류 ✗ ✗ — 앱에서 결과 보기
+아침 알림 보냄
+✅ 리포트 올림: reports/2026-12-11_AM

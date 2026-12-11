@@ -1,0 +1,761 @@
+{
+ "at": "2026-11-30 00:21 UTC",
+ "why": "선 하나로 0↔100% 뒤집는 지금 방식 vs 확인 3가지 · 하락장(1년 고점 −20%↓)만 채점",
+ "rules": {
+  "now": "지금(종가 하루)",
+  "d3": "3일 확인",
+  "band2": "±2% 띠",
+  "half": "반씩 바꾸기"
+ },
+ "markets": {
+  "kospi": {
+   "name": "코스피",
+   "line": 50,
+   "first": "1996-12-11",
+   "last": "2026-11-30",
+   "bear_days": 1514,
+   "res": {
+    "now": {
+     "fee0.001": {
+      "cagr": 5.65,
+      "mdd": -30.0,
+      "days": 1513
+     },
+     "fee0.0025": {
+      "cagr": 3.9,
+      "mdd": -33.9,
+      "days": 1513
+     },
+     "switch_per_yr": 11.2,
+     "flip5": 32,
+     "near_days": 309
+    },
+    "d3": {
+     "fee0.001": {
+      "cagr": 1.04,
+      "mdd": -33.3,
+      "days": 1513
+     },
+     "fee0.0025": {
+      "cagr": 0.14,
+      "mdd": -34.9,
+      "days": 1513
+     },
+     "switch_per_yr": 6.0,
+     "flip5": 6,
+     "near_days": 309
+    },
+    "band2": {
+     "fee0.001": {
+      "cagr": 6.04,
+      "mdd": -27.4,
+      "days": 1513
+     },
+     "fee0.0025": {
+      "cagr": 5.27,
+      "mdd": -27.9,
+      "days": 1513
+     },
+     "switch_per_yr": 4.8,
+     "flip5": 1,
+     "near_days": 309
+    },
+    "half": {
+     "fee0.001": {
+      "cagr": 4.11,
+      "mdd": -30.3,
+      "days": 1513
+     },
+     "fee0.0025": {
+      "cagr": 2.95,
+      "mdd": -32.3,
+      "days": 1513
+     },
+     "switch_per_yr": 15.0,
+     "flip5": 20,
+     "near_days": 309
+    }
+   }
+  },
+  "kosdaq": {
+   "name": "코스닥",
+   "line": 50,
+   "first": "2000-10-16",
+   "last": "2026-11-30",
+   "bear_days": 1575,
+   "res": {
+    "now": {
+     "fee0.001": {
+      "cagr": 17.09,
+      "mdd": -18.4,
+      "days": 1574
+     },
+     "fee0.0025": {
+      "cagr": 15.36,
+      "mdd": -19.9,
+      "days": 1574
+     },
+     "switch_per_yr": 9.9,
+     "flip5": 31,
+     "near_days": 390
+    },
+    "d3": {
+     "fee0.001": {
+      "cagr": 17.5,
+      "mdd": -17.3,
+      "days": 1574
+     },
+     "fee0.0025": {
+      "cagr": 16.66,
+      "mdd": -17.3,
+      "days": 1574
+     },
+     "switch_per_yr": 4.8,
+     "flip5": 2,
+     "near_days": 390
+    },
+    "band2": {
+     "fee0.001": {
+      "cagr": 11.87,
+      "mdd": -17.4,
+      "days": 1574
+     },
+     "fee0.0025": {
+      "cagr": 11.15,
+      "mdd": -17.5,
+      "days": 1574
+     },
+     "switch_per_yr": 4.3,
+     "flip5": 1,
+     "near_days": 390
+    },
+    "half": {
+     "fee0.001": {
+      "cagr": 17.59,
+      "mdd": -14.5,
+      "days": 1574
+     },
+     "fee0.0025": {
+      "cagr": 16.45,
+      "mdd": -15.2,
+      "days": 1574
+     },
+     "switch_per_yr": 13.0,
+     "flip5": 20,
+     "near_days": 390
+    }
+   }
+  },
+  "nikkei": {
+   "name": "닛케이225",
+   "line": 50,
+   "first": "1965-01-05",
+   "last": "2026-11-30",
+   "bear_days": 2294,
+   "res": {
+    "now": {
+     "fee0.001": {
+      "cagr": 3.84,
+      "mdd": -23.2,
+      "days": 2294
+     },
+     "fee0.0025": {
+      "cagr": 1.36,
+      "mdd": -31.5,
+      "days": 2294
+     },
+     "switch_per_yr": 16.1,
+     "flip5": 79,
+     "near_days": 740
+    },
+    "d3": {
+     "fee0.001": {
+      "cagr": 2.13,
+      "mdd": -30.4,
+      "days": 2294
+     },
+     "fee0.0025": {
+      "cagr": 1.14,
+      "mdd": -33.3,
+      "days": 2294
+     },
+     "switch_per_yr": 6.5,
+     "flip5": 10,
+     "near_days": 740
+    },
+    "band2": {
+     "fee0.001": {
+      "cagr": 3.13,
+      "mdd": -27.0,
+      "days": 2294
+     },
+     "fee0.0025": {
+      "cagr": 2.32,
+      "mdd": -29.6,
+      "days": 2294
+     },
+     "switch_per_yr": 5.3,
+     "flip5": 3,
+     "near_days": 740
+    },
+    "half": {
+     "fee0.001": {
+      "cagr": 3.21,
+      "mdd": -26.5,
+      "days": 2294
+     },
+     "fee0.0025": {
+      "cagr": 1.85,
+      "mdd": -29.8,
+      "days": 2294
+     },
+     "switch_per_yr": 17.7,
+     "flip5": 42,
+     "near_days": 740
+    }
+   }
+  },
+  "shanghai": {
+   "name": "상해종합",
+   "line": 200,
+   "first": "1997-07-02",
+   "last": "2026-11-27",
+   "bear_days": 1676,
+   "res": {
+    "now": {
+     "fee0.001": {
+      "cagr": 3.33,
+      "mdd": -15.1,
+      "days": 1676
+     },
+     "fee0.0025": {
+      "cagr": 3.1,
+      "mdd": -15.3,
+      "days": 1676
+     },
+     "switch_per_yr": 1.5,
+     "flip5": 3,
+     "near_days": 91
+    },
+    "d3": {
+     "fee0.001": {
+      "cagr": 1.35,
+      "mdd": -28.2,
+      "days": 1676
+     },
+     "fee0.0025": {
+      "cagr": 1.19,
+      "mdd": -28.3,
+      "days": 1676
+     },
+     "switch_per_yr": 1.1,
+     "flip5": 0,
+     "near_days": 91
+    },
+    "band2": {
+     "fee0.001": {
+      "cagr": 4.57,
+      "mdd": -15.0,
+      "days": 1676
+     },
+     "fee0.0025": {
+      "cagr": 4.42,
+      "mdd": -15.1,
+      "days": 1676
+     },
+     "switch_per_yr": 0.9,
+     "flip5": 0,
+     "near_days": 91
+    },
+    "half": {
+     "fee0.001": {
+      "cagr": 3.05,
+      "mdd": -21.7,
+      "days": 1676
+     },
+     "fee0.0025": {
+      "cagr": 2.89,
+      "mdd": -21.8,
+      "days": 1676
+     },
+     "switch_per_yr": 2.1,
+     "flip5": 0,
+     "near_days": 91
+    }
+   }
+  },
+  "shenzhen": {
+   "name": "심천성분",
+   "line": 50,
+   "first": "1997-08-22",
+   "last": "2026-11-27",
+   "bear_days": 2445,
+   "res": {
+    "now": {
+     "fee0.001": {
+      "cagr": 8.21,
+      "mdd": -26.5,
+      "days": 2444
+     },
+     "fee0.0025": {
+      "cagr": 5.92,
+      "mdd": -33.1,
+      "days": 2444
+     },
+     "switch_per_yr": 14.2,
+     "flip5": 80,
+     "near_days": 657
+    },
+    "d3": {
+     "fee0.001": {
+      "cagr": 7.91,
+      "mdd": -25.5,
+      "days": 2444
+     },
+     "fee0.0025": {
+      "cagr": 6.93,
+      "mdd": -27.3,
+      "days": 2444
+     },
+     "switch_per_yr": 6.1,
+     "flip5": 7,
+     "near_days": 657
+    },
+    "band2": {
+     "fee0.001": {
+      "cagr": 10.73,
+      "mdd": -23.3,
+      "days": 2444
+     },
+     "fee0.0025": {
+      "cagr": 10.03,
+      "mdd": -24.6,
+      "days": 2444
+     },
+     "switch_per_yr": 4.2,
+     "flip5": 4,
+     "near_days": 657
+    },
+    "half": {
+     "fee0.001": {
+      "cagr": 8.3,
+      "mdd": -22.5,
+      "days": 2444
+     },
+     "fee0.0025": {
+      "cagr": 6.87,
+      "mdd": -26.3,
+      "days": 2444
+     },
+     "switch_per_yr": 17.7,
+     "flip5": 57,
+     "near_days": 657
+    }
+   }
+  },
+  "hsi": {
+   "name": "항셍",
+   "line": 50,
+   "first": "1986-12-31",
+   "last": "2026-11-27",
+   "bear_days": 2452,
+   "res": {
+    "now": {
+     "fee0.001": {
+      "cagr": 8.01,
+      "mdd": -20.0,
+      "days": 2452
+     },
+     "fee0.0025": {
+      "cagr": 6.0,
+      "mdd": -21.1,
+      "days": 2452
+     },
+     "switch_per_yr": 12.5,
+     "flip5": 54,
+     "near_days": 733
+    },
+    "d3": {
+     "fee0.001": {
+      "cagr": 8.81,
+      "mdd": -17.1,
+      "days": 2452
+     },
+     "fee0.0025": {
+      "cagr": 7.69,
+      "mdd": -18.8,
+      "days": 2452
+     },
+     "switch_per_yr": 6.9,
+     "flip5": 11,
+     "near_days": 733
+    },
+    "band2": {
+     "fee0.001": {
+      "cagr": 6.58,
+      "mdd": -23.1,
+      "days": 2452
+     },
+     "fee0.0025": {
+      "cagr": 5.69,
+      "mdd": -25.4,
+      "days": 2452
+     },
+     "switch_per_yr": 5.5,
+     "flip5": 2,
+     "near_days": 733
+    },
+    "half": {
+     "fee0.001": {
+      "cagr": 7.1,
+      "mdd": -21.2,
+      "days": 2452
+     },
+     "fee0.0025": {
+      "cagr": 5.69,
+      "mdd": -22.6,
+      "days": 2452
+     },
+     "switch_per_yr": 17.7,
+     "flip5": 43,
+     "near_days": 733
+    }
+   }
+  },
+  "hscei": {
+   "name": "항셍 H주",
+   "line": 50,
+   "first": "1993-07-15",
+   "last": "2026-11-27",
+   "bear_days": 3133,
+   "res": {
+    "now": {
+     "fee0.001": {
+      "cagr": 6.76,
+      "mdd": -42.9,
+      "days": 3133
+     },
+     "fee0.0025": {
+      "cagr": 4.7,
+      "mdd": -46.4,
+      "days": 3133
+     },
+     "switch_per_yr": 13.0,
+     "flip5": 80,
+     "near_days": 721
+    },
+    "d3": {
+     "fee0.001": {
+      "cagr": 4.5,
+      "mdd": -47.8,
+      "days": 3133
+     },
+     "fee0.0025": {
+      "cagr": 3.4,
+      "mdd": -49.2,
+      "days": 3133
+     },
+     "switch_per_yr": 7.1,
+     "flip5": 17,
+     "near_days": 721
+    },
+    "band2": {
+     "fee0.001": {
+      "cagr": 4.84,
+      "mdd": -47.4,
+      "days": 3133
+     },
+     "fee0.0025": {
+      "cagr": 3.81,
+      "mdd": -49.7,
+      "days": 3133
+     },
+     "switch_per_yr": 6.6,
+     "flip5": 10,
+     "near_days": 721
+    },
+    "half": {
+     "fee0.001": {
+      "cagr": 6.74,
+      "mdd": -43.7,
+      "days": 3133
+     },
+     "fee0.0025": {
+      "cagr": 5.37,
+      "mdd": -45.9,
+      "days": 3133
+     },
+     "switch_per_yr": 17.1,
+     "flip5": 49,
+     "near_days": 721
+    }
+   }
+  },
+  "sox": {
+   "name": "미국 반도체",
+   "line": 50,
+   "first": "1994-05-04",
+   "last": "2026-11-27",
+   "bear_days": 2332,
+   "res": {
+    "now": {
+     "fee0.001": {
+      "cagr": -2.57,
+      "mdd": -65.8,
+      "days": 2331
+     },
+     "fee0.0025": {
+      "cagr": -5.01,
+      "mdd": -69.3,
+      "days": 2331
+     },
+     "switch_per_yr": 16.9,
+     "flip5": 82,
+     "near_days": 458
+    },
+    "d3": {
+     "fee0.001": {
+      "cagr": -2.73,
+      "mdd": -56.2,
+      "days": 2331
+     },
+     "fee0.0025": {
+      "cagr": -3.83,
+      "mdd": -58.7,
+      "days": 2331
+     },
+     "switch_per_yr": 7.6,
+     "flip5": 11,
+     "near_days": 458
+    },
+    "band2": {
+     "fee0.001": {
+      "cagr": 0.42,
+      "mdd": -48.9,
+      "days": 2331
+     },
+     "fee0.0025": {
+      "cagr": -0.89,
+      "mdd": -51.8,
+      "days": 2331
+     },
+     "switch_per_yr": 8.8,
+     "flip5": 18,
+     "near_days": 458
+    },
+    "half": {
+     "fee0.001": {
+      "cagr": -3.41,
+      "mdd": -61.2,
+      "days": 2331
+     },
+     "fee0.0025": {
+      "cagr": -4.93,
+      "mdd": -64.2,
+      "days": 2331
+     },
+     "switch_per_yr": 21.1,
+     "flip5": 59,
+     "near_days": 458
+    }
+   }
+  },
+  "sp500": {
+   "name": "S&P500",
+   "line": 200,
+   "first": "1927-12-30",
+   "last": "2026-11-27",
+   "bear_days": 3002,
+   "res": {
+    "now": {
+     "fee0.001": {
+      "cagr": 2.55,
+      "mdd": -49.7,
+      "days": 3002
+     },
+     "fee0.0025": {
+      "cagr": 1.91,
+      "mdd": -51.0,
+      "days": 3002
+     },
+     "switch_per_yr": 4.2,
+     "flip5": 26,
+     "near_days": 199
+    },
+    "d3": {
+     "fee0.001": {
+      "cagr": 3.4,
+      "mdd": -50.6,
+      "days": 3002
+     },
+     "fee0.0025": {
+      "cagr": 3.15,
+      "mdd": -51.4,
+      "days": 3002
+     },
+     "switch_per_yr": 1.6,
+     "flip5": 8,
+     "near_days": 199
+    },
+    "band2": {
+     "fee0.001": {
+      "cagr": 2.42,
+      "mdd": -52.6,
+      "days": 3002
+     },
+     "fee0.0025": {
+      "cagr": 2.19,
+      "mdd": -53.2,
+      "days": 3002
+     },
+     "switch_per_yr": 1.5,
+     "flip5": 7,
+     "near_days": 199
+    },
+    "half": {
+     "fee0.001": {
+      "cagr": 3.3,
+      "mdd": -49.6,
+      "days": 3002
+     },
+     "fee0.0025": {
+      "cagr": 2.93,
+      "mdd": -50.5,
+      "days": 3002
+     },
+     "switch_per_yr": 4.9,
+     "flip5": 16,
+     "near_days": 199
+    }
+   }
+  },
+  "nasdaq": {
+   "name": "나스닥",
+   "line": 200,
+   "first": "1971-02-05",
+   "last": "2026-11-27",
+   "bear_days": 2075,
+   "res": {
+    "now": {
+     "fee0.001": {
+      "cagr": 1.32,
+      "mdd": -24.1,
+      "days": 2075
+     },
+     "fee0.0025": {
+      "cagr": 0.64,
+      "mdd": -25.0,
+      "days": 2075
+     },
+     "switch_per_yr": 4.5,
+     "flip5": 20,
+     "near_days": 154
+    },
+    "d3": {
+     "fee0.001": {
+      "cagr": 1.65,
+      "mdd": -24.3,
+      "days": 2075
+     },
+     "fee0.0025": {
+      "cagr": 1.28,
+      "mdd": -25.8,
+      "days": 2075
+     },
+     "switch_per_yr": 2.4,
+     "flip5": 6,
+     "near_days": 154
+    },
+    "band2": {
+     "fee0.001": {
+      "cagr": -1.24,
+      "mdd": -36.7,
+      "days": 2075
+     },
+     "fee0.0025": {
+      "cagr": -1.53,
+      "mdd": -37.9,
+      "days": 2075
+     },
+     "switch_per_yr": 1.9,
+     "flip5": 4,
+     "near_days": 154
+    },
+    "half": {
+     "fee0.001": {
+      "cagr": 0.95,
+      "mdd": -23.7,
+      "days": 2075
+     },
+     "fee0.0025": {
+      "cagr": 0.46,
+      "mdd": -25.7,
+      "days": 2075
+     },
+     "switch_per_yr": 6.4,
+     "flip5": 16,
+     "near_days": 154
+    }
+   }
+  }
+ },
+ "skip": {
+  "star50": "자료 0일",
+  "chinext": "자료 0일",
+  "hstech": "자료 0일"
+ },
+ "summary": {
+  "now": {
+   "rank_sum": 21,
+   "n": 10,
+   "cagr_sum": 54.19,
+   "mdd_sum": -315.7,
+   "flip5": 487,
+   "switch_sum": 104.00000000000001,
+   "wins_vs_now": 0,
+   "avg_rank": 2.1,
+   "avg_cagr": 5.42,
+   "avg_mdd": -31.6,
+   "avg_switch_yr": 10.4
+  },
+  "d3": {
+   "rank_sum": 28,
+   "n": 10,
+   "cagr_sum": 45.56,
+   "mdd_sum": -330.7,
+   "flip5": 78,
+   "switch_sum": 50.1,
+   "wins_vs_now": 4,
+   "avg_rank": 2.8,
+   "avg_cagr": 4.56,
+   "avg_mdd": -33.1,
+   "avg_switch_yr": 5.0
+  },
+  "band2": {
+   "rank_sum": 26,
+   "n": 10,
+   "cagr_sum": 49.36000000000001,
+   "mdd_sum": -318.8,
+   "flip5": 50,
+   "switch_sum": 43.800000000000004,
+   "wins_vs_now": 4,
+   "avg_rank": 2.6,
+   "avg_cagr": 4.94,
+   "avg_mdd": -31.9,
+   "avg_switch_yr": 4.4
+  },
+  "half": {
+   "rank_sum": 25,
+   "n": 10,
+   "cagr_sum": 50.94000000000001,
+   "mdd_sum": -314.9,
+   "flip5": 322,
+   "switch_sum": 132.70000000000002,
+   "wins_vs_now": 3,
+   "avg_rank": 2.5,
+   "avg_cagr": 5.09,
+   "avg_mdd": -31.5,
+   "avg_switch_yr": 13.3
+  }
+ }
+}
