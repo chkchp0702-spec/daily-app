@@ -50,7 +50,7 @@ elif [ "$MODE" = "brain" ]; then
   # 🧪 11/27 서버 실험 칸(lab) — 상태·로그·설명서 + 이번에 나온 결과 파일
   if get inbox_status_lab.json >/dev/null; then
     get market/lab/_api.md >/dev/null || true; get market/lab/_last_log.txt >/dev/null || true
-    for rel in $(python3 -c "import json,sys;[print(x) for x in json.load(open(sys.argv[1])).get('outputs',[]) if x.startswith('market/lab/') and x.endswith(('.json','.md','.txt'))]" "$OUT/inbox_status_lab.json" 2>/dev/null); do get "$rel" >/dev/null || true; done
+    for rel in $(python3 -c "import json,sys;[print(x) for x in json.load(open(sys.argv[1])).get('outputs',[]) if x.startswith('market/lab/') and not x.startswith('market/lab/app') and x.endswith(('.json','.md','.txt'))]" "$OUT/inbox_status_lab.json" 2>/dev/null); do get "$rel" >/dev/null || true; done
   fi
   if get feeds/my_feed.json; then python3 tools/feed_trim.py "$OUT/feeds/my_feed.json" "$OUT/feeds/my_feed_recent.json" && rm -f "$OUT/feeds/my_feed.json"; fi
   echo "{\"at\": \"$(TZ=Asia/Seoul date '+%F %H:%M') KST\", \"from\": \"$SRV\", \"ok\": $ok, \"miss\": $miss, \"missed\": [${missed:-}], \"opt_miss\": $omiss, \"opt_missed\": [${omissed:-}]}" > "$OUT/_pulled.json"
