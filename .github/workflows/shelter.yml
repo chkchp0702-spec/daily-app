@@ -1,0 +1,22 @@
+name: shelter
+# 🛟 12/11 냉정 분석 10차 C13 — 앱 대피소 새로 고침
+#   오라클 서버 실험 칸에 「앱 화면 사본 다시 받기」(src/lab/k1211_shelter.py)를 하루 한 번 요청 → https://168-110-49-71.sslip.io/market/lab/app/
+#   GitHub 가 이 저장소까지 막으면 이 작업도 멈추지만, 서버에는 마지막 사본이 그대로 남아 앱 화면이 열림(서버가 스스로 계산하는 자료는 계속 새로 나옴).
+on:
+  schedule:
+    - cron: "20 20 * * *"   # KST 05:20 매일 (밤 연구 21시대·낮 실험과 안 겹치는 때)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: shelter
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          printf '{"id":"lab-%s","scripts":["src/lab/k1211_shelter.py"],"note":"🛟 앱 대피소 새로 고침(매일 05:20)"}\n' "$(TZ=Asia/Seoul date +%Y%m%d-%H%M)" > inbox/msr/_lab/manifest.json
+      - run: bash scripts/push.sh "shelter $(TZ=Asia/Seoul date '+%F %H:%M')" inbox/msr/_lab/manifest.json
