@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10 16:50",
+ "at": "2026-12-11 07:20",
  "rules": "─ 지수 9개(season_bt 와 같음 · 가격지수) · 그날 종가 기준 · 미국발 신호(신용·금리·VIX·속살)는 아시아 지수엔 하루 늦게 붙임\n  ─ 맞히려는 것\n     하락: 「앞으로 6개월(126거래일) 안에 지금보다 10% 넘게 아래로 간 적이 있다」\n     바닥: (1년 고점보다 −15% 넘게 빠져 있는 날만) 「6개월 뒤 지금보다 높고, 그 사이 −10% 넘게 더 빠지지도 않았다」 = 좋은 매수 자리\n  ─ 경고 신호 15개: 200일선 아래 · 데드크로스(50<200) · 고점 −10% · 과열(200일선과의 거리 상위 10%) · 1년 전보다 낮음 · 변동성 급증 ·\n       최근 10일 안 60일 신저가 · 🇺🇸 신용 악화(하이일드÷국채) · 장단기 금리 뒤집힘 · 뒤집혔다 다시 벌어짐 · VIX 25↑ · 지수는 고점인데 평균 종목은 약함 ·\n       버블 시계 6시↑ · 미 10년 금리 6개월 +1%p · S&P500 200일선 아래\n  ─ 바닥 신호 14개: 저점 10일 넘게 안 깨짐+20일선 위 · 50일선 위 · 200일선 위 · 저점에서 10일 +8% 급반등 · 팔로스루 데이(저점 4~12일 뒤 +1.7%) ·\n       VIX 40↑ 찍고 30 아래 · VIX 20 아래 · 신용 회복 · 연준 금리 인하 중 · 고점 −30% 넘게 쌈 · RSI 30 아래 찍고 40 회복 · 저점이 높아짐 · S&P500 200일선 위 · 3개월 수익 플러스\n  ─ 보는 법 ① 신호별: 켜진 날 확률 ÷ 평소 확률(배수) — 앞(~2012)·뒤(2013~) 둘 다 1.15배 넘고 9개 지수 중 6개 넘게 같은 방향이면 「믿을 만」\n            ② 겹치기: 켜진 신호 수(전체 · 믿을 만한 것만) → 확률 계단 (앞·뒤 따로)\n            ③ 모형: 로지스틱 회귀를 해마다 「그 전 자료만」으로 다시 맞춰 그 해를 맞힘(걸어가며 · 6개월 겹침 빼고) → AUC · 예측 구간별 실제 빈도",
  "wn": {
   "w_b200": "200일선 아래",
@@ -65,7 +65,7 @@
      },
      "2": {
       "p": 51,
-      "n": 2296,
+      "n": 2295,
       "ep": 239
      },
      "3": {
@@ -87,7 +87,7 @@
      },
      "2": {
       "p": 40,
-      "n": 1842,
+      "n": 1841,
       "ep": 191
      },
      "3": {
@@ -96,11 +96,33 @@
       "ep": 83
      }
     },
+    "kosdaq": {
+     "0": {
+      "p": 52,
+      "n": 2246,
+      "ep": 110
+     },
+     "1": {
+      "p": 60,
+      "n": 989,
+      "ep": 197
+     },
+     "2": {
+      "p": 49,
+      "n": 1308,
+      "ep": 196
+     },
+     "3": {
+      "p": 50,
+      "n": 1523,
+      "ep": 79
+     }
+    },
     "kospi": {
      "0": {
       "p": 33,
-      "n": 3188,
-      "ep": 136
+      "n": 3187,
+      "ep": 135
      },
      "1": {
       "p": 30,
@@ -121,7 +143,7 @@
     "nasdaq": {
      "0": {
       "p": 24,
-      "n": 6026,
+      "n": 6027,
       "ep": 136
      },
      "1": {
@@ -143,7 +165,7 @@
     "nikkei": {
      "0": {
       "p": 37,
-      "n": 4468,
+      "n": 4467,
       "ep": 148
      },
      "1": {
@@ -170,8 +192,8 @@
      },
      "1": {
       "p": 32,
-      "n": 1198,
-      "ep": 184
+      "n": 1197,
+      "ep": 183
      },
      "2": {
       "p": 38,
@@ -184,10 +206,32 @@
       "ep": 75
      }
     },
+    "shenzhen": {
+     "0": {
+      "p": 41,
+      "n": 1978,
+      "ep": 101
+     },
+     "1": {
+      "p": 49,
+      "n": 1223,
+      "ep": 196
+     },
+     "2": {
+      "p": 57,
+      "n": 2005,
+      "ep": 192
+     },
+     "3": {
+      "p": 59,
+      "n": 1515,
+      "ep": 84
+     }
+    },
     "sp500": {
      "0": {
       "p": 14,
-      "n": 6407,
+      "n": 6408,
       "ep": 144
      },
      "1": {
@@ -207,199 +251,199 @@
      }
     }
    },
-   "base": 37.7,
-   "n": 61402,
+   "base": 40.1,
+   "n": 74186,
    "from": "1986-01-02",
    "signals": [
     {
      "k": "w_clock6",
      "name": "버블 시계 6시↑",
-     "share": 10.5,
-     "p_on": 58,
-     "p_off": 35,
-     "lift": 1.55,
-     "lift_a": 1.59,
-     "lift_b": 0.89,
-     "mk_ok": 7,
-     "mk_n": 7,
-     "episodes": 451,
-     "fret": 2.0,
+     "share": 10.3,
+     "p_on": 61,
+     "p_off": 38,
+     "lift": 1.51,
+     "lift_a": 1.56,
+     "lift_b": 0.88,
+     "mk_ok": 9,
+     "mk_n": 9,
+     "episodes": 522,
+     "fret": 1.5,
      "good": false,
      "anti": false
     },
     {
      "k": "w_curve",
      "name": "🇺🇸 뒤집혔던 금리차 다시 벌어짐",
-     "share": 9.6,
-     "p_on": 55,
-     "p_off": 36,
-     "lift": 1.46,
-     "lift_a": 1.96,
-     "lift_b": 0.45,
-     "mk_ok": 7,
-     "mk_n": 7,
-     "episodes": 150,
-     "fret": -2.8,
+     "share": 9.7,
+     "p_on": 56,
+     "p_off": 38,
+     "lift": 1.41,
+     "lift_a": 1.92,
+     "lift_b": 0.46,
+     "mk_ok": 9,
+     "mk_n": 9,
+     "episodes": 186,
+     "fret": -4.2,
      "good": false,
      "anti": false
     },
     {
      "k": "w_cred",
      "name": "🇺🇸 신용 악화(하이일드 채권 약세)",
-     "share": 16.9,
-     "p_on": 50,
-     "p_off": 35,
-     "lift": 1.33,
-     "lift_a": 1.44,
-     "lift_b": 0.86,
-     "mk_ok": 7,
-     "mk_n": 7,
-     "episodes": 999,
-     "fret": 3.9,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_dd10",
-     "name": "1년 고점보다 −10%↓",
-     "share": 41.5,
-     "p_on": 48,
-     "p_off": 31,
-     "lift": 1.27,
-     "lift_a": 1.28,
-     "lift_b": 1.18,
-     "mk_ok": 7,
-     "mk_n": 7,
-     "episodes": 774,
+     "share": 17.4,
+     "p_on": 52,
+     "p_off": 38,
+     "lift": 1.29,
+     "lift_a": 1.41,
+     "lift_b": 0.85,
+     "mk_ok": 9,
+     "mk_n": 9,
+     "episodes": 1233,
      "fret": 3.7,
-     "good": true,
+     "good": false,
      "anti": false
     },
     {
      "k": "w_sox",
      "name": "반도체 지수(SOX) 200일선 아래",
-     "share": 29.8,
-     "p_on": 48,
+     "share": 30.3,
+     "p_on": 49,
+     "p_off": 36,
+     "lift": 1.23,
+     "lift_a": 1.2,
+     "lift_b": 1.24,
+     "mk_ok": 7,
+     "mk_n": 9,
+     "episodes": 982,
+     "fret": 4.1,
+     "good": true,
+     "anti": false
+    },
+    {
+     "k": "w_dd10",
+     "name": "1년 고점보다 −10%↓",
+     "share": 44.6,
+     "p_on": 49,
      "p_off": 33,
-     "lift": 1.27,
-     "lift_a": 1.22,
-     "lift_b": 1.31,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 780,
-     "fret": 4.0,
+     "lift": 1.22,
+     "lift_a": 1.23,
+     "lift_b": 1.17,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 972,
+     "fret": 3.6,
      "good": true,
      "anti": false
     },
     {
      "k": "w_b200",
      "name": "200일선 아래",
-     "share": 37.1,
-     "p_on": 47,
-     "p_off": 32,
-     "lift": 1.25,
-     "lift_a": 1.26,
-     "lift_b": 1.2,
-     "mk_ok": 7,
-     "mk_n": 7,
-     "episodes": 873,
-     "fret": 3.6,
+     "share": 39.0,
+     "p_on": 48,
+     "p_off": 35,
+     "lift": 1.21,
+     "lift_a": 1.21,
+     "lift_b": 1.19,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 1101,
+     "fret": 3.5,
      "good": true,
      "anti": false
     },
     {
      "k": "w_usbear",
      "name": "S&P500 200일선 아래",
-     "share": 24.9,
-     "p_on": 47,
-     "p_off": 35,
-     "lift": 1.25,
-     "lift_a": 1.25,
-     "lift_b": 1.14,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 833,
-     "fret": 4.2,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_low60",
-     "name": "최근 10일 안 60일 신저가",
-     "share": 18.3,
-     "p_on": 46,
-     "p_off": 36,
-     "lift": 1.22,
-     "lift_a": 1.25,
-     "lift_b": 1.14,
-     "mk_ok": 7,
-     "mk_n": 7,
-     "episodes": 633,
-     "fret": 4.5,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_rate",
-     "name": "🇺🇸 10년 금리 6개월 새 +1%p",
-     "share": 5.3,
-     "p_on": 46,
+     "share": 25.2,
+     "p_on": 49,
      "p_off": 37,
-     "lift": 1.22,
-     "lift_a": 1.13,
-     "lift_b": 1.38,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 265,
-     "fret": 1.7,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_dc",
-     "name": "데드크로스(50일선<200일선)",
-     "share": 37.4,
-     "p_on": 45,
-     "p_off": 33,
-     "lift": 1.2,
-     "lift_a": 1.22,
-     "lift_b": 1.14,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 161,
-     "fret": 3.7,
+     "lift": 1.21,
+     "lift_a": 1.23,
+     "lift_b": 1.08,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 1020,
+     "fret": 3.9,
      "good": false,
      "anti": false
     },
     {
      "k": "w_oil",
      "name": "유가 6개월 새 +40%",
-     "share": 5.8,
-     "p_on": 45,
-     "p_off": 37,
+     "share": 6.2,
+     "p_on": 48,
+     "p_off": 40,
+     "lift": 1.2,
+     "lift_a": 1.4,
+     "lift_b": 1.05,
+     "mk_ok": 7,
+     "mk_n": 9,
+     "episodes": 498,
+     "fret": -3.6,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_low60",
+     "name": "최근 10일 안 60일 신저가",
+     "share": 19.1,
+     "p_on": 48,
+     "p_off": 38,
      "lift": 1.19,
-     "lift_a": 1.37,
-     "lift_b": 1.08,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 390,
-     "fret": -2.3,
+     "lift_a": 1.23,
+     "lift_b": 1.12,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 788,
+     "fret": 4.4,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_rate",
+     "name": "🇺🇸 10년 금리 6개월 새 +1%p",
+     "share": 5.1,
+     "p_on": 48,
+     "p_off": 40,
+     "lift": 1.19,
+     "lift_a": 1.1,
+     "lift_b": 1.33,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 316,
+     "fret": 1.3,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_dc",
+     "name": "데드크로스(50일선<200일선)",
+     "share": 39.3,
+     "p_on": 47,
+     "p_off": 36,
+     "lift": 1.16,
+     "lift_a": 1.17,
+     "lift_b": 1.12,
+     "mk_ok": 7,
+     "mk_n": 9,
+     "episodes": 202,
+     "fret": 3.8,
      "good": false,
      "anti": false
     },
     {
      "k": "w_mom12",
      "name": "1년 전보다 낮음",
-     "share": 35.1,
-     "p_on": 45,
-     "p_off": 34,
-     "lift": 1.18,
-     "lift_a": 1.26,
-     "lift_b": 1.02,
+     "share": 37.6,
+     "p_on": 46,
+     "p_off": 37,
+     "lift": 1.14,
+     "lift_a": 1.2,
+     "lift_b": 1.04,
      "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 633,
-     "fret": 4.6,
+     "mk_n": 9,
+     "episodes": 820,
+     "fret": 4.9,
      "good": false,
      "anti": false
     },
@@ -407,356 +451,362 @@
      "k": "w_vol",
      "name": "변동성 급증",
      "share": 22.0,
-     "p_on": 44,
-     "p_off": 36,
-     "lift": 1.16,
-     "lift_a": 1.16,
+     "p_on": 46,
+     "p_off": 39,
+     "lift": 1.14,
+     "lift_a": 1.15,
      "lift_b": 1.14,
-     "mk_ok": 7,
-     "mk_n": 7,
-     "episodes": 989,
+     "mk_ok": 9,
+     "mk_n": 9,
+     "episodes": 1176,
      "fret": 4.5,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_fdd10",
-     "name": "고점 −10% 갓 넘음(20일 안)",
-     "share": 8.9,
-     "p_on": 44,
-     "p_off": 37,
-     "lift": 1.15,
-     "lift_a": 1.14,
-     "lift_b": 1.21,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 771,
-     "fret": 5.2,
      "good": false,
      "anti": false
     },
     {
      "k": "w_fdc",
      "name": "데드크로스 갓 남(20일 안)",
-     "share": 4.7,
-     "p_on": 43,
-     "p_off": 37,
-     "lift": 1.13,
-     "lift_a": 1.08,
-     "lift_b": 1.23,
-     "mk_ok": 3,
-     "mk_n": 7,
-     "episodes": 158,
-     "fret": 4.7,
+     "share": 4.9,
+     "p_on": 46,
+     "p_off": 40,
+     "lift": 1.14,
+     "lift_a": 1.1,
+     "lift_b": 1.21,
+     "mk_ok": 5,
+     "mk_n": 9,
+     "episodes": 197,
+     "fret": 3.4,
      "good": false,
      "anti": false
     },
     {
-     "k": "w_hydd",
-     "name": "🇺🇸 하이일드 채권 고점보다 −5%",
-     "share": 10.6,
-     "p_on": 42,
-     "p_off": 37,
-     "lift": 1.11,
+     "k": "w_fdd10",
+     "name": "고점 −10% 갓 넘음(20일 안)",
+     "share": 9.4,
+     "p_on": 45,
+     "p_off": 40,
+     "lift": 1.13,
      "lift_a": 1.12,
-     "lift_b": 1.08,
+     "lift_b": 1.15,
      "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 247,
-     "fret": 8.4,
+     "mk_n": 9,
+     "episodes": 967,
+     "fret": 4.3,
      "good": false,
      "anti": false
     },
     {
      "k": "w_f200",
      "name": "200일선 갓 깨짐(20일 안)",
+     "share": 10.9,
+     "p_on": 45,
+     "p_off": 40,
+     "lift": 1.12,
+     "lift_a": 1.06,
+     "lift_b": 1.22,
+     "mk_ok": 6,
+     "mk_n": 9,
+     "episodes": 1096,
+     "fret": 3.4,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_hydd",
+     "name": "🇺🇸 하이일드 채권 고점보다 −5%",
      "share": 10.5,
-     "p_on": 41,
-     "p_off": 37,
-     "lift": 1.09,
-     "lift_a": 1.04,
-     "lift_b": 1.2,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 870,
-     "fret": 4.3,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_vix25",
-     "name": "VIX 25 위",
-     "share": 17.3,
-     "p_on": 40,
-     "p_off": 37,
-     "lift": 1.06,
+     "p_on": 43,
+     "p_off": 40,
+     "lift": 1.08,
      "lift_a": 1.09,
-     "lift_b": 0.87,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 1127,
-     "fret": 11.0,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_copper",
-     "name": "구리÷금 6개월 새 −10%",
-     "share": 20.0,
-     "p_on": 40,
-     "p_off": 37,
-     "lift": 1.06,
-     "lift_a": 1.26,
-     "lift_b": 0.9,
-     "mk_ok": 4,
-     "mk_n": 7,
-     "episodes": 967,
-     "fret": 8.1,
+     "lift_b": 1.03,
+     "mk_ok": 6,
+     "mk_n": 9,
+     "episodes": 303,
+     "fret": 9.0,
      "good": false,
      "anti": false
     },
     {
      "k": "w_breadth",
      "name": "🇺🇸 지수는 고점인데 평균 종목은 약함",
-     "share": 3.8,
-     "p_on": 39,
-     "p_off": 38,
-     "lift": 1.03,
-     "lift_a": 2.5,
-     "lift_b": 1.05,
+     "share": 3.4,
+     "p_on": 43,
+     "p_off": 40,
+     "lift": 1.07,
+     "lift_a": 2.37,
+     "lift_b": 1.1,
+     "mk_ok": 6,
+     "mk_n": 9,
+     "episodes": 344,
+     "fret": 4.2,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_vix25",
+     "name": "VIX 25 위",
+     "share": 17.7,
+     "p_on": 42,
+     "p_off": 40,
+     "lift": 1.05,
+     "lift_a": 1.09,
+     "lift_b": 0.85,
+     "mk_ok": 6,
+     "mk_n": 9,
+     "episodes": 1388,
+     "fret": 10.4,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_copper",
+     "name": "구리÷금 6개월 새 −10%",
+     "share": 21.0,
+     "p_on": 41,
+     "p_off": 40,
+     "lift": 1.02,
+     "lift_a": 1.21,
+     "lift_b": 0.87,
      "mk_ok": 4,
-     "mk_n": 7,
-     "episodes": 328,
-     "fret": 5.3,
+     "mk_n": 9,
+     "episodes": 1229,
+     "fret": 8.4,
      "good": false,
      "anti": false
     },
     {
      "k": "w_hot",
      "name": "과열(200일선보다 한참 위)",
-     "share": 7.7,
-     "p_on": 37,
-     "p_off": 38,
-     "lift": 0.98,
-     "lift_a": 1.03,
-     "lift_b": 0.82,
-     "mk_ok": 2,
-     "mk_n": 7,
-     "episodes": 380,
-     "fret": 9.4,
+     "share": 7.9,
+     "p_on": 40,
+     "p_off": 40,
+     "lift": 0.99,
+     "lift_a": 0.99,
+     "lift_b": 0.96,
+     "mk_ok": 3,
+     "mk_n": 9,
+     "episodes": 470,
+     "fret": 10.7,
      "good": false,
      "anti": false
     },
     {
      "k": "w_dxy",
      "name": "달러 3개월 새 +5% 강세",
-     "share": 11.4,
-     "p_on": 36,
-     "p_off": 38,
-     "lift": 0.95,
-     "lift_a": 0.9,
-     "lift_b": 1.04,
+     "share": 11.3,
+     "p_on": 37,
+     "p_off": 40,
+     "lift": 0.93,
+     "lift_a": 0.89,
+     "lift_b": 1.0,
      "mk_ok": 2,
-     "mk_n": 7,
-     "episodes": 758,
-     "fret": 5.8,
+     "mk_n": 9,
+     "episodes": 906,
+     "fret": 6.9,
      "good": false,
      "anti": false
     },
     {
      "k": "w_inv",
      "name": "🇺🇸 장단기 금리 뒤집힘",
-     "share": 10.4,
-     "p_on": 34,
-     "p_off": 38,
-     "lift": 0.9,
-     "lift_a": 0.86,
-     "lift_b": 0.99,
+     "share": 10.9,
+     "p_on": 37,
+     "p_off": 41,
+     "lift": 0.92,
+     "lift_a": 0.71,
+     "lift_b": 1.08,
      "mk_ok": 1,
-     "mk_n": 7,
-     "episodes": 165,
-     "fret": 8.1,
+     "mk_n": 9,
+     "episodes": 206,
+     "fret": 9.4,
      "good": false,
      "anti": false
     }
    ],
    "good": [
-    "w_dd10",
     "w_sox",
+    "w_dd10",
     "w_b200"
    ],
    "ladder_good": [
     {
      "lo": 0,
      "hi": 0,
-     "n": 28704,
-     "share": 46.7,
-     "p": 30,
-     "p_a": 32,
-     "p_b": 28,
-     "fret": 5.6
+     "n": 32928,
+     "share": 44.4,
+     "p": 32,
+     "p_a": 34,
+     "p_b": 31,
+     "fret": 5.5
     },
     {
      "lo": 1,
      "hi": 1,
-     "n": 10398,
-     "share": 16.9,
-     "p": 35,
-     "p_a": 33,
-     "p_b": 42,
-     "fret": 5.9
+     "n": 12609,
+     "share": 17.0,
+     "p": 39,
+     "p_a": 36,
+     "p_b": 44,
+     "fret": 5.8
     },
     {
      "lo": 2,
      "hi": 2,
-     "n": 10725,
-     "share": 17.5,
-     "p": 43,
-     "p_a": 44,
-     "p_b": 41,
-     "fret": 4.0
+     "n": 14036,
+     "share": 18.9,
+     "p": 45,
+     "p_a": 45,
+     "p_b": 46,
+     "fret": 3.8
     },
     {
      "lo": 3,
      "hi": 99,
-     "n": 11575,
-     "share": 18.9,
+     "n": 14613,
+     "share": 19.7,
      "p": 54,
      "p_a": 58,
-     "p_b": 41,
-     "fret": 2.9
+     "p_b": 43,
+     "fret": 3.0
     }
    ],
    "oos_ladder": {
-    "auc": 0.515,
-    "brier_skill": -0.032,
-    "base": 37.2,
+    "auc": 0.478,
+    "brier_skill": -0.052,
+    "base": 40.3,
     "bins": [
      {
-      "pred": 28,
-      "real": 39,
-      "n": 6185
-     },
-     {
-      "pred": 30,
-      "real": 28,
-      "n": 6343
-     },
-     {
-      "pred": 35,
+      "pred": 29,
       "real": 43,
-      "n": 6304
+      "n": 8166
      },
      {
-      "pred": 45,
-      "real": 30,
-      "n": 6403
+      "pred": 34,
+      "real": 38,
+      "n": 7442
      },
      {
-      "pred": 56,
-      "real": 46,
-      "n": 6636
+      "pred": 38,
+      "real": 44,
+      "n": 8590
+     },
+     {
+      "pred": 43,
+      "real": 33,
+      "n": 8262
+     },
+     {
+      "pred": 57,
+      "real": 44,
+      "n": 8420
      }
     ],
-    "n": 31871,
+    "n": 40880,
     "from": "2008-01-02",
     "to": "2026-06-11",
     "auc_by_market": {
-     "hscei": 0.447,
-     "hsi": 0.496,
-     "kospi": 0.503,
-     "nasdaq": 0.559,
-     "nikkei": 0.459,
-     "shanghai": 0.478,
-     "sp500": 0.533
+     "hscei": 0.444,
+     "hsi": 0.47,
+     "kosdaq": 0.38,
+     "kospi": 0.484,
+     "nasdaq": 0.546,
+     "nikkei": 0.454,
+     "shanghai": 0.426,
+     "shenzhen": 0.457,
+     "sp500": 0.514
     }
    },
    "oos_logit": {
-    "auc": 0.515,
-    "brier_skill": -0.115,
-    "base": 37.0,
+    "auc": 0.52,
+    "brier_skill": -0.103,
+    "base": 39.9,
     "bins": [
      {
-      "pred": 21,
-      "real": 39,
-      "n": 7058
-     },
-     {
-      "pred": 27,
-      "real": 30,
-      "n": 7056
-     },
-     {
-      "pred": 35,
-      "real": 39,
-      "n": 6997
-     },
-     {
-      "pred": 46,
-      "real": 36,
-      "n": 7139
-     },
-     {
-      "pred": 70,
+      "pred": 22,
       "real": 40,
-      "n": 7079
-     }
-    ],
-    "n": 35329,
-    "from": "2006-01-02",
-    "to": "2026-06-11",
-    "auc_by_market": {
-     "hscei": 0.517,
-     "hsi": 0.527,
-     "kospi": 0.518,
-     "nasdaq": 0.502,
-     "nikkei": 0.442,
-     "shanghai": 0.477,
-     "sp500": 0.497
-    }
-   },
-   "oos_gb": {
-    "auc": 0.526,
-    "brier_skill": -0.085,
-    "base": 37.0,
-    "bins": [
+      "n": 8959
+     },
      {
-      "pred": 21,
+      "pred": 29,
       "real": 36,
-      "n": 6866
+      "n": 9137
      },
      {
-      "pred": 28,
-      "real": 34,
-      "n": 7036
-     },
-     {
-      "pred": 35,
-      "real": 34,
-      "n": 7284
+      "pred": 37,
+      "real": 42,
+      "n": 9079
      },
      {
       "pred": 48,
-      "real": 40,
-      "n": 6911
+      "real": 41,
+      "n": 9071
      },
      {
-      "pred": 67,
-      "real": 41,
-      "n": 7232
+      "pred": 71,
+      "real": 42,
+      "n": 9067
      }
     ],
-    "n": 35329,
+    "n": 45313,
     "from": "2006-01-02",
     "to": "2026-06-11",
     "auc_by_market": {
-     "hscei": 0.511,
-     "hsi": 0.551,
-     "kospi": 0.516,
-     "nasdaq": 0.508,
-     "nikkei": 0.442,
-     "shanghai": 0.483,
-     "sp500": 0.505
+     "hscei": 0.527,
+     "hsi": 0.538,
+     "kosdaq": 0.465,
+     "kospi": 0.517,
+     "nasdaq": 0.51,
+     "nikkei": 0.449,
+     "shanghai": 0.471,
+     "shenzhen": 0.515,
+     "sp500": 0.515
+    }
+   },
+   "oos_gb": {
+    "auc": 0.525,
+    "brier_skill": -0.082,
+    "base": 39.9,
+    "bins": [
+     {
+      "pred": 22,
+      "real": 36,
+      "n": 8957
+     },
+     {
+      "pred": 30,
+      "real": 41,
+      "n": 9071
+     },
+     {
+      "pred": 38,
+      "real": 39,
+      "n": 9151
+     },
+     {
+      "pred": 48,
+      "real": 37,
+      "n": 9063
+     },
+     {
+      "pred": 69,
+      "real": 47,
+      "n": 9071
+     }
+    ],
+    "n": 45313,
+    "from": "2006-01-02",
+    "to": "2026-06-11",
+    "auc_by_market": {
+     "hscei": 0.52,
+     "hsi": 0.564,
+     "kosdaq": 0.438,
+     "kospi": 0.523,
+     "nasdaq": 0.503,
+     "nikkei": 0.433,
+     "shanghai": 0.49,
+     "shenzhen": 0.52,
+     "sp500": 0.517
     }
    },
    "per_market": {
@@ -785,7 +835,7 @@
        "p_on": 65,
        "lift": 1.53,
        "lift_a": 1.32,
-       "lift_b": 1.59,
+       "lift_b": 1.6,
        "episodes": 55
       },
       {
@@ -797,6 +847,21 @@
        "lift_a": 1.3,
        "lift_b": 1.23,
        "episodes": 25
+      }
+     ]
+    },
+    "kosdaq": {
+     "base": 52.1,
+     "top": [
+      {
+       "k": "w_oil",
+       "name": "유가 6개월 새 +40%",
+       "share": 8.4,
+       "p_on": 67,
+       "lift": 1.29,
+       "lift_a": 1.38,
+       "lift_b": 1.2,
+       "episodes": 54
       }
      ]
     },
@@ -899,6 +964,21 @@
       }
      ]
     },
+    "shenzhen": {
+     "base": 51.1,
+     "top": [
+      {
+       "k": "w_f200",
+       "name": "200일선 갓 깨짐(20일 안)",
+       "share": 11.8,
+       "p_on": 67,
+       "lift": 1.31,
+       "lift_a": 1.25,
+       "lift_b": 1.4,
+       "episodes": 112
+      }
+     ]
+    },
     "sp500": {
      "base": 21.6,
      "top": [
@@ -949,7 +1029,7 @@
        "p_on": 34,
        "lift": 1.57,
        "lift_a": 2.06,
-       "lift_b": 1.15,
+       "lift_b": 1.16,
        "episodes": 142
       }
      ]
@@ -963,7 +1043,7 @@
     "hscei": {
      "0": {
       "p": 35,
-      "n": 2410,
+      "n": 2409,
       "ep": 147
      },
      "1": {
@@ -980,7 +1060,7 @@
     "hsi": {
      "0": {
       "p": 23,
-      "n": 4577,
+      "n": 4576,
       "ep": 128
      },
      "1": {
@@ -994,10 +1074,27 @@
       "ep": 37
      }
     },
+    "kosdaq": {
+     "0": {
+      "p": 32,
+      "n": 2359,
+      "ep": 117
+     },
+     "1": {
+      "p": 37,
+      "n": 3362,
+      "ep": 152
+     },
+     "2": {
+      "p": 53,
+      "n": 219,
+      "ep": 36
+     }
+    },
     "kospi": {
      "0": {
       "p": 16,
-      "n": 3832,
+      "n": 3831,
       "ep": 113
      },
      "1": {
@@ -1014,7 +1111,7 @@
     "nasdaq": {
      "0": {
       "p": 13,
-      "n": 6983,
+      "n": 6984,
       "ep": 132
      },
      "1": {
@@ -1031,7 +1128,7 @@
     "nikkei": {
      "0": {
       "p": 26,
-      "n": 5176,
+      "n": 5175,
       "ep": 161
      },
      "1": {
@@ -1048,7 +1145,7 @@
     "shanghai": {
      "0": {
       "p": 28,
-      "n": 2739,
+      "n": 2738,
       "ep": 114
      },
      "1": {
@@ -1062,10 +1159,27 @@
       "ep": 36
      }
     },
+    "shenzhen": {
+     "0": {
+      "p": 42,
+      "n": 2233,
+      "ep": 99
+     },
+     "1": {
+      "p": 34,
+      "n": 4084,
+      "ep": 142
+     },
+     "2": {
+      "p": 56,
+      "n": 278,
+      "ep": 43
+     }
+    },
     "sp500": {
      "0": {
       "p": 9,
-      "n": 7805,
+      "n": 7806,
       "ep": 97
      },
      "1": {
@@ -1080,183 +1194,199 @@
      }
     }
    },
-   "base": 25.3,
-   "n": 60520,
+   "base": 27.3,
+   "n": 73052,
    "from": "1986-01-02",
    "signals": [
     {
      "k": "w_curve",
      "name": "🇺🇸 뒤집혔던 금리차 다시 벌어짐",
-     "share": 8.7,
+     "share": 8.8,
      "p_on": 56,
-     "p_off": 22,
-     "lift": 2.2,
-     "lift_a": 2.62,
-     "lift_b": 0.38,
-     "mk_ok": 7,
-     "mk_n": 7,
-     "episodes": 138,
-     "fret": -4.2,
+     "p_off": 24,
+     "lift": 2.07,
+     "lift_a": 2.57,
+     "lift_b": 0.26,
+     "mk_ok": 9,
+     "mk_n": 9,
+     "episodes": 170,
+     "fret": -5.3,
      "good": false,
      "anti": false
     },
     {
      "k": "w_clock6",
      "name": "버블 시계 6시↑",
-     "share": 10.6,
-     "p_on": 47,
-     "p_off": 23,
-     "lift": 1.86,
-     "lift_a": 1.83,
-     "lift_b": 0.67,
-     "mk_ok": 7,
-     "mk_n": 7,
-     "episodes": 451,
-     "fret": 2.0,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_cred",
-     "name": "🇺🇸 신용 악화(하이일드 채권 약세)",
-     "share": 17.2,
-     "p_on": 37,
-     "p_off": 23,
-     "lift": 1.46,
-     "lift_a": 1.52,
-     "lift_b": 0.86,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 999,
-     "fret": 3.9,
+     "share": 10.4,
+     "p_on": 50,
+     "p_off": 25,
+     "lift": 1.83,
+     "lift_a": 1.84,
+     "lift_b": 0.59,
+     "mk_ok": 9,
+     "mk_n": 9,
+     "episodes": 522,
+     "fret": 1.5,
      "good": false,
      "anti": false
     },
     {
      "k": "w_oil",
      "name": "유가 6개월 새 +40%",
-     "share": 5.2,
-     "p_on": 37,
-     "p_off": 25,
+     "share": 5.5,
+     "p_on": 40,
+     "p_off": 27,
      "lift": 1.46,
-     "lift_a": 1.59,
-     "lift_b": 1.46,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 376,
-     "fret": -2.4,
+     "lift_a": 1.63,
+     "lift_b": 1.33,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 480,
+     "fret": -3.2,
      "good": true,
      "anti": false
     },
     {
-     "k": "w_dd10",
-     "name": "1년 고점보다 −10%↓",
-     "share": 42.0,
-     "p_on": 34,
-     "p_off": 19,
-     "lift": 1.35,
-     "lift_a": 1.35,
-     "lift_b": 1.2,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 753,
+     "k": "w_cred",
+     "name": "🇺🇸 신용 악화(하이일드 채권 약세)",
+     "share": 17.7,
+     "p_on": 39,
+     "p_off": 25,
+     "lift": 1.43,
+     "lift_a": 1.53,
+     "lift_b": 0.79,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 1233,
      "fret": 3.7,
-     "good": true,
+     "good": false,
      "anti": false
     },
     {
      "k": "w_usbear",
      "name": "S&P500 200일선 아래",
-     "share": 25.1,
-     "p_on": 34,
-     "p_off": 23,
-     "lift": 1.33,
-     "lift_a": 1.37,
-     "lift_b": 0.77,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 826,
-     "fret": 4.2,
+     "share": 25.4,
+     "p_on": 35,
+     "p_off": 25,
+     "lift": 1.29,
+     "lift_a": 1.36,
+     "lift_b": 0.71,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 1011,
+     "fret": 3.9,
      "good": false,
      "anti": false
     },
     {
-     "k": "w_b200",
-     "name": "200일선 아래",
-     "share": 37.4,
-     "p_on": 32,
+     "k": "w_dd10",
+     "name": "1년 고점보다 −10%↓",
+     "share": 45.1,
+     "p_on": 35,
      "p_off": 21,
-     "lift": 1.26,
-     "lift_a": 1.31,
-     "lift_b": 1.04,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 853,
+     "lift": 1.27,
+     "lift_a": 1.28,
+     "lift_b": 1.15,
+     "mk_ok": 7,
+     "mk_n": 9,
+     "episodes": 946,
      "fret": 3.6,
-     "good": false,
+     "good": true,
      "anti": false
     },
     {
      "k": "w_low60",
      "name": "최근 10일 안 60일 신저가",
-     "share": 18.4,
-     "p_on": 32,
-     "p_off": 24,
-     "lift": 1.26,
-     "lift_a": 1.33,
-     "lift_b": 0.99,
-     "mk_ok": 7,
-     "mk_n": 7,
-     "episodes": 624,
-     "fret": 4.5,
+     "share": 19.3,
+     "p_on": 33,
+     "p_off": 26,
+     "lift": 1.22,
+     "lift_a": 1.28,
+     "lift_b": 1.02,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 780,
+     "fret": 4.4,
      "good": false,
      "anti": false
     },
     {
      "k": "w_sox",
      "name": "반도체 지수(SOX) 200일선 아래",
-     "share": 30.2,
-     "p_on": 31,
-     "p_off": 23,
-     "lift": 1.24,
-     "lift_a": 1.24,
-     "lift_b": 0.9,
+     "share": 30.8,
+     "p_on": 33,
+     "p_off": 25,
+     "lift": 1.2,
+     "lift_a": 1.22,
+     "lift_b": 0.82,
+     "mk_ok": 7,
+     "mk_n": 9,
+     "episodes": 982,
+     "fret": 4.1,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_b200",
+     "name": "200일선 아래",
+     "share": 39.4,
+     "p_on": 33,
+     "p_off": 24,
+     "lift": 1.19,
+     "lift_a": 1.23,
+     "lift_b": 1.06,
      "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 780,
-     "fret": 4.0,
+     "mk_n": 9,
+     "episodes": 1081,
+     "fret": 3.5,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_fdd10",
+     "name": "고점 −10% 갓 넘음(20일 안)",
+     "share": 9.4,
+     "p_on": 32,
+     "p_off": 27,
+     "lift": 1.19,
+     "lift_a": 1.28,
+     "lift_b": 1.08,
+     "mk_ok": 6,
+     "mk_n": 9,
+     "episodes": 941,
+     "fret": 4.4,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_fdc",
+     "name": "데드크로스 갓 남(20일 안)",
+     "share": 4.9,
+     "p_on": 32,
+     "p_off": 27,
+     "lift": 1.18,
+     "lift_a": 1.2,
+     "lift_b": 1.15,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 195,
+     "fret": 3.5,
      "good": false,
      "anti": false
     },
     {
      "k": "w_dc",
      "name": "데드크로스(50일선<200일선)",
-     "share": 37.8,
+     "share": 39.8,
      "p_on": 31,
-     "p_off": 22,
-     "lift": 1.22,
-     "lift_a": 1.27,
-     "lift_b": 1.02,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 159,
+     "p_off": 25,
+     "lift": 1.15,
+     "lift_a": 1.19,
+     "lift_b": 1.01,
+     "mk_ok": 6,
+     "mk_n": 9,
+     "episodes": 200,
      "fret": 3.8,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_mom12",
-     "name": "1년 전보다 낮음",
-     "share": 35.6,
-     "p_on": 30,
-     "p_off": 23,
-     "lift": 1.2,
-     "lift_a": 1.26,
-     "lift_b": 1.02,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 626,
-     "fret": 4.6,
      "good": false,
      "anti": false
     },
@@ -1264,191 +1394,175 @@
      "k": "w_vol",
      "name": "변동성 급증",
      "share": 21.8,
+     "p_on": 31,
+     "p_off": 26,
+     "lift": 1.14,
+     "lift_a": 1.18,
+     "lift_b": 1.07,
+     "mk_ok": 7,
+     "mk_n": 9,
+     "episodes": 1153,
+     "fret": 4.6,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_mom12",
+     "name": "1년 전보다 낮음",
+     "share": 38.2,
      "p_on": 30,
-     "p_off": 24,
-     "lift": 1.17,
-     "lift_a": 1.21,
-     "lift_b": 1.08,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 970,
-     "fret": 4.4,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_rate",
-     "name": "🇺🇸 10년 금리 6개월 새 +1%p",
-     "share": 5.4,
-     "p_on": 29,
-     "p_off": 25,
-     "lift": 1.16,
-     "lift_a": 1.25,
-     "lift_b": 1.02,
-     "mk_ok": 4,
-     "mk_n": 7,
-     "episodes": 265,
-     "fret": 1.7,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_fdd10",
-     "name": "고점 −10% 갓 넘음(20일 안)",
-     "share": 8.9,
-     "p_on": 29,
-     "p_off": 25,
-     "lift": 1.16,
-     "lift_a": 1.32,
-     "lift_b": 0.95,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 750,
-     "fret": 5.2,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_fdc",
-     "name": "데드크로스 갓 남(20일 안)",
-     "share": 4.7,
-     "p_on": 28,
      "p_off": 25,
      "lift": 1.12,
-     "lift_a": 1.2,
-     "lift_b": 0.99,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 156,
+     "lift_a": 1.18,
+     "lift_b": 0.97,
+     "mk_ok": 5,
+     "mk_n": 9,
+     "episodes": 813,
      "fret": 4.9,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_hydd",
-     "name": "🇺🇸 하이일드 채권 고점보다 −5%",
-     "share": 10.8,
-     "p_on": 27,
-     "p_off": 25,
-     "lift": 1.06,
-     "lift_a": 1.1,
-     "lift_b": 0.9,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 247,
-     "fret": 8.4,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_dxy",
-     "name": "달러 3개월 새 +5% 강세",
-     "share": 11.5,
-     "p_on": 27,
-     "p_off": 25,
-     "lift": 1.05,
-     "lift_a": 1.05,
-     "lift_b": 1.02,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 758,
-     "fret": 5.8,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "w_copper",
-     "name": "구리÷금 6개월 새 −10%",
-     "share": 19.6,
-     "p_on": 26,
-     "p_off": 25,
-     "lift": 1.02,
-     "lift_a": 1.3,
-     "lift_b": 0.78,
-     "mk_ok": 3,
-     "mk_n": 7,
-     "episodes": 953,
-     "fret": 7.9,
      "good": false,
      "anti": false
     },
     {
      "k": "w_f200",
      "name": "200일선 갓 깨짐(20일 안)",
-     "share": 10.5,
-     "p_on": 26,
-     "p_off": 25,
-     "lift": 1.01,
-     "lift_a": 1.11,
-     "lift_b": 0.83,
-     "mk_ok": 3,
-     "mk_n": 7,
-     "episodes": 850,
-     "fret": 4.4,
+     "share": 10.9,
+     "p_on": 29,
+     "p_off": 27,
+     "lift": 1.06,
+     "lift_a": 1.09,
+     "lift_b": 1.03,
+     "mk_ok": 4,
+     "mk_n": 9,
+     "episodes": 1076,
+     "fret": 3.4,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_rate",
+     "name": "🇺🇸 10년 금리 6개월 새 +1%p",
+     "share": 5.2,
+     "p_on": 29,
+     "p_off": 27,
+     "lift": 1.05,
+     "lift_a": 1.18,
+     "lift_b": 0.87,
+     "mk_ok": 4,
+     "mk_n": 9,
+     "episodes": 316,
+     "fret": 1.3,
      "good": false,
      "anti": false
     },
     {
      "k": "w_vix25",
      "name": "VIX 25 위",
-     "share": 17.4,
-     "p_on": 25,
-     "p_off": 25,
+     "share": 17.8,
+     "p_on": 27,
+     "p_off": 27,
      "lift": 0.99,
-     "lift_a": 0.98,
-     "lift_b": 0.77,
+     "lift_a": 1.01,
+     "lift_b": 0.69,
      "mk_ok": 2,
-     "mk_n": 7,
-     "episodes": 1093,
-     "fret": 11.0,
+     "mk_n": 9,
+     "episodes": 1344,
+     "fret": 10.5,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_copper",
+     "name": "구리÷금 6개월 새 −10%",
+     "share": 20.7,
+     "p_on": 27,
+     "p_off": 27,
+     "lift": 0.99,
+     "lift_a": 1.26,
+     "lift_b": 0.73,
+     "mk_ok": 3,
+     "mk_n": 9,
+     "episodes": 1211,
+     "fret": 8.4,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_hydd",
+     "name": "🇺🇸 하이일드 채권 고점보다 −5%",
+     "share": 10.7,
+     "p_on": 27,
+     "p_off": 27,
+     "lift": 0.99,
+     "lift_a": 1.07,
+     "lift_b": 0.77,
+     "mk_ok": 5,
+     "mk_n": 9,
+     "episodes": 303,
+     "fret": 9.0,
      "good": false,
      "anti": false
     },
     {
      "k": "w_hot",
      "name": "과열(200일선보다 한참 위)",
-     "share": 7.4,
-     "p_on": 24,
-     "p_off": 25,
-     "lift": 0.94,
-     "lift_a": 0.93,
-     "lift_b": 0.81,
-     "mk_ok": 2,
-     "mk_n": 7,
-     "episodes": 376,
-     "fret": 8.9,
+     "share": 7.6,
+     "p_on": 26,
+     "p_off": 27,
+     "lift": 0.97,
+     "lift_a": 0.92,
+     "lift_b": 1.02,
+     "mk_ok": 3,
+     "mk_n": 9,
+     "episodes": 456,
+     "fret": 10.8,
      "good": false,
      "anti": false
     },
     {
-     "k": "w_inv",
-     "name": "🇺🇸 장단기 금리 뒤집힘",
-     "share": 10.6,
-     "p_on": 22,
-     "p_off": 26,
-     "lift": 0.88,
-     "lift_a": 1.15,
-     "lift_b": 0.87,
-     "mk_ok": 3,
-     "mk_n": 7,
-     "episodes": 165,
-     "fret": 8.1,
+     "k": "w_dxy",
+     "name": "달러 3개월 새 +5% 강세",
+     "share": 11.4,
+     "p_on": 26,
+     "p_off": 27,
+     "lift": 0.97,
+     "lift_a": 1.0,
+     "lift_b": 0.89,
+     "mk_ok": 5,
+     "mk_n": 9,
+     "episodes": 906,
+     "fret": 6.9,
      "good": false,
      "anti": false
     },
     {
      "k": "w_breadth",
      "name": "🇺🇸 지수는 고점인데 평균 종목은 약함",
-     "share": 3.6,
-     "p_on": 21,
-     "p_off": 25,
-     "lift": 0.83,
-     "lift_a": 3.25,
-     "lift_b": 0.91,
-     "mk_ok": 3,
-     "mk_n": 7,
-     "episodes": 311,
-     "fret": 6.4,
+     "share": 3.1,
+     "p_on": 26,
+     "p_off": 27,
+     "lift": 0.96,
+     "lift_a": 3.06,
+     "lift_b": 1.06,
+     "mk_ok": 5,
+     "mk_n": 9,
+     "episodes": 328,
+     "fret": 5.9,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "w_inv",
+     "name": "🇺🇸 장단기 금리 뒤집힘",
+     "share": 11.0,
+     "p_on": 25,
+     "p_off": 28,
+     "lift": 0.93,
+     "lift_a": 1.03,
+     "lift_b": 1.01,
+     "mk_ok": 4,
+     "mk_n": 9,
+     "episodes": 206,
+     "fret": 9.4,
      "good": false,
      "anti": false
     }
@@ -1461,164 +1575,170 @@
     {
      "lo": 0,
      "hi": 0,
-     "n": 33522,
-     "share": 55.4,
-     "p": 19,
-     "p_a": 20,
-     "p_b": 17,
-     "fret": 5.9
+     "n": 38111,
+     "share": 52.2,
+     "p": 21,
+     "p_a": 22,
+     "p_b": 19,
+     "fret": 6.0
     },
     {
      "lo": 1,
      "hi": 1,
-     "n": 25449,
-     "share": 42.1,
+     "n": 32895,
+     "share": 45.0,
      "p": 33,
      "p_a": 38,
-     "p_b": 21,
+     "p_b": 24,
      "fret": 4.2
     },
     {
      "lo": 2,
      "hi": 99,
-     "n": 1549,
-     "share": 2.6,
-     "p": 49,
-     "p_a": 55,
+     "n": 2046,
+     "share": 2.8,
+     "p": 50,
+     "p_a": 58,
      "p_b": 39,
-     "fret": -6.9
+     "fret": -7.6
     }
    ],
    "oos_ladder": {
-    "auc": 0.505,
-    "brier_skill": -0.059,
-    "base": 22.0,
+    "auc": 0.477,
+    "brier_skill": -0.063,
+    "base": 24.8,
     "bins": [
      {
-      "pred": 17,
-      "real": 31,
-      "n": 5348
-     },
-     {
       "pred": 19,
-      "real": 13,
-      "n": 6776
+      "real": 30,
+      "n": 7636
      },
      {
-      "pred": 24,
-      "real": 21,
-      "n": 6454
+      "pred": 21,
+      "real": 18,
+      "n": 7342
+     },
+     {
+      "pred": 26,
+      "real": 26,
+      "n": 8793
      },
      {
       "pred": 36,
-      "real": 15,
-      "n": 5698
+      "real": 32,
+      "n": 7636
      },
      {
-      "pred": 42,
-      "real": 32,
-      "n": 6713
+      "pred": 44,
+      "real": 18,
+      "n": 8339
      }
     ],
-    "n": 30989,
+    "n": 39746,
     "from": "2008-01-02",
-    "to": "2025-12-08",
+    "to": "2025-12-09",
     "auc_by_market": {
      "hscei": 0.427,
-     "hsi": 0.431,
-     "kospi": 0.522,
-     "nasdaq": 0.577,
-     "nikkei": 0.45,
-     "shanghai": 0.474,
-     "sp500": 0.527
+     "hsi": 0.43,
+     "kosdaq": 0.446,
+     "kospi": 0.499,
+     "nasdaq": 0.561,
+     "nikkei": 0.401,
+     "shanghai": 0.443,
+     "shenzhen": 0.411,
+     "sp500": 0.516
     }
    },
    "oos_logit": {
-    "auc": 0.574,
-    "brier_skill": -0.119,
-    "base": 22.2,
-    "bins": [
-     {
-      "pred": 11,
-      "real": 24,
-      "n": 5977
-     },
-     {
-      "pred": 16,
-      "real": 13,
-      "n": 7747
-     },
-     {
-      "pred": 22,
-      "real": 20,
-      "n": 6941
-     },
-     {
-      "pred": 35,
-      "real": 21,
-      "n": 6866
-     },
-     {
-      "pred": 63,
-      "real": 34,
-      "n": 6916
-     }
-    ],
-    "n": 34447,
-    "from": "2006-01-02",
-    "to": "2025-12-08",
-    "auc_by_market": {
-     "hscei": 0.524,
-     "hsi": 0.535,
-     "kospi": 0.588,
-     "nasdaq": 0.633,
-     "nikkei": 0.541,
-     "shanghai": 0.549,
-     "sp500": 0.58
-    }
-   },
-   "oos_gb": {
-    "auc": 0.559,
-    "brier_skill": -0.138,
-    "base": 22.2,
+    "auc": 0.571,
+    "brier_skill": -0.116,
+    "base": 25.0,
     "bins": [
      {
       "pred": 13,
-      "real": 23,
-      "n": 6890
+      "real": 25,
+      "n": 8400
      },
      {
-      "pred": 17,
-      "real": 14,
-      "n": 6883
+      "pred": 18,
+      "real": 16,
+      "n": 9270
      },
      {
       "pred": 24,
-      "real": 20,
-      "n": 6798
+      "real": 25,
+      "n": 8810
      },
      {
-      "pred": 36,
+      "pred": 35,
       "real": 23,
-      "n": 6984
+      "n": 8798
      },
      {
-      "pred": 62,
-      "real": 31,
-      "n": 6892
+      "pred": 66,
+      "real": 36,
+      "n": 8901
      }
     ],
-    "n": 34447,
+    "n": 44179,
     "from": "2006-01-02",
-    "to": "2025-12-08",
+    "to": "2025-12-09",
     "auc_by_market": {
-     "hscei": 0.503,
-     "hsi": 0.504,
-     "kospi": 0.564,
-     "nasdaq": 0.629,
-     "nikkei": 0.531,
-     "shanghai": 0.504,
-     "sp500": 0.584
+     "hscei": 0.532,
+     "hsi": 0.545,
+     "kosdaq": 0.543,
+     "kospi": 0.586,
+     "nasdaq": 0.639,
+     "nikkei": 0.546,
+     "shanghai": 0.555,
+     "shenzhen": 0.504,
+     "sp500": 0.593
+    }
+   },
+   "oos_gb": {
+    "auc": 0.561,
+    "brier_skill": -0.137,
+    "base": 25.0,
+    "bins": [
+     {
+      "pred": 14,
+      "real": 24,
+      "n": 8509
+     },
+     {
+      "pred": 18,
+      "real": 20,
+      "n": 8211
+     },
+     {
+      "pred": 25,
+      "real": 22,
+      "n": 9772
+     },
+     {
+      "pred": 37,
+      "real": 26,
+      "n": 8850
+     },
+     {
+      "pred": 65,
+      "real": 33,
+      "n": 8837
+     }
+    ],
+    "n": 44179,
+    "from": "2006-01-02",
+    "to": "2025-12-09",
+    "auc_by_market": {
+     "hscei": 0.513,
+     "hsi": 0.521,
+     "kosdaq": 0.539,
+     "kospi": 0.565,
+     "nasdaq": 0.636,
+     "nikkei": 0.541,
+     "shanghai": 0.513,
+     "shenzhen": 0.493,
+     "sp500": 0.615
     }
    },
    "per_market": {
@@ -1630,7 +1750,7 @@
        "name": "🇺🇸 10년 금리 6개월 새 +1%p",
        "share": 4.7,
        "p_on": 55,
-       "lift": 1.45,
+       "lift": 1.44,
        "lift_a": 1.29,
        "lift_b": 1.65,
        "episodes": 36
@@ -1638,12 +1758,12 @@
       {
        "k": "w_clock6",
        "name": "버블 시계 6시↑",
-       "share": 10.0,
+       "share": 9.9,
        "p_on": 46,
-       "lift": 1.2,
+       "lift": 1.21,
        "lift_a": 1.17,
-       "lift_b": 1.15,
-       "episodes": 62
+       "lift_b": 1.19,
+       "episodes": 58
       }
      ]
     },
@@ -1663,12 +1783,12 @@
       {
        "k": "w_clock6",
        "name": "버블 시계 6시↑",
-       "share": 10.5,
+       "share": 10.3,
        "p_on": 47,
-       "lift": 1.58,
+       "lift": 1.59,
        "lift_a": 1.59,
-       "lift_b": 1.44,
-       "episodes": 68
+       "lift_b": 1.49,
+       "episodes": 64
       },
       {
        "k": "w_rate",
@@ -1691,6 +1811,10 @@
        "episodes": 120
       }
      ]
+    },
+    "kosdaq": {
+     "base": 35.9,
+     "top": []
     },
     "kospi": {
      "base": 24.2,
@@ -1792,7 +1916,7 @@
        "p_on": 31,
        "lift": 1.05,
        "lift_a": 1.18,
-       "lift_b": 1.24,
+       "lift_b": 1.25,
        "episodes": 134
       }
      ]
@@ -1809,6 +1933,51 @@
        "lift_a": 1.26,
        "lift_b": 1.15,
        "episodes": 98
+      }
+     ]
+    },
+    "shenzhen": {
+     "base": 37.5,
+     "top": [
+      {
+       "k": "w_oil",
+       "name": "유가 6개월 새 +40%",
+       "share": 6.7,
+       "p_on": 60,
+       "lift": 1.61,
+       "lift_a": 1.92,
+       "lift_b": 1.18,
+       "episodes": 52
+      },
+      {
+       "k": "w_fdd10",
+       "name": "고점 −10% 갓 넘음(20일 안)",
+       "share": 10.7,
+       "p_on": 58,
+       "lift": 1.55,
+       "lift_a": 1.66,
+       "lift_b": 1.44,
+       "episodes": 89
+      },
+      {
+       "k": "w_fdc",
+       "name": "데드크로스 갓 남(20일 안)",
+       "share": 5.6,
+       "p_on": 54,
+       "lift": 1.44,
+       "lift_a": 1.26,
+       "lift_b": 1.72,
+       "episodes": 20
+      },
+      {
+       "k": "w_f200",
+       "name": "200일선 갓 깨짐(20일 안)",
+       "share": 12.0,
+       "p_on": 50,
+       "lift": 1.33,
+       "lift_a": 1.2,
+       "lift_b": 1.53,
+       "episodes": 112
       }
      ]
     },
@@ -1846,121 +2015,180 @@
     "hscei": {
      "0": {
       "p": 36,
-      "n": 2528,
-      "ep": 47
-     },
-     "1": {
-      "p": 33,
-      "n": 470,
-      "ep": 48
+      "n": 2998,
+      "ep": 1
      }
     },
     "hsi": {
      "0": {
-      "p": 38,
-      "n": 1937,
-      "ep": 43
-     },
-     "1": {
-      "p": 55,
-      "n": 459,
-      "ep": 43
+      "p": 41,
+      "n": 2396,
+      "ep": 1
+     }
+    },
+    "kosdaq": {
+     "0": {
+      "p": 47,
+      "n": 1395,
+      "ep": 1
      }
     },
     "kospi": {
      "0": {
-      "p": 34,
-      "n": 1027,
-      "ep": 17
-     },
-     "1": {
-      "p": 53,
-      "n": 336,
-      "ep": 17
+      "p": 39,
+      "n": 1363,
+      "ep": 1
      }
     },
     "nasdaq": {
      "0": {
-      "p": 29,
-      "n": 905,
-      "ep": 22
-     },
-     "1": {
-      "p": 62,
-      "n": 519,
-      "ep": 23
+      "p": 41,
+      "n": 1424,
+      "ep": 1
      }
     },
     "nikkei": {
      "0": {
-      "p": 33,
-      "n": 1503,
-      "ep": 33
-     },
-     "1": {
-      "p": 42,
-      "n": 676,
-      "ep": 34
+      "p": 36,
+      "n": 2179,
+      "ep": 1
      }
     },
     "shanghai": {
      "0": {
-      "p": 49,
-      "n": 1344,
-      "ep": 30
-     },
-     "1": {
-      "p": 31,
-      "n": 332,
-      "ep": 29
+      "p": 46,
+      "n": 1676,
+      "ep": 1
+     }
+    },
+    "shenzhen": {
+     "0": {
+      "p": 39,
+      "n": 2372,
+      "ep": 1
      }
     },
     "sp500": {
      "0": {
-      "p": 52,
-      "n": 532,
-      "ep": 11
-     },
-     "1": {
-      "p": 72,
-      "n": 305,
-      "ep": 12
+      "p": 59,
+      "n": 837,
+      "ep": 1
      }
     }
    },
-   "base": 40.5,
-   "n": 12873,
+   "base": 40.8,
+   "n": 16640,
    "from": "1987-10-19",
    "signals": [
     {
-     "k": "b_f200",
-     "name": "200일선 갓 회복(20일 안)",
-     "share": 5.5,
-     "p_on": 51,
-     "p_off": 40,
-     "lift": 1.26,
-     "lift_a": 1.29,
-     "lift_b": null,
-     "mk_ok": 5,
-     "mk_n": 5,
-     "episodes": 117,
-     "fret": 6.9,
+     "k": "b_sox",
+     "name": "반도체 지수(SOX) 200일선 위",
+     "share": 27.9,
+     "p_on": 48,
+     "p_off": 38,
+     "lift": 1.18,
+     "lift_a": 1.2,
+     "lift_b": 1.05,
+     "mk_ok": 7,
+     "mk_n": 9,
+     "episodes": 312,
+     "fret": 6.1,
      "good": false,
      "anti": false
     },
     {
-     "k": "b_sox",
-     "name": "반도체 지수(SOX) 200일선 위",
-     "share": 25.7,
-     "p_on": 50,
-     "p_off": 37,
-     "lift": 1.23,
-     "lift_a": 1.24,
-     "lift_b": 1.09,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 223,
+     "k": "b_f200",
+     "name": "200일선 갓 회복(20일 안)",
+     "share": 5.3,
+     "p_on": 48,
+     "p_off": 40,
+     "lift": 1.17,
+     "lift_a": 1.28,
+     "lift_b": null,
+     "mk_ok": 5,
+     "mk_n": 6,
+     "episodes": 148,
+     "fret": 5.5,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_credup",
+     "name": "🇺🇸 신용 회복(하이일드 채권 강세)",
+     "share": 26.3,
+     "p_on": 47,
+     "p_off": 38,
+     "lift": 1.16,
+     "lift_a": 1.21,
+     "lift_b": 1.04,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 510,
+     "fret": 6.6,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_a50",
+     "name": "50일선 위로",
+     "share": 31.4,
+     "p_on": 46,
+     "p_off": 38,
+     "lift": 1.14,
+     "lift_a": 1.21,
+     "lift_b": 0.95,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 452,
+     "fret": 4.3,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_mom3",
+     "name": "3개월 수익 플러스",
+     "share": 24.8,
+     "p_on": 46,
+     "p_off": 39,
+     "lift": 1.14,
+     "lift_a": 1.19,
+     "lift_b": 1.05,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 393,
      "fret": 4.7,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_base",
+     "name": "저점 10일 넘게 안 깨짐 + 20일선 위",
+     "share": 28.2,
+     "p_on": 46,
+     "p_off": 39,
+     "lift": 1.12,
+     "lift_a": 1.18,
+     "lift_b": 0.98,
+     "mk_ok": 7,
+     "mk_n": 9,
+     "episodes": 534,
+     "fret": 4.5,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_a200",
+     "name": "200일선 위로",
+     "share": 9.6,
+     "p_on": 46,
+     "p_off": 40,
+     "lift": 1.12,
+     "lift_a": 1.25,
+     "lift_b": 0.57,
+     "mk_ok": 4,
+     "mk_n": 9,
+     "episodes": 163,
+     "fret": 4.5,
      "good": false,
      "anti": false
     },
@@ -1968,430 +2196,333 @@
      "k": "b_dxydn",
      "name": "달러 3개월 새 −3% 약세",
      "share": 24.1,
-     "p_on": 49,
-     "p_off": 38,
-     "lift": 1.21,
-     "lift_a": 1.2,
-     "lift_b": 1.58,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 206,
-     "fret": 6.4,
-     "good": true,
-     "anti": false
-    },
-    {
-     "k": "b_a200",
-     "name": "200일선 위로",
-     "share": 10.0,
-     "p_on": 48,
-     "p_off": 40,
-     "lift": 1.2,
-     "lift_a": 1.29,
-     "lift_b": null,
-     "mk_ok": 4,
-     "mk_n": 7,
-     "episodes": 128,
-     "fret": 4.7,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_credup",
-     "name": "🇺🇸 신용 회복(하이일드 채권 강세)",
-     "share": 24.9,
-     "p_on": 49,
-     "p_off": 38,
-     "lift": 1.2,
-     "lift_a": 1.23,
-     "lift_b": 1.11,
-     "mk_ok": 7,
-     "mk_n": 7,
-     "episodes": 359,
-     "fret": 6.9,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_a50",
-     "name": "50일선 위로",
-     "share": 31.6,
-     "p_on": 46,
-     "p_off": 38,
-     "lift": 1.14,
-     "lift_a": 1.17,
-     "lift_b": 1.09,
-     "mk_ok": 7,
-     "mk_n": 7,
-     "episodes": 348,
-     "fret": 3.2,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_base",
-     "name": "저점 10일 넘게 안 깨짐 + 20일선 위",
-     "share": 28.0,
-     "p_on": 46,
-     "p_off": 38,
-     "lift": 1.13,
-     "lift_a": 1.15,
-     "lift_b": 1.11,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 422,
-     "fret": 3.9,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_mom3",
-     "name": "3개월 수익 플러스",
-     "share": 25.5,
-     "p_on": 46,
+     "p_on": 45,
      "p_off": 39,
-     "lift": 1.13,
-     "lift_a": 1.15,
-     "lift_b": 1.15,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 321,
-     "fret": 3.5,
+     "lift": 1.11,
+     "lift_a": 1.09,
+     "lift_b": 1.49,
+     "mk_ok": 5,
+     "mk_n": 9,
+     "episodes": 275,
+     "fret": 4.2,
      "good": false,
      "anti": false
     },
     {
      "k": "b_hyup",
      "name": "🇺🇸 하이일드 채권 50일선 위",
-     "share": 60.9,
-     "p_on": 44,
+     "share": 61.6,
+     "p_on": 45,
      "p_off": 35,
      "lift": 1.09,
-     "lift_a": 1.08,
-     "lift_b": 1.2,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 256,
-     "fret": 3.7,
+     "lift_a": 1.1,
+     "lift_b": 1.13,
+     "mk_ok": 8,
+     "mk_n": 9,
+     "episodes": 332,
+     "fret": 4.6,
      "good": false,
      "anti": false
     },
     {
      "k": "b_usup",
      "name": "S&P500 200일선 위",
-     "share": 38.8,
-     "p_on": 42,
+     "share": 40.3,
+     "p_on": 43,
      "p_off": 39,
      "lift": 1.05,
-     "lift_a": 1.04,
-     "lift_b": 1.02,
-     "mk_ok": 4,
-     "mk_n": 7,
-     "episodes": 249,
-     "fret": 2.2,
+     "lift_a": 1.06,
+     "lift_b": 0.99,
+     "mk_ok": 6,
+     "mk_n": 9,
+     "episodes": 323,
+     "fret": 3.6,
      "good": false,
      "anti": false
     },
     {
      "k": "b_hl",
      "name": "저점이 높아짐",
-     "share": 50.6,
+     "share": 49.8,
      "p_on": 42,
-     "p_off": 39,
-     "lift": 1.03,
+     "p_off": 40,
+     "lift": 1.02,
      "lift_a": 1.05,
-     "lift_b": 1.0,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 191,
-     "fret": 3.4,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_vixcap",
-     "name": "VIX 40 찍고 30 아래로",
-     "share": 6.2,
-     "p_on": 41,
-     "p_off": 40,
-     "lift": 1.0,
-     "lift_a": 1.29,
-     "lift_b": 0.05,
-     "mk_ok": 4,
-     "mk_n": 7,
-     "episodes": 117,
-     "fret": 5.8,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_gc",
-     "name": "골든크로스(50일선>200일선)",
-     "share": 11.3,
-     "p_on": 41,
-     "p_off": 40,
-     "lift": 1.0,
-     "lift_a": 1.08,
-     "lift_b": 0.76,
-     "mk_ok": 3,
-     "mk_n": 7,
-     "episodes": 64,
-     "fret": 3.0,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_ftd",
-     "name": "팔로스루 데이(저점 4~12일 뒤 +1.7%)",
-     "share": 36.3,
-     "p_on": 40,
-     "p_off": 41,
-     "lift": 0.99,
-     "lift_a": 0.95,
-     "lift_b": 1.08,
-     "mk_ok": 3,
-     "mk_n": 7,
-     "episodes": 219,
-     "fret": 3.0,
+     "lift_b": 0.96,
+     "mk_ok": 6,
+     "mk_n": 9,
+     "episodes": 246,
+     "fret": 4.0,
      "good": false,
      "anti": false
     },
     {
      "k": "b_deep30",
      "name": "1년 고점보다 −30% 넘게 쌈",
-     "share": 45.4,
-     "p_on": 40,
+     "share": 44.1,
+     "p_on": 41,
      "p_off": 41,
-     "lift": 0.99,
-     "lift_a": 1.01,
-     "lift_b": 1.03,
-     "mk_ok": 3,
-     "mk_n": 7,
-     "episodes": 281,
-     "fret": 6.7,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_thrust",
-     "name": "저점에서 10일 +8% 급반등",
-     "share": 17.3,
-     "p_on": 40,
-     "p_off": 41,
-     "lift": 0.98,
-     "lift_a": 1.04,
-     "lift_b": 0.8,
+     "lift": 1.0,
+     "lift_a": 0.99,
+     "lift_b": 1.13,
      "mk_ok": 4,
-     "mk_n": 7,
-     "episodes": 118,
-     "fret": 1.6,
+     "mk_n": 9,
+     "episodes": 342,
+     "fret": 7.7,
      "good": false,
      "anti": false
     },
     {
      "k": "b_vix20",
      "name": "VIX 20 아래",
-     "share": 28.9,
-     "p_on": 38,
+     "share": 32.5,
+     "p_on": 40,
      "p_off": 41,
-     "lift": 0.94,
-     "lift_a": 0.79,
-     "lift_b": 1.05,
-     "mk_ok": 2,
-     "mk_n": 6,
-     "episodes": 316,
-     "fret": -1.9,
+     "lift": 0.98,
+     "lift_a": 0.89,
+     "lift_b": 1.0,
+     "mk_ok": 3,
+     "mk_n": 8,
+     "episodes": 415,
+     "fret": -0.2,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_ftd",
+     "name": "팔로스루 데이(저점 4~12일 뒤 +1.7%)",
+     "share": 35.9,
+     "p_on": 39,
+     "p_off": 42,
+     "lift": 0.97,
+     "lift_a": 0.93,
+     "lift_b": 1.04,
+     "mk_ok": 3,
+     "mk_n": 9,
+     "episodes": 283,
+     "fret": 3.4,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_gc",
+     "name": "골든크로스(50일선>200일선)",
+     "share": 10.9,
+     "p_on": 40,
+     "p_off": 41,
+     "lift": 0.97,
+     "lift_a": 1.06,
+     "lift_b": 0.7,
+     "mk_ok": 4,
+     "mk_n": 9,
+     "episodes": 84,
+     "fret": 2.6,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_thrust",
+     "name": "저점에서 10일 +8% 급반등",
+     "share": 16.6,
+     "p_on": 39,
+     "p_off": 41,
+     "lift": 0.96,
+     "lift_a": 1.03,
+     "lift_b": 0.76,
+     "mk_ok": 5,
+     "mk_n": 9,
+     "episodes": 148,
+     "fret": 2.2,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_vixcap",
+     "name": "VIX 40 찍고 30 아래로",
+     "share": 6.5,
+     "p_on": 39,
+     "p_off": 41,
+     "lift": 0.96,
+     "lift_a": 1.22,
+     "lift_b": 0.12,
+     "mk_ok": 4,
+     "mk_n": 8,
+     "episodes": 147,
+     "fret": 5.9,
      "good": false,
      "anti": false
     },
     {
      "k": "b_rsi",
      "name": "RSI 30 아래 찍고 40 회복",
-     "share": 16.4,
-     "p_on": 37,
+     "share": 17.4,
+     "p_on": 38,
      "p_off": 41,
-     "lift": 0.91,
-     "lift_a": 0.82,
-     "lift_b": 1.18,
+     "lift": 0.92,
+     "lift_a": 0.83,
+     "lift_b": 1.14,
      "mk_ok": 2,
-     "mk_n": 7,
-     "episodes": 369,
-     "fret": 0.4,
+     "mk_n": 9,
+     "episodes": 492,
+     "fret": 2.1,
      "good": false,
      "anti": false
     },
     {
      "k": "b_cut",
      "name": "🇺🇸 단기 금리 내리는 중(연준 인하)",
-     "share": 19.6,
+     "share": 18.0,
      "p_on": 34,
      "p_off": 42,
-     "lift": 0.84,
-     "lift_a": 0.82,
-     "lift_b": 1.84,
+     "lift": 0.83,
+     "lift_a": 0.81,
+     "lift_b": 1.76,
      "mk_ok": 1,
-     "mk_n": 7,
-     "episodes": 139,
-     "fret": 3.6,
+     "mk_n": 9,
+     "episodes": 168,
+     "fret": 4.7,
      "good": false,
      "anti": false
     }
    ],
-   "good": [
-    "b_dxydn"
-   ],
-   "ladder_good": [
-    {
-     "lo": 0,
-     "hi": 0,
-     "n": 9776,
-     "share": 75.9,
-     "p": 38,
-     "p_a": 35,
-     "p_b": 46,
-     "fret": 2.6
-    },
-    {
-     "lo": 1,
-     "hi": 99,
-     "n": 3097,
-     "share": 24.1,
-     "p": 49,
-     "p_a": 46,
-     "p_b": 79,
-     "fret": 6.4
-    }
-   ],
+   "good": [],
+   "ladder_good": [],
    "oos_ladder": {
-    "auc": 0.514,
-    "brier_skill": -0.037,
-    "base": 46.2,
+    "auc": 0.458,
+    "brier_skill": -0.034,
+    "base": 45.5,
     "bins": [
-     {
-      "pred": 33,
-      "real": 11,
-      "n": 1047
-     },
      {
       "pred": 34,
-      "real": 80,
-      "n": 1047
-     },
-     {
-      "pred": 37,
-      "real": 49,
-      "n": 907
-     },
-     {
-      "pred": 39,
-      "real": 59,
-      "n": 1496
-     },
-     {
-      "pred": 42,
-      "real": 29,
-      "n": 1190
-     }
-    ],
-    "n": 5687,
-    "from": "2008-01-02",
-    "to": "2025-04-21",
-    "auc_by_market": {
-     "hscei": 0.396,
-     "hsi": 0.457,
-     "kospi": 0.576,
-     "nasdaq": 0.55,
-     "nikkei": 0.712,
-     "shanghai": 0.477,
-     "sp500": 0.854
-    }
-   },
-   "oos_logit": {
-    "auc": 0.447,
-    "brier_skill": -0.096,
-    "base": 46.1,
-    "bins": [
-     {
-      "pred": 26,
-      "real": 58,
-      "n": 1137
-     },
-     {
-      "pred": 32,
-      "real": 46,
-      "n": 1139
+      "real": 81,
+      "n": 1322
      },
      {
       "pred": 36,
-      "real": 40,
-      "n": 1146
+      "real": 12,
+      "n": 1735
      },
      {
-      "pred": 41,
-      "real": 43,
-      "n": 1131
-     },
-     {
-      "pred": 50,
-      "real": 44,
-      "n": 1153
-     }
-    ],
-    "n": 5706,
-    "from": "2006-06-14",
-    "to": "2025-04-21",
-    "auc_by_market": {
-     "hscei": 0.399,
-     "hsi": 0.427,
-     "kospi": 0.412,
-     "nasdaq": 0.492,
-     "nikkei": 0.422,
-     "shanghai": 0.529,
-     "sp500": 0.587
-    }
-   },
-   "oos_gb": {
-    "auc": 0.443,
-    "brier_skill": -0.153,
-    "base": 46.1,
-    "bins": [
-     {
-      "pred": 21,
-      "real": 51,
-      "n": 1139
-     },
-     {
-      "pred": 28,
-      "real": 54,
-      "n": 1143
-     },
-     {
-      "pred": 33,
-      "real": 45,
-      "n": 1134
+      "pred": 38,
+      "real": 48,
+      "n": 1078
      },
      {
       "pred": 39,
-      "real": 43,
-      "n": 1147
+      "real": 54,
+      "n": 2196
      },
      {
-      "pred": 53,
-      "real": 37,
-      "n": 1143
+      "pred": 41,
+      "real": 41,
+      "n": 1722
      }
     ],
-    "n": 5706,
-    "from": "2006-06-14",
-    "to": "2025-04-21",
+    "n": 8053,
+    "from": "2008-01-02",
+    "to": "2026-06-08",
     "auc_by_market": {
-     "hscei": 0.369,
-     "hsi": 0.369,
-     "kospi": 0.487,
-     "nasdaq": 0.515,
-     "nikkei": 0.495,
-     "shanghai": 0.498,
-     "sp500": 0.684
+     "hscei": 0.381,
+     "hsi": 0.435,
+     "kosdaq": 0.559,
+     "kospi": 0.444,
+     "nasdaq": 0.405,
+     "nikkei": 0.586,
+     "shanghai": 0.455,
+     "shenzhen": 0.432,
+     "sp500": 0.527
+    }
+   },
+   "oos_logit": {
+    "auc": 0.425,
+    "brier_skill": -0.104,
+    "base": 46.2,
+    "bins": [
+     {
+      "pred": 26,
+      "real": 61,
+      "n": 1639
+     },
+     {
+      "pred": 32,
+      "real": 50,
+      "n": 1626
+     },
+     {
+      "pred": 36,
+      "real": 37,
+      "n": 1651
+     },
+     {
+      "pred": 41,
+      "real": 40,
+      "n": 1633
+     },
+     {
+      "pred": 50,
+      "real": 43,
+      "n": 1646
+     }
+    ],
+    "n": 8195,
+    "from": "2006-01-23",
+    "to": "2026-06-08",
+    "auc_by_market": {
+     "hscei": 0.43,
+     "hsi": 0.45,
+     "kosdaq": 0.33,
+     "kospi": 0.337,
+     "nasdaq": 0.444,
+     "nikkei": 0.409,
+     "shanghai": 0.504,
+     "shenzhen": 0.436,
+     "sp500": 0.534
+    }
+   },
+   "oos_gb": {
+    "auc": 0.433,
+    "brier_skill": -0.142,
+    "base": 46.2,
+    "bins": [
+     {
+      "pred": 22,
+      "real": 54,
+      "n": 1566
+     },
+     {
+      "pred": 30,
+      "real": 49,
+      "n": 1711
+     },
+     {
+      "pred": 35,
+      "real": 48,
+      "n": 1638
+     },
+     {
+      "pred": 40,
+      "real": 43,
+      "n": 1637
+     },
+     {
+      "pred": 52,
+      "real": 37,
+      "n": 1643
+     }
+    ],
+    "n": 8195,
+    "from": "2006-01-23",
+    "to": "2026-06-08",
+    "auc_by_market": {
+     "hscei": 0.391,
+     "hsi": 0.395,
+     "kosdaq": 0.422,
+     "kospi": 0.461,
+     "nasdaq": 0.478,
+     "nikkei": 0.482,
+     "shanghai": 0.477,
+     "shenzhen": 0.426,
+     "sp500": 0.646
     }
    },
    "per_market": {
@@ -2424,6 +2555,10 @@
        "episodes": 63
       }
      ]
+    },
+    "kosdaq": {
+     "base": 47.4,
+     "top": []
     },
     "kospi": {
      "base": 38.9,
@@ -2472,6 +2607,10 @@
       }
      ]
     },
+    "shenzhen": {
+     "base": 38.9,
+     "top": []
+    },
     "sp500": {
      "base": 59.0,
      "top": []
@@ -2493,6 +2632,13 @@
      "0": {
       "p": 61,
       "n": 2396,
+      "ep": 1
+     }
+    },
+    "kosdaq": {
+     "0": {
+      "p": 65,
+      "n": 1394,
       "ep": 1
      }
     },
@@ -2524,6 +2670,13 @@
       "ep": 1
      }
     },
+    "shenzhen": {
+     "0": {
+      "p": 62,
+      "n": 2372,
+      "ep": 1
+     }
+    },
     "sp500": {
      "0": {
       "p": 82,
@@ -2532,71 +2685,215 @@
      }
     }
    },
-   "base": 60.2,
-   "n": 12873,
+   "base": 60.8,
+   "n": 16639,
    "from": "1987-10-19",
    "signals": [
     {
-     "k": "b_vixcap",
-     "name": "VIX 40 찍고 30 아래로",
-     "share": 6.2,
-     "p_on": 66,
-     "p_off": 60,
-     "lift": 1.1,
-     "lift_a": 1.23,
-     "lift_b": 0.59,
-     "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 117,
-     "fret": 5.8,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_credup",
-     "name": "🇺🇸 신용 회복(하이일드 채권 강세)",
-     "share": 24.9,
+     "k": "b_deep30",
+     "name": "1년 고점보다 −30% 넘게 쌈",
+     "share": 44.1,
      "p_on": 64,
-     "p_off": 59,
-     "lift": 1.07,
+     "p_off": 58,
+     "lift": 1.05,
      "lift_a": 1.09,
-     "lift_b": 1.0,
+     "lift_b": 0.96,
      "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 359,
-     "fret": 6.9,
+     "mk_n": 9,
+     "episodes": 342,
+     "fret": 7.7,
      "good": false,
      "anti": false
     },
     {
      "k": "b_ftd",
      "name": "팔로스루 데이(저점 4~12일 뒤 +1.7%)",
-     "share": 36.3,
-     "p_on": 64,
-     "p_off": 58,
-     "lift": 1.06,
-     "lift_a": 1.05,
-     "lift_b": 1.09,
+     "share": 35.9,
+     "p_on": 63,
+     "p_off": 59,
+     "lift": 1.04,
+     "lift_a": 1.04,
+     "lift_b": 1.05,
      "mk_ok": 6,
-     "mk_n": 7,
-     "episodes": 219,
-     "fret": 3.0,
+     "mk_n": 9,
+     "episodes": 283,
+     "fret": 3.4,
      "good": false,
      "anti": false
     },
     {
-     "k": "b_deep30",
-     "name": "1년 고점보다 −30% 넘게 쌈",
-     "share": 45.4,
+     "k": "b_credup",
+     "name": "🇺🇸 신용 회복(하이일드 채권 강세)",
+     "share": 26.3,
      "p_on": 63,
-     "p_off": 58,
-     "lift": 1.05,
-     "lift_a": 1.08,
-     "lift_b": 0.93,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 281,
-     "fret": 6.7,
+     "p_off": 60,
+     "lift": 1.04,
+     "lift_a": 1.05,
+     "lift_b": 1.0,
+     "mk_ok": 6,
+     "mk_n": 9,
+     "episodes": 510,
+     "fret": 6.6,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_sox",
+     "name": "반도체 지수(SOX) 200일선 위",
+     "share": 27.9,
+     "p_on": 63,
+     "p_off": 60,
+     "lift": 1.04,
+     "lift_a": 0.96,
+     "lift_b": 1.11,
+     "mk_ok": 6,
+     "mk_n": 9,
+     "episodes": 311,
+     "fret": 6.1,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_vixcap",
+     "name": "VIX 40 찍고 30 아래로",
+     "share": 6.5,
+     "p_on": 63,
+     "p_off": 61,
+     "lift": 1.03,
+     "lift_a": 1.15,
+     "lift_b": 0.6,
+     "mk_ok": 7,
+     "mk_n": 8,
+     "episodes": 147,
+     "fret": 5.9,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_usup",
+     "name": "S&P500 200일선 위",
+     "share": 40.2,
+     "p_on": 62,
+     "p_off": 60,
+     "lift": 1.03,
+     "lift_a": 1.01,
+     "lift_b": 1.05,
+     "mk_ok": 6,
+     "mk_n": 9,
+     "episodes": 322,
+     "fret": 3.6,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_hyup",
+     "name": "🇺🇸 하이일드 채권 50일선 위",
+     "share": 61.6,
+     "p_on": 62,
+     "p_off": 59,
+     "lift": 1.02,
+     "lift_a": 1.01,
+     "lift_b": 1.1,
+     "mk_ok": 6,
+     "mk_n": 9,
+     "episodes": 331,
+     "fret": 4.6,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_a50",
+     "name": "50일선 위로",
+     "share": 31.4,
+     "p_on": 61,
+     "p_off": 61,
+     "lift": 1.0,
+     "lift_a": 1.05,
+     "lift_b": 0.88,
+     "mk_ok": 3,
+     "mk_n": 9,
+     "episodes": 452,
+     "fret": 4.3,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_mom3",
+     "name": "3개월 수익 플러스",
+     "share": 24.9,
+     "p_on": 61,
+     "p_off": 61,
+     "lift": 1.0,
+     "lift_a": 1.03,
+     "lift_b": 0.94,
+     "mk_ok": 4,
+     "mk_n": 9,
+     "episodes": 393,
+     "fret": 4.7,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_base",
+     "name": "저점 10일 넘게 안 깨짐 + 20일선 위",
+     "share": 28.2,
+     "p_on": 60,
+     "p_off": 61,
+     "lift": 0.99,
+     "lift_a": 1.04,
+     "lift_b": 0.88,
+     "mk_ok": 4,
+     "mk_n": 9,
+     "episodes": 534,
+     "fret": 4.5,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_vix20",
+     "name": "VIX 20 아래",
+     "share": 32.5,
+     "p_on": 59,
+     "p_off": 62,
+     "lift": 0.97,
+     "lift_a": 0.88,
+     "lift_b": 1.04,
+     "mk_ok": 3,
+     "mk_n": 8,
+     "episodes": 415,
+     "fret": -0.2,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_rsi",
+     "name": "RSI 30 아래 찍고 40 회복",
+     "share": 17.4,
+     "p_on": 59,
+     "p_off": 61,
+     "lift": 0.97,
+     "lift_a": 0.95,
+     "lift_b": 1.03,
+     "mk_ok": 1,
+     "mk_n": 9,
+     "episodes": 492,
+     "fret": 2.1,
+     "good": false,
+     "anti": false
+    },
+    {
+     "k": "b_hl",
+     "name": "저점이 높아짐",
+     "share": 49.8,
+     "p_on": 59,
+     "p_off": 62,
+     "lift": 0.97,
+     "lift_a": 1.0,
+     "lift_b": 0.92,
+     "mk_ok": 3,
+     "mk_n": 9,
+     "episodes": 246,
+     "fret": 4.0,
      "good": false,
      "anti": false
     },
@@ -2604,239 +2901,95 @@
      "k": "b_dxydn",
      "name": "달러 3개월 새 −3% 약세",
      "share": 24.1,
-     "p_on": 63,
-     "p_off": 59,
-     "lift": 1.05,
-     "lift_a": 1.04,
-     "lift_b": 1.28,
-     "mk_ok": 5,
-     "mk_n": 7,
-     "episodes": 206,
-     "fret": 6.4,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_a50",
-     "name": "50일선 위로",
-     "share": 31.6,
-     "p_on": 62,
-     "p_off": 59,
-     "lift": 1.03,
-     "lift_a": 1.06,
-     "lift_b": 0.92,
-     "mk_ok": 3,
-     "mk_n": 7,
-     "episodes": 348,
-     "fret": 3.2,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_base",
-     "name": "저점 10일 넘게 안 깨짐 + 20일선 위",
-     "share": 28.0,
-     "p_on": 61,
-     "p_off": 60,
-     "lift": 1.02,
-     "lift_a": 1.05,
-     "lift_b": 0.93,
-     "mk_ok": 4,
-     "mk_n": 7,
-     "episodes": 422,
-     "fret": 3.9,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_mom3",
-     "name": "3개월 수익 플러스",
-     "share": 25.5,
-     "p_on": 62,
-     "p_off": 60,
-     "lift": 1.02,
-     "lift_a": 1.03,
-     "lift_b": 1.02,
-     "mk_ok": 3,
-     "mk_n": 7,
-     "episodes": 321,
-     "fret": 3.5,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_hyup",
-     "name": "🇺🇸 하이일드 채권 50일선 위",
-     "share": 60.9,
-     "p_on": 61,
-     "p_off": 59,
-     "lift": 1.02,
-     "lift_a": 1.01,
-     "lift_b": 1.07,
-     "mk_ok": 4,
-     "mk_n": 7,
-     "episodes": 256,
-     "fret": 3.7,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_hl",
-     "name": "저점이 높아짐",
-     "share": 50.6,
-     "p_on": 60,
-     "p_off": 61,
-     "lift": 0.99,
-     "lift_a": 1.01,
-     "lift_b": 0.94,
-     "mk_ok": 3,
-     "mk_n": 7,
-     "episodes": 191,
-     "fret": 3.4,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_f200",
-     "name": "200일선 갓 회복(20일 안)",
-     "share": 5.5,
      "p_on": 59,
-     "p_off": 60,
-     "lift": 0.99,
-     "lift_a": 0.99,
-     "lift_b": null,
-     "mk_ok": 2,
-     "mk_n": 5,
-     "episodes": 117,
-     "fret": 6.9,
+     "p_off": 61,
+     "lift": 0.97,
+     "lift_a": 0.96,
+     "lift_b": 1.16,
+     "mk_ok": 5,
+     "mk_n": 9,
+     "episodes": 275,
+     "fret": 4.2,
      "good": false,
      "anti": false
     },
     {
      "k": "b_thrust",
      "name": "저점에서 10일 +8% 급반등",
-     "share": 17.3,
-     "p_on": 59,
-     "p_off": 60,
-     "lift": 0.98,
-     "lift_a": 1.06,
-     "lift_b": 0.52,
-     "mk_ok": 3,
-     "mk_n": 7,
-     "episodes": 118,
-     "fret": 1.6,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_usup",
-     "name": "S&P500 200일선 위",
-     "share": 38.8,
-     "p_on": 59,
+     "share": 16.6,
+     "p_on": 58,
      "p_off": 61,
-     "lift": 0.98,
-     "lift_a": 0.96,
-     "lift_b": 1.0,
-     "mk_ok": 4,
-     "mk_n": 7,
-     "episodes": 249,
+     "lift": 0.95,
+     "lift_a": 1.03,
+     "lift_b": 0.69,
+     "mk_ok": 3,
+     "mk_n": 9,
+     "episodes": 148,
      "fret": 2.2,
      "good": false,
      "anti": false
     },
     {
-     "k": "b_sox",
-     "name": "반도체 지수(SOX) 200일선 위",
-     "share": 25.7,
-     "p_on": 58,
-     "p_off": 61,
-     "lift": 0.97,
-     "lift_a": 0.89,
-     "lift_b": 1.07,
-     "mk_ok": 4,
-     "mk_n": 7,
-     "episodes": 223,
-     "fret": 4.7,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_rsi",
-     "name": "RSI 30 아래 찍고 40 회복",
-     "share": 16.4,
-     "p_on": 56,
+     "k": "b_f200",
+     "name": "200일선 갓 회복(20일 안)",
+     "share": 5.3,
+     "p_on": 57,
      "p_off": 61,
      "lift": 0.94,
-     "lift_a": 0.93,
-     "lift_b": 0.97,
-     "mk_ok": 0,
-     "mk_n": 7,
-     "episodes": 369,
-     "fret": 0.4,
-     "good": false,
-     "anti": false
-    },
-    {
-     "k": "b_vix20",
-     "name": "VIX 20 아래",
-     "share": 28.9,
-     "p_on": 55,
-     "p_off": 62,
-     "lift": 0.92,
-     "lift_a": 0.82,
-     "lift_b": 1.03,
+     "lift_a": 1.0,
+     "lift_b": null,
      "mk_ok": 2,
      "mk_n": 6,
-     "episodes": 316,
-     "fret": -1.9,
+     "episodes": 148,
+     "fret": 5.5,
      "good": false,
      "anti": false
     },
     {
      "k": "b_a200",
      "name": "200일선 위로",
-     "share": 10.0,
+     "share": 9.6,
      "p_on": 51,
-     "p_off": 61,
-     "lift": 0.85,
-     "lift_a": 0.88,
-     "lift_b": null,
+     "p_off": 62,
+     "lift": 0.84,
+     "lift_a": 0.91,
+     "lift_b": 0.45,
      "mk_ok": 2,
-     "mk_n": 7,
-     "episodes": 128,
-     "fret": 4.7,
+     "mk_n": 9,
+     "episodes": 163,
+     "fret": 4.5,
      "good": false,
      "anti": false
     },
     {
      "k": "b_cut",
      "name": "🇺🇸 단기 금리 내리는 중(연준 인하)",
-     "share": 19.6,
+     "share": 18.0,
      "p_on": 51,
-     "p_off": 62,
-     "lift": 0.85,
-     "lift_a": 0.83,
-     "lift_b": 1.51,
+     "p_off": 63,
+     "lift": 0.84,
+     "lift_a": 0.82,
+     "lift_b": 1.48,
      "mk_ok": 2,
-     "mk_n": 7,
-     "episodes": 139,
-     "fret": 3.6,
+     "mk_n": 9,
+     "episodes": 168,
+     "fret": 4.7,
      "good": false,
      "anti": false
     },
     {
      "k": "b_gc",
      "name": "골든크로스(50일선>200일선)",
-     "share": 11.3,
-     "p_on": 46,
+     "share": 10.9,
+     "p_on": 48,
      "p_off": 62,
-     "lift": 0.77,
-     "lift_a": 0.79,
+     "lift": 0.78,
+     "lift_a": 0.81,
      "lift_b": 0.71,
      "mk_ok": 1,
-     "mk_n": 7,
-     "episodes": 64,
-     "fret": 3.0,
+     "mk_n": 9,
+     "episodes": 83,
+     "fret": 2.7,
      "good": false,
      "anti": true
     }
@@ -2844,130 +2997,141 @@
    "good": [],
    "ladder_good": [],
    "oos_ladder": {
-    "auc": 0.443,
-    "brier_skill": -0.029,
-    "base": 65.4,
+    "auc": 0.504,
+    "brier_skill": -0.022,
+    "base": 65.0,
     "bins": [
      {
-      "pred": 56,
-      "real": 88,
-      "n": 1047
+      "pred": 55,
+      "real": 70,
+      "n": 189
      },
      {
       "pred": 57,
-      "real": 50,
-      "n": 2273
+      "real": 67,
+      "n": 2986
      },
      {
       "pred": 59,
-      "real": 92,
-      "n": 1018
+      "real": 64,
+      "n": 1644
+     },
+     {
+      "pred": 60,
+      "real": 73,
+      "n": 1508
      },
      {
       "pred": 61,
-      "real": 54,
-      "n": 1349
+      "real": 55,
+      "n": 1725
      }
     ],
-    "n": 5687,
+    "n": 8052,
     "from": "2008-01-02",
     "to": "2025-04-21",
     "auc_by_market": {
-     "hscei": 0.318,
-     "hsi": 0.283,
-     "kospi": 0.473,
-     "nasdaq": 0.576,
-     "nikkei": 0.606,
-     "shanghai": 0.611,
-     "sp500": 0.398
+     "hscei": 0.361,
+     "hsi": 0.334,
+     "kosdaq": 0.741,
+     "kospi": 0.577,
+     "nasdaq": 0.735,
+     "nikkei": 0.87,
+     "shanghai": 0.589,
+     "shenzhen": 0.405,
+     "sp500": 0.848
     }
    },
    "oos_logit": {
-    "auc": 0.445,
-    "brier_skill": -0.174,
-    "base": 65.2,
+    "auc": 0.436,
+    "brier_skill": -0.155,
+    "base": 65.4,
     "bins": [
      {
-      "pred": 33,
-      "real": 69,
-      "n": 1141
+      "pred": 37,
+      "real": 70,
+      "n": 1636
      },
      {
-      "pred": 48,
-      "real": 72,
-      "n": 1133
+      "pred": 51,
+      "real": 69,
+      "n": 1633
      },
      {
-      "pred": 58,
-      "real": 69,
-      "n": 1129
+      "pred": 59,
+      "real": 70,
+      "n": 1647
      },
      {
       "pred": 65,
-      "real": 57,
-      "n": 1161
+      "real": 59,
+      "n": 1639
      },
      {
-      "pred": 73,
+      "pred": 72,
       "real": 59,
-      "n": 1142
+      "n": 1639
      }
     ],
-    "n": 5706,
-    "from": "2006-06-14",
+    "n": 8194,
+    "from": "2006-01-23",
     "to": "2025-04-21",
     "auc_by_market": {
-     "hscei": 0.412,
-     "hsi": 0.359,
-     "kospi": 0.483,
-     "nasdaq": 0.579,
-     "nikkei": 0.451,
-     "shanghai": 0.504,
-     "sp500": 0.525
+     "hscei": 0.422,
+     "hsi": 0.38,
+     "kosdaq": 0.558,
+     "kospi": 0.391,
+     "nasdaq": 0.514,
+     "nikkei": 0.488,
+     "shanghai": 0.508,
+     "shenzhen": 0.385,
+     "sp500": 0.398
     }
    },
    "oos_gb": {
-    "auc": 0.43,
-    "brier_skill": -0.273,
-    "base": 65.2,
+    "auc": 0.432,
+    "brier_skill": -0.224,
+    "base": 65.4,
     "bins": [
      {
-      "pred": 28,
-      "real": 79,
-      "n": 1137
+      "pred": 31,
+      "real": 78,
+      "n": 1638
      },
      {
-      "pred": 49,
-      "real": 67,
-      "n": 1137
+      "pred": 51,
+      "real": 63,
+      "n": 1568
      },
      {
-      "pred": 58,
-      "real": 53,
-      "n": 1127
+      "pred": 59,
+      "real": 61,
+      "n": 1705
      },
      {
       "pred": 65,
-      "real": 63,
-      "n": 1134
+      "real": 68,
+      "n": 1644
      },
      {
-      "pred": 78,
-      "real": 63,
-      "n": 1171
+      "pred": 74,
+      "real": 57,
+      "n": 1639
      }
     ],
-    "n": 5706,
-    "from": "2006-06-14",
+    "n": 8194,
+    "from": "2006-01-23",
     "to": "2025-04-21",
     "auc_by_market": {
-     "hscei": 0.349,
-     "hsi": 0.316,
-     "kospi": 0.54,
-     "nasdaq": 0.666,
-     "nikkei": 0.548,
-     "shanghai": 0.437,
-     "sp500": 0.672
+     "hscei": 0.359,
+     "hsi": 0.36,
+     "kosdaq": 0.516,
+     "kospi": 0.527,
+     "nasdaq": 0.637,
+     "nikkei": 0.5,
+     "shanghai": 0.467,
+     "shenzhen": 0.467,
+     "sp500": 0.568
     }
    },
    "per_market": {
@@ -2989,6 +3153,10 @@
        "episodes": 56
       }
      ]
+    },
+    "kosdaq": {
+     "base": 65.5,
+     "top": []
     },
     "kospi": {
      "base": 82.9,
@@ -3017,6 +3185,21 @@
       }
      ]
     },
+    "shenzhen": {
+     "base": 61.8,
+     "top": [
+      {
+       "k": "b_sox",
+       "name": "반도체 지수(SOX) 200일선 위",
+       "share": 45.6,
+       "p_on": 78,
+       "lift": 1.26,
+       "lift_a": 1.26,
+       "lift_b": 1.25,
+       "episodes": 56
+      }
+     ]
+    },
     "sp500": {
      "base": 82.1,
      "top": []
@@ -3029,13 +3212,13 @@
    "key": "kospi",
    "name": "코스피",
    "nat": "kr",
-   "asof": "2026-12-10",
-   "dd": -41.3,
+   "asof": "2026-12-09",
+   "dd": -42.3,
    "t": {
     "down": {
      "on": [
-      "w_dd10",
       "w_sox",
+      "w_dd10",
       "w_b200"
      ],
      "n": 3,
@@ -3043,8 +3226,8 @@
      "p": 54,
      "p_mk": 47,
      "p_mk_ep": 77,
-     "p_model": 50,
-     "base": 37.7,
+     "p_model": 49,
+     "base": 40.1,
      "base_mk": 38.9,
      "own_on": [
       "w_dd10"
@@ -3059,8 +3242,8 @@
      "p": 33,
      "p_mk": 33,
      "p_mk_ep": 141,
-     "p_model": 41,
-     "base": 25.3,
+     "p_model": 39,
+     "base": 27.3,
      "base_mk": 24.2,
      "own_on": [
       "w_dd10",
@@ -3071,12 +3254,12 @@
     "good": {
      "on": [],
      "n": 0,
-     "of": 1,
-     "p": 38,
-     "p_mk": 34,
-     "p_mk_ep": 17,
-     "p_model": 39,
-     "base": 40.5,
+     "of": 0,
+     "p": null,
+     "p_mk": 39,
+     "p_mk_ep": 1,
+     "p_model": 36,
+     "base": 40.8,
      "base_mk": 38.9,
      "own_on": []
     },
@@ -3087,9 +3270,72 @@
      "p": null,
      "p_mk": 83,
      "p_mk_ep": 1,
-     "p_model": 69,
-     "base": 60.2,
+     "p_model": 68,
+     "base": 60.8,
      "base_mk": 82.9,
+     "own_on": []
+    }
+   }
+  },
+  {
+   "key": "kosdaq",
+   "name": "코스닥",
+   "nat": "kr",
+   "asof": "2026-12-09",
+   "dd": -40.9,
+   "t": {
+    "down": {
+     "on": [
+      "w_sox",
+      "w_dd10",
+      "w_b200"
+     ],
+     "n": 3,
+     "of": 3,
+     "p": 54,
+     "p_mk": 50,
+     "p_mk_ep": 79,
+     "p_model": 46,
+     "base": 40.1,
+     "base_mk": 52.1,
+     "own_on": []
+    },
+    "crash": {
+     "on": [
+      "w_dd10"
+     ],
+     "n": 1,
+     "of": 2,
+     "p": 33,
+     "p_mk": 37,
+     "p_mk_ep": 152,
+     "p_model": 32,
+     "base": 27.3,
+     "base_mk": 35.9,
+     "own_on": []
+    },
+    "good": {
+     "on": [],
+     "n": 0,
+     "of": 0,
+     "p": null,
+     "p_mk": 47,
+     "p_mk_ep": 1,
+     "p_model": 40,
+     "base": 40.8,
+     "base_mk": 47.4,
+     "own_on": []
+    },
+    "up12": {
+     "on": [],
+     "n": 0,
+     "of": 0,
+     "p": null,
+     "p_mk": 65,
+     "p_mk_ep": 1,
+     "p_model": 67,
+     "base": 60.8,
+     "base_mk": 65.5,
      "own_on": []
     }
    }
@@ -3098,13 +3344,13 @@
    "key": "nikkei",
    "name": "닛케이225",
    "nat": "jp",
-   "asof": "2026-12-10",
-   "dd": -17.3,
+   "asof": "2026-12-09",
+   "dd": -18.0,
    "t": {
     "down": {
      "on": [
-      "w_dd10",
       "w_sox",
+      "w_dd10",
       "w_b200"
      ],
      "n": 3,
@@ -3113,7 +3359,7 @@
      "p_mk": 54,
      "p_mk_ep": 110,
      "p_model": 51,
-     "base": 37.7,
+     "base": 40.1,
      "base_mk": 43.2,
      "own_on": []
     },
@@ -3126,8 +3372,8 @@
      "p": 33,
      "p_mk": 34,
      "p_mk_ep": 196,
-     "p_model": 44,
-     "base": 25.3,
+     "p_model": 42,
+     "base": 27.3,
      "base_mk": 29.9,
      "own_on": []
     }
@@ -3137,13 +3383,13 @@
    "key": "shanghai",
    "name": "상해종합",
    "nat": "cn",
-   "asof": "2026-12-10",
-   "dd": -13.9,
+   "asof": "2026-12-09",
+   "dd": -14.3,
    "t": {
     "down": {
      "on": [
-      "w_dd10",
       "w_sox",
+      "w_dd10",
       "w_b200"
      ],
      "n": 3,
@@ -3151,8 +3397,8 @@
      "p": 54,
      "p_mk": 55,
      "p_mk_ep": 75,
-     "p_model": 52,
-     "base": 37.7,
+     "p_model": 51,
+     "base": 40.1,
      "base_mk": 42.0,
      "own_on": []
     },
@@ -3165,9 +3411,72 @@
      "p": 33,
      "p_mk": 23,
      "p_mk_ep": 148,
-     "p_model": 39,
-     "base": 25.3,
+     "p_model": 35,
+     "base": 27.3,
      "base_mk": 25.9,
+     "own_on": []
+    }
+   }
+  },
+  {
+   "key": "shenzhen",
+   "name": "심천성분",
+   "nat": "cn",
+   "asof": "2026-12-09",
+   "dd": -34.8,
+   "t": {
+    "down": {
+     "on": [
+      "w_sox",
+      "w_dd10",
+      "w_b200"
+     ],
+     "n": 3,
+     "of": 3,
+     "p": 54,
+     "p_mk": 59,
+     "p_mk_ep": 84,
+     "p_model": 51,
+     "base": 40.1,
+     "base_mk": 51.1,
+     "own_on": []
+    },
+    "crash": {
+     "on": [
+      "w_dd10"
+     ],
+     "n": 1,
+     "of": 2,
+     "p": 33,
+     "p_mk": 34,
+     "p_mk_ep": 142,
+     "p_model": 36,
+     "base": 27.3,
+     "base_mk": 37.5,
+     "own_on": []
+    },
+    "good": {
+     "on": [],
+     "n": 0,
+     "of": 0,
+     "p": null,
+     "p_mk": 39,
+     "p_mk_ep": 1,
+     "p_model": 35,
+     "base": 40.8,
+     "base_mk": 38.9,
+     "own_on": []
+    },
+    "up12": {
+     "on": [],
+     "n": 0,
+     "of": 0,
+     "p": null,
+     "p_mk": 62,
+     "p_mk_ep": 1,
+     "p_model": 63,
+     "base": 60.8,
+     "base_mk": 61.8,
      "own_on": []
     }
    }
@@ -3176,13 +3485,13 @@
    "key": "hsi",
    "name": "항셍",
    "nat": "hk",
-   "asof": "2026-12-10",
-   "dd": -19.7,
+   "asof": "2026-12-09",
+   "dd": -19.8,
    "t": {
     "down": {
      "on": [
-      "w_dd10",
       "w_sox",
+      "w_dd10",
       "w_b200"
      ],
      "n": 3,
@@ -3190,8 +3499,8 @@
      "p": 54,
      "p_mk": 63,
      "p_mk_ep": 83,
-     "p_model": 47,
-     "base": 37.7,
+     "p_model": 46,
+     "base": 40.1,
      "base_mk": 42.4,
      "own_on": []
     },
@@ -3204,8 +3513,8 @@
      "p": 33,
      "p_mk": 35,
      "p_mk_ep": 164,
-     "p_model": 34,
-     "base": 25.3,
+     "p_model": 32,
+     "base": 27.3,
      "base_mk": 29.6,
      "own_on": [
       "w_dxy"
@@ -3217,13 +3526,13 @@
    "key": "hscei",
    "name": "항셍 H주",
    "nat": "hk",
-   "asof": "2026-12-10",
-   "dd": -20.9,
+   "asof": "2026-12-09",
+   "dd": -21.3,
    "t": {
     "down": {
      "on": [
-      "w_dd10",
       "w_sox",
+      "w_dd10",
       "w_b200"
      ],
      "n": 3,
@@ -3231,8 +3540,8 @@
      "p": 54,
      "p_mk": 51,
      "p_mk_ep": 91,
-     "p_model": 47,
-     "base": 37.7,
+     "p_model": 46,
+     "base": 40.1,
      "base_mk": 50.5,
      "own_on": []
     },
@@ -3245,20 +3554,20 @@
      "p": 33,
      "p_mk": 38,
      "p_mk_ep": 190,
-     "p_model": 34,
-     "base": 25.3,
+     "p_model": 32,
+     "base": 27.3,
      "base_mk": 38.3,
      "own_on": []
     },
     "good": {
      "on": [],
      "n": 0,
-     "of": 1,
-     "p": 38,
+     "of": 0,
+     "p": null,
      "p_mk": 36,
-     "p_mk_ep": 47,
-     "p_model": 33,
-     "base": 40.5,
+     "p_mk_ep": 1,
+     "p_model": 38,
+     "base": 40.8,
      "base_mk": 35.5,
      "own_on": []
     },
@@ -3269,8 +3578,8 @@
      "p": null,
      "p_mk": 53,
      "p_mk_ep": 1,
-     "p_model": 54,
-     "base": 60.2,
+     "p_model": 62,
+     "base": 60.8,
      "base_mk": 53.4,
      "own_on": []
     }
@@ -3280,8 +3589,8 @@
    "key": "sp500",
    "name": "S&P500",
    "nat": "us",
-   "asof": "2026-12-09",
-   "dd": -7.2,
+   "asof": "2026-12-10",
+   "dd": -9.9,
    "t": {
     "down": {
      "on": [
@@ -3290,11 +3599,11 @@
      ],
      "n": 2,
      "of": 3,
-     "p": 43,
+     "p": 45,
      "p_mk": 27,
      "p_mk_ep": 162,
-     "p_model": 34,
-     "base": 37.7,
+     "p_model": 25,
+     "base": 40.1,
      "base_mk": 21.6,
      "own_on": [
       "w_sox",
@@ -3306,11 +3615,11 @@
      "on": [],
      "n": 0,
      "of": 2,
-     "p": 19,
+     "p": 21,
      "p_mk": 9,
      "p_mk_ep": 97,
-     "p_model": 18,
-     "base": 25.3,
+     "p_model": 10,
+     "base": 27.3,
      "base_mk": 13.8,
      "own_on": []
     }
@@ -3320,13 +3629,13 @@
    "key": "nasdaq",
    "name": "나스닥",
    "nat": "us",
-   "asof": "2026-12-09",
-   "dd": -12.8,
+   "asof": "2026-12-10",
+   "dd": -15.5,
    "t": {
     "down": {
      "on": [
-      "w_dd10",
       "w_sox",
+      "w_dd10",
       "w_b200"
      ],
      "n": 3,
@@ -3334,8 +3643,8 @@
      "p": 54,
      "p_mk": 52,
      "p_mk_ep": 80,
-     "p_model": 46,
-     "base": 37.7,
+     "p_model": 32,
+     "base": 40.1,
      "base_mk": 30.8,
      "own_on": [
       "w_sox",
@@ -3353,8 +3662,8 @@
      "p": 33,
      "p_mk": 32,
      "p_mk_ep": 161,
-     "p_model": 32,
-     "base": 25.3,
+     "p_model": 14,
+     "base": 27.3,
      "base_mk": 19.0,
      "own_on": [
       "w_vol"
