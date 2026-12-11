@@ -1681,7 +1681,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261211d";
+var APPV = "20261211e";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1774,7 +1774,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="app.b06.js?v=26d79a3b43"></script>
 <script defer src="app.b07.js?v=5d52cd6f07"></script>
 <script defer src="app.b08.js?v=74ed4a00df"></script>
-<script defer src="app.b09.js?v=50c080fb0d"></script>
+<script defer src="app.b09.js?v=bcace55941"></script>
 <!--📦list
 <script defer src="views.js?v=38"></script>
 <script defer src="ixchart.js?v=8"></script>
@@ -1882,7 +1882,8 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="stab.js?v=2"></script>
 <script defer src="tm.js?v=1"></script>
 <script defer src="selfcheck.js?v=1"></script>
-<script defer src="harvest.js?v=1"></script>   <!· 🛡 11/18 안정도 — 화면 그리기 보호 · 끝없는 「불러오는 중」 막기 (맨 끝에 둘 것) ·>
+<script defer src="harvest.js?v=1"></script>
+<script defer src="shelter.js?v=1"></script>   <!· 🛡 11/18 안정도 — 화면 그리기 보호 · 끝없는 「불러오는 중」 막기 (맨 끝에 둘 것) ·>
 📦list-->
 <!-- 📦/JS -->
 <button id="backbtn" onclick="goBack()" aria-label="뒤로">←<span>뒤로</span></button>
