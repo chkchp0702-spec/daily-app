@@ -75,6 +75,32 @@ def main():
         for b_ in (m_.get("bad") or []):
             add("점검표 칸 값", "바닥 점검표 " + str(m_.get("name")), b_, "그 칸 자료(받는 곳·열 이름)를 확인")
     F = S.get("facts") or {}
+    # 🩹 12/11 냉정 분석 10차 F1 — 「선 숫자 다름」이 12/1부터 8거래일 내리 뜬 진짜 원인:
+    #   선(이동평균)은 종가마다 바뀌는데(코스피 50일선 하루 30p씩), 글은 종가 「전」에 쓰이고 원본은 종가 「뒤」(16:02)에 새 선으로 바뀜
+    #   → 틀린 글이 아니라 「종가 뒤 아직 안 고쳐 쓴 글」. 지난 선(바로 앞 기준일)과 맞으면 problems 가 아니라 stale 로 따로 적고,
+    #   고객 질문 답이 새 선을 본 지 2시간이 넘도록 그대로일 때만 문제로 올림(아침판은 아침 글이라 그날은 안 올림 · 화면은 pb1207.js 가 새 선으로 보여 줌)
+    old0 = jread(OUT, {}) or {}
+    FH = old0.get("facts_hist") or {}
+    now_s = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+    for k_, f_ in F.items():
+        h_ = FH.get(k_) or []
+        if not h_ or h_[-1].get("asof") != f_.get("asof"):
+            h_.append({"asof": f_.get("asof"), "m20": f_.get("m20"), "m50": f_.get("m50"), "m200": f_.get("m200"), "seen": now_s})
+        FH[k_] = h_[-3:]
+    stale = []
+
+    def prev_match(k, ln, val):
+        h_ = FH.get(k) or []
+        if len(h_) < 2:
+            return None
+        ref = h_[-2].get(LINE[ln])
+        if ref and abs(val / ref - 1) * 100 <= TOL:
+            try:
+                mins = (dt.datetime.strptime(now_s, "%Y-%m-%d %H:%M") - dt.datetime.strptime(h_[-1]["seen"], "%Y-%m-%d %H:%M")).total_seconds() / 60
+            except Exception:
+                mins = 0
+            return {"asof": h_[-2].get("asof"), "mins": int(mins)}
+        return None
     us = next((m for m in S.get("markets") or [] if m.get("key") == "us"), {})
     T, ats = texts()
     for where, t in T:
@@ -100,7 +126,11 @@ def main():
                         if best is None or d < best[0]:
                             best = (d, k, ref)
                 if best and TOL < best[0] < FAR:
-                    add("선 숫자 다름", where, s, f"{best[1]} {m.group(1)}일선 {best[2]:,.0f} (원본)")
+                    pm = prev_match(best[1], m.group(1), val)
+                    if pm and not (where.startswith("고객 질문 답") and pm["mins"] > 120):
+                        stale.append({"where": where, "text": s.strip()[:100], "line": f"{best[1]} {m.group(1)}일선", "wrote": val, "now": round(best[2], 2), "asof": pm["asof"], "mins": pm["mins"]})
+                    else:
+                        add("선 숫자 다름", where, s, f"{best[1]} {m.group(1)}일선 {best[2]:,.0f} (원본)" + (" · 새 선이 나온 지 %d분째 그대로" % pm["mins"] if pm else ""))
             # ③ 미국 주식 몫 옛말
             if us.get("stage") in ("down_half", "down_all"):
                 if re.search(r"현금 26[^0-9%]{0,6}(유지|그대로)|50\.4\s?%?[^.]{0,12}(유지|그대로)", s) and not re.search(r"→|에서|줄였|바뀌", s):
@@ -185,9 +215,10 @@ def main():
                 add("근거 묵음", "고객 질문 답 「" + str(it.get("q"))[:24] + "」", src, f"근거 날짜가 판정 기준일({ref_d})보다 이틀 넘게 앞 — 지난 종가로 다시 쓰기")
     out = {"at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "ok": not probs, "n": len(probs), "problems": probs[:40], "checked": len(T), "src": ats,
            "say": {"at": S.get("at"), "word": S.get("word"), "markets": [{k: m.get(k) for k in ("key", "share_txt", "line", "dist")} for m in S.get("markets") or []]},
-           "note": "원본 say.json 과 아침판·고객 질문 답·오늘 한 장 글을 맞춰 본 결과 · 찾기만 함"}
+           "stale": stale[:20], "facts_hist": FH,
+           "note": "원본 say.json 과 아침판·고객 질문 답·오늘 한 장 글을 맞춰 본 결과 · 찾기만 함 · stale = 종가 뒤 새 선이 나오기 전에 쓴 글(틀린 게 아니라 묵은 것 · 고객 답은 2시간 넘으면 problems 로)"}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    old = jread(OUT, {}) or {}
+    old = old0
     if {k: v for k, v in old.items() if k != "at"} != {k: v for k, v in out.items() if k != "at"}:   # 내용이 같으면 안 씀(커밋이 안 생기게)
         json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("🗣 말 맞춤:", "문제 없음" if not probs else f"{len(probs)}건", "· 글", len(T), "개")

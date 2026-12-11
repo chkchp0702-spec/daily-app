@@ -2981,10 +2981,16 @@ __bk(81);
     g += '<polyline class="an-m" points="' + med.map(function(v, i){ return X(i).toFixed(1) + "," + Y(v).toFixed(1); }).join(" ") + '"/>';
     return '<svg class="an-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + e(m.name) + ' 닮은 때 ' + m.episodes.length + '번의 그 뒤 2년">' + g + '</svg>';
   }
+  /* 🩹 12/11 냉정 분석 10차 F2 — 닮은 12번의 「가운데값」은 닮은 날짜가 하루만 옮겨져도 크게 바뀜(12/10 항셍 +32.7 → +4.2%)
+     12번 결과가 −60 ~ +140%로 넓게 퍼져 있어 한가운데 두 개가 바뀌면 값이 널뜀 → 점 하나 대신 「가운데 절반」 범위(4번째 ~ 9번째)를 보여 줌 */
+  function rng(r){ var a = (r && r.each || []).filter(function(v){ return v != null && !isNaN(v); }).sort(function(x, y){ return x - y; });
+    if (a.length < 8) return r && r.y2_med != null ? sg(r.y2_med) : "–";
+    var q = function(p){ var i = (a.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return a[lo] + (a[hi] - a[lo]) * (i - lo); };
+    return sg(Math.round(q(0.25))).replace(".0%", "%") + " ~ " + sg(Math.round(q(0.75))).replace(".0%", "%"); }
   function row(m){
     var f = m.fwd, n = f.n, v = verdict(m), now = m.now, best = m.rules[0], L = {}; m.rules.forEach(function(r){ L[r.k] = r; });
     var show = m.rules.slice(0, 5); ["lump", "cash"].forEach(function(k){ if (show.indexOf(L[k]) < 0) show.push(L[k]); });
-    var tb = show.map(function(r, i){ return '<tr class="' + (i === 0 ? "pk" : "") + '"><td>' + e(SHORT[r.k] || r.name) + '</td><td>' + sg(r.y2_med) + '</td><td>' + sg(r.y2_worst) + '</td><td>' + r.beat_cash + '/' + r.n + '</td></tr>'; }).join("");
+    var tb = show.map(function(r, i){ return '<tr class="' + (i === 0 ? "pk" : "") + '"><td>' + e(SHORT[r.k] || r.name) + '</td><td class="an-rg">' + rng(r) + '</td><td>' + sg(r.y2_worst) + '</td><td>' + r.beat_cash + '/' + r.n + '</td></tr>'; }).join("");
     var eps = m.episodes.map(function(ep){ return '<li>' + (FL[ep.nat] || "") + ' ' + e(ep.name) + ' <b>' + e(ep.date.slice(0, 7).replace("-", "년 ") + "월") + '</b><em>더 ' + mn(ep.more) + '% · 1년 뒤 ' + sg(ep.y1) + ' · 2년 뒤 ' + sg(ep.y2) + '</em></li>'; }).join("");
     var sens = (m.sens || []).map(function(s){ return "닮은 때 " + s.n + "번으로 보면 1등 「" + (SHORT[s.top[0][0]] || s.top[0][0]) + "」 · 지금 다 사기 " + sg(s.lump[0]) + " (현금보다 " + s.lump[1] + "/" + s.n + ")"; }).join(" / ");
     return '<details class="an-r"><summary><span class="an-n">' + (FL[m.nat] || "") + ' <b>' + e(m.name) + '</b><small>2년 새 ' + sg(now.run) + ' 오른 뒤 고점보다 ' + mn((function(){ var F = window.__sayNow && __sayNow() && __sayNow().facts, f = F && F[m.key]; return f && f.dd != null ? f.dd : now.dd; })()) + '% · ' + now.since + '일째</small></span>' +
@@ -2992,8 +2998,8 @@ __bk(81);
       '<div class="an-x"><p class="an-why">' + e(v[2]) + '</p><p class="an-cap">아래는 지금과 숫자가 닮았던 ' + n + '번의 참고 기록이에요 — 판단은 위 규칙으로 해요' + (m.app ? ' · 이 지수는 앱이 같은 방식으로 따로 계산(' + e(String(m.first || "").slice(0, 4)) + '년~ 자료 · ' + e(String(m.asof || "").slice(5).replace("-", "/")) + ' 종가)' : '') + '</p>' + chart(m) +
       '<p class="an-cap">가는 선 = 닮았던 때 하나하나(그날 샀다면) · 굵은 선 = 가운데 길</p>' +
       '<ul class="an-f"><li><small>그 뒤 가장 깊이 더 빠진 폭(가운데값)</small><b>' + mn(f.more_med) + '%</b></li><li><small>10% 넘게 더 빠진 때</small><b>' + f.more10 + '/' + n + '번</b></li><li><small>바닥까지 걸린 기간</small><b>약 ' + Math.max(1, Math.round(f.to_low_med / 21)) + '개월</b></li><li><small>1년 뒤 플러스 · 2년 뒤 플러스</small><b>' + f.y1_up + '/' + n + ' · ' + f.y2_up + '/' + n + '번</b></li></ul>' +
-      '<p class="an-b"><b>가장 나았던 방식 — ' + e(SHORT[best.k] || best.name) + '</b> · 2년 뒤 가운데값 ' + sg(best.y2_med) + ' · 가장 나빴던 때 ' + sg(best.y2_worst) + ' · 현금보다 나았던 때 ' + best.beat_cash + '/' + best.n + '번</p>' +
-      '<table><tr><th>방식(닮은 날부터 2년)</th><th>가운데</th><th>최악</th><th>현금보다</th></tr>' + tb + '</table>' +
+      '<p class="an-b"><b>가장 나았던 방식 — ' + e(SHORT[best.k] || best.name) + '</b> · 2년 뒤 가운데 절반 ' + rng(best) + ' · 가장 나빴던 때 ' + sg(best.y2_worst) + ' · 현금보다 나았던 때 ' + best.beat_cash + '/' + best.n + '번</p>' +
+      '<table><tr><th>방식(닮은 날부터 2년)</th><th>가운데 절반</th><th>최악</th><th>현금보다</th></tr>' + tb + '</table>' +
       '<details class="an-e"><summary>닮았던 때 ' + n + '번 보기</summary><ul>' + eps + '</ul><small>' + e(sens) + '</small></details></div></details>';
   }
   function pickHtml(A){
@@ -3025,7 +3031,7 @@ __bk(81);
     ".an-v.buy b{background:rgba(48,164,108,.16);color:#1f8a57}.an-v.wait b{background:rgba(229,72,77,.15);color:#d13438}.an-v.mid b{background:rgba(240,160,60,.2);color:#b86a00}" +
     ".an-x{margin-top:8px}.an-why{margin:0 0 6px;font-size:13px;font-weight:700;line-height:1.5;word-break:keep-all}.an-svg{width:100%;height:auto;display:block}.an-l{fill:none;stroke-width:1;opacity:.55}.an-l.u{stroke:#30a46c}.an-l.d{stroke:#e5484d}.an-m{fill:none;stroke:var(--text,#111);stroke-width:2.6;stroke-linejoin:round}.an-z{stroke:rgba(127,127,127,.5);stroke-dasharray:3 3}.an-ax{font-size:8.5px;fill:var(--sub,#888);font-weight:700}" +
     ".an-cap{margin:2px 0 6px;font-size:11px;color:var(--sub)}.an-f{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.an-f li{background:rgba(127,127,127,.08);border-radius:10px;padding:6px 8px}.an-f small{display:block;font-size:11px;color:var(--sub);font-weight:700;line-height:1.3;word-break:keep-all}.an-f b{font-size:15px;font-weight:900}" +
-    ".an-b{margin:10px 0 4px;font-size:13px;line-height:1.55;word-break:keep-all}.an-x table{width:100%;border-collapse:collapse;font-size:11.5px;margin:4px 0}.an-x th,.an-x td{padding:4px 3px;text-align:right;border-bottom:1px solid rgba(127,127,127,.15);white-space:nowrap}.an-x th:first-child,.an-x td:first-child{text-align:left;white-space:normal;word-break:keep-all}.an-x tr.pk td{font-weight:900}" +
+    ".an-b{margin:10px 0 4px;font-size:13px;line-height:1.55;word-break:keep-all}.an-x table{width:100%;border-collapse:collapse;font-size:11.5px;margin:4px 0}.an-x td.an-rg{white-space:nowrap}.an-x th,.an-x td{padding:4px 3px;text-align:right;border-bottom:1px solid rgba(127,127,127,.15);white-space:nowrap}.an-x th:first-child,.an-x td:first-child{text-align:left;white-space:normal;word-break:keep-all}.an-x tr.pk td{font-weight:900}" +
     ".an-e{margin-top:6px}.an-e>summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--accent,#3182f6)}.an-e ul{list-style:none;margin:6px 0;padding:0;font-size:12px}.an-e li{padding:3px 0;word-break:keep-all}.an-e li em{display:block;font-style:normal;color:var(--sub);font-size:11.5px}.an-e small{display:block;font-size:11px;color:var(--sub);line-height:1.45;word-break:keep-all}" +
     ".an-note{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--sub);word-break:keep-all}";
   document.head.appendChild(css);

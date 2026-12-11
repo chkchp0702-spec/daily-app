@@ -55,7 +55,7 @@
     if (Math.abs(r) < 1) return {t: "≈ 비슷", c: ""};
     if (w.s0 <= 0) return r < 0 ? {t: "✓ 피했음", c: "ok"} : {t: "✗ 놓쳤음", c: "no"};
     if (w.s0 >= 100) return r > 0 ? {t: "✓ 탔음", c: "ok"} : {t: "✗ 맞았음", c: "no"};
-    return {t: w.s0 + "%만 담음", c: "half"};
+    return {t: w.s0 + "% 담음", c: "half"};
   }
 
   /* ── 📼 타임머신 ── */
@@ -196,7 +196,7 @@
       ".tm-k{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:var(--panel2);font-size:13px;line-height:1.5;word-break:keep-all}.tm-k small{display:block;font-size:11.5px;color:var(--dim)}" +
       ".tm-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}.tm-sum div{padding:9px 6px;border-radius:10px;background:var(--panel2);text-align:center;min-width:0}.tm-sum small{display:block;font-size:11px;color:var(--sub);line-height:1.3;word-break:keep-all}.tm-sum b{display:block;margin-top:3px;font-size:17px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}" +
       ".tm-sum .win b,.tm-big.win b,.tm-b em.win{color:#2fb37a}.tm-sum .lose b,.tm-big.lose b,.tm-b em.lose{color:#e0913a}" +
-      ".tm-t{margin-top:10px;display:grid}.tm-r{display:grid;grid-template-columns:minmax(0,1fr) 78px 62px 78px;gap:6px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}" +
+      ".tm-t{margin-top:10px;display:grid}.tm-r{display:grid;grid-template-columns:minmax(0,1fr) 62px 56px 74px;gap:5px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}" +
       "#tmv .tm-r b,#tmv .tm-b b,#tmv .tm-c b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-s{font-size:12.5px;color:var(--sub);white-space:nowrap}.tm-p{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}" +
       ".tm-v{font-style:normal;font-size:12px;font-weight:700;text-align:center;padding:4px 0;border-radius:8px;background:var(--panel2);color:var(--sub);white-space:nowrap}.tm-v.ok{background:rgba(47,179,122,.16);color:#2fb37a}.tm-v.no{background:rgba(224,145,58,.16);color:#e0913a}" +
       ".tm-bal{position:relative;height:104px;margin:6px 0 0}.tm-beam{position:absolute;left:6%;right:6%;top:18px;height:4px;border-radius:2px;background:var(--sub);transform-origin:50% 50%;transition:transform .5s}" +
