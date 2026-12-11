@@ -1680,7 +1680,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261211a";
+var APPV = "20261211b";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1773,7 +1773,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="app.b06.js?v=26d79a3b43"></script>
 <script defer src="app.b07.js?v=2fb83397d2"></script>
 <script defer src="app.b08.js?v=95eeb944b0"></script>
-<script defer src="app.b09.js?v=0165b200d7"></script>
+<script defer src="app.b09.js?v=85ef5c17c8"></script>
 <!--📦list
 <script defer src="views.js?v=38"></script>
 <script defer src="ixchart.js?v=8"></script>
@@ -1876,6 +1876,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="ux1207.js?v=1"></script>   <!· 👯 12/7 A12/7-1 같은 기초자산 형제 — 이자가 왜 다를까 (🟢 청약 중 맨 위 · els_design.js replayFor · 📨 두 개 비교 한 장) ·>
 <script defer src="pb1207.js?v=9"></script>   <!· 🧊 12/7 냉정 분석 9차 — 오늘: 🤝 두 목소리 · 🔦 딱 하나 다른 것 · ☎️ 질문 예보 · 📨 큰 움직임 날 고객 한 장 · 📌 세 칸 자리 고정(3월까지) / 시황: 🪞 어제 한 말 · ⏱ 30초·3분·30분 · ⛓ 사슬 · 📅 달력 / 🩹 선 숫자 맞추기 (say.js 뒤 · pb_today.json) ·>
 <script defer src="ux1210.js?v=1"></script>   <!· 🛗 12/10 A12/10-1 선 엘리베이터 — 🧾 주문서 「다음 주문 후보」 끝 단추 → 지금·20·50·200일선·규칙선·고점·(미국) 감마 전환선 세로로 · 0.3% 안 겹치면 🧲 (pb1207.js 뒤 · say.json facts · __ezE.grid · archive/x/gex.json) ·>
+<script defer src="ux1211.js?v=1"></script>   <!· 🧾 12/11 A12/11-1 주문마다 「그 뒤」 꼬리표 — 🧾 주문서 「최근 주문」 줄 → 주문 날 종가 → 지금 · 100만원이면 바꾼 덕/탓 · 코스피·S&P ±2% 날엔 주문서 맨 위로 · 📋 고객에게 보내기 ·>
 <script defer src="split.js?v=3"></script>   <!· 🧩 12/02 오늘 화면 나누기 — 오늘·시장·종목 칸 ·>
 <script defer src="stab.js?v=2"></script>   <!· 🛡 11/18 안정도 — 화면 그리기 보호 · 끝없는 「불러오는 중」 막기 (맨 끝에 둘 것) ·>
 📦list-->

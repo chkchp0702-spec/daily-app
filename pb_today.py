@@ -470,7 +470,8 @@ def main():
             print("사다리 실패", e)
         hist, odd, rg_now = {}, {}, {}
         for k, rows in H.items():
-            hist[k] = {"last": rows[-1][0], "c": [round(v, 4 if k in ("us10y", "usdkrw") else 2) for _, v in rows[-262:]]}
+            hist[k] = {"last": rows[-1][0], "c": [round(v, 4 if k in ("us10y", "usdkrw") else 2) for _, v in rows[-262:]],
+                       "d": [str(x[0])[:10] for x in rows[-40:]]}   # 🧾 12/11 A12/11-1: c 의 마지막 40개 날짜(주문 「그 뒤」 꼬리표가 주문 날 종가를 정확히 찾음)
             try:
                 o = odd_after(rows)
                 if o:
