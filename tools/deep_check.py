@@ -155,6 +155,12 @@ def facts(texts, src, now):
             if re.search(r"고점|대비|개월|주간|년|연초|올해|누적", post): continue
             dm = re.search(r"(?<!\d)(\d{1,2})/(\d{1,2})\D*$", t[max(0, m.start() - 14):m.start()])   # 🔧 11/04: 「11/3 코스피 −3.6% — 그날 팔았다면?」처럼 날짜를 단 지난 숫자는 오늘 숫자가 아님
             if dm and (int(dm.group(1)), int(dm.group(2))) != (now.month, now.day): continue
+            # 🩹 12/11: 「12/11 15:23(마감 직전) 코스피 5,067.69(−5.30%)」 — 장중 시각(15:30 전)·「마감 직전·장중」을 단 숫자는 마감 숫자라고 말하지 않음(가짜 경보)
+            tm = re.findall(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)", t[max(0, m.start() - 30):m.start()])
+            if tm and (int(tm[-1][0]), int(tm[-1][1])) < (15, 30): continue
+            if re.search(r"마감 ?직전|장중", t[max(0, m.start() - 20):m.start()] + post[:24]): continue
+            tp = re.search(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)", post[:16])
+            if tp and (int(tp.group(1)), int(tp.group(2))) < (15, 30): continue
             seen.append(_n(m.group(1)))
     if seen:
         if ks and L.get("date") == today and now.weekday() < 5 and (now.hour, now.minute) >= (15, 40):
@@ -169,7 +175,8 @@ def facts(texts, src, now):
 # ───────── ③ 버튼 다 눌러 보기 ─────────
 SEL = "#main button, #main .fold, #main summary, #main [data-pf], #main [data-m], #main [data-f], #main [data-win], #main [data-bg], #main [data-cm], #main .chip[data-k], #main [data-goto]"
 # 🔧 11/12: 접힌 <details> 속 단추는 크롬에서 크기·위치가 그대로 잡혀(content-visibility) 「안 보이는 단추를 눌러 튐」 가짜 경보(🏠 ✕ 답 닫기 404→2125 · 📝 ▴ 접기 402→1227) → checkVisibility 로 보이는 것만 · 누른 뒤 숨으면 사라진 것
-LIST_JS = """(sel)=>{var a=[].slice.call(document.querySelectorAll(sel)).filter(function(e){var r=e.getBoundingClientRect();return r.width>0&&r.height>0&&(!e.checkVisibility||e.checkVisibility())&&!e.closest('a[href^=http]')&&!/공유|복사|📤|PDF|PPT|크게 보기|새 창|보내기|내려받|다운/.test(e.innerText||'');});
+# 🩹 12/11 다시 셀 때 옛 번호(data-au)를 안 지워서, 그사이 숨은 단추(3분→30분 바꾸면 숨는 아침 카드 「🛡 안정추구형」)가 같은 번호를 들고 남아 엉뚱한 단추를 잼 → 「0→7625px」 가짜 튐. 셀 때마다 옛 번호를 모두 지우고, 누르기 전 크기 0(숨음)이면 건너뜀
+LIST_JS = """(sel)=>{[].forEach.call(document.querySelectorAll('[data-au]'),function(e){e.removeAttribute('data-au')}); var a=[].slice.call(document.querySelectorAll(sel)).filter(function(e){var r=e.getBoundingClientRect();return r.width>0&&r.height>0&&(!e.checkVisibility||e.checkVisibility())&&!e.closest('a[href^=http]')&&!/공유|복사|📤|PDF|PPT|크게 보기|새 창|보내기|내려받|다운/.test(e.innerText||'');});
   a.forEach(function(e,i){e.setAttribute('data-au',i)}); return a.length;}"""
 EXPAND = re.compile(r"보기 ▾|더 보기|펼치기|전체 보기|열기|▾|▸|추가|고치기|편집|✏️")   # 펼침·입력 칸 열기(그 칸으로 옮겨 감)는 정상
 
@@ -185,7 +192,7 @@ def sweep(pg, url, tab, cap=45):
             info = pg.evaluate(f"""(()=>{{var e=document.querySelector('[data-au="{i}"]'); if(!e||!e.isConnected) return null; e.scrollIntoView({{block:'center',behavior:'instant'}}); return 1}})()""")
             if not info: continue
             pg.wait_for_timeout(250)
-            info = pg.evaluate(f"""(()=>{{var e=document.querySelector('[data-au="{i}"]'); if(!e||!e.isConnected) return null; var r=e.getBoundingClientRect(); return [Math.round(r.top),((e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,22).replace(/\\s+/g,' ')), document.body.innerHTML.length, !!e.closest('[data-j]')]}})()""")
+            info = pg.evaluate(f"""(()=>{{var e=document.querySelector('[data-au="{i}"]'); if(!e||!e.isConnected) return null; var r=e.getBoundingClientRect(); if(!r.width||!r.height) return null; return [Math.round(r.top),((e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,22).replace(/\\s+/g,' ')), document.body.innerHTML.length, !!e.closest('[data-j]')]}})()""")
             if not info: continue
             h0 = pg.evaluate("location.hash + '|' + history.length"); ne = len(errs)   # 🩺 10/30 history.length: #onepager 종목 단추(opShow)는 해시 그대로 pushState 로 리포트를 엶 — 이동이지 튐 아님
             top0 = pg.evaluate("((document.getElementById('main')||{}).innerText||'').slice(0,80)")
