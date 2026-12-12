@@ -1,4 +1,4 @@
-20261212T222505Z.log
+20261212T223006Z.log
 ▶ 검산 data/2026-12-13.json
 ⚔️ 1:1 대결 새로움 OK — 티파니 와일딩 (PIMCO 이코노미스트) vs 토르스텐 슬록 (아폴로 수석 이코노미스트)
 
@@ -17,8 +17,35 @@ series us10y 2026-12-11          4.88               4.88 (2026-12-11)           
 어긋남 0건 — 통과
 집중: 통신·미디어 / 항공 · 나라 1위 중국 · 성적 36/77
 ▶ 리포트 만들기
-[Market_Strategy_Report_2026_12_13_WK] pages=8 p1:+168px p2:+202px p3:+87px p4:+42px p5:+192px p6:+110px p7:+3px p8:+93px
-  !! page 7: content bottom 7808 vs footer 7811 (여유 3px < 40)
+[Market_Strategy_Report_2026_12_13_WK] pages=8 p1:+168px p2:+202px p3:+87px p4:+42px p5:+192px p6:+110px p7:+90px p8:+93px
 [Market_Strategy_Summary_2026_12_13_WK] pages=1 p1:+161px
-빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
-✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
+장부 갱신: ledger/ledger.json (2026-12-13)
+완료 → /srv/msr/runs/morning-build.ajzTqP/repo/reports/2026-12-13_WK
+완료 → /srv/msr/runs/morning-build.ajzTqP/repo/docs/index.html (2026-12-13 WK)
+/srv/msr/runs/morning-build.ajzTqP/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
+/srv/msr/runs/morning-build.ajzTqP/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
+포트 -3.84% vs S&P -7.68% · 50거래일 · 빠진 시세 []
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CFLT"}}}
+$CFLT: possibly delisted; no timezone found
+$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-12)
+
+2 Failed downloads:
+['CFLT']: possibly delisted; no timezone found
+['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-12)
+기본 -3.84% · 킥 -8.44% · 슬리브 -13.74% · 거래 13 · 들고 있는 것 0
+🗓 빈 종가 채움 0칸 · []
+/srv/msr/runs/morning-build.ajzTqP/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  x = d + pd.Timedelta(days=1)
+/srv/msr/runs/morning-build.ajzTqP/repo/src/conc_port.py:124: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  x += pd.Timedelta(days=1)
+🎯 집중 🔴 아님(S&P 200일선 -4.2%) · -5.3% vs S&P -7.68% · 기본 -3.84 · 킥 -8.44
+홈 · 성적표 7줄 · 신호 색인 250종목 · 단타 오늘 0건
+push.sh: 올림 (1번째)
+보냄 ☕ 12/13 오늘 한 줄 · 주간판 | ⚡ 美 10년 주간 −13bp·브렌트 −7.6%인데 S&P −3.2% — 하이일드는 국채보다 20일 −2.6%
+🎯 XLC 20일 S&P+10%p · 돈은 중국
+💼 비중 변경: 🧭 에너지 11→8(brent_95 발동 — 12/11 브렌트 종가 84.7 SMH ✗ …
+🎯 어제 예고 보류 ✗ ✓ — 앱에서 결과 보기
+아침 알림 보냄
+✅ 리포트 올림: reports/2026-12-13_WK
