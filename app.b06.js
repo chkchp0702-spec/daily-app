@@ -2593,7 +2593,7 @@ __bk(63);
     BACK.forEach(function(orig, easy){ if (o.indexOf(easy) >= 0) o = o.split(easy).join(orig); });
     return o;
   };
-  var SKIP = "script,style,svg,textarea,input,select,code,pre,[contenteditable],.ez-no";
+  var SKIP = "script,style,svg,textarea,input,select,code,pre,[contenteditable],.ez-no,.ez-term";   // 🩹 12/13 용어 밑줄(ux1109 .ez-term) 안 낱말은 그대로 — 「☕ 컵차트」가 「☕ 컵 차트차트」로 되던 것
   function doNode(n){
     var v = n.nodeValue; if (!v) return;
     var p = n.parentElement; if (!p || p.closest(SKIP)) return;

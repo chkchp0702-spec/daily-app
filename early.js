@@ -24,6 +24,46 @@
     window.MutationObserver = Hub;
   }
 
+  /* ── 🩹 12/13 같은 값 다시 쓰기 막기 (사용자 「전체 시황 보다가 화면이 하얗게 나가」) ──
+     원인 하나: 화면을 고치는 스크립트들이 바뀐 게 없어도 같은 속성·같은 글·같은 자리 옮기기를 계속 다시 씀 → 서로의 감시(MutationObserver)를 깨워
+     초당 수백 번 「고침 → 감시 → 고침」이 돎(시황 화면 가만히 둬도 초당 약 600번) → 아이폰이 쉬지 못하고 메모리가 쌓여 흰 화면으로 죽음.
+     처방: 결과가 똑같은 쓰기는 브라우저에 아예 넘기지 않음(화면·동작은 그대로, 감시만 안 깨움)
+       · setAttribute 같은 값(src·href·srcdoc·value 등 다시 쓰면 다시 읽는 속성은 빼고) · textContent 같은 글 · 이미 그 자리인 appendChild·insertBefore */
+  (function(){
+    var EP = Element.prototype, NP = Node.prototype, RELOAD = /^(src|href|srcdoc|value|data|action|poster|checked|selected)$/i;
+    var sa = EP.setAttribute;
+    if (sa && !sa.__same){
+      var nsa = function(n, v){ try { if (!RELOAD.test(n) && this.getAttribute(n) === String(v)) return; } catch(e) {} return sa.apply(this, arguments); };
+      nsa.__same = 1; EP.setAttribute = nsa;
+    }
+    var td = Object.getOwnPropertyDescriptor(NP, "textContent");
+    if (td && td.set && !td.set.__same){
+      var ts = td.set, ntd = function(v){
+        var t = v == null ? "" : String(v), c = this.childNodes;
+        if (this.nodeType === 1 && (t === "" ? c.length === 0 : (c.length === 1 && c[0].nodeType === 3 && c[0].data === t))) return;
+        return ts.call(this, v);
+      };
+      ntd.__same = 1; Object.defineProperty(NP, "textContent", {get: td.get, set: ntd, configurable: true, enumerable: td.enumerable});
+    }
+    var TP = window.DOMTokenList && DOMTokenList.prototype;
+    if (TP && TP.toggle && !TP.toggle.__same){
+      var tg = TP.toggle, ad = TP.add, rm = TP.remove;
+      var ntg = function(n, f){ if (arguments.length > 1 && f !== undefined){ var on = !!f; if (this.contains(n) === on) return on; } return tg.apply(this, arguments); };
+      var nad = function(){ for (var i = 0; i < arguments.length; i++) if (!this.contains(arguments[i])) return ad.apply(this, arguments); };
+      var nrm = function(){ for (var i = 0; i < arguments.length; i++) if (this.contains(arguments[i])) return rm.apply(this, arguments); };
+      ntg.__same = nad.__same = nrm.__same = 1; TP.toggle = ntg; TP.add = nad; TP.remove = nrm;
+    }
+    var ac = NP.appendChild, ib = NP.insertBefore;
+    if (ac && !ac.__same){
+      var nac = function(x){ if (x && x.parentNode === this && this.lastChild === x) return x; return ac.call(this, x); };
+      nac.__same = 1; NP.appendChild = nac;
+    }
+    if (ib && !ib.__same){
+      var nib = function(x, ref){ if (x && x.parentNode === this && ref !== undefined && (ref === null ? this.lastChild === x : (x.nextSibling === ref || x === ref))) return x; return ib.call(this, x, ref); };
+      nib.__same = 1; NP.insertBefore = nib;
+    }
+  })();
+
   /* ── D15 ── */
   var F = window.fetch;
   if (F && !F.__mir){

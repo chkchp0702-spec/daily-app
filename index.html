@@ -430,7 +430,7 @@ em.tk{font-style:normal;font-size:12.5px;color:var(--dim);margin-left:4px;font-w
 <main id="main"><div class="wow-sk tall" aria-hidden="true"></div><div class="wow-sk" aria-hidden="true"></div><div class="wow-sk" aria-hidden="true"></div><div class="loading" style="display:none">불러오는 중…</div></main>
 <footer>※ 참고용 자료입니다. 투자 판단과 책임은 본인에게 있습니다.</footer>
 
-<script src="early.js?v=10"></script>
+<script src="early.js?v=11"></script>
 <script src="livepx.js?v=1"></script>
 <script src="viz.js?v=14"></script>
 <script>
@@ -1059,7 +1059,7 @@ function pdfBig(url, title){
   var box = sh.querySelector(".pdf"), z = 1;
   var draw = function(){
     [].forEach.call(sh.querySelectorAll(".pz"), function(b){ b.classList.toggle("on", +b.dataset.z === z); });
-    box.style.width = Math.round((sh.clientWidth - 16) * z) + "px"; box.innerHTML = '<div class="loading">PDF 여는 중…</div>'; renderPdf(url, box); };
+    pdfKill(box); box.style.width = Math.round((sh.clientWidth - 16) * z) + "px"; box.innerHTML = '<div class="loading">PDF 여는 중…</div>'; renderPdf(url, box); };   // 🩹 12/13 확대 바꿀 때 옛 캔버스 먼저 비움
   [].forEach.call(sh.querySelectorAll(".pz"), function(b){ b.onclick = function(){ z = +b.dataset.z; draw(); }; });
   draw();
 }
@@ -1067,23 +1067,64 @@ function renderPdf(url, box){
   if (!box) return;
   loadLib("pdfjsLib").then(function(){ renderPdf2(url, box); }, function(){ if (document.body.contains(box)) box.innerHTML = '<div class="loading">PDF 도구를 못 받았어요 — <a href="' + url + '" target="_blank">PDF 바로 열기</a></div>'; });
 }
+/* 🩹 12/13 「전체 시황 보다가 화면이 하얗게 나감」 — 아이폰 사파리는 캔버스 메모리 한도(기기마다 약 256~384MB)를 넘으면 페이지를 통째로 죽이고 흰 화면 → 다시 열림.
+   예전: 전체 리포트 8쪽을 한꺼번에 화면 폭×2.5배 캔버스로 다 그리고(요약·전체·크게 보기 1.6×·2.3× 를 누를 때마다 새로 8쪽) 옛 캔버스는 비우지 않음
+         → 크게 보기 2.3× 한 번이면 8쪽 × 약 26MB = 200MB 넘음 · 확대 단추를 몇 번 누르면 한도 초과.
+   지금: ① 쪽마다 빈 자리(같은 높이)만 먼저 깔고 ② 화면 근처 쪽만 그림(IntersectionObserver) ③ 한 쪽 캔버스 최대 240만 화소(≈10MB)
+         ④ 한 번에 그려 두는 쪽은 최대 3장 — 멀어진 쪽은 캔버스를 0×0 으로 비워 메모리를 바로 돌려줌 ⑤ 칸이 화면에서 사라지면 PDF 문서·캔버스 모두 정리 */
+var PDFLIVE = [];
+function pdfFree(cv){ try { cv.width = cv.height = 0; } catch(e) {} if (cv.parentNode) cv.parentNode.removeChild(cv); }
+function pdfKill(box){
+  var st = box && box.__pdfst; if (!st) return;
+  st.dead = 1; try { st.io && st.io.disconnect(); } catch(e) {}
+  [].forEach.call(box.querySelectorAll("canvas"), pdfFree);
+  try { st.pdf && st.pdf.destroy(); } catch(e) {}
+  box.__pdfst = null;
+}
+setInterval(function(){ PDFLIVE = PDFLIVE.filter(function(b){ if (document.body.contains(b) && b.__pdfst) return true; pdfKill(b); return false; }); }, 2000);
 function renderPdf2(url, box){
-  pdfjsLib.getDocument(url).promise.then(function(pdf){
-    box.innerHTML = "";
-    var n = 0;
-    function next(){
-      if (++n > pdf.numPages || !document.body.contains(box)) return;
-      pdf.getPage(n).then(function(page){
-        var w = box.clientWidth || 340, vp0 = page.getViewport({scale:1});
-        var scale = w / vp0.width * Math.min(window.devicePixelRatio || 1, 2.5);
-        var vp = page.getViewport({scale: scale});
-        var cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
-        box.appendChild(cv);
-        page.render({canvasContext: cv.getContext("2d"), viewport: vp}).promise.then(next);
-      });
-    }
-    next();
-  }).catch(function(){ box.innerHTML = '<div class="loading">PDF를 열지 못했어요. "크게 보기"를 눌러주세요.</div>'; });
+  pdfKill(box);
+  var st = box.__pdfst = {dead: 0, drawn: [], pdf: null, io: null}; PDFLIVE.push(box);
+  pdfjsLib.getDocument({url: url, disableAutoFetch: true}).promise.then(function(pdf){
+    st.pdf = pdf;
+    if (st.dead || !document.body.contains(box)){ pdfKill(box); return; }
+    return pdf.getPage(1).then(function(p1){
+      if (st.dead) return;
+      var v1 = p1.getViewport({scale: 1}), MAXPX = 2.4e6;
+      box.innerHTML = "";
+      var slots = [];
+      for (var i = 1; i <= pdf.numPages; i++){
+        var d = document.createElement("div"); d.className = "pdfpg"; d.dataset.pg = i;
+        d.style.cssText = "position:relative;width:100%;aspect-ratio:" + v1.width + "/" + v1.height + ";background:#fff;border-radius:10px;margin-bottom:8px;overflow:hidden";
+        box.appendChild(d); slots.push(d);
+      }
+      function draw(slot){
+        if (st.dead || slot.__on) return; slot.__on = 1;
+        pdf.getPage(+slot.dataset.pg).then(function(page){
+          if (st.dead || !slot.__on) return;
+          var w = slot.clientWidth || box.clientWidth || 340, vp0 = page.getViewport({scale: 1});
+          var scale = w / vp0.width * Math.min(window.devicePixelRatio || 1, 2);
+          if (vp0.width * vp0.height * scale * scale > MAXPX) scale = Math.sqrt(MAXPX / (vp0.width * vp0.height));
+          var vp = page.getViewport({scale: scale}), cv = document.createElement("canvas");
+          cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+          cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0";
+          slot.appendChild(cv); st.drawn.push(slot);
+          while (st.drawn.length > 3){ var old = st.drawn[0] === slot ? st.drawn[1] : st.drawn[0]; undraw(old); }
+          var task = page.render({canvasContext: cv.getContext("2d"), viewport: vp}); slot.__task = task;
+          task.promise.then(function(){ slot.__task = null; try { page.cleanup(); } catch(e) {} }, function(){ slot.__task = null; });
+        }).catch(function(){ slot.__on = 0; });
+      }
+      function undraw(slot){
+        slot.__on = 0; try { slot.__task && slot.__task.cancel(); } catch(e) {} slot.__task = null;
+        [].forEach.call(slot.querySelectorAll("canvas"), pdfFree);
+        st.drawn = st.drawn.filter(function(x){ return x !== slot; });
+      }
+      if (window.IntersectionObserver){
+        st.io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) draw(en.target); else undraw(en.target); }); }, {rootMargin: "600px 0px"});
+        slots.forEach(function(s){ st.io.observe(s); });
+      } else slots.slice(0, 3).forEach(draw);
+    });
+  }).catch(function(){ if (!st.dead) box.innerHTML = '<div class="loading">PDF를 열지 못했어요. "크게 보기"를 눌러주세요.</div>'; });
 }
 
 var RENDER = {
@@ -1681,7 +1722,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261211e";
+var APPV = "20261213a";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1771,7 +1812,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="app.b03.js?v=7231a0b5a9"></script>
 <script defer src="app.b04.js?v=b939aad74b"></script>
 <script defer src="app.b05.js?v=59850c2bb8"></script>
-<script defer src="app.b06.js?v=26d79a3b43"></script>
+<script defer src="app.b06.js?v=6dabe6f07b"></script>
 <script defer src="app.b07.js?v=5d52cd6f07"></script>
 <script defer src="app.b08.js?v=74ed4a00df"></script>
 <script defer src="app.b09.js?v=bcace55941"></script>
