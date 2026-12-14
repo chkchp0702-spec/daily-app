@@ -1,42 +1,5 @@
-=== src/lab/k1214_bigdoom.py 2026-12-14 07:06:08 KST
-$BK: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-14)
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
-$WBA: possibly delisted; no timezone found
-
-2 Failed downloads:
-['BK']: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-14)
-['WBA']: possibly delisted; no timezone found
-/tmp/tmp.EVmDjawHga/r/src/lab/k1214_bigdoom.py:161: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
-  dd = pd.concat({'up': up, 'usd': btc_raw, 'fx': krw.reindex(btc_raw.index, method='ffill')}, axis=1).dropna()
-BASE 앞 17.95 | 뒤 24.93 -23.2 1.28 | h1 26.76 h2 20.09 -23.2 최악 -19.3
-N55_FIX|W50 앞 21.53 | 뒤 31.59 -25.2 1.55 | h1 37.91 h2 23.13 -25.2 최악 -19.9
-N55_FIX|W75 앞 21.81 | 뒤 33.22 -26.1 1.56 | h1 39.94 h2 24.74 -26.1 최악 -20.8
-N55_FIX|W100 앞 22.06 | 뒤 34.82 -27.0 1.56 | h1 41.96 h2 26.31 -27.0 최악 -21.6
-S2|W50 앞 18.66 | 뒤 31.59 -25.2 1.55 | h1 37.91 h2 23.13 -25.2 최악 -19.9
-S2|W75 앞 17.4 | 뒤 33.22 -26.1 1.56 | h1 39.94 h2 24.74 -26.1 최악 -20.8
-S2|W100 앞 16.03 | 뒤 34.82 -27.0 1.56 | h1 41.96 h2 26.31 -27.0 최악 -21.6
-Y1|W50 앞 10.75 | 뒤 31.59 -25.2 1.55 | h1 35.67 h2 23.13 -25.2 최악 -19.9
-Y1|W75 앞 5.61 | 뒤 33.22 -26.1 1.56 | h1 36.45 h2 24.74 -26.1 최악 -20.8
-Y1|W100 앞 0.42 | 뒤 34.82 -27.0 1.56 | h1 37.13 h2 26.31 -27.0 최악 -21.6
-NO_NVDA_AAPL|W50 앞 21.38 | 뒤 29.65 -27.2 1.43 | h1 37.48 h2 21.11 -27.2 최악 -21.3
-NO_NVDA_AAPL|W75 앞 21.58 | 뒤 30.26 -29.1 1.39 | h1 39.28 h2 21.63 -29.1 최악 -22.8
-NO_NVDA_AAPL|W100 앞 21.73 | 뒤 30.8 -30.9 1.34 | h1 41.07 h2 22.06 -30.9 최악 -24.3
-S2_NO_NVDA_AAPL|W50 앞 18.52 | 뒤 29.65 -27.2 1.43 | h1 37.48 h2 21.11 -27.2 최악 -21.3
-S2_NO_NVDA_AAPL|W75 앞 17.18 | 뒤 30.26 -29.1 1.39 | h1 39.28 h2 21.63 -29.1 최악 -22.8
-S2_NO_NVDA_AAPL|W100 앞 15.72 | 뒤 30.8 -30.9 1.34 | h1 41.07 h2 22.06 -30.9 최악 -24.3
-NO_AAPL|W50 앞 21.38 | 뒤 29.72 -28.5 1.44 | h1 37.48 h2 21.21 -28.5 최악 -22.7
-NO_AAPL|W100 앞 21.73 | 뒤 30.98 -33.5 1.36 | h1 41.07 h2 22.35 -33.5 최악 -27.1
-NO_MSFT|W50 앞 21.62 | 뒤 30.0 -28.0 1.46 | h1 36.78 h2 21.44 -28.0 최악 -22.8
-NO_MSFT|W100 앞 22.22 | 뒤 31.57 -32.4 1.39 | h1 39.64 h2 22.83 -32.4 최악 -27.2
-NO_NVDA|W50 앞 21.53 | 뒤 29.08 -25.2 1.46 | h1 37.91 h2 19.23 -25.2 최악 -19.9
-NO_NVDA|W100 앞 22.06 | 뒤 29.72 -27.0 1.39 | h1 41.96 h2 18.4 -27.0 최악 -21.6
-NO_GOOGL|W50 앞 21.2 | 뒤 30.05 -27.3 1.46 | h1 37.64 h2 20.85 -27.3 최악 -22.0
-NO_GOOGL|W100 앞 21.39 | 뒤 31.69 -31.1 1.41 | h1 41.42 h2 21.66 -31.1 최악 -25.7
-NO_AMZN|W50 앞 21.92 | 뒤 30.84 -26.7 1.51 | h1 37.04 h2 22.47 -26.7 최악 -21.7
-NO_AMZN|W100 앞 22.86 | 뒤 33.3 -30.0 1.48 | h1 40.19 h2 24.95 -30.0 최악 -25.1
-NO_META|W50 앞 21.65 | 뒤 31.87 -25.2 1.56 | h1 38.33 h2 23.43 -25.2 최악 -19.9
-NO_META|W100 앞 22.32 | 뒤 35.42 -27.0 1.59 | h1 42.86 h2 26.92 -27.0 최악 -21.6
-NOBTC|W50 앞 20.78 | 뒤 26.23 -23.0 1.31 | h1 28.13 h2 21.14 -23.0 최악 -18.7
-NOBTC|W100 앞 21.37 | 뒤 29.67 -25.6 1.34 | h1 32.28 h2 24.61 -25.6 최악 -20.6
-NOGATE|W50 앞 21.53 | 뒤 30.21 -25.2 1.48 | h1 36.82 h2 21.88 -25.2 최악 -19.9
+=== src/lab/k1211_shelter.py 2026-12-14 09:06:08 KST
+/tmp/tmp.rOG0ZGTQ7c/r/src/lab/k1211_shelter.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  R = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "ok": False, "steps": []}
+{"at": "2026-12-14 09:06 UTC", "ok": true, "steps": [["clone", 0, "dating files:  97% (180/185)\nUpdating files:  98% (182/185)\nUpdating files:  99% (184/185)\nUpdating files: 100% (185/185)\nUpdating files: 100% (185/185), done.\n"], ["sparse", 0, ""]], "free_gb": 41.9, "sha": "530552a", "files": 1802, "mb": 102.7, "ver": "20261214a"}
 === 끝 코드=0

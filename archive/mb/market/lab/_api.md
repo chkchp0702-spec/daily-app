@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1123_flowgate.json
 - market/lab/k1123_midmom.json
 - market/lab/k1124_flowstock.json
 - market/lab/k1124_longbond.json
@@ -190,6 +189,7 @@
 - market/lab/k1211_shelter.json
 - market/lab/k1211_vixts.json
 - market/lab/k1211_vote.json
+- market/lab/k1214_bigdoom.json
 - market/lab/k1214_bigw.json
 - market/lab/kr_flow_hist.json
 - market/lab/nt_shadow.json
