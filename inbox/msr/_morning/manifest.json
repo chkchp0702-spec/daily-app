@@ -1,18 +1,23 @@
 {
- "id": "20261214-0712-build3",
- "at": "2026-12-14 07:30",
+ "id": "20261215-0700-v1",
+ "at": "2026-12-15 07:00",
  "files": [
-  "data/2026-12-14.json",
+  "data/2026-12-15.json",
+  "ledger/ledger.json",
   "feeds/used.json"
  ],
- "jobs": [
-  {
-   "name": "morning-build",
-   "args": {
-    "day": "data/2026-12-14.json"
-   }
-  }
+ "jobs": [],
+ "fcbase": [
+  [
+   "SMH",
+   "beat",
+   "SPY"
+  ],
+  [
+   "SPY",
+   "beat",
+   "KBWB"
+  ]
  ],
- "fcbase": [],
- "note": "12/14 아침판 — 만들기 3차(4쪽 넘침 → leaders·focus.why 줄임)"
+ "note": "12/15 아침판 — 검산 1차"
 }
