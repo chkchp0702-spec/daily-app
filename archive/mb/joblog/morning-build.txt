@@ -1,4 +1,4 @@
-20261214T221105Z.log
+20261214T222305Z.log
 ▶ 검산 data/2026-12-15.json
 ⚔️ 1:1 대결 새로움 OK — BofA (美 반도체 리서치) vs 아딜 에브라힘 (Klay Group 주식 책임자)
 
@@ -17,8 +17,33 @@ series us10y 2026-12-14          4.86               4.86 (2026-12-14)           
 어긋남 0건 — 통과
 집중: 방산·우주 · 나라 1위 중국 · 성적 38/80
 ▶ 리포트 만들기
-[Market_Strategy_Report_2026_12_15_AM] pages=8 p1:+203px p2:+202px p3:-68px p4:+41px p5:+193px p6:+127px p7:+90px p8:+95px
-  !! page 3: content bottom 3389 vs footer 3321 (여유 -68px < 40)
-[Market_Strategy_Summary_2026_12_15_AM] pages=1 p1:+178px
-빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
-✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
+[Market_Strategy_Report_2026_12_15_AM] pages=8 p1:+203px p2:+202px p3:+81px p4:+41px p5:+211px p6:+127px p7:+90px p8:+95px
+[Market_Strategy_Summary_2026_12_15_AM] pages=1 p1:+211px
+장부 갱신: ledger/ledger.json (2026-12-15)
+완료 → /srv/msr/runs/morning-build.t4qntS/repo/reports/2026-12-15_AM
+완료 → /srv/msr/runs/morning-build.t4qntS/repo/docs/index.html (2026-12-15 AM)
+/srv/msr/runs/morning-build.t4qntS/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
+/srv/msr/runs/morning-build.t4qntS/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
+포트 -4.04% vs S&P -8.71% · 51거래일 · 빠진 시세 []
+$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-14)
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CFLT"}}}
+$CFLT: possibly delisted; no timezone found
+
+2 Failed downloads:
+['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-14)
+['CFLT']: possibly delisted; no timezone found
+기본 -4.04% · 킥 -8.86% · 슬리브 -14.07% · 거래 13 · 들고 있는 것 0
+🗓 빈 종가 채움 0칸 · []
+/srv/msr/runs/morning-build.t4qntS/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  x = d + pd.Timedelta(days=1)
+🎯 집중 🔴 아님(S&P 200일선 -5.3%) · -5.67% vs S&P -8.71% · 기본 -4.04 · 킥 -8.86
+홈 · 성적표 7줄 · 신호 색인 246종목 · 단타 오늘 0건
+push.sh: 올림 (1번째)
+보냄 ☕ 12/15 오늘 한 줄 · 아침판 | ⚡ 오라클 매출 +38%·시간외 +3~4% vs 잉여현금 −244억$·수주잔고 664→638B$ — 칩 SMH −2.85%
+🎯 ITA 5일째 S&P보다 강함 · 돈은 중국
+💼 비중 변경: 🧭 에너지 8→11(예고② 12/14 SPY>XLE ✗ 약속) · 전력·인프라 11→13…
+🎯 어제 예고 보류 ✗ ✗ — 앱에서 결과 보기
+아침 알림 보냄
+✅ 리포트 올림: reports/2026-12-15_AM
