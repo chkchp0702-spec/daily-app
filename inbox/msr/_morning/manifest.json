@@ -1,23 +1,19 @@
 {
- "id": "20261215-0712-v2",
- "at": "2026-12-15 07:12",
+ "id": "20261215-0710-build1",
+ "at": "2026-12-15 07:10",
  "files": [
   "data/2026-12-15.json",
   "ledger/ledger.json",
   "feeds/used.json"
  ],
- "jobs": [],
- "fcbase": [
-  [
-   "SMH",
-   "beat",
-   "SPY"
-  ],
-  [
-   "KBE",
-   "beat",
-   "SPY"
-  ]
+ "jobs": [
+  {
+   "name": "morning-build",
+   "args": {
+    "day": "data/2026-12-15.json"
+   }
+  }
  ],
- "note": "12/15 아침판 — 검산 2차(독립 검산 반영)"
+ "fcbase": [],
+ "note": "12/15 아침판 — 만들기 1차"
 }

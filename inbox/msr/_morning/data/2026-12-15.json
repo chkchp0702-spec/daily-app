@@ -163,18 +163,18 @@
  ],
  "forecasts_p": [
   0.52,
-  0.55,
+  0.58,
   0.5
  ],
  "forecasts_base": [
   0.44,
-  0.5,
-  0.5
+  0.56,
+  0.47
  ],
  "forecasts_base_how": [
   "보류 이어 냄 — 11/24 측정 그대로: python -m src.fcbase XLP beat SPY → 기저율 0.44 · 표본 519",
-  "(서버 fcbase 결과로 채움)",
-  "(서버 fcbase 결과로 채움)"
+  "python -m src.fcbase SMH beat SPY → 기저율 0.56 · 표본 519 (서버 12/15 06:59)",
+  "python -m src.fcbase KBE beat SPY → 기저율 0.47 · 표본 519 (서버 12/15 06:59)"
  ],
  "forecasts_if_wrong": [
   "SPY가 이기면 방어 쏠림 끝 — 🧭 필수소비재 5→4",
