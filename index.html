@@ -1722,7 +1722,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261213a";
+var APPV = "20261214a";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1813,7 +1813,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="app.b04.js?v=b939aad74b"></script>
 <script defer src="app.b05.js?v=59850c2bb8"></script>
 <script defer src="app.b06.js?v=6dabe6f07b"></script>
-<script defer src="app.b07.js?v=5d52cd6f07"></script>
+<script defer src="app.b07.js?v=54a640c18b"></script>
 <script defer src="app.b08.js?v=74ed4a00df"></script>
 <script defer src="app.b09.js?v=bcace55941"></script>
 <!--📦list
@@ -1890,8 +1890,8 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="ux1105.js?v=2"></script>   <!· 🔍 11/05 냉정 분석 다 진행 — 13px·빈 카드 띠·운세 줄·첫 안내 ·>
 <script defer src="ux1105b.js?v=1"></script>   <!· 📐📋 11/05 A11/5-1 수익률 지도 · A11/5-3 받은 글 → 답장 한 장 ·>
 <script defer src="bond_outlook.js?v=1"></script>   <!· 📄 11/05 채권 전망 보고서 (국채·미국채·브라질 · 한 장 + PDF) ·>
-<script defer src="ux1105c.js?v=18"></script>   <!· 🔰 11/05 쉬운 화면 13가지 (끄기: localStorage ezmode=pro · 주소 ?ez=0) ·>
-<script defer src="ux1109.js?v=2"></script>   <!· 🧊 11/09 냉정 재점검 17 — 뭐 살까 순서·정직 한 줄·카드 5개·머리 아이콘·전문어 밑줄 ·>
+<script defer src="ux1105c.js?v=19"></script>   <!· 🔰 11/05 쉬운 화면 13가지 (끄기: localStorage ezmode=pro · 주소 ?ez=0) ·>
+<script defer src="ux1109.js?v=3"></script>   <!· 🧊 11/09 냉정 재점검 17 — 뭐 살까 순서·정직 한 줄·카드 5개·머리 아이콘·전문어 밑줄 ·>
 <script defer src="ux1109b.js?v=3"></script>   <!· 🌱 11/09 A11/9-1 바닥 신호 4개의 과거 성적표 (계기판 체크리스트) ·>
 <script defer src="ux1110.js?v=1"></script>   <!· 📨 11/10 A11/10-1 이번 하락장 반등 날 기록 (반등 날에만) ·>
 <script defer src="ux1110b.js?v=6x"></script>   <!· 🫧 11/10 버블 경보판 (전병서 11/11 경보표 · 계기판 아래) · 🕰 11/11 버블 시계 ·>

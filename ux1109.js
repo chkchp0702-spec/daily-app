@@ -40,7 +40,7 @@
       sum.dataset.ezh = "";
       var P = H && H.port; if (!P || P.base == null || P.spy == null || sum.querySelector(".ez-hon") || !document.body.contains(sum)) return;
       var gap = P.base - P.spy, weak = (P.weak || []).map(function(x){ return String(x).replace(/^🧭\s*/, "").replace(/ 코어$/, ""); }).slice(0, 3);
-      var c = P.change || {}, ch = c.why ? String(c.why).split(" — ")[0].split(" · ")[0].replace(/^🧭\s*/, "").replace(/\(.*?\)/g, "").trim() : "";
+      var c = P.change || {}, ch = c.why ? String(c.why).split(" — ")[0].split(" · ")[0].replace(/^🧭\s*/, "").replace(/\(.*?\)/g, "").replace(/\([^)]*$/, "").trim() : "";   // 🩹 12/14 「에너지 11→8(brent_95 발동 — …」 — 「 — 」에서 잘려 닫는 괄호가 없으면 영어 내부 이름(brent_95)이 그대로 보이던 것
       var d = document.createElement("div"); d.className = "ez-hon " + (gap >= 0 ? "ok" : "bad");
       d.innerHTML = '<b>' + (gap >= 0 ? "📈 S&P500보다 " + pp(gap) + "%p 앞" : "📉 S&P500보다 " + pp(gap) + "%p 뒤") + '</b>' +
         (gap < 0 && weak.length ? '<span>끌어내린 칸: ' + e(weak.join(" · ")) + '</span>' : '') +

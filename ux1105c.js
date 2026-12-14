@@ -130,7 +130,7 @@
   function chgHtml(H){
     var c = H && H.port && H.port.change; if (!c || !c.why) return "";
     var td = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), ago = (Date.parse(td) - Date.parse(c.date)) / 864e5; if (!(ago >= 0 && ago <= 2)) return "";
-    var parts = String(c.why).split(" — "), first = parts[0].split(" · ")[0].replace(/^🧭\s*/, ""), why = (parts[0].split(" · ")[1] || "").replace(/\(.*$/, "").trim();
+    var parts = String(c.why).split(" — "), first = parts[0].split(" · ")[0].replace(/^🧭\s*/, "").replace(/\([^)]*\)/g, "").replace(/\([^)]*$/, "").trim(), why = (parts[0].split(" · ")[1] || "").replace(/\(.*$/, "").trim();
     return '<div class="ez-chg" data-ezgo="port"><small>🔁 ' + (ago === 0 ? "오늘" : String(c.date).slice(5).replace("-", "/")) + ' 포트에서 달라진 것</small><p>' + e(first.slice(0, 60)) + '</p>' + (why ? '<em>이유: ' + e(why.slice(0, 70)) + '</em>' : '') + '</div>';
   }
   /* 🧹 11/11 첫 화면 간결화 9가지 (사용자 「첫 화면이 좀 어수선 — 더 간결하게」 → 「다 진행해」) — 지운 기능 없음 · 자리만 옮김
@@ -224,7 +224,7 @@
     if (S && S.n) row("hit", '<button type="button" class="ez-r" data-ezgo="score"><small>시황 예고 적중</small><b>' + S.rate + '%</b> · ' + S.n + '건 <i>›</i></button>');
     var c = b._home && b._home.port && b._home.port.change;
     if (c && c.why){ var td = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), ago = (Date.parse(td) - Date.parse(c.date)) / 864e5;
-      if (ago >= 0 && ago <= 2) row("chg", '<button type="button" class="ez-r ez-clamp" data-ezgo="port"><small>' + (ago === 0 ? "오늘" : String(c.date).slice(5).replace("-", "/")) + ' 포트에서 달라진 것</small>' + e(String(c.why).split(" — ")[0].split(" · ")[0].replace(/^🧭\s*/, "").slice(0, 60)) + ' <i>›</i></button>'); }
+      if (ago >= 0 && ago <= 2) row("chg", '<button type="button" class="ez-r ez-clamp" data-ezgo="port"><small>' + (ago === 0 ? "오늘" : String(c.date).slice(5).replace("-", "/")) + ' 포트에서 달라진 것</small>' + e(String(c.why).split(" — ")[0].split(" · ")[0].replace(/^🧭\s*/, "").replace(/\([^)]*\)/g, "").replace(/\([^)]*$/, "").trim().slice(0, 60)) + ' <i>›</i></button>'); }
     if (!o.red && !o.yel) row("rule", ruleHtml(o, b._bear).replace('class="ez-rule"', 'class="ez-rule ez-r"'));
     return '<p class="ez-rh">오늘 한 줄씩 <small>' + ["아침엔 뉴스·일정 먼저", "장중엔 수급·대형주 먼저", "마감엔 성적·달라진 것 먼저"][ph] + '</small></p><div class="ez-rows">' + R.join("") + '</div>';
   }

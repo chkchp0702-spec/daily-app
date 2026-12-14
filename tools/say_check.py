@@ -151,7 +151,7 @@ def main():
         # 🔧 12/1 아침판 「행동」 카드 「늘림 없음 · 줄임/피함 비트코인 IBIT 그대로 나스닥100 코어, 전력·인프라」 — 딱지(늘림·줄임·그대로) 뒤 이름 나열로 끝나는 다 끝난 줄
         if not is_list and re.search(r"(늘림|줄임|피함|그대로|들어온 곳|빠진 곳)\s+[^,]{1,14}(,\s*[^,]{1,14})+$", tail) and not re.search(r"(말고|하고|이고|하며|면서|지만|및|와|과|의|을|를|은|는|에|로)$", tail):
             is_list = True
-        if not is_list and re.search(r"(말고|하고|이고|,|·|—|및|와|과|의|을|를|은|는|에|로|美|日|中)$|[美日中]\s?\d+일선$|[,]\s*\S{1,8}$", tail) and len(tail) > 12 and not re.search(r"[.!?요음임함다)」%]$", tail):
+        if not is_list and re.search(r"(말고|하고|이고|,|·|—|및|와|과|의|을|를|은|는|에|로|美|日|中)$|[美日中]\s?\d+일선$|[,]\s*\S{1,8}$", tail) and len(tail) > 12 and not re.search(r"[.!?요음임함다)」%]$|(그대로|대로|따로|새로|홀로|서로|스스로|그래도|대체로|주로|별로|실제로|제대로)$", tail):   # 🩹 12/14 「어제 배분 그대로」 — 「…로」로 끝나는 다 끝난 말(부사)은 끊긴 문장 아님
             add("끊긴 문장", where, tail, "마디 끝에서 자르기(pbbrief.py clip)")
     # 🩹 12/4 사용자 「이게 말이 되니?」→「쫌 알아서 잘하자」 — 두뇌 첫 줄이 「7일째 올라 5,600 · 2.5%」(실제 종가 5,518 · 4.1% · 장중 −1.9%)
     #    같은 종류를 앱 전체에서 기계로 찾음: ⑦ 두뇌 첫 줄 숫자·방향 ⑧ 고점 대비 낙폭 ⑨ 연속 오름 일수 엇갈림 ⑩ 고객 답 근거 묵음
@@ -159,6 +159,7 @@ def main():
     today = dt.datetime.now(KST).strftime("%Y-%m-%d")
     lix = {x.get("name"): x for x in (LK.get("index") or [])} if LK.get("date") == today else {}
     refs, dists = [], []
+    shares = {float(m["share"]) for m in S.get("markets") or [] if isinstance(m.get("share"), (int, float))}
     for m in S.get("markets") or []:
         for v in [m.get("close"), m.get("line")] + [t.get("line") for t in m.get("steps") or []]:
             if v:
@@ -181,7 +182,8 @@ def main():
                 add("두뇌 첫 줄 숫자", "오늘 맨 위 문장(brain easy " + str(ez.get("at")) + ")", tx, f"{v} 는 지금값·종가·선 어느 것과도 1% 넘게 다름 — live_kr·say.json 값으로")
         for v in re.findall(r"(\d+(?:\.\d+)?)\s*%", str(ez.get("sub") or "")):
             fv = float(v)
-            if fv not in (0, 50, 100) and not any(abs(fv - d) <= 0.5 for d in dists):
+            # 🩹 12/14 「오늘은 선 아래라 75% 그대로」 — 주식 몫(say.json markets.share · 25/75 등)은 거리가 아님(가짜 경보)
+            if fv not in (0, 25, 50, 75, 100) and fv not in shares and not any(abs(fv - d) <= 0.5 for d in dists):
                 add("두뇌 첫 줄 거리", "오늘 맨 위 문장(brain easy " + str(ez.get("at")) + ")", tx, f"{v}% 는 실제 거리와 다름 — " + ", ".join(f"{d:.1f}%" for d in dists[:4]))
         kc = (lix.get("코스피") or {}).get("chg")
         sy = str(ez.get("say") or "")
