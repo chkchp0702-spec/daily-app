@@ -1,5 +1,84 @@
-=== src/lab/k1211_shelter.py 2026-12-14 09:06:08 KST
-/tmp/tmp.rOG0ZGTQ7c/r/src/lab/k1211_shelter.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  R = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "ok": False, "steps": []}
-{"at": "2026-12-14 09:06 UTC", "ok": true, "steps": [["clone", 0, "dating files:  97% (180/185)\nUpdating files:  98% (182/185)\nUpdating files:  99% (184/185)\nUpdating files: 100% (185/185)\nUpdating files: 100% (185/185), done.\n"], ["sparse", 0, ""]], "free_gb": 41.9, "sha": "530552a", "files": 1802, "mb": 102.7, "ver": "20261214a"}
+=== src/lab/k1214_linegap.py 2026-12-14 12:24:09 KST
+000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
+399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
+skip {}
+verdict {"pick": "gapz", "score_h63": false, "robust_h63": {"dd16": false, "dd24": false, "line08": false, "line12": false}, "robust_all_h63": false, "score_h126": false, "robust_h126": {"dd16": false, "dd24": false, "line08": false, "line12": false}, "robust_all_h126": false, "strategy_back": false, "strategy_front": false, "strategy_robust": {"x0.8_back": false, "x0.8_front": false, "x1.2_back": false, "x1.2_front": false}, "pass_score": false, "pass_strategy": false, "pass": false, "half": false}
+gap {'h63': {'front': 0.506, 'back': 0.437}, 'h126': {'front': 0.483, 'back': 0.45}}
+gapz {'h63': {'front': 0.509, 'back': 0.441}, 'h126': {'front': 0.48, 'back': 0.445}}
+=== 끝 코드=0
+=== src/lab/k1130_shadow13.py 2026-12-14 12:24:23 KST
+000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
+399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
+000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
+399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+rows 6 today {"kospi": {"d": "2026-12-14", "c": 5131.24, "dd": -43.7, "now": 0, "h63": 48, "h126": 26}, "kosdaq": {"d": "2026-12-14", "c": 734.17, "dd": -40.1, "now": 0, "h63": 52, "h126": 45}, "nikkei": {"d": "2026-12-14", "c": 58683.56, "dd": -18.9, "now": 0, "h63": 68, "h126": 47}, "shanghai": {"d": "2026-12-14", "c": 3632.58, "dd": -14.4, "now": 0, "h63": null, "h126": null}, "shenzhen": {"d": "2026-12-14", "c": 10748.88, "dd": -34.3, "now": 0, "h63": 71, "h126": 25}, "hsi": {"d": "2026-12-14", "c": 22332.37, "dd": -20.2, "now": 0, "h63": 55, "h126": 48}, "hscei": {"d": "2026-12-14", "c": 7587.75, "dd": -20.6, "now": 0, "h63": 58, "h126": 50}, "star50": {"d": "2026-12-14", "c": 1.41, "dd": -39.8, "now": 100, "h63": 65, "h126": 24}, "chinext": {"d": "2026-12-14", "c": 2.34, "dd": -46.8, "now": 0, "h63": 77, "h126": 25}, "hstech": {"d": "2026-12-14", "c": 3.56, "dd": -38.4, "now": 0, "h63": 71, "h126": 46}, "sox": {"d": "2026-12-11", "c": 9167.84, "dd": -37.4, "now": 0, "h63": 62, "h126": 25}, "sp500": {"d": "2026-12-11", "c": 7066.17, "dd": -9.6, "now": 0, "h63": null, "h126": null}, "nasdaq": {"d": "2026-12-11", "c": 26312.85, "dd": -15.7, "now": 0, "h63": 80, "h126": 57}}
+tally {'h63': {'hi': {'up': 0, 'n': 0}, 'lo': {'up': 0, 'n': 0}}, 'h126': {'hi': {'up': 0, 'n': 0}, 'lo': {'up': 0, 'n': 0}}} skip {}
+🇨🇳 국가대 그림자 2026-12-14 off ETF 거래량 0.81 배 · 사건 0 · 채점 {'h63': {'on': {'up': 0, 'rebreak': 0, 'n': 0}, 'off': {'up': 0, 'rebreak': 0, 'n': 0}}, 'h126': {'on': {'up': 0, 'rebreak': 0, 'n': 0}, 'off': {'up': 0, 'rebreak': 0, 'n': 0}}}
+👻 g1·g8 그림자 2026-12-14 VIX g1 None {'kospi': (0, True), 'kosdaq': (0, True), 'nikkei': (0, False), 'shanghai': (0, False), 'shenzhen': (0, True), 'star50': (0, True), 'chinext': (0, True), 'hsi': (0, False), 'hscei': (0, False), 'hstech': (0, False), 'sox': (0, True), 'sp500': (0, False), 'nasdaq': (0, False)}
 === 끝 코드=0
