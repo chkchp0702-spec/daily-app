@@ -1,50 +1,24 @@
-20261213T221005Z.log
-▶ 검산 data/2026-12-14.json
-⚔️ 1:1 대결 새로움 OK — 골드만삭스 (美 반도체 리서치) vs 번스타인 (메모리 리서치)
+20261214T221105Z.log
+▶ 검산 data/2026-12-15.json
+⚔️ 1:1 대결 새로움 OK — BofA (美 반도체 리서치) vs 아딜 에브라힘 (Klay Group 주식 책임자)
 
 🎯 예고 규칙: 통과
 💬 고객 질문 답 25개 OK
 항목                               입력                 수집                           차이         판정
-S&P500                           7,066              7,066 (12/11/26 EST)         -0         OK
-나스닥 / 美 반도체                      23,588             23,588 (12/11/26 EST)        +0         OK
-美 10년 금리                         4.88%              4.88 (2026-12-11)            +0.00      OK
-코스피 / 코스닥                        5,064              5,064 (12/11/26 JST)         -0         OK
-외국인 코스피 (12/11)                  −26,647억           -26,647 (2026-12-11)         +0         OK
-VIX / 원·달러 / 브렌트                 23.3               23.2 (12/11/26 EST)          +0.1       OK
-series foreign_kospi 2026-12-11  -26647             -26,647 (2026-12-11)         +0         OK
-series us10y 2026-12-11          4.88               4.88 (2026-12-11)            +0.00      OK
+S&P500                           6,985              6,985 (4:15 PM EST)          +0         OK
+나스닥 / 美 반도체                      23,309             23,309 (12/14 23:30)         +0         OK
+美 10년 금리                         4.86%              4.86 (2026-12-14)            +0.00      OK
+코스피 / 코스닥                        5,131              5,131 (12/14/26 JST)         -0         OK
+외국인 코스피 (12/14)                  −9,626억            -9,626 (2026-12-14)          +0         OK
+VIX / 원·달러 / 금                   24.6               24.6 (4:15 PM EST)           -0.0       OK
+series foreign_kospi 2026-12-14  -9626              -9,626 (2026-12-14)          +0         OK
+series us10y 2026-12-14          4.86               4.86 (2026-12-14)            +0.00      OK
 
 어긋남 0건 — 통과
-집중: 통신·미디어 / 항공 · 나라 1위 중국 · 성적 36/77
+집중: 방산·우주 · 나라 1위 중국 · 성적 38/80
 ▶ 리포트 만들기
-[Market_Strategy_Report_2026_12_14_AM] pages=8 p1:+81px p2:+202px p3:+101px p4:+47px p5:+191px p6:+110px p7:+90px p8:+79px
-[Market_Strategy_Summary_2026_12_14_AM] pages=1 p1:+164px
-장부 갱신: ledger/ledger.json (2026-12-14)
-완료 → /srv/msr/runs/morning-build.Z95ENt/repo/reports/2026-12-14_AM
-완료 → /srv/msr/runs/morning-build.Z95ENt/repo/docs/index.html (2026-12-14 AM)
-/srv/msr/runs/morning-build.Z95ENt/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-/srv/msr/runs/morning-build.Z95ENt/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-포트 -3.84% vs S&P -7.68% · 50거래일 · 빠진 시세 []
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CFLT"}}}
-$CFLT: possibly delisted; no timezone found
-$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-13)
-
-2 Failed downloads:
-['CFLT']: possibly delisted; no timezone found
-['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-13)
-기본 -3.84% · 킥 -8.44% · 슬리브 -13.74% · 거래 13 · 들고 있는 것 0
-🗓 빈 종가 채움 0칸 · []
-/srv/msr/runs/morning-build.Z95ENt/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  x = d + pd.Timedelta(days=1)
-/srv/msr/runs/morning-build.Z95ENt/repo/src/conc_port.py:124: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  x += pd.Timedelta(days=1)
-🎯 집중 🔴 아님(S&P 200일선 -4.2%) · -5.3% vs S&P -7.68% · 기본 -3.84 · 킥 -8.44
-홈 · 성적표 7줄 · 신호 색인 243종목 · 단타 오늘 0건
-push.sh: 올림 (1번째)
-보냄 ☕ 12/14 오늘 한 줄 · 아침판 | ⚡ 美 반도체 12/11 SOXX +3.9%·마이크론 +6.6% vs 같은 날 삼성 −5.89%·하이닉스 −8.12% — 한국은…
-🎯 XLC 20일 S&P+10%p · 돈은 중국
-🎯 어제 예고 보류 보류 보류 — 앱에서 결과 보기
-아침 알림 보냄
-✅ 리포트 올림: reports/2026-12-14_AM
+[Market_Strategy_Report_2026_12_15_AM] pages=8 p1:+203px p2:+202px p3:-68px p4:+41px p5:+193px p6:+127px p7:+90px p8:+95px
+  !! page 3: content bottom 3389 vs footer 3321 (여유 -68px < 40)
+[Market_Strategy_Summary_2026_12_15_AM] pages=1 p1:+178px
+빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
+✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
