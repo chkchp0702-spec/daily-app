@@ -1,5 +1,63 @@
-=== src/lab/k1211_shelter.py 2026-12-13 08:48:08 KST
-/tmp/tmp.TloQuozD9K/r/src/lab/k1211_shelter.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  R = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "ok": False, "steps": []}
-{"at": "2026-12-13 08:48 UTC", "ok": true, "steps": [["clone", 0, "dating files:  97% (180/185)\nUpdating files:  98% (182/185)\nUpdating files:  99% (184/185)\nUpdating files: 100% (185/185)\nUpdating files: 100% (185/185), done.\n"], ["sparse", 0, ""]], "free_gb": 42.0, "sha": "d6ed297", "files": 1798, "mb": 102.3, "ver": "20261213a"}
+=== src/lab/k1214_bigw.py 2026-12-14 03:12:09 KST
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
+$WBA: possibly delisted; no timezone found
+$BK: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-13)
+
+2 Failed downloads:
+['WBA']: possibly delisted; no timezone found
+['BK']: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-13)
+/tmp/tmp.2ObmkBWLM0/r/src/lab/k1214_bigw.py:141: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  dd = pd.concat({'up': up, 'usd': btc_raw, 'fx': krw.reindex(btc_raw.index, method='ffill')}, axis=1).dropna()
+BASE 앞 17.95 | 뒤 24.93 -23.2 1.28 | h1 26.76 h2 20.09 -23.2 최악 -19.3
+ACC 앞 21.53 | 뒤 31.59 -25.2 1.55 | h1 37.91 h2 23.13 -25.2 최악 -19.9
+ACC_K4 앞 22.31 | 뒤 28.29 -24.4 1.42 | h1 35.28 h2 20.81 -24.4 최악 -20.0
+ACC_c25 앞 18.65 | 뒤 28.2 -27.1 1.41 | h1 34.55 h2 20.01 -27.1 최악 -21.7
+ACC_s0 앞 13.96 | 뒤 24.72 -24.3 1.26 | h1 28.27 h2 19.25 -24.3 최악 -20.0
+P_ACC 앞 19.99 | 뒤 28.59 -18.8 1.66 | h1 33.69 h2 21.62 -18.8 최악 -11.5
+ACC_NONV 앞 21.53 | 뒤 29.08 -25.2 1.46 | h1 37.91 h2 19.23 -25.2 최악 -19.9
+W60 앞 21.64 | 뒤 32.24 -25.5 1.56 | h1 38.72 h2 23.78 -25.5 최악 -20.3
+W75 앞 21.81 | 뒤 33.22 -26.1 1.56 | h1 39.94 h2 24.74 -26.1 최악 -20.8
+W90 앞 21.96 | 뒤 34.18 -26.6 1.57 | h1 41.15 h2 25.69 -26.6 최악 -21.3
+W100 앞 22.06 | 뒤 34.82 -27.0 1.56 | h1 41.96 h2 26.31 -27.0 최악 -21.6
+W75_K4 앞 22.58 | 뒤 29.79 -25.3 1.43 | h1 37.17 h2 22.32 -25.3 최악 -20.8
+W75_c25 앞 18.92 | 뒤 29.79 -28.0 1.43 | h1 36.53 h2 21.57 -28.0 최악 -22.5
+W75_s0 앞 14.14 | 뒤 25.94 -25.5 1.27 | h1 29.69 h2 20.64 -25.5 최악 -20.7
+P_W75 앞 20.25 | 뒤 29.95 -19.1 1.67 | h1 35.47 h2 22.93 -19.1 최악 -12.2
+W75_NONV 앞 21.81 | 뒤 29.43 -26.1 1.43 | h1 39.94 h2 18.85 -26.1 최악 -20.8
+W100_K4 앞 22.82 | 뒤 31.26 -26.4 1.43 | h1 39.05 h2 23.79 -26.4 최악 -21.6
+W100_c25 앞 19.17 | 뒤 31.36 -28.9 1.44 | h1 38.51 h2 23.11 -28.9 최악 -23.4
+W100_s0 앞 14.29 | 뒤 27.13 -26.7 1.27 | h1 31.09 h2 21.99 -26.7 최악 -21.5
+P_W100 앞 20.48 | 뒤 31.28 -19.6 1.66 | h1 37.26 h2 24.21 -19.6 최악 -12.8
+W100_NONV 앞 22.06 | 뒤 29.72 -27.0 1.39 | h1 41.96 h2 18.4 -27.0 최악 -21.6
+M50 앞 21.51 | 뒤 31.72 -25.4 1.55 | h1 38.19 h2 23.04 -25.4 최악 -20.3
+CW50 앞 21.02 | 뒤 30.85 -24.2 1.53 | h1 37.75 h2 21.86 -24.2 최악 -19.3
+M75 앞 21.79 | 뒤 33.42 -26.5 1.57 | h1 40.36 h2 24.61 -26.5 최악 -21.3
+=== 끝 코드=0
+=== src/lab/k1211_b10chk.py 2026-12-14 03:14:05 KST
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
+$WBA: possibly delisted; no timezone found
+$BK: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-13)
+
+2 Failed downloads:
+['WBA']: possibly delisted; no timezone found
+['BK']: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-13)
+/tmp/tmp.2ObmkBWLM0/r/src/lab/k1211_b10chk.py:133: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  dd = pd.concat({'up': up, 'usd': btc_raw, 'fx': krw.reindex(btc_raw.index, method='ffill')}, axis=1).dropna()
+BASE 앞 17.95 | 뒤 24.93 -23.2 1.28 | h1 26.76 h2 20.09 -23.2 최악 -19.3
+BASE_K4 앞 19.11 | 뒤 22.17 -23.8 1.16 | h1 24.03 h2 18.47 -23.8 최악 -19.1
+BASE_c25 앞 15.16 | 뒤 21.72 -25.2 1.14 | h1 23.67 h2 17.04 -25.2 최악 -21.1
+BASE_s0 앞 12.53 | 뒤 18.6 -23.9 1.0 | h1 17.97 h2 16.35 -23.9 최악 -19.3
+P_BASE 앞 16.9 | 뒤 23.04 -18.8 1.38 | h1 23.77 h2 19.46 -18.8 최악 -11.3
+B10_H8_EDV 앞 21.53 | 뒤 30.96 -24.7 1.5 | h1 36.99 h2 22.99 -24.7 최악 -19.7
+B10_H8_EDV_KRW 앞 21.53 | 뒤 31.59 -25.2 1.55 | h1 37.91 h2 23.13 -25.2 최악 -19.9
+B10_H6.4_EDV_KRW 앞 21.53 | 뒤 31.59 -25.1 1.55 | h1 37.45 h2 23.51 -25.1 최악 -19.9
+B10_H9.6_EDV_KRW 앞 21.53 | 뒤 31.93 -25.2 1.56 | h1 38.56 h2 23.13 -25.2 최악 -19.9
+B10_NOG_EDV_KRW 앞 21.53 | 뒤 30.21 -25.2 1.48 | h1 36.82 h2 21.88 -25.2 최악 -19.9
+B08_H8_EDV_KRW 앞 21.39 | 뒤 30.53 -24.7 1.51 | h1 35.94 h2 22.74 -24.7 최악 -19.7
+B12_H8_EDV_KRW 앞 21.67 | 뒤 32.64 -25.6 1.58 | h1 39.89 h2 23.51 -25.6 최악 -20.2
+B10_H8_EDV_KRW_K4 앞 22.31 | 뒤 28.29 -24.4 1.42 | h1 35.28 h2 20.81 -24.4 최악 -20.0
+B10_H8_EDV_KRW_c25 앞 18.65 | 뒤 28.2 -27.1 1.41 | h1 34.55 h2 20.01 -27.1 최악 -21.7
+B10_H8_EDV_KRW_s0 앞 13.96 | 뒤 24.72 -24.3 1.26 | h1 28.27 h2 19.25 -24.3 최악 -20.0
+P_B10_H8_EDV_KRW 앞 19.99 | 뒤 28.58 -18.8 1.65 | h1 33.67 h2 21.62 -18.8 최악 -11.5
+B10_H8_KRW 앞 18.68 | 뒤 30.23 -25.3 1.52 | h1 36.43 h2 22.07 -25.3 최악 -20.6
 === 끝 코드=0
