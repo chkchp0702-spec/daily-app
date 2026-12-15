@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … shelter.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1161, 1350, 1488, 1603, 1651, 1870, 1927, 1971]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1178, 1367, 1505, 1620, 1668, 1887, 1944, 1988]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -495,13 +495,13 @@ __bk(95);
   function usFresh(d){ var g = dGap(today(), d); return g <= 1 || (kst().getUTCDay() === 1 && g <= 3); }   // pb_today.py us_fresh 와 같음
 
   /* ───────────── 자료 ───────────── */
-  var MV = [], SEC = null, FL = null, FLG = null, OPN = (function(){ try { var o = JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; if (o.f && o.l) o.f = false; return o; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
+  var MV = [], SEC = null, FL = null, FLG = null, WLV = null, OPN = (function(){ try { var o = JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; if (o.f && o.l) o.f = false; return o; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
   function load(force){
     if (BUSY || (!force && Date.now() - T0 < 120000 && PB)) return Promise.resolve();
     BUSY = true;
-    return Promise.all([gj("archive/x/pb_today.json", 300000), gj(RM + "qa.json", 300000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us.json", 300000), gj("archive/x/live_ix.json", 300000), gj(RM + "say.json", 120000), gj(RM + "sectors.json", 900000), gj("archive/x/flow_kr.json", 600000), gj("archive/x/funnel_log.json", 900000)])
+    return Promise.all([gj("archive/x/pb_today.json", 300000), gj(RM + "qa.json", 300000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us.json", 300000), gj("archive/x/live_ix.json", 300000), gj(RM + "say.json", 120000), gj(RM + "sectors.json", 900000), gj("archive/x/flow_kr.json", 600000), gj("archive/x/funnel_log.json", 900000), gj("archive/x/wl_live.json", 120000)])
       .then(function(r){
-        SEC = (r[6] && r[6].compass) ? r[6] : SEC; FL = (r[7] && r[7].secs) ? r[7] : FL; FLG = (r[8] && r[8].n) ? {n: r[8].n, first: r[8].first, score: r[8].score, stock: r[8].stock} : FLG;
+        SEC = (r[6] && r[6].compass) ? r[6] : SEC; FL = (r[7] && r[7].secs) ? r[7] : FL; WLV = (r[9] && r[9].q) ? r[9] : WLV; FLG = (r[8] && r[8].n) ? {n: r[8].n, first: r[8].first, score: r[8].score, stock: r[8].stock} : FLG;
         PB = r[0] || PB; QA = (r[1] && r[1].items) ? r[1] : QA; K = r[2] || K; U = r[3] || U; X = r[4] || X; SY = (r[5] && r[5].markets) ? r[5] : SY; T0 = Date.now();
         if (!QA) return gj("archive/mb/market/qa.json", 600000).then(function(q){ if (q && q.items) QA = q; });
       }).then(function(){ BUSY = false; }, function(){ BUSY = false; });
@@ -757,6 +757,9 @@ __bk(95);
         var ex = x.r20 - (c[i + 20] / c[i] - 1) * 100, o = out[x.mkt] = out[x.mkt] || {n: 0, s: 0, w: 0}; o.n++; o.s += ex; if (ex > 0) o.w++; });
       Object.keys(out).forEach(function(k){ out[k].ex = out[k].s / out[k].n; out[k].win = out[k].w / out[k].n * 100; }); } catch(z) {} return out;
   }
+  window.__fnStocks = function(){ try { if (!FL || !SEC) return []; var S = sayNow(), sh = (S && S.shares) || {}, hP = sh.kospi > 0, hQ = sh.kosdaq > 0;
+      var top = (SEC.compass.KR.sectors || []).filter(function(x){ return x.r20 != null && x.r5 > 0; }).sort(function(a, b){ return b.r20 - a.r20; }).slice(0, 6).map(function(x){ return x.name; });
+      return FL.stocks.filter(function(s){ return top.indexOf(s.sec) >= 0 && (s.m === "Q" ? hQ : hP) && s.f5 > 0 && s.i5 > 0 && s.r20 > 0; }).sort(function(a, b){ return (b.f5 + b.i5) - (a.f5 + a.i5); }).slice(0, 3).map(function(s){ return s.c; }); } catch(x) { return []; } };   // 종목 찾기 화면 바로가기용(③ 🧲 과 같은 기준)
   function fold(k, title, sum, body, open){ var on = open || OPN[k]; return '<button type="button" class="pb-fo' + (on ? " on" : "") + '" data-pbopen="' + k + '" aria-expanded="' + !!on + '"><b>' + title + '</b><span>' + e(sum || "") + '</span><i aria-hidden="true">' + (on ? "▴" : "▾") + '</i></button>' + (on ? body : ''); }
   function flowTag(f){ if (!f) return null; var a = f.f5 > 0, b = f.i5 > 0; return a && b ? ["ok", "🟢 외국인·기관 함께 삼"] : b ? ["mid", "🟡 기관만 삼"] : a ? ["mid", "🟡 외국인만 삼"] : ["bad", "⚠️ 둘 다 파는데 오름"]; }
   function funnelHtml(O){
@@ -873,8 +876,21 @@ __bk(95);
 
   /* ───────────── 🏠 오늘 세 칸 그리기 ───────────── */
   var QP = [], TR = [];
+  /* 🧊 12/16 11차 ⑤ ⭐ 관심종목이 돌아오게 — 담은 종목이 하루 ±5% 넘게 움직인 날에만 맨 위 한 줄(이유 = 그 종목 최근 뉴스 제목 · 없으면 수급) · 평소엔 아무것도 안 보임 */
+  function wlHtml(){
+    try { var W = (window.store && store.wl) || {}, Q = WLV && WLV.q; if (!Q) return "";
+      var fst = {}; ((FL && FL.stocks) || []).forEach(function(x){ fst[x.c] = x; });
+      var mv = Object.keys(W).map(function(k){ var c = String(k).replace(/\.(KS|KQ)$/, "").toUpperCase(), q = Q[c]; if (!q || q.chg == null || Math.abs(q.chg) < 5) return null;
+        if (q.t && (Date.now() + 9 * 3600e3 - new Date(String(q.t).replace(" ", "T") + ":00Z").getTime()) > 30 * 3600e3) return null;
+        return {k: k, c: c, n: (W[k] && W[k].n) || c, r: q.chg, nw: (q.news || [])[0], f: fst[c]}; }).filter(Boolean).sort(function(a, b){ return Math.abs(b.r) - Math.abs(a.r); }).slice(0, 2);
+      if (!mv.length) return "";
+      return '<div class="pb-c pb-wl" data-cz="done" data-xc="1"><span class="pb-hd"><b>⭐ 내 관심종목이 크게 움직였어요</b><span>하루 ±5% 넘게</span></span>' + mv.map(function(x){
+        var why = x.nw ? e(x.nw.t) : (x.f && x.f.f5 != null ? "관련 뉴스 없음 — 외국인 5일 " + eok(x.f.f5) + " · 기관 " + eok(x.f.i5) : "관련 뉴스 없음 — 업종·수급 영향일 수 있어요");
+        return '<button type="button" class="pb-wr" data-mnop="' + e(x.k) + '"><span><b>' + e(x.n) + '</b> <strong class="' + cl(x.r) + '">' + sg(x.r) + '</strong></span><small>' + why + '</small></button>'; }).join("") +
+        '<p class="pb-note">뉴스 제목은 이유를 다 말해 주진 않아요 · 누르면 종목 화면</p></div>'; } catch(z) { return ""; }
+  }
   function homeHtml(){
-    var h = ordHtml(), V = voices(), O = oddAll(); QP = qPick(); TR = trig();
+    var h = wlHtml() + ordHtml(), V = voices(), O = oddAll(); QP = qPick(); TR = trig();
     /* 🧱 12/11 냉정 분석 10차 C15 「첫 화면 4칸」 — 12/1~12/11 누른 횟수: 주문서(새 돈 21·힘 순서 17) · 질문 TOP 3(15+) ≫ 딱 하나 다른 것 2 · 두 목소리 0(대부분 날 「규칙만」)
        → 덜 쓰인 두 칸은 한 줄로 접음(누르면 그대로 펼쳐짐 · 지운 것 없음). 두 목소리는 🟢 같은 쪽·🟠 엇갈림이 있는 날엔 저절로 펼쳐져 나옴 */
     var low = "";
@@ -1136,6 +1152,7 @@ __bk(95);
     ".pb-fp p.x{margin-top:1px;grid-template-columns:4.8em minmax(0,1fr)!important}.pb-fpx{font-size:11.5px;color:var(--sub);line-height:1.4}.pb-fpx b.up{color:var(--up,#e03131)}.pb-fpx b.dn{color:var(--down,#1971c2)}" +
     ".pb-fq{margin-top:10px;padding:9px 11px;border-radius:12px;border:1px solid var(--line)}.pb-fq>b{font-size:13px;font-weight:900}.pb-fq p{display:flex;justify-content:space-between;gap:8px;margin:4px 0 0;font-size:13px}.pb-fq strong{font-weight:900}.pb-fq strong.up{color:var(--up,#e03131)}.pb-fq strong.dn{color:var(--down,#1971c2)}.pb-fq small{display:block;margin-top:3px;font-size:11.5px;color:var(--sub);line-height:1.45}" +
     ".pb-fo{display:flex;align-items:baseline;gap:8px;width:100%;margin-top:7px;padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;min-height:44px}.pb-fo.on{border-color:var(--text);margin-bottom:6px}.pb-fo{flex-wrap:wrap}.pb-fo b{flex:0 1 auto;min-width:0;font-size:13.5px;font-weight:900;white-space:normal;word-break:keep-all}.pb-fo span{flex:1 1 5em;min-width:0;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pb-fo i{flex:0 0 auto;font-style:normal;font-size:12px;color:var(--sub)}.pb-fsb{margin-top:0!important}" +
+    ".pb-wl{border:1.5px solid #d9a520!important}.pb-wr{display:block;width:100%;margin:0;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}.pb-wr>span{display:flex;justify-content:space-between;gap:8px;font-size:15px}.pb-wr b{font-weight:900}.pb-wr strong{font-weight:900;white-space:nowrap}.pb-wr strong.up{color:var(--up,#e03131)}.pb-wr strong.dn{color:var(--down,#1971c2)}.pb-wr small{display:block;margin-top:2px;font-size:12.5px;color:var(--sub);line-height:1.45;word-break:keep-all}" +
     ".pb-fsend{display:block;width:100%;margin-top:10px;padding:11px 10px;border-radius:12px;border:0;background:var(--text);color:var(--bg,#fff);font:inherit;font-size:14.5px;font-weight:900;cursor:pointer;line-height:1.3}.pb-fsend small{display:block;font-size:11px;font-weight:500;opacity:.75;margin-top:2px}" +
     ".pb-lv{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(234,88,12,.08);font-size:12px;line-height:1.55;word-break:keep-all}.pb-lv.ok{background:rgba(22,163,74,.10)}" +
     /* 시황 */

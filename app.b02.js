@@ -500,7 +500,7 @@ __bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "
       '<div id="pdmlist">' + mgList(D) + '</div>';   // 목록은 카드 밖 — 긴 카드 「전체 보기」 접기에 안 걸리게
   }
   function fundView(D){
-    var F = (D.funds || []).filter(function(x){ return x.t; }), k = SEL.fund || "pv";
+    var F = (D.funds || []).filter(function(x){ return x.t; }), k = SEL.fund || (PVL ? "pv" : "all");   /* 🧊 12/16 11차 ⑩ 잠긴 사모 칸이 첫 화면이면 비밀번호 없는 분은 바로 나감(5초 이탈 41%) → 잠겨 있으면 공모 TOP 20 먼저 · 연 분은 전처럼 사모 먼저 */
     if (k === "mir") k = SEL.fund = "pv";
     var h = '<div class="mg-kv"><div><small>🔒 미래에셋 사모 라인업</small><b>' + (PVL ? PVL.rows.length + '개' : '잠김') + '</b><em>' + (PVL ? e(PVL.asof) + ' 사내 화면' : '비밀번호로 열기') + '</em></div>' +
       '<div><small>공모펀드 (미래에셋 펀드검색)</small><b>' + F.length.toLocaleString() + '개</b><em>순자산 10억↑ 수익률 순위</em></div></div>';

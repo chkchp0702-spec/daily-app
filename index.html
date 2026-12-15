@@ -1618,10 +1618,17 @@ function opPicks(){
   if (A[0]) jobs.push(getJSON(file("accum", A[0].id, "list.json")).then(function(r){ return r.slice(0, 8).map(function(x){ return x.code; }); }).catch(function(){ return []; }));
   Promise.all(jobs).then(function(lists){
     var seen = {}, rows = [];
-    [].concat.apply([], lists).forEach(function(c){ var r = opFind(c); if (r && r.built && !seen[r.sym]){ seen[r.sym] = 1; rows.push(r); } });
+    /* 🧊 12/16 11차 ⑩ 빈 검색칸만 보고 나가던 화면(5초 이탈 64%) — 누를 것을 먼저: ⭐ 내 관심 · 🧲 센 업종 수급 · ☕ 컵 돌파 */
+    var mine = [], tagOf = {};
+    try { Object.keys((window.store && store.wl) || {}).slice(0, 4).forEach(function(c){ mine.push(["⭐", c]); }); } catch(x) {}
+    try { (window.__fnStocks ? __fnStocks() : []).forEach(function(c){ mine.push(["🧲", c]); }); } catch(x) {}
+    try { var pc = window.__pickCups ? __pickCups() : null; (pc ? pc.list : []).filter(function(x){ return !x.fail && x.share > 0; }).slice(0, 3).forEach(function(x){ mine.push(["☕", x.code]); }); } catch(x) {}
+    var first = []; mine.forEach(function(m){ var r = opFind(String(m[1]).replace(/\.(KS|KQ)$/, "")) || opFind(m[1]); if (r && r.built && !seen[r.sym]){ seen[r.sym] = 1; tagOf[r.sym] = m[0]; first.push(r); } });
+    [].concat.apply([], lists).forEach(function(c){ var r = opFind(c); if (r && r.built && !seen[r.sym] && first.length >= 3 ? false : (r && r.built && !seen[r.sym])){ seen[r.sym] = 1; rows.push(r); } });
+    rows = first.concat(rows).slice(0, 10);
     if (!rows.length || !$("oppick")) return;   // 🔧 12/3 받는 사이 다른 화면으로 옮겼으면(칸 없음) 안 그림 — 실사용 오류 「null is not an object」
-    $("oppick").innerHTML = '<div class="tm" style="margin:0 2px 6px">오늘 단타·매집에 나온 종목</div><div class="opl">' + rows.map(function(r){
-      return '<button class="opb" data-s="' + esc(r.sym) + '">' + (FLAG[r.mkt] || "") + " " + esc(r.name) + '<small>' + esc(r.sym) + '</small></button>'; }).join("") + '</div>';
+    $("oppick").innerHTML = '<div class="tm" style="margin:0 2px 6px">' + (first.length ? "눌러서 바로 보기 — ⭐ 내 관심 · 🧲 센 업종 수급 · ☕ 컵 돌파" : "오늘 단타·매집에 나온 종목") + '</div><div class="opl">' + rows.map(function(r){
+      return '<button class="opb" data-s="' + esc(r.sym) + '">' + (tagOf[r.sym] ? tagOf[r.sym] + " " : "") + (FLAG[r.mkt] || "") + " " + esc(r.name) + '<small>' + esc(r.sym) + '</small></button>'; }).join("") + '</div>';
     [].forEach.call($("oppick").querySelectorAll(".opb"), function(b){ b.onclick = function(){ opShow(b.dataset.s); }; });
   });
 }
@@ -1808,14 +1815,14 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <!-- 📦JS -->
 <!-- 📦 JS 묶음 (tools/bundle.py) — 아래 📦list 주석 안 목록 순서대로 합쳐 약 320KB 씩 나눈 조각들. 새 .js 는 목록에 줄을 넣고 python3 tools/bundle.py (push 때 Actions 가 자동으로도 돌림) -->
 <script defer src="app.b01.js?v=9e56a98d21"></script>
-<script defer src="app.b02.js?v=b0fd306753"></script>
+<script defer src="app.b02.js?v=119844ff17"></script>
 <script defer src="app.b03.js?v=7231a0b5a9"></script>
 <script defer src="app.b04.js?v=d0e69ebb59"></script>
 <script defer src="app.b05.js?v=59850c2bb8"></script>
 <script defer src="app.b06.js?v=6dabe6f07b"></script>
 <script defer src="app.b07.js?v=54a640c18b"></script>
-<script defer src="app.b08.js?v=1861dc7ab6"></script>
-<script defer src="app.b09.js?v=38dc83030e"></script>
+<script defer src="app.b08.js?v=1297a1a2dd"></script>
+<script defer src="app.b09.js?v=2cee6935cf"></script>
 <!--📦list
 <script defer src="views.js?v=38"></script>
 <script defer src="ixchart.js?v=8"></script>
@@ -1826,7 +1833,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="divc.js?v=3"></script>   <!· 💰 11/10 배당비교 (포트 · 성적표 옆) ·>
 <script defer src="verdict.js?v=3"></script>   <!· 🧭 11/10 #1 오늘의 결론 하나로 (국내·해외 한 줄씩) ·>
 <script defer src="mine.js?v=8"></script>   <!· ⭐⚡📅💬 11/10 #7~#10 내 종목·왜 움직였나·이번 주·고객 질문 ·>   <!· 🧲 11/10 국내 수급(외국인·기관 집중 매수) ·>
-<script defer src="products.js?v=30"></script>
+<script defer src="products.js?v=31"></script>
 <!· ⚡ 10/31 B10: 운세·사주·타로·로또·제안서(약 570KB)는 그 탭을 열 때만 받음 — 아래 LAZY ·>
 <script defer src="els_design.js?v=5"></script>
 <script defer src="extras.js?v=11"></script>
@@ -1903,7 +1910,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="ux1112e.js?v=4"></script>   <!· 🔁 11/12 닮은 장 백테스트 (지금과 닮았던 때만 · 그 뒤 2년) ·>
 <script defer src="ux1113.js?v=1"></script>   <!· 📏 11/13 A11/13-1 선이 내려오는 날 (가격 그대로면 50일선·장기선이 닿는 날짜 · bear.json meet) ·>
 <script defer src="ux1122.js?v=2"></script>   <!· 🎲 11/22 들고 가면·규칙대로 하면 이익 확률 (계기판 시장 줄 · bear.json hold · ux1113 바로 뒤에 둘 것) ·>
-<script defer src="ux1116.js?v=1"></script>   <!· 🧊 11/16 냉정 분석 5차 — 🩻 포트 진단 한 장 · 💬 고객 질문 답 그림 한 장 · 🎯 신호 한눈에(큰손·컵·갭·확률 합침) ·>
+<script defer src="ux1116.js?v=2"></script>   <!· 🧊 11/16 냉정 분석 5차 — 🩻 포트 진단 한 장 · 💬 고객 질문 답 그림 한 장 · 🎯 신호 한눈에(큰손·컵·갭·확률 합침) ·>
 <script defer src="tax.js?v=7"></script>   <!· 🧾 11/16 세무계산기 (연구실 › 세무계산기 · 금융소득·건보료 통합 경보기 + 연금·퇴직·해외주식·ISA · 세법 숫자는 tax.js LAW 한 곳) ·>
 <script defer src="ux1118.js?v=2"></script>   <!· 🧊 11/18 냉정 분석 6차 — 🆕 새로 생긴 것 · 📌 내 바로가기 · 🗺 섹터 지도 미리보기 · 제안서 완성본 먼저·지난번 그대로 · 🧾 절세 한 장 · 💼 성적 접기 ·>
 <script defer src="ux1119.js?v=4"></script>   <!· 🌅 11/19 아침 시황 업그레이드 — 넘겨 보는 카드 5장(오늘·시황 맨 위) · 포트 진단에 오늘 리포트 처방 ·>

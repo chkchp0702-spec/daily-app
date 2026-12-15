@@ -1,6 +1,6 @@
 /* 📦 app.b08.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 8/9 (ux1113.js … say.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(8,83,["ux1113.js", "ux1122.js", "ux1116.js", "tax.js", "ux1118.js", "ux1119.js", "ux1123.js", "ux1124.js", "ux1124b.js", "say.js"],[4, 98, 142, 527, 985, 1363, 1587, 1716, 2032, 2127]);
+__bs(8,83,["ux1113.js", "ux1122.js", "ux1116.js", "tax.js", "ux1118.js", "ux1119.js", "ux1123.js", "ux1124.js", "ux1124b.js", "say.js"],[4, 98, 142, 542, 1000, 1378, 1602, 1731, 2047, 2142]);
 /* ======== ux1113.js ======== */
 /* 📏 11/13 A11/13-1 「선이 내려오는 날 — 가격이 가만히 있어도 50일선·장기선이 지금 값에 닿는 날짜」 (사용자 「진행」)
    규칙의 기준선(50일선·200일선)은 지난 n개 종가의 평균이라 옛 종가가 하루씩 빠지며 스스로 움직임 →
@@ -402,7 +402,7 @@ __bk(84);
       '<div id="dgrows">' + rowsHTML() + '</div><p class="dg-sum" id="dgsum">' + sumLine() + '</p>' +
       '<div class="dg-add"><input id="dgq" placeholder="종목·ETF 찾아 넣기 (예: 삼전, 엔비디아, KODEX 200)" autocomplete="off" enterkeyhint="search" aria-label="종목 찾기"><div id="dgsug"></div></div>' +
       '<div class="dg-ch"><button type="button" data-dgadd="c">＋ 현금·예금</button><button type="button" data-dgadd="b">＋ 채권</button><button type="button" data-dgadd="o">＋ 그 밖의 자산</button></div>' +
-      '<details class="dg-p"><summary>여러 종목 한 번에 붙여 넣기</summary><textarea id="dgta" rows="5" placeholder="한 줄에 하나씩 · 이름 금액(만원)&#10;삼성전자 3000&#10;엔비디아 2000&#10;KODEX 200 1500&#10;예금 2000"></textarea><button type="button" class="hub-sub" data-dgpaste="1">넣기</button></details>' +
+      '<details class="dg-p"><summary>여러 종목 한 번에 붙여 넣기 · 📸 잔고 화면 글자도 돼요</summary><p class="hub-n" style="margin:0 0 6px">잔고 화면을 캡처 → 사진에서 글자를 길게 눌러 「모두 복사」 → 아래에 붙여 넣기. 종목마다 가장 큰 금액(원)을 골라 만원으로 바꿔 넣어요 · 틀린 금액은 넣은 뒤 고치면 돼요</p><textarea id="dgta" rows="5" placeholder="한 줄에 하나씩 · 이름 금액(만원)&#10;삼성전자 3000&#10;엔비디아 2000&#10;KODEX 200 1500&#10;예금 2000"></textarea><button type="button" class="hub-sub" data-dgpaste="1">넣기</button></details>' +
       '<button type="button" class="hub-cta" data-dggo="1">진단하기</button>' +
       '<button type="button" class="dg-clr" data-dgclr="1">전부 지우기</button>' + '</section><div id="dgout"></div>' +
       '<p class="hub-n">금액은 대략이면 돼요 · 비중으로 계산해요 · 사모·비상장은 「그 밖의 자산」으로</p></div>';
@@ -412,7 +412,22 @@ __bk(84);
   function sug(){ var q = D.getElementById("dgq"), box = D.getElementById("dgsug"); if (!q || !box) return; var v = q.value.trim(); if (!v){ box.innerHTML = ""; return; }
     idxMap().then(function(){ if (q.value.trim() !== v) return; var L = (typeof opSearch === "function" ? opSearch(v, 6) : []) || []; L = L.slice(0, 6);
       box.innerHTML = L.length ? L.map(function(r){ return '<button type="button" data-dgpick="' + e(r.sym) + '"><b>' + e(r.name) + '</b><small>' + e(r.sym.replace(/\.(KS|KQ)$/, "")) + (r.etf ? " · ETF" : "") + '</small></button>'; }).join("") : '<p class="dg-e">못 찾았어요 — 「＋ 그 밖의 자산」으로 넣을 수 있어요</p>'; }); }
-  function paste(){ var ta = D.getElementById("dgta"); if (!ta) return; var txt = ta.value; if (!txt.trim()) return;
+  /* 🧊 12/16 11차 ⑦ 잔고 화면 글자(사진에서 「텍스트 복사」한 것)도 받게 — 원 단위 큰 숫자가 섞여 있으면 종목 이름 줄마다 가장 큰 금액을 골라 「이름 금액(만원)」으로 바꿈. 돈·AI·인터넷 안 씀 */
+  function balNorm(txt){
+    var big = /\d{1,3}(,\d{3}){2,}|\d{7,}|\d\s*원/.test(txt); if (!big) return txt;
+    var HD = /^(종목명?|종목|평가금액|평가손익|평가|수익률|손익|매입가|매입금액|매수금액|현재가|보유수량|수량|잔고|총자산|총평가|합계|예수금합계|국내주식|해외주식|국내|해외|주식|비중|원화|달러|전체|보유종목|계좌)[\s:·]*$/;
+    var out = [], cur = null;
+    function nums(t){ var a = [], re = /([+\-−]?\d[\d,]*\.?\d*)\s*(%|주|좌|개|배)?/g, m; while ((m = re.exec(t))){ if (m[2]) continue; var v = parseFloat(m[1].replace(/[,+]/g, "").replace("−", "-")); if (!isNaN(v)) a.push(Math.abs(v)); } return a; }
+    function flush(){ if (cur && cur.n){ var mx = cur.v.length ? Math.max.apply(null, cur.v) : 0; out.push(cur.n + " " + (mx >= 10000 ? Math.max(1, Math.round(mx / 10000)) : 0)); } cur = null; }
+    txt.split(/\n+/).forEach(function(line){ line = line.replace(/\s+/g, " ").trim(); if (!line || HD.test(line)) return;
+      var tk = line.split(" "), i = 0; function fig(w){ var m = /^[+\-−(]?(\d[\d,]*\.?\d*)(%|주|좌|개|배|원|만원|억)?\)?$/.exec(w); return !!m && (!!m[2] || /[,+\-−(]/.test(w) || parseFloat(m[1]) >= 1000); }
+      while (i < tk.length && !fig(tk[i])) i++;
+      var nm = tk.slice(0, i).join(" ").replace(/[()\[\]|·:,/]+$/g, "").trim();
+      if (i > 0 && /[가-힣A-Za-z]{2,}/.test(nm) && !HD.test(nm)){ flush(); cur = {n: nm, v: nums(tk.slice(i).join(" "))}; }
+      else if (cur) cur.v = cur.v.concat(nums(line)); });
+    flush(); return out.join("\n");
+  }
+  function paste(){ var ta = D.getElementById("dgta"); if (!ta) return; var txt = balNorm(ta.value); if (!txt.trim()) return;
     idxMap().then(function(){ var ok = 0, bad = [];
       txt.split(/\n+/).forEach(function(line){ line = line.trim(); if (!line) return;
         var m = /^(.*?)[\s,\t:]+([\d,.]+)\s*(억|만원|만)?\s*$/.exec(line), nm = m ? m[1].trim() : line, amt = m ? parseFloat(m[2].replace(/,/g, "")) * (m[3] === "억" ? 10000 : 1) : 0;
