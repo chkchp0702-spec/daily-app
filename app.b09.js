@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … shelter.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1200, 1389, 1527, 1642, 1690, 1909, 1966, 2010]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1209, 1398, 1536, 1651, 1699, 1918, 1975, 2019]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -757,6 +757,15 @@ __bk(95);
         var ex = x.r20 - (c[i + 20] / c[i] - 1) * 100, o = out[x.mkt] = out[x.mkt] || {n: 0, s: 0, w: 0}; o.n++; o.s += ex; if (ex > 0) o.w++; });
       Object.keys(out).forEach(function(k){ out[k].ex = out[k].s / out[k].n; out[k].win = out[k].w / out[k].n * 100; }); } catch(z) {} return out;
   }
+  /* 🔎 12/16 사용자 「중국 종목칸이 어디있는겨??」 — 깊이 숨어 있어 메뉴 찾기에서 바로 가게: 오늘으로 가서 🔻 새 돈이면을 열고 🇨🇳 칸까지 내려감 */
+  window.__cnGo = function(){
+    OPN.f = true; OPN.l = false; OPN.x5 = false; try { localStorage.setItem("pb_open", JSON.stringify(OPN)); } catch(x) {}
+    try { if (cur() !== "home" && window.go) go("home"); } catch(x) {}
+    var t0 = Date.now(); (function f(){ try { paintHome(); } catch(x) {}
+      var b = D.querySelector('[data-pbopen="x5"]');
+      if (b){ window.scrollTo({top: Math.max(0, b.getBoundingClientRect().top + window.scrollY - 70), behavior: "smooth"}); b.classList.add("ms-hi"); setTimeout(function(){ b.classList.remove("ms-hi"); }, 2600); return; }
+      if (Date.now() - t0 < 9000) setTimeout(f, 300); })();
+  };
   window.__fnStocks = function(){ try { if (!FL || !SEC) return []; var S = sayNow(), sh = (S && S.shares) || {}, hP = sh.kospi > 0, hQ = sh.kosdaq > 0;
       var top = (SEC.compass.KR.sectors || []).filter(function(x){ return x.r20 != null && x.r5 > 0; }).sort(function(a, b){ return b.r20 - a.r20; }).slice(0, 6).map(function(x){ return x.name; });
       return FL.stocks.filter(function(s){ return top.indexOf(s.sec) >= 0 && (s.m === "Q" ? hQ : hP) && s.f5 > 0 && s.i5 > 0 && s.r20 > 0; }).sort(function(a, b){ return (b.f5 + b.i5) - (a.f5 + a.i5); }).slice(0, 3).map(function(s){ return s.c; }); } catch(x) { return []; } };   // 종목 찾기 화면 바로가기용(③ 🧲 과 같은 기준)

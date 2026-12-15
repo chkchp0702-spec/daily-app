@@ -76,6 +76,7 @@
     ["feed", "", "📰 피드", "뉴스 블로그 텔레그램 네이버 블룸버그 기사"],
     ["diag", "", "🩻 포트 진단 한 장", "포트 진단 고객 보유 종목 쏠림 집중 분산 배당 고점 대비 타사 포트폴리오 점검 한장"],
     ["tax", "", "🧾 세무계산기", "세무 세금 계산기 절세 연말 절세 한 장 고객에게 보내기 금융소득종합과세 2000만 건보료 건강보험료 피부양자 지역가입자 연금저축 irp 세액공제 연말정산 퇴직소득세 퇴직금 연금 수령 1500만 해외주식 양도세 250만 isa 비과세 배당 분리과세"],
+    ["@cn", "", "🇨🇳 중국 반도체·AI 인프라 — 크는데 바닥권", "중국 종목 중국 반도체 AI 인프라 홍콩 상해 심천 바닥권 성장 매출 SMIC 캠브리콘 미니맥스 관심종목 새 돈이면 차이나"],
     ["tm", "", "📼 타임머신 · 저울 · 확률 성적표", "타임머신 되감기 그날 앱이 한 말 맞았나 틀렸나 지킨 돈 놓친 돈 저울 규칙 통장 확률 성적표 보정 적중 신뢰 기록 과거"],
     ["sigall", "", "🎯 신호 한눈에", "신호 큰손 고래 컵 갭 오를 확률 한 화면 한눈에"],
     ["send", "", "📨 고객에게 한 장", "보내기 한장 카톡 문자 고객 그림 오늘 한 장 하락장 안내 이름 넣기"],
@@ -141,6 +142,7 @@
     close();
     try { if (window.ntfyUse) ntfyUse("menu_find"); } catch(z) {}
     if (k === "@qa"){ if (window.__qaOpen) __qaOpen(); return; }
+    if (k === "@cn"){ if (window.__cnGo) __cnGo(); return; }
     if (k.charAt(0) === "@" && window.__hubGo){ __hubGo(k);
       var tid = {"@bubble": "bubble", "@season": "season", "@sigprob": "sigprob", "@analog": "analog"}[k];   // 위 카드가 늦게 그려지며 밀리면 다시 맞춤
       if (tid) [1500, 3000, 4500].forEach(function(t){ setTimeout(function(){ var x = document.getElementById(tid); if (x){ var r = x.getBoundingClientRect(); if (Math.abs(r.top - 70) > 120) window.scrollTo({top: Math.max(0, r.top + window.scrollY - 70), behavior: "smooth"}); } }, t); });

@@ -301,6 +301,15 @@
         var ex = x.r20 - (c[i + 20] / c[i] - 1) * 100, o = out[x.mkt] = out[x.mkt] || {n: 0, s: 0, w: 0}; o.n++; o.s += ex; if (ex > 0) o.w++; });
       Object.keys(out).forEach(function(k){ out[k].ex = out[k].s / out[k].n; out[k].win = out[k].w / out[k].n * 100; }); } catch(z) {} return out;
   }
+  /* 🔎 12/16 사용자 「중국 종목칸이 어디있는겨??」 — 깊이 숨어 있어 메뉴 찾기에서 바로 가게: 오늘으로 가서 🔻 새 돈이면을 열고 🇨🇳 칸까지 내려감 */
+  window.__cnGo = function(){
+    OPN.f = true; OPN.l = false; OPN.x5 = false; try { localStorage.setItem("pb_open", JSON.stringify(OPN)); } catch(x) {}
+    try { if (cur() !== "home" && window.go) go("home"); } catch(x) {}
+    var t0 = Date.now(); (function f(){ try { paintHome(); } catch(x) {}
+      var b = D.querySelector('[data-pbopen="x5"]');
+      if (b){ window.scrollTo({top: Math.max(0, b.getBoundingClientRect().top + window.scrollY - 70), behavior: "smooth"}); b.classList.add("ms-hi"); setTimeout(function(){ b.classList.remove("ms-hi"); }, 2600); return; }
+      if (Date.now() - t0 < 9000) setTimeout(f, 300); })();
+  };
   window.__fnStocks = function(){ try { if (!FL || !SEC) return []; var S = sayNow(), sh = (S && S.shares) || {}, hP = sh.kospi > 0, hQ = sh.kosdaq > 0;
       var top = (SEC.compass.KR.sectors || []).filter(function(x){ return x.r20 != null && x.r5 > 0; }).sort(function(a, b){ return b.r20 - a.r20; }).slice(0, 6).map(function(x){ return x.name; });
       return FL.stocks.filter(function(s){ return top.indexOf(s.sec) >= 0 && (s.m === "Q" ? hQ : hP) && s.f5 > 0 && s.i5 > 0 && s.r20 > 0; }).sort(function(a, b){ return (b.f5 + b.i5) - (a.f5 + a.i5); }).slice(0, 3).map(function(s){ return s.c; }); } catch(x) { return []; } };   // 종목 찾기 화면 바로가기용(③ 🧲 과 같은 기준)
