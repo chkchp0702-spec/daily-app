@@ -2,8 +2,9 @@
    목록 = 사용자가 HTS 관심종목 화면으로 준 종목(이름은 그 화면 표기 그대로 · 잘린 이름은 잘린 대로). 새 판정 규칙이 아니라 「사실 + 그림자 채점」.
    기준(결과 보기 전에 고정):
      · 성장  = 최근 분기 매출이 1년 전 같은 분기보다 +20% 이상 (PER·이익 규모는 판단에 안 씀 — 이익 증가율·PER 은 참고로만 적음)
-     · 바닥권 = 1년(상장 1년 안 됐으면 상장 뒤) 고점보다 −25% 이상 빠져 있음
-     · 돌아섬 = 종가가 20일 평균 위 + 최근 60거래일 저점보다 +8% 이상
+     · 바닥권 = 1년(상장 1년 안 됐으면 상장 뒤) 고점보다 −40% 이상 빠져 있음
+     · 돌아섬 = 종가가 50일 평균 위
+       (12/16 08:48 사용자 결정 — 처음 기준 「−25% · 20일 평균 위 + 60일 저점 +8%」는 97개 중 29개가 걸려 너무 많았음. 앞으로 등락을 보고 고친 것 아님)
      → 🟢 go  = 성장 + 바닥권 + 돌아섬   (칸에 올림)
        🟡 wait = 성장 + 바닥권 + 아직 안 돌아섬 (이름만)
        나머지   = 성장 기준 미달이거나 바닥권 아님 (안 올림)
@@ -52,7 +53,7 @@ L = [
     ("002886", "심천", "워터첨단소재", B), ("002838", "심천", "다오언고분자", B), ("002897", "심천", "이화커넥터", B), ("000657", "심천", "중위하이테크", B),
     ("00522", "홍콩", "ASM태평양", B), ("01989", "홍콩", "DELTON", B),
 ]
-REV_MIN, DD_MIN, TURN = 20.0, -25.0, 8.0
+REV_MIN, DD_MIN, MA = 20.0, -40.0, 50
 
 
 def ysym(code, mkt):
@@ -192,7 +193,7 @@ def main():
             nofund += 1
         grow = x.get("rev") is not None and x["rev"] >= REV_MIN
         base = x.get("dd") is not None and x["dd"] <= DD_MIN
-        turn = bool(x.get("a20")) and x.get("up") is not None and x["up"] >= TURN
+        turn = bool(x.get("a50"))
         x["state"] = "go" if (grow and base and turn) else "wait" if (grow and base) else "no"
         rows.append(x)
     # 같은 회사 A주·H주가 둘 다 같은 칸이면 A주에 표시(앱은 H주 한 줄만 보임)
@@ -226,10 +227,10 @@ def main():
     order = {"go": 0, "wait": 1, "no": 2}
     rows.sort(key=lambda x: (order[x["state"]], x["lock"], -(x.get("rev") or -999)))
     out = {"at": now.strftime("%Y-%m-%d %H:%M"), "day": day, "n": len(L), "got": len(got), "nofund": nofund,
-           "crit": {"rev": REV_MIN, "dd": DD_MIN, "turn": TURN},
+           "crit": {"rev": REV_MIN, "dd": DD_MIN, "ma": MA},
            "count": {k: sum(1 for x in rows if x["state"] == k) for k in ("go", "wait", "no")},
            "shadow": {"days": len(ds), "n": n, "win": w, "ex": round(sum(ex) / len(ex), 2) if ex else None},
-           "note": "성장 = 최근 분기 매출 전년 같은 분기 대비 +20%↑ · 바닥권 = 1년 고점 −25%↓ · 돌아섬 = 20일 평균 위 + 60일 저점 +8%↑ · PER 은 판단에 안 씀 · 사실 + 그림자 채점, 매수 추천 아님",
+           "note": "성장 = 최근 분기 매출 전년 같은 분기 대비 +20%↑ · 바닥권 = 1년 고점 −40%↓ · 돌아섬 = 50일 평균 위 · PER 은 판단에 안 씀 · 사실 + 그림자 채점, 매수 추천 아님",
            "rows": rows}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:

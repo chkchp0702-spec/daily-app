@@ -848,24 +848,24 @@ __bk(95);
       h += '<p class="pb-note">사실만 적은 것 — 검증된 사는 신호가 아니에요(수급 따라 사기는 10년 검증에서 불합격). ' + (sk && sk.n >= 10 ? '그림자 채점: 20거래일 뒤 지수보다 ' + sg(sk.ex) + 'p · ' + sk.n + '번 중 ' + sk.win + '번 이김' : '오늘부터 매일 적어 20거래일 뒤 지수와 비교해요(그림자 채점 · 결과가 쌓이면 여기 적혀요)') + '</p>'; } } catch(z) {}
     // 🇨🇳 12/16 사용자 「중국 반도체·AI 인프라 — PER 빼고 성장성만 봤을 때 바닥권이라 살 만한 애들을 이 칸에」 · cn_growth.py(관심종목 사진 13장 목록 · 기준은 그 파일 머리글에 고정)
     try { if (H.some(function(g){ return /^(shanghai|shenzhen|star50|chinext|hsi|hscei|hstech)$/.test(g.key); })){
-      var on5 = !OPN.x5, cgo = CNG ? CNG.rows.filter(function(x){ return x.state === "go" && !x.dup; }) : [], cwt = CNG ? CNG.rows.filter(function(x){ return x.state === "wait" && !x.dup; }) : [], C = (CNG && CNG.crit) || {rev: 20, dd: -25, turn: 8};
+      var on5 = !OPN.x5, cgo = CNG ? CNG.rows.filter(function(x){ return x.state === "go" && !x.dup; }) : [], cwt = CNG ? CNG.rows.filter(function(x){ return x.state === "wait" && !x.dup; }) : [], C = (CNG && CNG.crit) || {rev: 20, dd: -40, ma: 50};
       h += '<button type="button" class="pb-fo' + (on5 ? " on" : "") + '" data-pbopen="x5" aria-expanded="' + on5 + '"><b>🇨🇳 중국 반도체·AI 인프라 — 크는데 바닥권</b><span>' + (CNG ? "돌아선 " + cgo.length + " · 아직 내려가는 " + cwt.length + " · 목록 " + CNG.n : "자료 받는 중") + '</span><i aria-hidden="true">' + (on5 ? "▴" : "▾") + '</i></button>';
       if (on5){
         if (!CNG) h += '<p class="pb-note">자료를 받는 중이에요 — 하루 두 번(아침 8:40 · 오후 5:20) 새로 계산해요</p>';
         else {
-          function crow(x){ var tags = (x.lock ? '<span class="lk">🔒 개인 매매 불가</span>' : '') + (x["new"] ? '<span>상장 1년 안 됨</span>' : '') + (x.a50 ? '<span>50일 평균 위</span>' : '');
+          function crow(x){ var tags = (x.lock ? '<span class="lk">🔒 개인 매매 불가</span>' : '') + (x["new"] ? '<span>상장 1년 안 됨</span>' : '') + (x.a200 ? '<span>200일 평균 위</span>' : '');
             return '<div class="pb-fr' + (x.lock ? " lk" : "") + '"><p class="pb-f1"><span><b>' + e(x.n) + '</b> <small class="tk">' + e(x.code) + ' · ' + e(x.mkt) + '</small></span><strong class="up">매출 ' + sg(x.rev, 0) + '</strong></p>' +
               '<p class="pb-f2">' + e(x.g) + ' · 최근 분기 매출, 1년 전보다(야후 집계)' + (x.ni != null ? ' · 순이익 ' + sg(x.ni, 0) : '') + '</p>' +
               '<p class="pb-fc"><span class="dn">고점보다 ' + sg(x.dd, 0) + '</span><span class="up">저점에서 ' + sg(x.up, 0) + '</span>' + (x.r20 != null ? '<span class="' + cl(x.r20) + '">20일 ' + sg(x.r20, 0) + '</span>' : '') + '</p>' +
               (tags ? '<p class="pb-ft">' + tags + '</p>' : '') + (x.pe ? '<p class="pb-f2">참고 · PER ' + Math.round(x.pe) + '배(판단엔 안 씀)</p>' : '') + '</div>'; }
           var buy = cgo.filter(function(x){ return !x.lock; }), lk = cgo.filter(function(x){ return x.lock; });
-          h += '<p class="pb-note" style="margin:0 0 6px">크는 회사(분기 매출 +' + C.rev + '%↑) 중 고점보다 ' + C.dd + '% 넘게 빠졌다가 <b>돌아선</b> 종목 · ' + md(CNG.day) + ' 종가</p>';
+          h += '<p class="pb-note" style="margin:0 0 6px">크는 회사(분기 매출 +' + C.rev + '%↑) 중 고점보다 ' + C.dd + '% 넘게 빠졌다가 <b>50일 평균 위로 돌아선</b> 종목 · ' + md(CNG.day) + ' 종가</p>';
           h += buy.length ? '<div class="pb-fx">' + buy.slice(0, 6).map(crow).join("") + '</div>' : '<p class="pb-f0">살 수 있는 종목 중엔 오늘 조건에 맞는 게 없어요<small>억지로 고르지 않아요 — 아래 「아직 내려가는 중」이 돌아서면 여기로 올라와요</small></p>';
           if (buy.length > 6) h += '<p class="pb-note">매출 성장 순으로 6개만 보여요 · 그 밖에 ' + e(buy.slice(6, 16).map(function(x){ return x.n + " " + sg(x.rev, 0); }).join(" · ")) + (buy.length > 16 ? " 외 " + (buy.length - 16) + "개" : "") + '</p>';
           if (lk.length) h += '<p class="pb-fg">🔒 조건은 맞지만 한국 개인이 못 사는 종목 <small>과창판·창업판 — 위 ① ETF로</small></p><div class="pb-fx">' + lk.slice(0, 3).map(crow).join("") + '</div>' + (lk.length > 3 ? '<p class="pb-note">그 밖에 ' + e(lk.slice(3).map(function(x){ return x.n; }).join(" · ")) + '</p>' : '');
           if (cwt.length) h += '<p class="pb-fav" style="background:rgba(217,165,32,.10)"><b>🟡 크는데 아직 내려가는 중 ' + cwt.length + '</b> ' + e(cwt.slice(0, 8).map(function(x){ return x.n + "(" + sg(x.dd, 0) + ")" + (x.lock ? "🔒" : ""); }).join(" · ")) + (cwt.length > 8 ? " 외 " + (cwt.length - 8) : "") + '</p>';
           var sh = CNG.shadow || {};
-          h += '<p class="pb-note">내가 준 관심종목 ' + CNG.n + '개에서 기계가 고른 것 — 돌아섬 = 20일 평균 위 + 60일 저점보다 +' + C.turn + '%↑ · 매출 자료가 없는 ' + (CNG.nofund || 0) + '개는 빠짐 · 상해·심천 종목은 후강퉁·선강퉁 대상인지 주문 화면에서 확인 · 검증된 사는 신호 아님. ' +
+          h += '<p class="pb-note">내가 준 관심종목 ' + CNG.n + '개에서 기계가 고른 것 · 매출 자료가 없는 ' + (CNG.nofund || 0) + '개는 빠짐 · 상해·심천 종목은 후강퉁·선강퉁 대상인지 주문 화면에서 확인 · 검증된 사는 신호 아님. ' +
             (sh.n >= 5 ? '그림자 채점: 20거래일 뒤 목록 평균보다 ' + sg(sh.ex) + 'p · ' + sh.n + '번 중 ' + sh.win + '번 이김' : '오늘부터 날마다 적어 20거래일 뒤 목록 평균과 비교해요(' + (sh.days || 1) + '일째)') + '</p>'; } } } } catch(z) {}
     // 🪃 바닥 반등(검증 통과 시장만)
     try { var BT = window.__pickBottom ? __pickBottom() : null;
