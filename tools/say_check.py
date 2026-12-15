@@ -176,6 +176,27 @@ def main():
     ez = BN.get("easy") or {}
     if str(ez.get("at", ""))[:10] == today and (ez.get("say") or ez.get("sub")):
         tx = str(ez.get("say") or "") + " / " + str(ez.get("sub") or "")
+        # 🩹 12/15 두뇌가 14:35 에 「코스피 −3.3% · 장중 4,900 깨고 4,960대로 올라와요 / 5,500까지 10.8%」(그때는 맞음)를 썼는데
+        #    16:46 검사가 마감값(5,010 · 9.0%)과만 비교해 숫자·거리·방향 3개를 틀림으로 셈(앱은 이미 지난 문장이라 버리고 자동 문장).
+        #    → 문장을 쓴 시각까지의 장중 코스피(live_kr snaps 10분 등락)도 기준에 넣고, 방향은 쓴 시각 등락으로 봄
+        kx = lix.get("코스피") or {}
+        ez_hm = str(ez.get("at", ""))[11:16]
+        kc_at = None
+        if kx.get("last") and kx.get("chg") is not None and ez_hm:
+            prev = float(kx["last"]) / (1 + float(kx["chg"]) / 100)
+            k_line = next((float(m["line"]) for m in S.get("markets") or [] if m.get("key") == "kospi" and m.get("line")), None)
+            for sn in LK.get("snaps") or []:
+                try:
+                    hm, c = str(sn[0]), float(sn[3])
+                except Exception:
+                    continue
+                if hm > ez_hm:
+                    break
+                lv = prev * (1 + c / 100)
+                refs.append(lv)
+                if k_line:
+                    dists.append(abs((k_line / lv - 1) * 100))
+                kc_at = c
         for v in re.findall(r"\d{1,2},\d{3}(?:\.\d+)?", tx):
             fv = float(v.replace(",", ""))
             if not any(abs(fv / r - 1) <= 0.01 for r in refs if r):
@@ -186,11 +207,19 @@ def main():
             if fv not in (0, 25, 50, 75, 100) and fv not in shares and not any(abs(fv - d) <= 0.5 for d in dists):
                 add("두뇌 첫 줄 거리", "오늘 맨 위 문장(brain easy " + str(ez.get("at")) + ")", tx, f"{v}% 는 실제 거리와 다름 — " + ", ".join(f"{d:.1f}%" for d in dists[:4]))
         kc = (lix.get("코스피") or {}).get("chg")
+        if kc_at is not None:
+            kc = kc_at
         sy = str(ez.get("say") or "")
-        if kc is not None and kc <= -0.5 and re.search(r"올라|올랐|상승|반등|급등", sy) and not re.search(r"내려|내렸|하락|급락", sy):
-            add("두뇌 첫 줄 방향", "오늘 맨 위 문장", tx, f"지금 코스피 {kc:+.2f}% 인데 「오름」 — 앱은 이 문장을 버리고 자동 문장을 씀")
-        if kc is not None and kc >= 0.5 and re.search(r"내려|내렸|하락|급락", sy) and not re.search(r"올라|올랐|상승|반등", sy):
-            add("두뇌 첫 줄 방향", "오늘 맨 위 문장", tx, f"지금 코스피 {kc:+.2f}% 인데 「내림」")
+        # 「코스피 −3.3% · … 올라와요」처럼 떨어진 % 를 먼저 말했으면 「올라와요」는 장중 되돌림 — 방향 틀림 아님
+        sg = re.search(r"코스피\s*([−\-+])\s?(\d+(?:\.\d+)?)\s*%", sy)
+        if sg and kc is not None:
+            if abs(kc) >= 0.5 and (sg.group(1) == "+") != (kc > 0):
+                add("두뇌 첫 줄 방향", "오늘 맨 위 문장", tx, f"그때 코스피 {kc:+.2f}% 인데 문장은 {sg.group(1)}{sg.group(2)}%")
+        else:
+            if kc is not None and kc <= -0.5 and re.search(r"올라|올랐|상승|반등|급등", sy) and not re.search(r"내려|내렸|하락|급락", sy):
+                add("두뇌 첫 줄 방향", "오늘 맨 위 문장", tx, f"지금 코스피 {kc:+.2f}% 인데 「오름」 — 앱은 이 문장을 버리고 자동 문장을 씀")
+            if kc is not None and kc >= 0.5 and re.search(r"내려|내렸|하락|급락", sy) and not re.search(r"올라|올랐|상승|반등", sy):
+                add("두뇌 첫 줄 방향", "오늘 맨 위 문장", tx, f"지금 코스피 {kc:+.2f}% 인데 「내림」")
         T.append(("오늘 맨 위 문장", tx))
     kdd = next((m.get("dd") for m in B.get("markets") or [] if m.get("key") == "kospi"), None)
     streak = {}

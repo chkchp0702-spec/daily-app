@@ -1,6 +1,6 @@
 /* 📦 app.b04.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 4/9 (push.js … nav2.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(4,28,["push.js", "port.js", "simple.js", "pdfx.js", "honest.js", "up10.js", "nav2.js"],[4, 164, 1327, 1582, 1783, 1848, 2396]);
+__bs(4,28,["push.js", "port.js", "simple.js", "pdfx.js", "honest.js", "up10.js", "nav2.js"],[4, 164, 1342, 1597, 1798, 1863, 2411]);
 /* ======== push.js ======== */
 /* 🔔 알림 (10/9 단순화) — 이 앱을 설치한 휴대폰이 「알림 받기」만 켜고 끄면 끝.
    켜면: 알림 허락 → 웹 푸시 구독 → 구독 정보를 휴대폰에서 암호화(RSA 공개키)해서 보냄 → 서버(stock-screener 저장소의 push-relay, 6시간 이어달리기)가 신호마다 푸시.
@@ -485,9 +485,9 @@ __bk(28);
       if (i >= 0){ if (S.bsel.length > 1) S.bsel.splice(i, 1); } else { S.bsel.push(n); if (S.bsel.length > 5) S.bsel.shift(); }
       keep(); var y = window.scrollY; draw(); window.scrollTo(0, y); }; });
     [].forEach.call(b.querySelectorAll("[data-bg]"), function(x){ x.onclick = function(){ S.bg = x.dataset.bg; keep(); var y = window.scrollY; draw(); window.scrollTo(0, y); }; });
-    [].forEach.call(b.querySelectorAll("[data-win]"), function(x){ x.onclick = function(){ S.from = x.dataset.win === P0.start ? null : x.dataset.win; var y = window.scrollY; draw(); window.scrollTo(0, y); }; });
+    [].forEach.call(b.querySelectorAll("[data-win]"), function(x){ x.onclick = function(){ S.from = x.dataset.win === P0.start ? null : x.dataset.win; var t = x.getBoundingClientRect().top, y = window.scrollY; draw(); window.scrollTo(0, y); keepAt('.po-win [data-win="' + x.dataset.win + '"]', t); }; });
     var wi = document.getElementById("powin"); if (wi) wi.onchange = function(){ var v = wi.value; if (!v) return; S.from = v <= P0.start ? null : v; var y = window.scrollY; draw(); window.scrollTo(0, y); };
-    [].forEach.call(b.querySelectorAll("[data-cm]"), function(x){ x.onclick = function(){ S.cmine = +x.dataset.cm; keep(); var y = window.scrollY; draw(); window.scrollTo(0, y); }; });   // A11-2
+    [].forEach.call(b.querySelectorAll("[data-cm]"), function(x){ x.onclick = function(){ S.cmine = +x.dataset.cm; keep(); var t = x.getBoundingClientRect().top, y = window.scrollY; draw(); window.scrollTo(0, y); keepAt('.po-ctg [data-cm="' + x.dataset.cm + '"]', t); }; });   // A11-2
     var sr = document.getElementById("poscrr");   // 10/15 A11-3: 미는 동안은 숫자만, 손 떼면 그래프·등수까지 다시 그림
     if (sr){ sr.oninput = function(){ scrubLive(+sr.value); };
       sr.onchange = function(){ var bi = +sr.value; S.from = bi ? P0.dates[bi + 1] : null; var top = sr.getBoundingClientRect().top; draw();
@@ -541,6 +541,20 @@ __bk(28);
     (P.changes || []).forEach(function(c){ var i = idx(c.date); if (i > 0) out.push({i: i, color: "#ffb84d", t: "🔁 " + md(c.date) + " 비중·상품 바뀜"}); });
     if (F.k === "kick" && K) (K.events || []).forEach(function(ev){ if (ev.k !== "사기" && ev.k !== "팔기") return; if (ev.d < P.dates[0]) return; var i = idx(ev.d); if (i >= 0) out.push({i: i, color: ev.k === "사기" ? "#4dd47a" : "#ff6b6b", t: (ev.k === "사기" ? "🟢 사기 " : "🔴 팔기 ") + nm(ev.name) + (ev.r != null ? " " + sg(ev.r, 1) : "")}); });
     return out;
+  }
+  /* 🩹 12/15 🏠·💼 「📅 비교 구간(기본/2주/마지막 하루)」·「🔍 내 포트만/전체」를 누르면 다시 그려지며 누른 단추가 406→863px 로 튐(화면 점검 12/14·12/15)
+     → 다시 그린 뒤 같은 단추를 찾아 누르기 전 화면 자리로 맞추고, 1.2초 동안 아래 칸이 늦게 그려져도 붙잡아 둠(손으로 스크롤·다른 것 누르면 멈춤) */
+  function keepAt(sel, top){
+    var n = null; [].forEach.call(document.querySelectorAll(sel), function(e){ var r = e.getBoundingClientRect(); if (!n && r.width > 0 && r.height > 0) n = e; });
+    if (!n) return;
+    var t0 = Date.now(), stop = false, quit = function(){ stop = true; };
+    window.addEventListener("touchstart", quit, {once: true, passive: true}); window.addEventListener("wheel", quit, {once: true, passive: true});
+    setTimeout(function(){ window.addEventListener("click", quit, {once: true, capture: true}); window.addEventListener("pointerdown", quit, {once: true, passive: true}); }, 0);
+    // 🏠 에서 카드를 누르면 포트가 아래에서 올라오는 창(#sheet) 안에 그려짐 — 그땐 창 속 스크롤 칸을 움직임
+    var sc = null; for (var q = n.parentElement; q && q !== document.body; q = q.parentElement){ var oy = getComputedStyle(q).overflowY; if ((oy === "auto" || oy === "scroll") && q.scrollHeight > q.clientHeight + 2){ sc = q; break; } }
+    var mv = function(d){ if (sc) sc.scrollTop += d; else window.scrollTo({top: window.scrollY + d, behavior: "instant"}); };
+    (function hold(){ if (stop || !n.isConnected) return; var d = n.getBoundingClientRect().top - top; if (Math.abs(d) > 1) mv(d);
+      if (Date.now() - t0 < 1200) requestAnimationFrame(hold); })();
   }
   // 포트 고르기(기본·킥·집중): 다시 그린 뒤 「누른 버튼」이 화면 같은 자리에 오도록 (위 칸 높이가 바뀌어도 안 튐 · 10/12)
   function pfJump(x){
@@ -782,21 +796,22 @@ __bk(28);
   function pcat(){ if (!PCATP && window.prodCatalog) PCATP = prodCatalog().then(function(c){ PCAT = c; return c; }, function(){ PCATP = null; return null; }); return PCATP || Promise.resolve(null); }
   function myBind(b){
     // 10/19 🔧: 누른 단추가 그 자리에 그대로 있게 — 위쪽 「담은 종목」이 늘거나 줄어도 화면이 튀지 않음 (ui_audit 「전부 체크」 407→1963px)
-    var redraw = function(anc){ keep(); var y = window.scrollY, a0 = anc && document.querySelector(anc), t0 = a0 && a0.getBoundingClientRect().top; draw(); window.scrollTo(0, y);
-      var a1 = anc && document.querySelector(anc); if (a1 && t0 != null){ var d = a1.getBoundingClientRect().top - t0; if (Math.abs(d) > 2) window.scrollBy(0, d); } };
+    // 🩹 12/15 🏠 에서 연 창(#sheet) 속 「일괄·개별」「＋ 새 포트」가 406→19·793px 로 튐 — 창 속 스크롤도 맞추는 keepAt 으로(1.2초 붙잡기)
+    var redraw = function(anc){ keep(); var y = window.scrollY, a0 = null; if (anc) [].forEach.call(document.querySelectorAll(anc), function(e){ var r = e.getBoundingClientRect(); if (!a0 && r.width > 0 && r.height > 0) a0 = e; });
+      var t0 = a0 && a0.getBoundingClientRect().top; draw(); window.scrollTo(0, y); if (a0 && t0 != null) keepAt(anc, t0); };
     var setV = function(k, v){ v = Math.max(0, Math.min(100, Math.round(v * 10) / 10));
       if (k.indexOf("pw:") === 0){ (S.my.prod || []).forEach(function(p){ if (p.id === k.slice(3)) p.w = v; }); return; }
       if (k.indexOf("w:") === 0) S.my.w[k.slice(2)] = v; else S.my[k] = v; };
     var getV = function(k){ if (k.indexOf("pw:") === 0){ var p = (S.my.prod || []).filter(function(x){ return x.id === k.slice(3); })[0]; return p ? +p.w || 0 : 0; } return k.indexOf("w:") === 0 ? wOf(k.slice(2)) : (+S.my[k] || 0); };
-    [].forEach.call(b.querySelectorAll("button[data-myk]"), function(x){ x.onclick = function(){ setV(x.dataset.myk, getV(x.dataset.myk) + (+x.dataset.d)); redraw(); }; });
+    [].forEach.call(b.querySelectorAll("button[data-myk]"), function(x){ x.onclick = function(){ setV(x.dataset.myk, getV(x.dataset.myk) + (+x.dataset.d)); redraw('button[data-myk="' + x.dataset.myk + '"][data-d="' + x.dataset.d + '"]'); }; });
     [].forEach.call(b.querySelectorAll("input.my-in"), function(x){ x.onchange = function(){ setV(x.dataset.myk, +String(x.value).replace(/[^\d.]/g, "") || 0); redraw(); };
       x.onkeydown = function(ev){ if (ev.key === "Enter") x.blur(); }; });
     [].forEach.call(b.querySelectorAll("[data-pick]"), function(x){ x.onchange = function(){ if (x.checked) S.my.pick[x.dataset.pick] = 1; else delete S.my.pick[x.dataset.pick]; redraw('[data-pick="' + x.dataset.pick + '"]'); }; });
     [].forEach.call(b.querySelectorAll("[data-myall]"), function(x){ x.onclick = function(){ S.my.pick = {}; if (x.dataset.myall === "1") kHold().forEach(function(h){ S.my.pick[h.code] = 1; }); redraw('[data-myall="' + x.dataset.myall + '"]'); }; });
     [].forEach.call(b.querySelectorAll("[data-myrm]"), function(x){ x.onclick = function(){ var c = x.dataset.myrm;
       if (x.dataset.kind === "kick") delete S.my.pick[c]; else S.my.own = S.my.own.filter(function(o){ return o.code !== c; }); delete S.my.w[c]; redraw(); }; });
-    [].forEach.call(b.querySelectorAll("[data-mywm]"), function(x){ x.onclick = function(){ S.my.wm = x.dataset.mywm; redraw(); }; });
-    [].forEach.call(b.querySelectorAll("[data-myedit]"), function(x){ x.onclick = function(){ S.myEdit = +x.dataset.myedit; redraw(); }; });
+    [].forEach.call(b.querySelectorAll("[data-mywm]"), function(x){ x.onclick = function(){ S.my.wm = x.dataset.mywm; redraw('[data-mywm="' + x.dataset.mywm + '"]'); }; });
+    [].forEach.call(b.querySelectorAll("[data-myedit]"), function(x){ x.onclick = function(){ S.myEdit = +x.dataset.myedit; redraw('[data-myedit]'); }; });
     [].forEach.call(b.querySelectorAll("[data-myprm]"), function(x){ x.onclick = function(){ var id = x.dataset.myprm; S.my.prod = (S.my.prod || []).filter(function(p){ return p.id !== id; }); redraw(); }; });
     var pq = document.getElementById("mypq"), pres = document.getElementById("mypres");
     if (pq && pres){
@@ -831,7 +846,7 @@ __bk(28);
       S.my = Object.assign({prod: []}, JSON.parse(JSON.stringify(sl.cfg)), {nm: sl.nm}); S.myEdit = 0; redraw(); }; });
     [].forEach.call(b.querySelectorAll("[data-mynew]"), function(x){ x.onclick = function(){
       if (myDirty() && !window.confirm("「" + S.my.nm + "」 의 저장 안 한 변경이 사라져요. 새로 만들까요?")) return;
-      S.my = {spx: 40, ndx: 40, gold: 5, per: 3, wm: "all", w: {}, pick: {}, own: [], prod: [], nm: ""}; S.myEdit = 1; redraw(); }; });
+      S.my = {spx: 40, ndx: 40, gold: 5, per: 3, wm: "all", w: {}, pick: {}, own: [], prod: [], nm: ""}; S.myEdit = 1; redraw('[data-mynew]'); }; });
     // ✍️ 종목 직접 넣기 — 앱 검색 목록(약 2만 종목 + ETF)에서 고름
     var q = document.getElementById("myq"), res = document.getElementById("myres"), d0 = document.getElementById("myd0");
     if (d0) d0.onchange = function(){ S.myD0 = d0.value || ""; keep(); };
