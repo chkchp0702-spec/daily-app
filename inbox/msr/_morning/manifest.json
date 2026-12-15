@@ -1,19 +1,8 @@
 {
- "id": "20261215-0722-build2",
- "at": "2026-12-15 07:22",
- "files": [
-  "data/2026-12-15.json",
-  "ledger/ledger.json",
-  "feeds/used.json"
- ],
- "jobs": [
-  {
-   "name": "morning-build",
-   "args": {
-    "day": "data/2026-12-15.json"
-   }
-  }
- ],
- "fcbase": [],
- "note": "12/15 아침판 — 만들기 2차(3쪽 넘침 → kpis·decision·checks 줄임)"
+ "id": "20261216-0650-fc",
+ "at": "2026-12-16 06:50",
+ "files": [],
+ "jobs": [],
+ "fcbase": [["XLU","beat","SPY"], ["^TNX","down"], ["XLV","beat","SPY"], ["GLD","beat","SPY"]],
+ "note": "12/16 아침판 — 기저율 먼저 재기"
 }
