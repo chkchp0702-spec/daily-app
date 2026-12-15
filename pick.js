@@ -42,7 +42,8 @@
     var o = {}; try { (D.M && D.M.easy && D.M.easy.grid || []).forEach(function(g){ if (g.share != null) o[g.key] = g.share; }); } catch(x) {}
     return o;
   }
-  window.__pickLoad = function(){ return load(); };   // 🔻 12/16 주문서 깔때기가 종목 자료를 스스로 부름
+  window.__pickLoad = function(){ return load(); };
+  window.__pickBottom = function(){ try { return D ? bottom() : null; } catch(x) { return null; } };   // 🧊 12/16 깔때기 ③ 🪃 — 같은 후보·같은 검증 문   // 🔻 12/16 주문서 깔때기가 종목 자료를 스스로 부름
   window.__pickCups = function(){ try { return D && D.cards ? {list: cups(), day: (D.cid || "").slice(0, 10), perf: D.perf || null} : null; } catch(x) { return null; } };   // 🔻 12/7 주문서 깔때기가 같은 후보·같은 문(門)을 씀
   function pts(p){   // 스캐너 투자포인트 중 실적·강도만 (짧게)
     return String(p || "").split("·").map(function(s){ return s.trim(); }).filter(function(s){ return /분기이익|ROE|주가강도|매출/.test(s); }).slice(0, 3).join(" · ");

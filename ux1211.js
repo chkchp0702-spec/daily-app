@@ -78,8 +78,10 @@
     grid().forEach(function(g){ if ((g.key === "kospi" || g.key === "sp500") && g.chg != null && Math.abs(g.chg) > Math.abs(m)){ m = g.chg; k = g.key; } });
     return Math.abs(m) >= BIG ? {k: k, v: m} : null;
   }
-  function html(RS, big){
-    var h = '<div class="at-hd"><b>🧾 최근 주문 · 그 뒤</b><span>주문 날 종가 → 지금' + (big ? ' · 오늘 ' + e(NM[big.k]) + ' ' + sg(big.v) + '%라 맨 위로' : '') + '</span></div>';
+  var ATOPEN = false;
+  function html(RS, big){   /* 🧊 12/16 11차 ⑨ 한 줄로 접음(크게 움직인 날은 펼침) · ⑬ 📼 지난 판정 기록 줄 */
+    var sum = RS.map(function(R){ return e(label(R)).replace(/\s*S&amp;P500·나스닥100/, "") + (R.eff != null ? " " + effTxt(R.eff).replace(/^바꾼 /, "") : ""); }).slice(0, 2).join(" · ");
+    var h = '<details class="at-d"' + (big || ATOPEN ? " open" : "") + '><summary class="at-hd"><b>🧾 최근 주문 · 그 뒤</b><span>' + (big ? '오늘 ' + e(NM[big.k]) + ' ' + sg(big.v) + '%' : sum) + '</span><i aria-hidden="true">▾</i></summary>';
     RS.forEach(function(R){
       var o = R.o, dir = o.from == null ? "주식 " + o.to + "%" : "주식 " + o.from + "→" + o.to + "%";
       var rr = R.parts.map(function(p){ return p.r == null ? e(NM[p.k]) + " 값 없음" : e(NM[p.k]) + " <b>" + sg(p.r) + "%</b>"; }).join(" · ");
@@ -87,20 +89,11 @@
         '<p class="at-2">그 뒤 ' + rr + (R.eff != null ? ' <em>100만원이면 ' + effTxt(R.eff) + '</em>' : '') + '</p></div>';
     });
     var est = RS.some(function(R){ return R.est; }), live = RS.some(function(R){ return R.live; });
-    h += '<p class="at-n">맞은 주문·틀린 주문 같은 모양 · 효과 = 바꾼 몫 × 그 뒤 등락(세금·비용 뺀 어림)' + (live ? ' · 장중 값' : '') + (est ? ' · 주문 날 종가는 평일로 어림' : '') + '</p>';
-    h += '<button type="button" class="at-go">📋 고객에게 보내기</button>';
+    h += '<p class="at-n">주문 날 종가 → 지금 · 맞은 주문·틀린 주문 같은 모양 · 효과 = 바꾼 몫 × 그 뒤 등락(세금·비용 뺀 어림)' + (live ? ' · 장중 값' : '') + (est ? ' · 주문 날 종가는 평일로 어림' : '') + '</p>';
+    h += '<div class="at-bt"><button type="button" class="at-go">📋 고객에게 보내기</button><button type="button" class="at-tm" data-pbgo="tm">📼 지난 판정 전부 보기</button></div></details>';
     return h;
   }
-  function text(RS){
-    var t = ["[최근 주문 · 그 뒤] 주문 날 종가 → 지금"];
-    RS.forEach(function(R){
-      var o = R.o, dir = o.from == null ? "주식 " + o.to + "%" : "주식 " + o.from + "→" + o.to + "%";
-      t.push("· " + label(R) + " " + md(o.d) + " " + dir + (R.td ? " (" + R.td + "거래일째)" : "") + " — 그 뒤 " + R.parts.map(function(p){ return p.r == null ? NM[p.k] + " 값 없음" : NM[p.k] + " " + sg(p.r) + "%"; }).join(", ") + (R.eff != null ? " · 100만원이면 " + effTxt(R.eff) : ""));
-    });
-    t.push("※ 규칙 기록 그대로 · 세금·비용 뺀 어림 · 앞으로를 약속하지 않아요");
-    return t.join("\n");
-  }
-  var LAST = null;
+  D.addEventListener("click", function(ev){ var sm = ev.target.closest && ev.target.closest(".at-d>summary"); if (sm) setTimeout(function(){ try { ATOPEN = !!sm.parentNode.open; } catch(x) {} }, 0); });
   function deco(force){
     var card = D.querySelector(".pb-or"); if (!card) return;
     var old = [].filter.call(card.querySelectorAll(".pb-onx"), function(p){ return /^최근 주문/.test((p.textContent || "").trim()); })[0];
@@ -136,6 +129,7 @@
     ".at-r p{margin:0;line-height:1.45}.at-1{font-size:13.5px}.at-1 span{font-size:12px;color:var(--sub)}" +
     ".at-2{font-size:13px}.at-2 em{display:inline-block;font-style:normal;font-weight:800;margin-left:2px}" +
     ".at-n{font-size:11px;color:var(--sub);margin:4px 0 6px!important;line-height:1.45}" +
+    ".at-d>summary{list-style:none;cursor:pointer;margin-bottom:0}.at-d>summary::-webkit-details-marker{display:none}.at-d>summary i{margin-left:auto;font-style:normal;color:var(--sub);font-size:12px}.at-d[open]>summary i{transform:rotate(180deg)}.at-d[open]>summary{margin-bottom:4px}.at-bt{display:flex;flex-wrap:wrap;gap:6px}.at-tm{padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--sub);font-size:12px;font-weight:700;cursor:pointer}" +
     ".at-go{padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--txt,inherit);font-size:12px;font-weight:700;cursor:pointer}";
   D.head.appendChild(st);
 })();

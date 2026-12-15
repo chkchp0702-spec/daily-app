@@ -2259,10 +2259,12 @@ __bk(91);
     var w = M.why_word || "", us = (S && S.markets || []).filter(function(r){ return r.key === "us"; })[0];
     if (!us || us.share == null) return w;
     w = "🇺🇸 미국 규칙 " + us.share + "%";
-    if (mix && mix.src && /기본 포트/.test(mix.src) && us.share > 0 && mix.stock < us.share - 3) w += " · 실제 주식 " + mix.stock + "%";
+    if (mix && mix.src && /기본 포트/.test(mix.src) && us.share > 0 && mix.stock < us.share - 3) w += " → 💼 기본 포트에선 " + mix.stock + "%";
     return w;
   }
   window.__brainOk = function(){ try { var M = model(); return M && BN && BN.easy ? brainOk(BN.easy, M) : null; } catch(x) { return null; } };
+  /* 🧊 12/16 11차 ⑨ 두뇌 문장의 뜻 모를 「0% 그대로예요」「남아 0%예요」 → 무엇이 0%인지 말함(숫자는 그대로) */
+  function zero0(s){ if (!s) return s; return String(s).replace(/([가-힣A-Za-z&0-9]+)[은는]\s*0%\s*그대로예요/g, "$1 주식은 계속 쉬어요(0%)").replace(/남아\s*0%예요/g, "남아 아직 현금이에요").replace(/([가-힣A-Za-z&0-9]+)[은는]\s*0%예요/g, "$1 주식은 0%(현금)예요"); }
   function easy(M){
     var BE = (BN && BN.easy && String(BN.easy.at || "").slice(0, 10) === today()) ? BN.easy : {}, big = M.big, wk = M.word_key, day = M.isT ? "오늘" : (md(M.kdate) || "지난 장");
     if ((BE.say || BE.sub) && !brainOk(BE, M)) BE = {};
@@ -2429,7 +2431,7 @@ __bk(91);
         }
       }
     } catch(x) {}
-    return {edges: edges, book: book, next: nextS, bwhy: BE.why || "", icon: big != null ? (big >= 0.5 ? "☀️" : big <= -0.5 ? "🌧" : "⛅") : wk === "up" ? "☀️" : wk === "down" ? "🌧" : "⛅", h1: BE.say || h1 + (mv && t0 ? " (" + sg(t0.chg) + ")" : ""), h2: BE.sub || h2, why: usWhy(M, mix), num: num, todo: BE.todo || "", mix: mix, rows: rows, bot: bot, cav: cav, ix: ix, rows2: rows2, bot2: bot2, grid: grid, race: race, pick: pick, brain: !!(BE.say || BE.sub)};
+    return {edges: edges, book: book, next: nextS, bwhy: BE.why || "", icon: big != null ? (big >= 0.5 ? "☀️" : big <= -0.5 ? "🌧" : "⛅") : wk === "up" ? "☀️" : wk === "down" ? "🌧" : "⛅", h1: zero0(BE.say) || h1 + (mv && t0 ? " (" + sg(t0.chg) + ")" : ""), h2: zero0(BE.sub) || h2, why: usWhy(M, mix), num: num, todo: BE.todo || "", mix: mix, rows: rows, bot: bot, cav: cav, ix: ix, rows2: rows2, bot2: bot2, grid: grid, race: race, pick: pick, brain: !!(BE.say || BE.sub)};
   }
   /* 🧮 13곳 한 판 — 정렬은 이 휴대폰에만 기억 · 줄 펼침·예전 두 카드는 화면 상태로만 */
   var GS = 0, GX = {}, GOLD = false, GSN = ["기본순", "등락", "주식 몫", "바닥", "🎲 이익%"];
@@ -2570,9 +2572,10 @@ __bk(91);
     if (IXO.length && IXOPEN) h += '<div class="say-ix" data-saygo="rule">' + IXO.map(function(x){ return '<span><small>' + e(x.name) + '</small><b class="' + (Math.abs(x.chg || 0) < 0.05 ? "" : cl(x.chg)) + '">' + (x.chg == null ? "–" : sg(x.chg)) + (x.day ? '<i>' + e(x.day) + '</i>' : '') + '</b></span>'; }).join("") + '</div>';
     h += edgeHtml(E);
     if (E.mix){ var m = E.mix;
-      h += '<button type="button" class="say-sh ez-mix" data-saynav="port" data-j="1"><span class="say-shh"><b>💰 100만원이 있다면</b><span>' + e(m.src) + '</span></span>' +
+      h += '<button type="button" class="say-sh ez-mix" data-saynav="port" data-j="1"><span class="say-shh"><b>' + (/기본 포트/.test(m.src) ? "💼 기본 포트 100만원" : "💰 100만원이 있다면") + '</b><span>' + e(/기본 포트/.test(m.src) ? "미국 주식·금·현금" : m.src) + '</span></span>' +
         '<span class="ez-bar" role="img" aria-label="주식 ' + m.stock + ' 금 ' + m.gold + ' 현금 ' + m.cash + '">' + (m.stock > 0 ? '<i class="zs" style="flex:' + m.stock + '"></i>' : '') + (m.gold > 0 ? '<i class="zg" style="flex:' + m.gold + '"></i>' : '') + (m.cash > 0 ? '<i class="zc" style="flex:' + m.cash + '"></i>' : '') + '</span>' +
         '<span class="ez-lg"><span><i class="zs"></i>주식 <b>' + m.stock + '만원</b></span>' + (m.gold > 0 ? '<span><i class="zg"></i>금 <b>' + m.gold + '만원</b></span>' : '') + '<span><i class="zc"></i>현금 <b>' + m.cash + '만원</b></span></span>' +
+        (/기본 포트/.test(m.src) ? '<span class="ez-two">이 칸 = 미국 주식과 금만 담는 💼 기본 포트 · 13곳에 나눠 담는 답은 위 🧾 주문서 › 🔻 새 돈이면</span>' : '') +
         (E.next ? '<span class="ezn"><span class="ezn-k">주식 몫은 이렇게 늘어나요</span>' + E.next.steps.map(function(t){ return '<span class="ezn-s' + (t.now ? " now" : "") + '"><b>' + t.v + '만원</b><small>' + e(t.t) + '</small></span>'; }).join('<i aria-hidden="true">→</i>') + '</span>' +
           '<span class="ez-nt">「미국 절반」 = 평소 몫 ' + Math.round(E.next.raw * 2) + '의 절반 ' + (Math.round(E.next.raw * 10) / 10) + (E.next.sc < 0.97 ? ' → 요즘 많이 흔들려 ×' + E.next.sc.toFixed(2) + ' = ' + m.stock : '') + ' · 규칙 그대로 계산(예측 아님)</span>'
           : '<span class="ez-nt">' + (m.cash >= 50 ? "절반 넘게 현금으로 쉬고 있어요 — 오르는 장일 때보다 주식을 많이 줄여 둔 상태예요" : m.stock >= 70 ? "대부분 주식에 들어가 있어요" : "주식과 현금을 나눠 들고 있어요") + (/미국 기본 포트/.test(m.src) && m.cash >= 20 ? " · 미국 규칙은 주식이지만 요즘 많이 흔들려 일부를 현금으로 쉬게 했어요" : "") + '</span>') + '</button>'; }
@@ -2732,6 +2735,7 @@ __bk(91);
     ".say-head.ez{padding:14px 16px}.ez-hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}.ez-ic{font-size:40px;line-height:1;flex:0 0 auto}.say-head.ez .say-h1{font-size:20px;line-height:1.32}.ez-h2{margin:3px 0 0;font-size:16px;line-height:1.4;font-weight:800;color:#fde68a}.say-head.ez.w-up .ez-h2{color:#bbf7d0}.say-head.ez.w-down .ez-h2{color:#fecaca}.say-head.ez .say-bd{margin:0}.say-head.ez .say-num{font-size:13.5px;line-height:1.55}" +
     "button.say-sh{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding-bottom:11px}.say-sh .say-shh{display:flex}" +
     ".ez-bar{display:flex;height:26px;border-radius:9px;overflow:hidden;margin:8px 0 9px;gap:2px}.ez-bar i{display:block;min-width:6px}.ez-bar .zs,.ez-lg i.zs{background:var(--acc)}.ez-bar .zg,.ez-lg i.zg{background:#d9a520}.ez-bar .zc,.ez-lg i.zc{background:var(--line)}" +
+    ".ez-two{display:block;margin-top:7px;font-size:11.5px;color:var(--sub);line-height:1.45;text-align:left;word-break:keep-all}" +
     ".ez-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--text)}.ez-lg>span{white-space:nowrap}.ez-lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}.ez-lg b{font-weight:900}" +
     ".say-ix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.say-ix>span{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:5px 7px;min-width:0}.say-ix small{display:block;font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.say-ix b i{display:block;font-style:normal;font-size:10.5px;font-weight:500;color:var(--sub);margin-left:0;line-height:1.25;overflow:hidden;text-overflow:ellipsis}" +
     ".say-ix b{display:block;font-size:14px;font-weight:800;white-space:nowrap}.say-ix b.up{color:var(--up)}.say-ix b.dn{color:var(--down)}" +

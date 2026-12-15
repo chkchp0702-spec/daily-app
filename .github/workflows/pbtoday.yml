@@ -9,7 +9,7 @@ on:
     - cron: "45 6 * * 1-5"    # KST 15:45 (한국 마감 뒤)
   push:
     branches: [main]
-    paths: [pb_today.py, .github/workflows/pbtoday.yml]
+    paths: [pb_today.py, funnel_log.py, .github/workflows/pbtoday.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,5 +27,6 @@ jobs:
           python-version: "3.12"
       - run: pip install -q yfinance pandas numpy
       - run: python pb_today.py ${{ github.event_name != 'schedule' && '--full' || '' }}   # 고친 뒤·손으로 돌릴 땐 종가부터 다시
+      - run: python funnel_log.py || true   # 🧺 12/16 새 돈이면 장바구니 그림자 채점(실패해도 pb_today 는 저장)
       - name: 저장
-        run: bash scripts/push.sh "pb_today $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/pb_today.json
+        run: bash scripts/push.sh "pb_today $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/pb_today.json archive/x/funnel_log.json

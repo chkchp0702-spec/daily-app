@@ -1,6 +1,6 @@
 /* 📦 app.b02.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 2/9 (products.js … onepage.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "plus.js", "cpin.js", "onepage.js"],[4, 994, 1226, 1591, 1653, 1788, 1990, 2092]);
+__bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "plus.js", "cpin.js", "onepage.js"],[4, 994, 1226, 1591, 1653, 1790, 1992, 2094]);
 /* ======== products.js ======== */
 /* CH Investing — 🛍️ 상품: 미래에셋증권이 지금 파는 채권 · 펀드 · ELS (archive/x/products.json, products.yml 하루 3번 · 🇧🇷 브라질 실시간 금리·달러채 archive/x/brl_live.json 평일 20분마다)
    10/16 사용자: 「상품 카테고리 — 국채·미국채·브라질국채 / 펀드·사모펀드(수익률 순위) / ELS — 하위 3개 · 기존 카테고리 형식과 비슷하게」
@@ -1658,7 +1658,9 @@ __bk(12);
 (function(){
   var TOPIC = "chkchp-ch-open", KEY = "us_last";
   // 🩹 11/20 자동 검진·화면 찍기(로봇 브라우저)가 단추를 차례로 눌러 11/18부터 집계가 「누른 수 = 누른 사람 수」로 오염 → 사람 손만 셈
-  var BOT = (function(){ try { return !!navigator.webdriver || /HeadlessChrome|Playwright|puppeteer/i.test(navigator.userAgent) || /[?&]embed=1/.test(location.search); } catch(x) { return false; } })();
+  var BOT = (function(){ try { var q = /[?&]nolog=([01])/.exec(location.search); if (q) localStorage.setItem("ch_nolog", q[1]);   /* 🧊 12/16 11차 ⑫ 점검하는 기기는 주소 끝에 ?nolog=1 한 번 열면 집계에서 빠짐(?nolog=0 으로 되돌림) */
+    if (localStorage.getItem("ch_nolog") === "1") return true; } catch(x) {}
+    try { return !!navigator.webdriver || /HeadlessChrome|Playwright|puppeteer/i.test(navigator.userAgent) || /[?&]embed=1/.test(location.search); } catch(x) { return false; } })();
   function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(x) {} return null; }
   function kst(){ return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
   function dev(){ var d = ls("us_dev"); if (!d){ d = Math.random().toString(36).slice(2, 10); ls("us_dev", d); } return d; }
