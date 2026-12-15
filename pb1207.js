@@ -39,13 +39,13 @@
   function usFresh(d){ var g = dGap(today(), d); return g <= 1 || (kst().getUTCDay() === 1 && g <= 3); }   // pb_today.py us_fresh 와 같음
 
   /* ───────────── 자료 ───────────── */
-  var MV = [], SEC = null, OPN = (function(){ try { var o = JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; if (o.f && o.l) o.f = false; return o; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
+  var MV = [], SEC = null, FL = null, OPN = (function(){ try { var o = JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; if (o.f && o.l) o.f = false; return o; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
   function load(force){
     if (BUSY || (!force && Date.now() - T0 < 120000 && PB)) return Promise.resolve();
     BUSY = true;
-    return Promise.all([gj("archive/x/pb_today.json", 300000), gj(RM + "qa.json", 300000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us.json", 300000), gj("archive/x/live_ix.json", 300000), gj(RM + "say.json", 120000), gj(RM + "sectors.json", 900000)])
+    return Promise.all([gj("archive/x/pb_today.json", 300000), gj(RM + "qa.json", 300000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us.json", 300000), gj("archive/x/live_ix.json", 300000), gj(RM + "say.json", 120000), gj(RM + "sectors.json", 900000), gj("archive/x/flow_kr.json", 600000)])
       .then(function(r){
-        SEC = (r[6] && r[6].compass) ? r[6] : SEC;
+        SEC = (r[6] && r[6].compass) ? r[6] : SEC; FL = (r[7] && r[7].secs) ? r[7] : FL;
         PB = r[0] || PB; QA = (r[1] && r[1].items) ? r[1] : QA; K = r[2] || K; U = r[3] || U; X = r[4] || X; SY = (r[5] && r[5].markets) ? r[5] : SY; T0 = Date.now();
         if (!QA) return gj("archive/mb/market/qa.json", 600000).then(function(q){ if (q && q.items) QA = q; });
       }).then(function(){ BUSY = false; }, function(){ BUSY = false; });
@@ -279,31 +279,66 @@
     if (OPN.l) h += ladderHtml();
     return h + '</div>';
   }
+  /* 🔻 12/16 사용자 「이 부분도 강하고 파워풀해졌으면」 — 새 판정 없이 있는 자료를 더 붙임:
+     ① 금액 고르기(100만·1,000만·1억) + 한 문장 + 나눔 막대  ② 업종마다 외국인·기관 5일 순매수(flow_kr.json)·대표 종목(담는 시장 먼저 · 쉬는 시장 종목은 흐리게)·미국은 S&P500 대비
+     ③ 컵 돌파 후보가 없거나 늦게 와도 빈칸이 아니게: 종목 자료를 스스로 불러 다시 그림 + 앱 컵 신호의 실제 20일 성적을 시장별로 정직하게 */
+  var AMT = (function(){ try { var v = +localStorage.getItem("pb_amt"); return v === 1000 || v === 10000 ? v : 100; } catch(x) { return 100; } })(), PKT = 0;
+  var FCOL = ["#2563eb", "#f59e0b", "#14b8a6", "#8b5cf6", "#ef4444", "#0ea5e9", "#84cc16", "#ec4899"];
+  var PFM = {kospi: "KR", kosdaq: "KR", sp500: "US", nasdaq: "US", sox: "US", nikkei: "JP", hsi: "HK", hscei: "HK", hstech: "HK", shanghai: "CN", shenzhen: "CN", star50: "CN", chinext: "CN"}, PFN = {KR: "한국", US: "미국", JP: "일본", HK: "홍콩", CN: "중국"};
+  function won(v){   // 만원 단위 → 「650만원」「1억 2,000만원」
+    v = Math.round(v); if (v < 10000) return v.toLocaleString("en-US") + "만원";
+    var u = Math.floor(v / 10000), r = v % 10000; return u + "억" + (r ? " " + r.toLocaleString("en-US") + "만원" : "원");
+  }
+  function eok(v){ if (v == null || isNaN(v)) return "–"; var a = Math.abs(v), t = a >= 10000 ? (a / 10000).toFixed(1) + "조" : Math.round(a).toLocaleString("en-US") + "억"; return (v > 0 ? "+" : v < 0 ? "−" : "") + t; }
   function funnelHtml(O){
     var H = O.held; if (!H.length) return '<div class="pb-fn"><p class="pb-s">지금 규칙상 주식을 담는 시장이 없어요 — 새 돈은 현금(단기채·예금)으로 기다려요</p></div>';
-    var n = H.length, rows = H.map(function(g){ var a = 100 / n * g.share / 100; return {g: g, a: a}; }), cash = 100 - rows.reduce(function(s, r){ return s + r.a; }, 0);
-    var h = '<div class="pb-fn"><p class="pb-fs"><i>1</i><b>시장</b><small>100만원 기준 · 검증된 규칙 그대로 — 주식을 담는 ' + n + '곳에 똑같이 × 그 시장 주식 몫' + (H.some(function(g){ return g.key === "sp500"; }) ? ' · 미국 = S&P500·나스닥100 한 묶음 규칙' : '') + '</small></p><div class="pb-fm">' +
-      rows.map(function(r){ return '<span><small>' + e(MK1[r.g.key] || r.g.name) + '</small><b>' + Math.round(r.a) + '만원</b></span>'; }).join("") +
-      (cash >= 0.5 ? '<span class="c"><small>현금으로 기다림</small><b>' + Math.round(cash) + '만원</b></span>' : '') + '</div>';
+    var n = H.length, rows = H.map(function(g, i){ var a = 100 / n * g.share / 100; return {g: g, a: a, c: FCOL[i % FCOL.length]}; }), inv = rows.reduce(function(s, r){ return s + r.a; }, 0), cash = 100 - inv, K = AMT / 100;
+    var h = '<div class="pb-fn"><div class="pb-fa" role="group" aria-label="금액 고르기">' + [100, 1000, 10000].map(function(v){ return '<button type="button" class="' + (AMT === v ? "on" : "") + '" data-pbamt="' + v + '">' + won(v) + '</button>'; }).join("") + '</div>' +
+      '<p class="pb-fh">새 돈 <b>' + won(AMT) + '</b>이면 <b class="up">' + won(inv * K) + '</b>은 주식 ' + n + '곳에' + (cash >= 0.5 ? ', <b>' + won(cash * K) + '</b>은 현금으로 기다려요' : ' 담아요') + '</p>' +
+      '<div class="pb-fb" aria-hidden="true">' + rows.map(function(r){ return '<i style="width:' + r.a.toFixed(1) + '%;background:' + r.c + '"></i>'; }).join("") + (cash >= 0.5 ? '<i class="c" style="width:' + cash.toFixed(1) + '%"></i>' : '') + '</div>';
+    h += '<p class="pb-fs"><i>1</i><b>시장</b><small>검증된 규칙 그대로 — 주식을 담는 ' + n + '곳에 똑같이 나눈 뒤 × 그 시장 주식 몫' + (H.some(function(g){ return g.key === "sp500"; }) ? ' · 미국 = S&P500·나스닥100 한 묶음 규칙' : '') + '</small></p><div class="pb-fm">' +
+      rows.map(function(r){ return '<span><small><u style="background:' + r.c + '"></u>' + e(MK1[r.g.key] || r.g.name) + '<em>주식 ' + r.g.share + '%</em></small><b>' + won(r.a * K) + '</b></span>'; }).join("") +
+      (cash >= 0.5 ? '<span class="c"><small>현금으로 기다림</small><b>' + won(cash * K) + '</b></span>' : '') + '</div>';
     // 2 업종 — 한국·미국만 자료가 있음
-    var hk = H.some(function(g){ return g.key === "kospi" || g.key === "kosdaq"; }), hu = H.some(function(g){ return g.key === "sp500"; });
-    var sec = [];
-    try { if (hk && SEC){ (SEC.compass.KR.sectors || []).filter(function(x){ return x.r20 != null && x.r5 > 0; }).sort(function(a, b){ return b.r20 - a.r20; }).slice(0, 3).forEach(function(x){ sec.push({f: "🇰🇷", n: x.name, t: "20일 " + sg(x.r20) + " · 5일 " + sg(x.r5)}); }); } } catch(z) {}
-    try { if (hu && SEC){ var rk = SEC.sectors_rank || []; (SEC.rows || []).filter(function(x){ return rk.indexOf(x.sym) >= 0 && x.above50 && x.r20 != null; }).sort(function(a, b){ return b.r20 - a.r20; }).slice(0, 3).forEach(function(x){ sec.push({f: "🇺🇸", n: (x.name || x.sym), sym: x.sym, t: "20일 " + sg(x.r20) + " · 50일선 위"}); }); } } catch(z) {}
-    h += '<p class="pb-fs"><i>2</i><b>업종</b><small>그 시장에서 최근 20일 가장 센 곳 · 순서는 사실(검증된 규칙 아님)</small></p>';
-    h += sec.length ? '<div class="pb-fl">' + sec.map(function(x){ return '<p><span>' + x.f + ' <b>' + e(x.n) + '</b>' + (x.sym ? '<small class="tk">' + e(x.sym) + '</small>' : '') + '</span><em>' + e(x.t) + '</em></p>'; }).join("") + '</div>'
+    var hP = H.some(function(g){ return g.key === "kospi"; }), hQ = H.some(function(g){ return g.key === "kosdaq"; }), hk = hP || hQ, hu = H.some(function(g){ return g.key === "sp500"; });
+    var sec = [], dim = false, fday = "";
+    try { if (hk && SEC){
+      var fsec = {}, fst = {}; if (FL && FL.secs){ FL.secs.forEach(function(x){ fsec[x.n] = x; }); (FL.stocks || []).forEach(function(x){ if (x.sec) (fst[x.sec] = fst[x.sec] || []).push(x); }); fday = FL.day || ""; }
+      (SEC.compass.KR.sectors || []).filter(function(x){ return x.r20 != null && x.r5 > 0; }).sort(function(a, b){ return b.r20 - a.r20; }).slice(0, 3).forEach(function(x){
+        var f = fsec[x.name], st = (fst[x.name] || []).map(function(s){ return {n: s.n, r: s.r20, on: s.m === "Q" ? hQ : hP, mc: s.mc || 0}; }).sort(function(a, b){ return (b.on - a.on) || (b.mc - a.mc); }).slice(0, 3);
+        if (st.some(function(s){ return !s.on; })) dim = true;
+        sec.push({f: "🇰🇷", n: x.name, r20: x.r20, sub: "5일 " + sg(x.r5), fl: f ? [{t: "외국인", v: f.f5}, {t: "기관", v: f.i5}] : null, st: st}); }); } } catch(z) {}
+    try { if (hu && SEC){ var rk = SEC.sectors_rank || []; (SEC.rows || []).filter(function(x){ return rk.indexOf(x.sym) >= 0 && x.above50 && x.r20 != null; }).sort(function(a, b){ return b.r20 - a.r20; }).slice(0, 3).forEach(function(x){
+        var mb = ((x.members && x.members.us) || []).slice(0, 3).map(function(m){ return {n: m.t, r: m.r20, on: true}; });
+        sec.push({f: "🇺🇸", n: (x.name || x.sym), sym: x.sym, r20: x.r20, sub: "50일선 위" + (x.rs20 != null ? " · S&P500보다 " + sg(x.rs20) + "p" : ""), st: mb}); }); } } catch(z) {}
+    h += '<p class="pb-fs"><i>2</i><b>업종</b><small>그 시장에서 최근 20일 가장 센 곳 · 순서는 사실(검증된 규칙 아님)' + (fday ? ' · 수급 = 최근 5거래일 순매수(' + md(fday) + '까지 · 시총 상위 300)' : '') + '</small></p>';
+    h += sec.length ? '<div class="pb-fx">' + sec.map(function(x){
+        return '<div class="pb-fr"><p class="pb-f1"><span>' + x.f + ' <b>' + e(x.n) + '</b>' + (x.sym ? ' <small class="tk">' + e(x.sym) + '</small>' : '') + '</span><strong class="' + cl(x.r20) + '">' + sg(x.r20) + '</strong></p>' +
+          '<p class="pb-f2">20일 등락 · ' + e(x.sub) + '</p>' +
+          (x.fl ? '<p class="pb-fc">' + x.fl.map(function(c){ return '<span class="' + (c.v > 0 ? "up" : c.v < 0 ? "dn" : "") + '">' + c.t + ' ' + (c.v > 0 ? "삼 " : c.v < 0 ? "팖 " : "") + eok(c.v) + '</span>'; }).join("") + '</p>' : '') +
+          (x.st && x.st.length ? '<p class="pb-fk"><em>대표</em>' + x.st.map(function(s){ return '<span class="' + (s.on ? "" : "off") + '">' + e(s.n) + (s.r != null ? ' <i class="' + cl(Math.round(s.r)) + '">' + sg(s.r, 0) + '</i>' : '') + '</span>'; }).join("") + '</p>' : '') + '</div>'; }).join("") + '</div>' +
+        (dim ? '<p class="pb-note">흐린 이름 = 지금 규칙상 쉬는 시장(' + (hP ? "코스닥" : "코스피") + ') 종목 · 종목 옆 % = 20일 등락</p>' : '')
       : '<p class="pb-note">업종 자료는 한국·미국만 있어요 — 다른 시장은 지수 그대로</p>';
+    if (sec.length && H.some(function(g){ return !/^(kospi|kosdaq|sp500)$/.test(g.key); })) h += '<p class="pb-note">' + e(H.filter(function(g){ return !/^(kospi|kosdaq|sp500)$/.test(g.key); }).map(function(g){ return MK1[g.key] || g.name; }).join(" · ")) + ' — 업종 자료가 없어 지수 그대로 담아요</p>';
     // 3 종목 — 컵 돌파(👀 눈여겨볼 종목과 같은 후보 · 같은 문)
     var PC = window.__pickCups ? __pickCups() : null, cand = PC ? PC.list.filter(function(x){ return !x.fail && x.share != null && x.share > 0; }).slice(0, 3) : [], gone = PC ? PC.list.filter(function(x){ return x.fail && x.share != null && x.share > 0; }) : [];   // 🩹 12/11 기준가 아래 종가 = 돌파 실패 → 후보에서 뺌
-    h += '<p class="pb-fs"><i>3</i><b>종목</b><small>규칙상 담는 시장의 ☕ 컵 차트 돌파 후보 · 앱 컵 차트 신호 성적은 👀 종목 탭</small></p>';
-    if (!PC) h += '<p class="pb-note">종목 자료를 받는 중이에요 — 👀 종목 탭을 한 번 열면 채워져요</p>';
-    else if (!cand.length) h += '<p class="pb-note">오늘은 담는 시장 안에 막 돌파한 컵 차트 종목이 없어요 — 지수로 담아요</p>';
+    if (!PC && window.__pickLoad && Date.now() - PKT > 15000){ PKT = Date.now(); try { __pickLoad().then(function(){ setTimeout(paintHome, 60); }); } catch(z) {} }   // 🩹 12/16 종목 탭을 열어야만 채워지던 것 — 스스로 불러 다시 그림
+    h += '<p class="pb-fs"><i>3</i><b>종목</b><small>규칙상 담는 시장의 ☕ 컵 차트 돌파 후보 · 👀 눈여겨볼 종목과 같은 후보</small></p>';
+    if (!PC) h += '<p class="pb-note">종목 자료를 받는 중이에요 — 잠시 뒤 저절로 채워져요</p>';
+    else if (!cand.length) h += '<p class="pb-f0">오늘은 담는 시장 안에 막 돌파한 컵 차트 종목이 없어요<small>억지로 고르지 않아요 — 이럴 땐 위 ① 시장 그대로 지수(ETF)로 담아요</small></p>';
     else h += '<div class="pb-fl">' + cand.map(function(x){
       var us = x.key === "sp500", nm = String(x.name || "").replace(/\s+-\s+.*$/, "").replace(/,?\s+(Inc\.?|Corp\.?|Corporation|Company|Ltd\.?|plc|Holdings?|Group)\b.*$/i, "").replace(/\s+(Common|Class [A-Z]|Ordinary|American Depositary).*$/i, "");
       return '<p class="pb-st"><span><b>' + e(nm) + '</b>' + (us ? '<small class="tk">' + e(x.code) + '</small>' : '<small class="tk">' + e(String(x.code).replace(/\.(KS|KQ|T|HK|SS|SZ)$/, "")) + ' · ' + e(MK1[x.key] || "") + '</small>') + '</span>' +
         '<em>' + (x.ath ? "★ 사상최고가 " : "") + '돌파 ' + md(x.brkday) + (x.dist != null ? ' · 기준가 ' + sg(x.dist) + (x.liveAt ? ' (' + e(x.liveAt) + ')' : '') : '') + '</em>' +
         (x.pivot ? '<small class="pb-stop">🛑 ' + n0(x.pivot) + '(기준가) 아래로 종가가 나면 돌파 실패로 보고 정리 — 컵 차트 방식 기본 규칙' + (x.dist != null && x.dist >= 0 && x.dist < 2 ? ' · ⚠️ 지금 ' + x.dist.toFixed(1) + '%만 남음' : '') + '</small>' : '') + '</p>'; }).join("") + '</div>';
     if (PC && gone.length) h += '<p class="pb-note">❌ 돌파 실패로 뺀 종목 · ' + e(gone.map(function(x){ return String(x.name || x.code).replace(/,?\s+(Inc\.?|Corp\.?|Corporation|Company|Ltd\.?|plc).*$/i, "") + "(" + (x.failTxt || md(x.fail) + " 종가가 기준가 아래") + ")"; }).join(" · ")) + '</p>';
+    // 앱 컵 신호 실제 성적(담는 시장만) — 종목 고르기가 지금 장에서 얼마나 먹히는지 정직하게
+    try { var bm = PC && PC.perf && PC.perf.stats && PC.perf.stats.by_mkt, seenP = {}, pr = [];
+      if (bm) H.forEach(function(g){ var k = PFM[g.key], v = k && bm[k] && bm[k].r20; if (!k || seenP[k] || !v || !(v.n >= 10) || v.win == null) return; seenP[k] = 1; pr.push({k: k, n: v.n, w: v.win, a: v.avg}); });
+      if (pr.length){ var bad = pr.every(function(x){ return x.w < 50; }), good = pr.every(function(x){ return x.w >= 55; });
+        h += '<div class="pb-fp"><b>📒 앱 컵 돌파 신호 실제 성적</b><small>' + (PC.perf.first ? md(PC.perf.first) + '부터 · ' : '') + '신호 20일 뒤 · 담는 시장만</small>' + pr.map(function(x){
+          return '<p><span>' + PFN[x.k] + ' <small>' + x.n + '번</small></span><span class="pb-fpb"><i style="width:' + Math.max(2, Math.min(100, x.w)).toFixed(0) + '%"></i></span><strong>이익 ' + Math.round(x.w) + '%</strong><em class="' + cl(x.a) + '">평균 ' + sg(x.a) + '</em></p>'; }).join("") +
+          '<small>' + (bad ? '→ 요즘 장에선 돌파 종목이 절반도 못 이겼어요. 종목보다 지수(ETF)가 먼저, 종목은 작게' : good ? '→ 요즘 장에선 돌파 종목이 잘 맞는 편이에요(앞날 보장 아님)' : '→ 시장마다 달라요 — 이익 비율이 낮은 시장은 지수(ETF) 먼저') + '</small></div>'; } } catch(z) {}
     return h + '<p class="pb-note">규칙대로 나눈 예시 · 고객 성향·기간에 맞춰 조절 · 매수 추천 아님</p></div>';
   }
   function ladderHtml(){
@@ -527,6 +562,7 @@
     var g = ev.target.closest("[data-pbgo]"); if (g){ ev.stopPropagation(); try { (window.go || function(){})(g.dataset.pbgo); window.scrollTo(0, 0); } catch(x) {} return; }
     // 🩹 12/7 「힘 순서가 작동을 안 함」: 🔻 새 돈이면이 열린 채 🪜를 누르면 긴 칸 아래(화면 밖)에 열려 안 보였음 → 둘 중 하나만 열리는 탭
     var op = ev.target.closest("[data-pbopen]"); if (op){ ev.stopPropagation(); var k = op.dataset.pbopen, nv = !OPN[k]; if (k === "f" || k === "l"){ OPN.f = false; OPN.l = false; } OPN[k] = nv; try { localStorage.setItem("pb_open", JSON.stringify(OPN)); } catch(x) {} paintHome(); return; }
+    var am = ev.target.closest("[data-pbamt]"); if (am){ ev.stopPropagation(); AMT = +am.dataset.pbamt || 100; try { localStorage.setItem("pb_amt", String(AMT)); } catch(x) {} paintHome(); return; }
     var l = ev.target.closest("[data-pblen]"); if (l){ ev.stopPropagation(); LEN = l.dataset.pblen; try { localStorage.setItem("pb_len", LEN); } catch(x) {}
       var t = D.getElementById("pbm"); if (t) t.__h = ""; paintMarket();
       if (LEN === "f"){ var lv = D.getElementById("live"); if (lv) setTimeout(function(){ lv.scrollIntoView({block: "start", behavior: "smooth"}); }, 80); }
@@ -565,7 +601,16 @@
     ".pb-fm{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4em,1fr));gap:6px}.pb-fm span{background:var(--panel2);border-radius:11px;padding:6px 8px;min-width:0}.pb-fm span.c{background:none;border:1px dashed var(--line)}.pb-fm small{display:block;font-size:11px;color:var(--sub);line-height:1.3;word-break:keep-all}.pb-fm b{display:block;font-size:16px;font-weight:900;white-space:nowrap}" +
     ".pb-fl p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;margin:0;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}.pb-fl p:first-child{border-top:0}.pb-fl p>span{min-width:0}.pb-fl b{font-weight:800}.pb-fl small.tk{display:block;font-size:11px;color:var(--sub);font-weight:600}.pb-fl em{font-style:normal;font-size:12px;color:var(--sub);min-width:0;word-break:keep-all}.pb-stop{flex:1 1 100%;display:block;font-size:11.5px;color:#c2410c;line-height:1.4}" +
     ".pb-ld{display:grid;grid-template-columns:1.5em 5.3em minmax(0,1fr) 3.2em 5.3em;gap:5px;align-items:center;margin:0;padding:4px 0;font-size:13px}.pb-ld>em{font-style:normal;font-weight:900;color:var(--sub);text-align:right;white-space:nowrap;min-width:1.3em}.pb-ld>b{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pb-lb{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}.pb-lb i{display:block;height:100%;border-radius:99px}.pb-lb i.up{background:var(--up,#e03131)}.pb-lb i.dn{background:var(--down,#1971c2)}.pb-ld>strong{text-align:right;font-weight:900;white-space:nowrap}.pb-ld>strong.up{color:var(--up,#e03131)}.pb-ld>strong.dn{color:var(--down,#1971c2)}.pb-ld>small{font-size:11px;color:var(--sub);white-space:nowrap}" +
-    ".pb-fn{container-type:inline-size}@container (max-width:330px){.pb-ld{grid-template-columns:1.5em 5.3em 0 3.2em minmax(0,1fr)!important}.pb-lb{visibility:hidden}}" +
+    ".pb-fn{container-type:inline-size}@container (max-width:330px){.pb-ld{grid-template-columns:1.5em 5.3em 0 3.2em minmax(0,1fr)!important}.pb-lb{visibility:hidden}.pb-fp p{grid-template-columns:minmax(0,1fr) 0 auto auto!important}.pb-fpb{visibility:hidden}}" +
+    ".pb-fa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 8px}.pb-fa button{font:inherit;font-size:13px;font-weight:800;color:var(--sub);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 4px;min-height:36px;cursor:pointer;white-space:nowrap}.pb-fa button.on{color:#fff;background:var(--text);border-color:var(--text)}" +
+    ".pb-fh{margin:0 0 8px;font-size:17px;font-weight:700;line-height:1.45;word-break:keep-all}.pb-fh b{font-weight:900;white-space:nowrap}.pb-fh b.up{color:var(--acc,#2563eb)}" +
+    ".pb-fb{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--panel2);gap:2px}.pb-fb i{display:block;height:100%}.pb-fb i.c{background:repeating-linear-gradient(135deg,var(--line) 0 4px,transparent 4px 8px)}" +
+    ".pb-fm small em{display:block;font-style:normal;white-space:nowrap}.pb-fm small u{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:4px;text-decoration:none;vertical-align:1px}" +
+    ".pb-fx{display:grid;gap:7px}.pb-fr{background:var(--panel2);border-radius:12px;padding:9px 11px;min-width:0}.pb-fr p{margin:0}.pb-f1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;line-height:1.35}.pb-f1>span{min-width:0;word-break:keep-all}.pb-f1 b{font-weight:900}.pb-f1 small.tk{font-size:11.5px;color:var(--sub);font-weight:700}.pb-f1 strong{flex:0 0 auto;font-size:18px;font-weight:900;white-space:nowrap}.pb-f1 strong.up,.pb-fk i.up,.pb-fp em.up{color:var(--up,#e03131)}.pb-f1 strong.dn,.pb-fk i.dn,.pb-fp em.dn{color:var(--down,#1971c2)}" +
+    ".pb-f2{font-size:11.5px;color:var(--sub);line-height:1.4}.pb-fc{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px!important}.pb-fc span{font-size:12px;font-weight:800;border-radius:8px;padding:3px 8px;white-space:nowrap;display:inline-block;background:var(--panel,#fff);color:var(--sub)}.pb-fc span.up{color:var(--up,#e03131);background:rgba(224,49,49,.09)}.pb-fc span.dn{color:var(--down,#1971c2);background:rgba(25,113,194,.09)}" +
+    ".pb-fk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:6px!important;font-size:12.5px;line-height:1.4}.pb-fk em{font-style:normal;font-size:11px;color:var(--sub);font-weight:700}.pb-fk span{font-weight:700;white-space:nowrap}.pb-fk span.off{opacity:.45}.pb-fk i{font-style:normal;font-size:11.5px;font-weight:800}" +
+    ".pb-f0{margin:0;padding:10px 11px;border-radius:12px;background:var(--panel2);font-size:14px;font-weight:800;line-height:1.45;word-break:keep-all}.pb-f0 small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--sub)}" +
+    ".pb-fp{margin-top:8px;padding:9px 11px;border-radius:12px;border:1px solid var(--line)}.pb-fp>b{font-size:13px;font-weight:900}.pb-fp>small{display:block;font-size:11.5px;color:var(--sub);line-height:1.45;word-break:keep-all}.pb-fp p{display:grid;grid-template-columns:4.8em minmax(0,1fr) auto auto;gap:6px;align-items:center;margin:5px 0 0;font-size:12.5px}.pb-fp p span small{font-size:11px;color:var(--sub)}.pb-fpb{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}.pb-fpb i{display:block;height:100%;border-radius:99px;background:var(--text);opacity:.55}.pb-fp strong{font-weight:900;white-space:nowrap;text-align:right}.pb-fp em{font-style:normal;font-weight:700;white-space:nowrap;text-align:right;font-size:12px}" +
     ".pb-lv{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(234,88,12,.08);font-size:12px;line-height:1.55;word-break:keep-all}.pb-lv.ok{background:rgba(22,163,74,.10)}" +
     /* 시황 */
     ".pb-m{display:flex;flex-direction:column;gap:8px}.pb-mi{border:1px solid var(--line);border-radius:12px;padding:8px 11px;background:var(--panel2)}.pb-mi summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.pb-mi summary::-webkit-details-marker{display:none}" +
