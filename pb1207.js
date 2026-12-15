@@ -39,13 +39,13 @@
   function usFresh(d){ var g = dGap(today(), d); return g <= 1 || (kst().getUTCDay() === 1 && g <= 3); }   // pb_today.py us_fresh 와 같음
 
   /* ───────────── 자료 ───────────── */
-  var MV = [], SEC = null, FL = null, FLG = null, WLV = null, OPN = (function(){ try { var o = JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; if (o.f && o.l) o.f = false; return o; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
+  var MV = [], SEC = null, FL = null, FLG = null, WLV = null, CNG = null, OPN = (function(){ try { var o = JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; if (o.f && o.l) o.f = false; return o; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
   function load(force){
     if (BUSY || (!force && Date.now() - T0 < 120000 && PB)) return Promise.resolve();
     BUSY = true;
-    return Promise.all([gj("archive/x/pb_today.json", 300000), gj(RM + "qa.json", 300000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us.json", 300000), gj("archive/x/live_ix.json", 300000), gj(RM + "say.json", 120000), gj(RM + "sectors.json", 900000), gj("archive/x/flow_kr.json", 600000), gj("archive/x/funnel_log.json", 900000), gj("archive/x/wl_live.json", 120000)])
+    return Promise.all([gj("archive/x/pb_today.json", 300000), gj(RM + "qa.json", 300000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us.json", 300000), gj("archive/x/live_ix.json", 300000), gj(RM + "say.json", 120000), gj(RM + "sectors.json", 900000), gj("archive/x/flow_kr.json", 600000), gj("archive/x/funnel_log.json", 900000), gj("archive/x/wl_live.json", 120000), gj("archive/x/cn_growth.json", 900000)])
       .then(function(r){
-        SEC = (r[6] && r[6].compass) ? r[6] : SEC; FL = (r[7] && r[7].secs) ? r[7] : FL; WLV = (r[9] && r[9].q) ? r[9] : WLV; FLG = (r[8] && r[8].n) ? {n: r[8].n, first: r[8].first, score: r[8].score, stock: r[8].stock} : FLG;
+        SEC = (r[6] && r[6].compass) ? r[6] : SEC; FL = (r[7] && r[7].secs) ? r[7] : FL; WLV = (r[9] && r[9].q) ? r[9] : WLV; CNG = (r[10] && r[10].rows) ? r[10] : CNG; FLG = (r[8] && r[8].n) ? {n: r[8].n, first: r[8].first, score: r[8].score, stock: r[8].stock} : FLG;
         PB = r[0] || PB; QA = (r[1] && r[1].items) ? r[1] : QA; K = r[2] || K; U = r[3] || U; X = r[4] || X; SY = (r[5] && r[5].markets) ? r[5] : SY; T0 = Date.now();
         if (!QA) return gj("archive/mb/market/qa.json", 600000).then(function(q){ if (q && q.items) QA = q; });
       }).then(function(){ BUSY = false; }, function(){ BUSY = false; });
@@ -390,6 +390,27 @@
         : '<p class="pb-f0">오늘은 조건에 맞는 종목이 없어요<small>센 업종 6곳 안 · 외국인·기관 5일 모두 순매수 · 20일 오름</small></p>';
       var sk = FLG && FLG.stock;
       h += '<p class="pb-note">사실만 적은 것 — 검증된 사는 신호가 아니에요(수급 따라 사기는 10년 검증에서 불합격). ' + (sk && sk.n >= 10 ? '그림자 채점: 20거래일 뒤 지수보다 ' + sg(sk.ex) + 'p · ' + sk.n + '번 중 ' + sk.win + '번 이김' : '오늘부터 매일 적어 20거래일 뒤 지수와 비교해요(그림자 채점 · 결과가 쌓이면 여기 적혀요)') + '</p>'; } } catch(z) {}
+    // 🇨🇳 12/16 사용자 「중국 반도체·AI 인프라 — PER 빼고 성장성만 봤을 때 바닥권이라 살 만한 애들을 이 칸에」 · cn_growth.py(관심종목 사진 13장 목록 · 기준은 그 파일 머리글에 고정)
+    try { if (H.some(function(g){ return /^(shanghai|shenzhen|star50|chinext|hsi|hscei|hstech)$/.test(g.key); })){
+      var on5 = !OPN.x5, cgo = CNG ? CNG.rows.filter(function(x){ return x.state === "go" && !x.dup; }) : [], cwt = CNG ? CNG.rows.filter(function(x){ return x.state === "wait" && !x.dup; }) : [], C = (CNG && CNG.crit) || {rev: 20, dd: -25, turn: 8};
+      h += '<button type="button" class="pb-fo' + (on5 ? " on" : "") + '" data-pbopen="x5" aria-expanded="' + on5 + '"><b>🇨🇳 중국 반도체·AI 인프라 — 크는데 바닥권</b><span>' + (CNG ? "돌아선 " + cgo.length + " · 아직 내려가는 " + cwt.length + " · 목록 " + CNG.n : "자료 받는 중") + '</span><i aria-hidden="true">' + (on5 ? "▴" : "▾") + '</i></button>';
+      if (on5){
+        if (!CNG) h += '<p class="pb-note">자료를 받는 중이에요 — 하루 두 번(아침 8:40 · 오후 5:20) 새로 계산해요</p>';
+        else {
+          function crow(x){ var tags = (x.lock ? '<span class="lk">🔒 개인 매매 불가</span>' : '') + (x["new"] ? '<span>상장 1년 안 됨</span>' : '') + (x.a50 ? '<span>50일 평균 위</span>' : '');
+            return '<div class="pb-fr' + (x.lock ? " lk" : "") + '"><p class="pb-f1"><span><b>' + e(x.n) + '</b> <small class="tk">' + e(x.code) + ' · ' + e(x.mkt) + '</small></span><strong class="up">매출 ' + sg(x.rev, 0) + '</strong></p>' +
+              '<p class="pb-f2">' + e(x.g) + ' · 최근 분기 매출, 1년 전보다(야후 집계)' + (x.ni != null ? ' · 순이익 ' + sg(x.ni, 0) : '') + '</p>' +
+              '<p class="pb-fc"><span class="dn">고점보다 ' + sg(x.dd, 0) + '</span><span class="up">저점에서 ' + sg(x.up, 0) + '</span>' + (x.r20 != null ? '<span class="' + cl(x.r20) + '">20일 ' + sg(x.r20, 0) + '</span>' : '') + '</p>' +
+              (tags ? '<p class="pb-ft">' + tags + '</p>' : '') + (x.pe ? '<p class="pb-f2">참고 · PER ' + Math.round(x.pe) + '배(판단엔 안 씀)</p>' : '') + '</div>'; }
+          var buy = cgo.filter(function(x){ return !x.lock; }), lk = cgo.filter(function(x){ return x.lock; });
+          h += '<p class="pb-note" style="margin:0 0 6px">크는 회사(분기 매출 +' + C.rev + '%↑) 중 고점보다 ' + C.dd + '% 넘게 빠졌다가 <b>돌아선</b> 종목 · ' + md(CNG.day) + ' 종가</p>';
+          h += buy.length ? '<div class="pb-fx">' + buy.slice(0, 6).map(crow).join("") + '</div>' : '<p class="pb-f0">살 수 있는 종목 중엔 오늘 조건에 맞는 게 없어요<small>억지로 고르지 않아요 — 아래 「아직 내려가는 중」이 돌아서면 여기로 올라와요</small></p>';
+          if (buy.length > 6) h += '<p class="pb-note">매출 성장 순으로 6개만 보여요 · 그 밖에 ' + e(buy.slice(6, 16).map(function(x){ return x.n + " " + sg(x.rev, 0); }).join(" · ")) + (buy.length > 16 ? " 외 " + (buy.length - 16) + "개" : "") + '</p>';
+          if (lk.length) h += '<p class="pb-fg">🔒 조건은 맞지만 한국 개인이 못 사는 종목 <small>과창판·창업판 — 위 ① ETF로</small></p><div class="pb-fx">' + lk.slice(0, 3).map(crow).join("") + '</div>' + (lk.length > 3 ? '<p class="pb-note">그 밖에 ' + e(lk.slice(3).map(function(x){ return x.n; }).join(" · ")) + '</p>' : '');
+          if (cwt.length) h += '<p class="pb-fav" style="background:rgba(217,165,32,.10)"><b>🟡 크는데 아직 내려가는 중 ' + cwt.length + '</b> ' + e(cwt.slice(0, 8).map(function(x){ return x.n + "(" + sg(x.dd, 0) + ")" + (x.lock ? "🔒" : ""); }).join(" · ")) + (cwt.length > 8 ? " 외 " + (cwt.length - 8) : "") + '</p>';
+          var sh = CNG.shadow || {};
+          h += '<p class="pb-note">내가 준 관심종목 ' + CNG.n + '개에서 기계가 고른 것 — 돌아섬 = 20일 평균 위 + 60일 저점보다 +' + C.turn + '%↑ · 매출 자료가 없는 ' + (CNG.nofund || 0) + '개는 빠짐 · 상해·심천 종목은 후강퉁·선강퉁 대상인지 주문 화면에서 확인 · 검증된 사는 신호 아님. ' +
+            (sh.n >= 5 ? '그림자 채점: 20거래일 뒤 목록 평균보다 ' + sg(sh.ex) + 'p · ' + sh.n + '번 중 ' + sh.win + '번 이김' : '오늘부터 날마다 적어 20거래일 뒤 목록 평균과 비교해요(' + (sh.days || 1) + '일째)') + '</p>'; } } } } catch(z) {}
     // 🪃 바닥 반등(검증 통과 시장만)
     try { var BT = window.__pickBottom ? __pickBottom() : null;
       if (BT && BT.state === "pass"){ var bc = (BT.c || []).filter(function(x){ return x.share != null && x.share > 0; }).slice(0, 2);
@@ -697,6 +718,7 @@
     ".pb-fq{margin-top:10px;padding:9px 11px;border-radius:12px;border:1px solid var(--line)}.pb-fq>b{font-size:13px;font-weight:900}.pb-fq p{display:flex;justify-content:space-between;gap:8px;margin:4px 0 0;font-size:13px}.pb-fq strong{font-weight:900}.pb-fq strong.up{color:var(--up,#e03131)}.pb-fq strong.dn{color:var(--down,#1971c2)}.pb-fq small{display:block;margin-top:3px;font-size:11.5px;color:var(--sub);line-height:1.45}" +
     ".pb-fo{display:flex;align-items:baseline;gap:8px;width:100%;margin-top:7px;padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;min-height:44px}.pb-fo.on{border-color:var(--text);margin-bottom:6px}.pb-fo{flex-wrap:wrap}.pb-fo b{flex:0 1 auto;min-width:0;font-size:13.5px;font-weight:900;white-space:normal;word-break:keep-all}.pb-fo span{flex:1 1 5em;min-width:0;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pb-fo i{flex:0 0 auto;font-style:normal;font-size:12px;color:var(--sub)}.pb-fsb{margin-top:0!important}" +
     ".pb-wl{border:1.5px solid #d9a520!important}.pb-wr{display:block;width:100%;margin:0;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}.pb-wr>span{display:flex;justify-content:space-between;gap:8px;font-size:15px}.pb-wr b{font-weight:900}.pb-wr strong{font-weight:900;white-space:nowrap}.pb-wr strong.up{color:var(--up,#e03131)}.pb-wr strong.dn{color:var(--down,#1971c2)}.pb-wr small{display:block;margin-top:2px;font-size:12.5px;color:var(--sub);line-height:1.45;word-break:keep-all}" +
+    ".pb-ft{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px!important}.pb-ft span{font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:7px;padding:2px 6px;white-space:nowrap}.pb-ft span.lk{color:#c2410c;border-color:rgba(194,65,12,.4)}.pb-fr.lk{opacity:.8}" +
     ".pb-fsend{display:block;width:100%;margin-top:10px;padding:11px 10px;border-radius:12px;border:0;background:var(--text);color:var(--bg,#fff);font:inherit;font-size:14.5px;font-weight:900;cursor:pointer;line-height:1.3}.pb-fsend small{display:block;font-size:11px;font-weight:500;opacity:.75;margin-top:2px}" +
     ".pb-lv{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(234,88,12,.08);font-size:12px;line-height:1.55;word-break:keep-all}.pb-lv.ok{background:rgba(22,163,74,.10)}" +
     /* 시황 */

@@ -195,6 +195,11 @@ def main():
         turn = bool(x.get("a20")) and x.get("up") is not None and x["up"] >= TURN
         x["state"] = "go" if (grow and base and turn) else "wait" if (grow and base) else "no"
         rows.append(x)
+    # 같은 회사 A주·H주가 둘 다 같은 칸이면 A주에 표시(앱은 H주 한 줄만 보임)
+    by = {x["code"]: x for x in rows}
+    for a, hk in (("601869", "06869"), ("001389", "01989"), ("600941", "00941")):
+        if a in by and hk in by and by[a]["state"] == by[hk]["state"]:
+            by[a]["dup"] = by[hk]["n"]
     got = [x for x in rows if x.get("px")]
     if len(got) < len(L) * 0.5:
         print("cn_growth: 시세를 절반도 못 받음 (%d/%d) — 지난 파일을 그대로 둠" % (len(got), len(L)))
