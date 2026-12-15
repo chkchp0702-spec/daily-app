@@ -1,6 +1,6 @@
 /* 📦 app.b01.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 1/9 (views.js … mine.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(1,0,["views.js", "ixchart.js", "compass.js", "problive.js", "prob.js", "flow.js", "divc.js", "verdict.js", "mine.js"],[4, 572, 888, 1320, 1372, 1721, 1909, 2527, 2619]);
+__bs(1,0,["views.js", "ixchart.js", "compass.js", "problive.js", "prob.js", "flow.js", "divc.js", "verdict.js", "mine.js"],[4, 589, 905, 1337, 1389, 1738, 1926, 2544, 2636]);
 /* ======== views.js ======== */
 /* CH Investing — 탭별 화면 (그림·차트 우선, PDF는 아래 접어두기) */
 (function(){
@@ -437,6 +437,23 @@ __bs(1,0,["views.js", "ixchart.js", "compass.js", "problive.js", "prob.js", "flo
       h += mapCard("🗺️", "컵", (d.ath || []).concat(d.top.filter(function(c){ return !(d.ath || []).some(function(x){ return x.code === c.code; }); })), "cseg", "255,184,77");
       h += '<div class="g2">' + card("나라별 <span class='mut'>누르면 그 나라</span>", marketBars(d.by_mkt, "cseg")) + card("많이 나온 섹터 <span class='mut'>누르면 그 섹터</span>", secBars(d.by_sec, "cseg", "#c98500")) + '</div>';
       if (d.ath.length) h += sec("★ 사상최고가 돌파") + '<div class="cgrid">' + d.ath.map(cupCard).join("") + '</div>';
+      /* 🆕 IPO 바닥 (12/16 사용자 「앤트로픽은 컵 아니니?」→「추가해」): 상장 150거래일 미만 — 컵 검사 밖이라 따로. 첫 고점 = 매수 기준가 */
+      if (d.ipo && d.ipo.length){
+        var ipoCard = function(c){
+          var near = c.stage === "IPO바닥";
+          return '<div class="cc"><div class="row"><div class="nm2">' + (V.FLAGS[c.mkt] || "") + ' ' + nmB(c) + '<span class="cd">' + e(c.code) + '</span></div>' +
+            (c.brk ? chip("첫 고점 돌파", "hot") : near ? chip("첫 고점 근처", "c") : chip("바닥 만드는 중", "")) + '</div>' +
+            '<div class="sp-box" data-spark="' + e(c.code) + '"' + (c.pivot ? ' data-ref="' + c.pivot + '" data-label="첫 고점 ' + fmt(c.pivot) + '"' : '') + '></div>' +
+            '<div class="st4">' + stat("첫 고점까지", c.dist != null ? sgn(-c.dist) + "%" : "–") + stat("눌림 깊이", c.depth != null ? c.depth.toFixed(0) + "%" : "–") +
+            stat("바닥 기간", c.weeks != null ? c.weeks.toFixed(0) + "주" : "–") + stat("바닥서", c.off_low != null ? "+" + c.off_low.toFixed(0) + "%" : "–") + '</div>' +
+            '<div class="row"><span class="tm">상장 ' + e(c.ipo_day || "") + (c.bars != null ? " · " + c.bars.toFixed(0) + "거래일째" : "") + (c.brkday ? " · 돌파 " + e(c.brkday) : "") + '</span>' + opBtn(c.code) + '</div></div>';
+        };
+        var ipoA = d.ipo.filter(function(c){ return c.stage === "IPO바닥"; }), ipoB = d.ipo.filter(function(c){ return c.stage !== "IPO바닥"; });
+        h += sec("🆕 IPO 바닥 — 상장 초기주 " + d.ipo.length) +
+          '<p class="eye">상장 150거래일이 안 돼 컵 검사에서 빠지는 새내기주예요. 상장 뒤 첫 고점에서 8~50% 눌렸다가 2주 넘게 바닥을 만들고 첫 고점 근처로 돌아온 것만 숫자로 골랐어요(눈 검사 전). 첫 고점 = 매수 기준가.</p>' +
+          (ipoA.length ? '<div class="cgrid">' + ipoA.map(ipoCard).join("") + '</div>' : '<p class="mut">오늘은 첫 고점 근처까지 온 새내기주가 없어요.</p>') +
+          (ipoB.length ? '<details><summary>바닥 만드는 중 ' + ipoB.length + '개 (첫 고점 −15~−35%)</summary><div class="cgrid">' + ipoB.map(ipoCard).join("") + '</div></details>' : '');
+      }
       h += sec("컵 점수 상위 " + d.top.length) + filterSeg("cseg", d.top, function(k){ P.set(k); }) + sortSeg("csrt", d.top, function(){ return P; }) + '<div id="cbox"></div>' + pdf;
       el.innerHTML = h;
       var P = pager("cbox", d.top, cupCard); P.draw(); window.CUPP = P; window.PAGERS.cseg = P;

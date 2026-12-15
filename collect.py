@@ -249,8 +249,16 @@ def cup_cards():
     allc.sort(key=lambda r: -(num(r.get("컵점수")) or 0))
     seen = {c["code"] for c in ath}
     top = [card(r) for r in allc if r.get("코드") not in seen][:400]   # 모양 강화 후 전체가 수백 개 이내 → 지도 숫자와 목록이 맞도록 전부
+    # 🆕 IPO 바닥 (12/16): 상장 150거래일 미만 — 컵 검사 대상이 아니라 따로 (숫자로만 고름, 눈 검사 전)
+    ipo = []
+    for r in R("list_ipo_base.csv"):
+        ipo.append({"name": r.get("종목명", ""), "code": r.get("코드", ""), "mkt": r.get("시장", ""),
+                    "stage": r.get("패턴", ""), "price": num(r.get("현재가")), "pivot": num(r.get("매수기준가")),
+                    "dist": num(r.get("기준가까지%")), "depth": num(r.get("바닥깊이%")), "weeks": num(r.get("바닥기간주")),
+                    "ipo_day": r.get("상장일", ""), "bars": num(r.get("상장거래일")), "hi_day": r.get("첫고점일", ""),
+                    "off_low": num(r.get("바닥대비%")), "brk": _tf(r.get("돌파")), "brkday": r.get("돌파일", "")})
     out = {"ath": ath, "top": top, "total": len(allc), "by_mkt": by_mkt,
-           "by_sec": sorted(by_sec.items(), key=lambda x: -x[1])[:10], "grid": grid, "eye": eye}
+           "by_sec": sorted(by_sec.items(), key=lambda x: -x[1])[:10], "grid": grid, "eye": eye, "ipo": ipo}
     put("cup", day, "cards.json", text=json.dumps(out, ensure_ascii=False))
 
 
