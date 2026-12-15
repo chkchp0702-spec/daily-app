@@ -1,0 +1,28 @@
+name: cn_growth
+# 🇨🇳 12/16 중국 반도체·AI 인프라 「성장하는데 바닥권」 — 사용자 관심종목 96개 시세·분기 매출을 받아 추림 → archive/x/cn_growth.json (돈·AI 안 씀)
+on:
+  schedule:
+    - cron: "40 23 * * 0-4"   # KST 08:40 월~금 (전날 종가)
+    - cron: "20 8 * * 1-5"    # KST 17:20 (중국·홍콩 마감 뒤)
+  push:
+    branches: [main]
+    paths: [cn_growth.py, .github/workflows/cn_growth.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cn_growth
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance pandas numpy
+      - run: python cn_growth.py
+      - name: 저장
+        run: bash scripts/push.sh "cn_growth $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/cn_growth.json archive/x/cn_growth_log.json
