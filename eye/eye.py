@@ -5,6 +5,7 @@
   python eye/eye.py render            → 컵·갭 결과를 받아 /tmp/eye/<mode>_NN.png 타일 그림 + /tmp/eye/<mode>_index.json
   python eye/eye.py apply cup  drop.json   → archive/x/eye_cup.json 저장 (drop.json = {"코드": "짧은 이유", ...})
   python eye/eye.py apply gap  drop.json   → archive/x/eye_gap.json 저장
+  python eye/eye.py apply ipo  drop.json   → archive/x/eye_ipo.json 저장 (🆕 IPO 바닥 · 상장 150거래일 미만)
   python eye/eye.py status            → 오늘 눈 검사 파일 상태
 
   그림 한 장 = 종목 20개(4×5). 각 칸: 번호 · 종목명 · 코드 · 스캐너 점수.
@@ -25,7 +26,8 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.environ.get("EYE_OUT", "/tmp/eye")
-SRC = {"cup": ("https://github.com/chkchp0702-spec/Cup", "report_cup"), "gap": ("https://github.com/chkchp0702-spec/Gap", "report_gap")}
+SRC = {"cup": ("https://github.com/chkchp0702-spec/Cup", "report_cup"), "gap": ("https://github.com/chkchp0702-spec/Gap", "report_gap"),
+       "ipo": ("https://github.com/chkchp0702-spec/Cup", "report_cup")}   # 🆕 12/16 IPO 바닥 = 컵 저장소의 list_ipo_base.csv · charts_ipo.json
 KST = dt.timezone(dt.timedelta(hours=9))
 COLS, ROWS, CW, CH = 3, 4, 440, 290   # 10/7 눈 강화: 칸을 키워 모양이 더 잘 보이게 (한 장 12종목)
 
@@ -44,7 +46,7 @@ def font(sz, bold=False):
 def fetch(mode):
     """컵/갭 저장소의 results/ 만 받아온다 (얕은 clone). 이미 있으면 pull."""
     url, _ = SRC[mode]
-    d = os.path.join(OUT, "src_" + mode)
+    d = os.path.join(OUT, "src_" + ("cup" if mode == "ipo" else mode))
     if os.path.isdir(os.path.join(d, ".git")):
         subprocess.run(["git", "-C", d, "pull", "-q", "--ff-only"], check=False)
     else:
@@ -220,11 +222,23 @@ def geo(ch):
         return ""
 
 
+def draw_ipo(im, x0, y0, ch):
+    """IPO 바닥: 파란 음영 = 첫 고점(L)→바닥(B)→지금(또는 돌파 R) · 노란 점선 = 첫 고점(매수 기준가)"""
+    c = ch["c"]
+    n = len(c)
+    bo = ch.get("bo")
+    draw_cup(im, x0, y0, dict(c=c, li=ch.get("li"), bi=ch.get("bi"), ri=(bo if bo is not None else n - 1), he=None, bo=bo, piv=ch.get("piv")))
+
+
 def render(mode):
     d = fetch(mode)
     prefix = SRC[mode][1]
     day = scan_date(d, prefix)
-    lst = rows(os.path.join(d, "results", f"list1_{mode}.csv"))
+    lst_path = os.path.join(d, "results", "list_ipo_base.csv" if mode == "ipo" else f"list1_{mode}.csv")
+    if mode == "ipo" and not os.path.exists(lst_path):
+        lst = []
+    else:
+        lst = rows(lst_path)
     try:
         charts = json.load(open(os.path.join(d, "results", f"charts_{mode}.json"), encoding="utf-8"))
     except Exception:
@@ -237,33 +251,38 @@ def render(mode):
         code = str(r.get("코드", ""))
         if code in charts:
             names[code] = r.get("종목명", "")
-            why = auto_drop(mode, r, charts[code])
+            why = None if mode == "ipo" else auto_drop(mode, r, charts[code])
             if why:
                 auto[code] = "자동:" + why
             else:
                 items.append((code, r))
     # 주도주(상대강도 높은 순)부터 보여 준다 — 엔비디아·주성 같은 컵이 앞에 오게
-    items.sort(key=lambda x: -(_f(x[1].get("상대강도")) or 0))
+    if mode == "ipo":   # 첫 고점 근처 먼저, 그 안에서 첫 고점에 가까운 순
+        items.sort(key=lambda x: (x[1].get("패턴") != "IPO바닥", -(_f(x[1].get("기준가까지%")) or -99)))
+    else:
+        items.sort(key=lambda x: -(_f(x[1].get("상대강도")) or 0))
     index, page = [], 0
     for s in range(0, len(items), COLS * ROWS):
         chunk = items[s:s + COLS * ROWS]
         page += 1
         im = Image.new("RGB", (COLS * CW, ROWS * CH + 30), (250, 250, 252))
         dr = ImageDraw.Draw(im)
-        dr.text((10, 6), f"{'컵' if mode == 'cup' else '갭'} 눈 검사 · {day} · {page}쪽 · #{s + 1}~#{s + len(chunk)}", fill=(60, 60, 70), font=font(15, True))
+        dr.text((10, 6), f"{ {'cup': '컵', 'gap': '갭', 'ipo': 'IPO 바닥'}[mode]} 눈 검사 · {day} · {page}쪽 · #{s + 1}~#{s + len(chunk)}", fill=(60, 60, 70), font=font(15, True))
         for k, (code, r) in enumerate(chunk):
             x0, y0 = (k % COLS) * CW, 30 + (k // COLS) * CH
             dr.rectangle([x0 + 2, y0 + 2, x0 + CW - 2, y0 + CH - 2], outline=(200, 200, 210), fill=(255, 255, 255))
             num = s + k + 1
             name = (r.get("종목명") or code)[:14]
             sc = r.get("모양점수", "")
-            extra = (f"{r.get('패턴', '')} · RS {r.get('상대강도', '')} · 기준가 {r.get('기준가까지%', '')}%" if mode == "cup" else f"갭 {r.get('갭크기%', '')}% · 박스 {r.get('횡보주', '')}주")
+            extra = (f"{r.get('패턴', '')} · RS {r.get('상대강도', '')} · 기준가 {r.get('기준가까지%', '')}%" if mode == "cup" else
+                     f"{r.get('패턴', '')} · 첫고점까지 {r.get('기준가까지%', '')}% · 깊이 {r.get('바닥깊이%', '')}% · 상장 {r.get('상장거래일', '')}일째" if mode == "ipo" else
+                     f"갭 {r.get('갭크기%', '')}% · 박스 {r.get('횡보주', '')}주")
             dr.text((x0 + 8, y0 + 6), f"#{num}", fill=(200, 40, 40), font=font(15, True))
             dr.text((x0 + 48, y0 + 7), f"{name}  {code}", fill=(30, 30, 40), font=font(13, True))
             dr.text((x0 + 8, y0 + 24), f"모양 {sc} · {extra}" + (" · " + geo(charts[code]) if mode == "cup" else ""), fill=(110, 110, 120), font=font(11))
             if code in UKEEP or code in REF:
                 dr.text((x0 + CW - 92, y0 + 6), "★사용자:컵", fill=(30, 140, 60), font=font(13, True))
-            (draw_cup if mode == "cup" else draw_gap)(im, x0, y0, charts[code])
+            {"cup": draw_cup, "gap": draw_gap, "ipo": draw_ipo}[mode](im, x0, y0, charts[code])
             index.append({"n": num, "code": code, "name": r.get("종목명", ""), "mkt": r.get("시장", ""), "page": page, "shape": sc})
         im.save(os.path.join(OUT, f"{mode}_{page:02d}.png"), optimize=True)
     json.dump({"mode": mode, "scan_date": day, "n": len(items), "pages": page, "items": index, "auto": auto, "auto_names": names},
@@ -298,7 +317,7 @@ def apply(mode, drop_path):
 
 
 def status():
-    for m in ("cup", "gap"):
+    for m in ("cup", "gap", "ipo"):
         p = os.path.join(ROOT, "archive", "x", f"eye_{m}.json")
         if os.path.exists(p):
             j = json.load(open(p, encoding="utf-8"))
@@ -310,7 +329,7 @@ def status():
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
     if cmd == "render":
-        for m in (sys.argv[2:] or ["cup", "gap"]):
+        for m in (sys.argv[2:] or ["cup", "gap", "ipo"]):
             try:
                 render(m)
             except Exception as e:
