@@ -450,7 +450,7 @@ __bs(1,0,["views.js", "ixchart.js", "compass.js", "problive.js", "prob.js", "flo
         };
         var ipoA = d.ipo.filter(function(c){ return c.stage === "IPO바닥"; }), ipoB = d.ipo.filter(function(c){ return c.stage !== "IPO바닥"; });
         h += sec("🆕 IPO 바닥 — 상장 초기주 " + d.ipo.length) +
-          '<p class="eye">상장 150거래일이 안 돼 컵 검사에서 빠지는 새내기주예요. 상장 뒤 첫 고점에서 8~50% 눌렸다가 2주 넘게 바닥을 만들고 첫 고점 근처로 돌아온 것만 숫자로 골랐어요(눈 검사 전). 첫 고점 = 매수 기준가.</p>' +
+          '<p class="eye">' + (d.ipo_eye && d.ipo_eye.done ? '👁 차트를 눈으로 확인해 IPO 바닥으로 보이는 것만 담았어요. ' : '') + '상장 150거래일이 안 돼 컵 검사에서 빠지는 새내기주예요. 상장 뒤 첫 고점에서 8~50% 눌렸다가 2주 넘게 바닥을 만들고 첫 고점 근처로 돌아온 것' + (d.ipo_eye && d.ipo_eye.done ? '' : '을 숫자로만 골랐어요(눈 검사 전)') + '. 첫 고점 = 매수 기준가.</p>' +
           (ipoA.length ? '<div class="cgrid">' + ipoA.map(ipoCard).join("") + '</div>' : '<p class="mut">오늘은 첫 고점 근처까지 온 새내기주가 없어요.</p>') +
           (ipoB.length ? '<details><summary>바닥 만드는 중 ' + ipoB.length + '개 (첫 고점 −15~−35%)</summary><div class="cgrid">' + ipoB.map(ipoCard).join("") + '</div></details>' : '');
       }
