@@ -2482,7 +2482,9 @@ __bk(91);
       '<span class="ezd-s">→ ' + say + '</span>' +
       '<span class="ez-nt">기다린 쪽 = 현금으로 있다가 ' + d.line + '일선 위로 올라온 다음 날 사고, 다시 내려가면 파는 규칙 그대로' + (d.c.wait_days ? ' · 보통 ' + d.c.wait_days + '거래일 기다림' : '') + (d.c.never ? ' · ' + d.c.never + '%는 6개월 안에 살 기회가 없었음' : '') + ' · 같은 하락장의 여러 주가 따로 세어진 숫자 · 과거 결과이며 앞날 보장 아님</span></div>';
   }
-  var GOPEN = false; try { GOPEN = localStorage.getItem("ez_gopen") === "1"; } catch(_) {}
+  /* 🧹 12/16 ⑤ 연 칸 기억은 그날만 — 다음 날 열면 다시 접힌 오늘 */
+  function TD(){ return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+  var GOPEN = false, MIXOPEN = false; try { GOPEN = localStorage.getItem("ez_gopen") === TD(); MIXOPEN = localStorage.getItem("ez_mix") === TD(); } catch(_) {}
   function pickHtml(E){
     var P = E.pick; if (!P) return "";
     return '<div class="say-sh ezp no-clp" role="button" data-ezrace="' + e(P.go) + '"><div class="ezp-k">🎯 오늘의 한 수 <small>규칙상 · 사라는 뜻 아님</small></div>' +
@@ -2529,7 +2531,7 @@ __bk(91);
     return h;
   }
   var BKOPEN = false;
-  var IXOPEN = false; try { IXOPEN = localStorage.getItem("ez_ixopen") === "1"; } catch(_) {}
+  var IXOPEN = false; try { IXOPEN = localStorage.getItem("ez_ixopen") === TD(); } catch(_) {}
   function raceHtml(E){
     var R = E.race || []; if (!R.length) return "";
     var mx = Math.max(10, Math.min(45, Math.max.apply(null, R.map(function(x){ return Math.max(x.dist || 0, x.d0 || 0); })) * 1.05));
@@ -2586,7 +2588,10 @@ __bk(91);
       h += '<button type="button" class="say-l say-ixt' + (IXOPEN ? " on" : "") + '" data-ezix="1" aria-expanded="' + IXOPEN + '"><b>나머지 ' + IXO.length + '곳</b><span>오른 곳 ' + iu + ' · 내린 곳 ' + idn + '</span><i>' + (IXOPEN ? "▴" : "▾") + '</i></button>'; }
     if (IXO.length && IXOPEN) h += '<div class="say-ix" data-saygo="rule">' + IXO.map(function(x){ return '<span><small>' + e(x.name) + '</small><b class="' + (Math.abs(x.chg || 0) < 0.05 ? "" : cl(x.chg)) + '">' + (x.chg == null ? "–" : sg(x.chg)) + (x.day ? '<i>' + e(x.day) + '</i>' : '') + '</b></span>'; }).join("") + '</div>';
     h += edgeHtml(E);
-    if (E.mix){ var m = E.mix;
+    /* 🧹 12/16 ⑥ 💼 기본 포트 100만원 — 처음엔 한 줄(주식·금·현금 금액) · 누르면 펼침(연 상태는 그날만) */
+    if (E.mix){ var m = E.mix, mt = /기본 포트/.test(m.src) ? "💼 기본 포트 100만원" : "💰 100만원이 있다면";
+      h += '<button type="button" class="say-l ez-mix ez-mixc' + (MIXOPEN ? " on" : "") + '" data-ezmix="1" aria-expanded="' + MIXOPEN + '"><b>' + mt + '</b><span>주식 ' + m.stock + (m.gold > 0 ? ' · 금 ' + m.gold : '') + ' · 현금 ' + m.cash + '만원</span><i aria-hidden="true">' + (MIXOPEN ? "▴" : "▾") + '</i></button>'; }
+    if (E.mix && MIXOPEN){ var m = E.mix;
       h += '<button type="button" class="say-sh ez-mix" data-saynav="port" data-j="1"><span class="say-shh"><b>' + (/기본 포트/.test(m.src) ? "💼 기본 포트 100만원" : "💰 100만원이 있다면") + '</b><span>' + e(/기본 포트/.test(m.src) ? "미국 주식·금·현금" : m.src) + '</span></span>' +
         '<span class="ez-bar" role="img" aria-label="주식 ' + m.stock + ' 금 ' + m.gold + ' 현금 ' + m.cash + '">' + (m.stock > 0 ? '<i class="zs" style="flex:' + m.stock + '"></i>' : '') + (m.gold > 0 ? '<i class="zg" style="flex:' + m.gold + '"></i>' : '') + (m.cash > 0 ? '<i class="zc" style="flex:' + m.cash + '"></i>' : '') + '</span>' +
         '<span class="ez-lg"><span><i class="zs"></i>주식 <b>' + m.stock + '만원</b></span>' + (m.gold > 0 ? '<span><i class="zg"></i>금 <b>' + m.gold + '만원</b></span>' : '') + '<span><i class="zc"></i>현금 <b>' + m.cash + '만원</b></span></span>' +
@@ -2684,10 +2689,12 @@ __bk(91);
       return; }
     var bk_ = ev.target.closest("[data-ezbk]");
     if (bk_){ ev.stopPropagation(); BKOPEN = !BKOPEN; draw(); return; }
+    var mx_ = ev.target.closest("[data-ezmix]");
+    if (mx_){ ev.stopPropagation(); MIXOPEN = !MIXOPEN; try { localStorage.setItem("ez_mix", MIXOPEN ? TD() : "0"); } catch(_) {} draw(); return; }
     var ix_ = ev.target.closest("[data-ezix]");
-    if (ix_){ ev.stopPropagation(); IXOPEN = !IXOPEN; try { localStorage.setItem("ez_ixopen", IXOPEN ? "1" : "0"); } catch(_) {} draw(); return; }
+    if (ix_){ ev.stopPropagation(); IXOPEN = !IXOPEN; try { localStorage.setItem("ez_ixopen", IXOPEN ? TD() : "0"); } catch(_) {} draw(); return; }
     var gp_ = ev.target.closest("[data-ezgopen]");
-    if (gp_){ ev.stopPropagation(); GOPEN = !GOPEN; try { localStorage.setItem("ez_gopen", GOPEN ? "1" : "0"); } catch(_) {} draw(); return; }
+    if (gp_){ ev.stopPropagation(); GOPEN = !GOPEN; try { localStorage.setItem("ez_gopen", GOPEN ? TD() : "0"); } catch(_) {} draw(); return; }
     var rc_ = ev.target.closest("[data-ezrace]");
     if (rc_){ ev.stopPropagation(); var rk = rc_.dataset.ezrace; GOPEN = true; GX[rk] = true; draw();
       setTimeout(function(){ var t = document.querySelector('[data-ezgx="' + rk + '"]'); if (t) t.scrollIntoView({block: "center", behavior: "smooth"}); }, 80); return; }

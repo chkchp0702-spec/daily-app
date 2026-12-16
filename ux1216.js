@@ -138,6 +138,7 @@
     var x = DIFF[+b.getAttribute("data-sn")]; if (!x) return;
     ev.preventDefault();
     if (x.k === "cn" && window.__cnGo){ __cnGo(); return; }
+    if (x.k === "q"){ var qb0 = D.querySelector(".pb-q:not(.on) [data-pbopen=\"q\"]"); if (qb0) qb0.click(); }   // 🧹 12/16 ☎️ 질문이 한 줄로 접혀 있으면 펴고 감
     var el = tgt(x.k); if (!el) return;
     var y = el.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({top: Math.max(0, y), behavior: "smooth"});
     el.classList.add("sn-hi"); setTimeout(function(){ el.classList.remove("sn-hi"); }, 1800);
