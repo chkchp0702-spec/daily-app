@@ -1,6 +1,6 @@
 /* 📦 app.b05.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 5/9 (vvfix.js … ux1022.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(5,35,["vvfix.js", "clamp.js", "ticker.js", "ux1013.js", "story.js", "ux1014.js", "ux1014b.js", "ux1014c.js", "ux1015.js", "ux1015b.js", "ux1015c.js", "ux1019.js", "ux1019b.js", "port_design.js", "twin.js", "threeway.js", "tidy.js", "smooth.js", "calm.js", "ux1022.js"],[4, 54, 135, 197, 426, 494, 653, 801, 973, 1115, 1362, 1502, 1722, 1808, 2577, 2700, 2827, 2961, 3110, 3328]);
+__bs(5,35,["vvfix.js", "clamp.js", "ticker.js", "ux1013.js", "story.js", "ux1014.js", "ux1014b.js", "ux1014c.js", "ux1015.js", "ux1015b.js", "ux1015c.js", "ux1019.js", "ux1019b.js", "port_design.js", "twin.js", "threeway.js", "tidy.js", "smooth.js", "calm.js", "ux1022.js"],[4, 54, 135, 197, 426, 494, 653, 801, 973, 1115, 1362, 1502, 1722, 1808, 2577, 2700, 2827, 2961, 3110, 3333]);
 /* ======== vvfix.js ======== */
 /* 📱 11/02 사용자 「밑에 메뉴 화면이 왜 고정 안 되고 떠 있니」
    iOS 26 사파리·홈 화면 앱 버그: 글자 칸(검색·제안서 입력 등)에서 키보드를 열었다 닫으면 visualViewport.offsetTop 이 0으로 안 돌아와
@@ -3212,11 +3212,16 @@ __bk(52);
   // 꾸밈으로만 쓰인 것 — 본문에서 뺌. 뜻이 있는 표시(🟢🔴🟡⚪ · ✅❌ · ⚠️ · ★ · 국기 · 신호 출처 🐋☕📈🤫 · 포트 표시 💼⚡🎯🙋)는 그대로
   var DECOR = /(?:🔥|🧊|💡|👀|📌|🧭|🌙|☀️?|🌞|🌅|🌆|🗺️?|🏁|🧮|🧪|📊|📅|🗓️?|🔔|💬|📤|🧾|🧵|🪄|🗳️?|🔮|🎞️?|🕰️?|🎛️?|📋|🔁|🧩|🌏|🌍|🌐|🔗|🏷️?|🏔️?|📜|💱|🌡️?|🕐|🔄|⏳|⏱️?|⏰|📏|🔢|✂️?|🧹|🆕|💭|🗣️?|📖|📘|📢|📣|🎲|🧠|🚀|💧|🪙|🏆|🎉|👆|👉|🙌|✨|📉|🛑|⛔|🚨|💸|🤝|💪|🧑‍💼|🕸️?|⚔️?|🌉|🕳️?|🌱|🛍️?|📦|🏦|📰|🔎|🔍|🐣|🍀|🌈|🎈|📍|🧲|⚖️?|📝|🗂️?|📂|👻|🧱|🪪|🛰️?|😱|💰|🩹|🦴|🔒|🔓|🔑)\s?/gu;
   var SKIPSEL = "script,style,svg,input,textarea,select,button,.seg2,.tabs,#bnav,header,.hm-i,.pl-ic,.sc-h .hm-i,.cz-h,.hm-more,[data-noemo],.chip,.hm-chip,.sgx-t,.pd-v,.date,.dates";
+  // 🩹 12/16 자가 업그레이드: 접는 제목(summary) 안 고객 답 「💼 현금 57.5%(🔴)」의 🔴 까지 지워 「57.5%()」 빈 괄호가 남던 것(건강검진 #home·#mkt·#stk 글 깨짐)
+  //   → 뜻 있는 표시(🟢🔴🟡🟠⚪ · ✅❌ · ⚠️ · 국기)는 제목에서도 남기고, 괄호 안 하나뿐인 이모지 「(🔴)」는 꾸밈이어도 지우지 않음(앱 전체 같은 자리 3곳)
+  var MEAN = /^(?:🟢|🔴|🟡|🟠|⚪|✅|❌|⚠️?|\p{Regional_Indicator})/u;
+  function inParen(m, off, str){ return typeof str === "string" && str.charAt(off - 1) === "(" && str.charAt(off + m.length) === ")"; }
+  function noDecor(v){ return v.replace(DECOR, function(m, off, str){ return inParen(m.replace(/\s$/, ""), off, str) ? m : ""; }); }
   function thinTitles(root){
     [].forEach.call(root.querySelectorAll("h3, .hm-h b, .sec, summary"), function(h){
       if (h.dataset.emo) return; h.dataset.emo = "1";
       var n = 0;
-      walk(h, function(tn){ var v = tn.nodeValue, out = v.replace(EMO, function(m){ n++; return n > 1 ? "" : m; }); if (out !== v) tn.nodeValue = out.replace(/\s{2,}/g, " "); });
+      walk(h, function(tn){ var v = tn.nodeValue, out = v.replace(EMO, function(m, off, str){ n++; return n > 1 && !MEAN.test(m) && !inParen(m, off, str) ? "" : m; }); if (out !== v) tn.nodeValue = out.replace(/\s{2,}/g, " "); });
     });
   }
   function walk(root, fn){
@@ -3228,7 +3233,7 @@ __bk(52);
   var Y = String(new Date(Date.now() + 9 * 3600e3).getUTCFullYear());
   function fmtText(v, decor){
     var o = v;
-    if (decor) o = o.replace(DECOR, "");
+    if (decor) o = noDecor(o);
     // 등락(부호 있는 %) → 소수 1자리 (0.0 이 되면 2자리 그대로)
     o = o.replace(/([+\-−])(\d{1,3}(?:,\d{3})*|\d+)\.(\d{2,})%(?!p)/g, function(m, s, a, b){ var x = (+(a.replace(/,/g, "") + "." + b)).toFixed(1); return x === "0.0" ? m : s + x + "%"; });
     // 금리·수익률(부호 없음)·%p → 2자리까지 (표면금리는 그대로)
@@ -3245,7 +3250,7 @@ __bk(52);
       var v = tn.nodeValue; if (!v || v.length < 2) return;
       if (!v.replace(EMO, "").trim()) return;                    // 이모지만 있는 칸 = 아이콘 자리 → 그대로
       var decor = !p.closest("h3, .hm-h b, .sec, summary");      // 제목은 thinTitles 가 맡음
-      var o = prod ? (decor ? v.replace(DECOR, "") : v) : fmtText(v, decor);
+      var o = prod ? (decor ? noDecor(v) : v) : fmtText(v, decor);
       if (o !== v) tn.nodeValue = o;
     });
   }

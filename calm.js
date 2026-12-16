@@ -102,11 +102,16 @@
   // 꾸밈으로만 쓰인 것 — 본문에서 뺌. 뜻이 있는 표시(🟢🔴🟡⚪ · ✅❌ · ⚠️ · ★ · 국기 · 신호 출처 🐋☕📈🤫 · 포트 표시 💼⚡🎯🙋)는 그대로
   var DECOR = /(?:🔥|🧊|💡|👀|📌|🧭|🌙|☀️?|🌞|🌅|🌆|🗺️?|🏁|🧮|🧪|📊|📅|🗓️?|🔔|💬|📤|🧾|🧵|🪄|🗳️?|🔮|🎞️?|🕰️?|🎛️?|📋|🔁|🧩|🌏|🌍|🌐|🔗|🏷️?|🏔️?|📜|💱|🌡️?|🕐|🔄|⏳|⏱️?|⏰|📏|🔢|✂️?|🧹|🆕|💭|🗣️?|📖|📘|📢|📣|🎲|🧠|🚀|💧|🪙|🏆|🎉|👆|👉|🙌|✨|📉|🛑|⛔|🚨|💸|🤝|💪|🧑‍💼|🕸️?|⚔️?|🌉|🕳️?|🌱|🛍️?|📦|🏦|📰|🔎|🔍|🐣|🍀|🌈|🎈|📍|🧲|⚖️?|📝|🗂️?|📂|👻|🧱|🪪|🛰️?|😱|💰|🩹|🦴|🔒|🔓|🔑)\s?/gu;
   var SKIPSEL = "script,style,svg,input,textarea,select,button,.seg2,.tabs,#bnav,header,.hm-i,.pl-ic,.sc-h .hm-i,.cz-h,.hm-more,[data-noemo],.chip,.hm-chip,.sgx-t,.pd-v,.date,.dates";
+  // 🩹 12/16 자가 업그레이드: 접는 제목(summary) 안 고객 답 「💼 현금 57.5%(🔴)」의 🔴 까지 지워 「57.5%()」 빈 괄호가 남던 것(건강검진 #home·#mkt·#stk 글 깨짐)
+  //   → 뜻 있는 표시(🟢🔴🟡🟠⚪ · ✅❌ · ⚠️ · 국기)는 제목에서도 남기고, 괄호 안 하나뿐인 이모지 「(🔴)」는 꾸밈이어도 지우지 않음(앱 전체 같은 자리 3곳)
+  var MEAN = /^(?:🟢|🔴|🟡|🟠|⚪|✅|❌|⚠️?|\p{Regional_Indicator})/u;
+  function inParen(m, off, str){ return typeof str === "string" && str.charAt(off - 1) === "(" && str.charAt(off + m.length) === ")"; }
+  function noDecor(v){ return v.replace(DECOR, function(m, off, str){ return inParen(m.replace(/\s$/, ""), off, str) ? m : ""; }); }
   function thinTitles(root){
     [].forEach.call(root.querySelectorAll("h3, .hm-h b, .sec, summary"), function(h){
       if (h.dataset.emo) return; h.dataset.emo = "1";
       var n = 0;
-      walk(h, function(tn){ var v = tn.nodeValue, out = v.replace(EMO, function(m){ n++; return n > 1 ? "" : m; }); if (out !== v) tn.nodeValue = out.replace(/\s{2,}/g, " "); });
+      walk(h, function(tn){ var v = tn.nodeValue, out = v.replace(EMO, function(m, off, str){ n++; return n > 1 && !MEAN.test(m) && !inParen(m, off, str) ? "" : m; }); if (out !== v) tn.nodeValue = out.replace(/\s{2,}/g, " "); });
     });
   }
   function walk(root, fn){
@@ -118,7 +123,7 @@
   var Y = String(new Date(Date.now() + 9 * 3600e3).getUTCFullYear());
   function fmtText(v, decor){
     var o = v;
-    if (decor) o = o.replace(DECOR, "");
+    if (decor) o = noDecor(o);
     // 등락(부호 있는 %) → 소수 1자리 (0.0 이 되면 2자리 그대로)
     o = o.replace(/([+\-−])(\d{1,3}(?:,\d{3})*|\d+)\.(\d{2,})%(?!p)/g, function(m, s, a, b){ var x = (+(a.replace(/,/g, "") + "." + b)).toFixed(1); return x === "0.0" ? m : s + x + "%"; });
     // 금리·수익률(부호 없음)·%p → 2자리까지 (표면금리는 그대로)
@@ -135,7 +140,7 @@
       var v = tn.nodeValue; if (!v || v.length < 2) return;
       if (!v.replace(EMO, "").trim()) return;                    // 이모지만 있는 칸 = 아이콘 자리 → 그대로
       var decor = !p.closest("h3, .hm-h b, .sec, summary");      // 제목은 thinTitles 가 맡음
-      var o = prod ? (decor ? v.replace(DECOR, "") : v) : fmtText(v, decor);
+      var o = prod ? (decor ? noDecor(v) : v) : fmtText(v, decor);
       if (o !== v) tn.nodeValue = o;
     });
   }
