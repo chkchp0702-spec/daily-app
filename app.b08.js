@@ -2658,11 +2658,21 @@ __bk(91);
     var M = model(); if (!M){ if (!box.firstChild){ var sn = null; try { sn = JSON.parse(localStorage.getItem("say_snap") || "null"); } catch(x) {}
         box.innerHTML = sn && sn.h && Date.now() - sn.t < 12 * 3600e3 ? '<div class="say-snap" aria-hidden="true">' + sn.h + '</div><p class="say-snapt">⏳ ' + (function(d){ return ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2); })(new Date(sn.t + 9 * 3600e3)) + '에 본 화면 · 새로 불러오는 중</p>'
           : '<div class="say-skel"><i></i><i></i><i></i></div>'; } return; }
-    var h = heroHtml(M); if (h !== LAST){ box.innerHTML = h; LAST = h; if (!SNT || Date.now() - SNT > 60000){ SNT = Date.now(); try { localStorage.setItem("say_snap", JSON.stringify({t: Date.now(), h: h})); } catch(x) {} } }
+    // 🩹 12/16 「스크롤 안 된다」 — 이 칸을 통째로 다시 쓰면 다른 파일이 끼워 둔 🧾 주문서(.pb3)·⏱ 본 뒤 띠까지 지워져 화면이 5,000px 줄었다 다시 늘었음 → 빼 두었다 그대로 다시 붙임
+    var h = heroHtml(M); if (h !== LAST){ var kp = [].filter.call(box.children, function(c){ return c.classList.contains("pb3") || c.id === "seen-strip" || c.hasAttribute("data-keep"); });
+      kp.forEach(function(c){ c.remove(); }); box.innerHTML = h; LAST = h;
+      if (kp.length){ var hd_ = box.querySelector(".say-head"), at_ = hd_ ? hd_.nextSibling : null; kp.forEach(function(c){ box.insertBefore(c, at_); }); } if (!SNT || Date.now() - SNT > 60000){ SNT = Date.now(); try { localStorage.setItem("say_snap", JSON.stringify({t: Date.now(), h: h})); } catch(x) {} } }
     if (!S) return; var l = listHtml(); if (lst.__h !== l){ lst.innerHTML = l; lst.__h = l; }
   }
   var FAIL = false, SNT = 0;
-  function tick(){ if (cur() !== "home"){ draw(); return; } draw(); load().then(function(x){ FAIL = !x; draw(); }, function(){ FAIL = !S; draw(); }); }
+  /* 🩹 12/16 손가락으로 내리는 중·관성으로 미끄러지는 중엔 4초마다·자료 도착 때 다시 그리기를 잠깐 미룸(누른 단추는 바로 그림) */
+  var BZ = window.__uiBusy || (window.__uiBusy = (function(){ var n = 0, t = 0, o = {passive: true, capture: true};
+    addEventListener("touchstart", function(ev){ n = ev.touches ? ev.touches.length : 1; t = Date.now(); }, o);
+    ["touchend", "touchcancel"].forEach(function(k){ addEventListener(k, function(ev){ n = ev.touches ? ev.touches.length : 0; t = Date.now(); }, o); });
+    ["scroll", "wheel"].forEach(function(k){ addEventListener(k, function(){ t = Date.now(); }, o); });
+    return function(){ var a = Date.now() - t; return (n > 0 && a < 8000) || a < 900; }; })()), DQ = 0;
+  function drawSoon(){ if (BZ()){ if (!DQ) DQ = setTimeout(function(){ DQ = 0; drawSoon(); }, 400); return; } draw(); }
+  function tick(){ if (cur() !== "home"){ draw(); return; } drawSoon(); load().then(function(x){ FAIL = !x; drawSoon(); }, function(){ FAIL = !S; drawSoon(); }); }
 
   document.addEventListener("click", function(ev){
     if (!ev.target.closest) return;
@@ -2699,7 +2709,7 @@ __bk(91);
   function backFix(){ try { var b = document.getElementById("backbtn"); if (!b) return; var sh = document.getElementById("sheet"), so = !!(sh && sh.getBoundingClientRect().height > 40);
     b.classList.toggle("say-hide", cur() === "home" && EZ() && !!S && !so && (window.scrollY || 0) < 500); } catch(x) {} }
   addEventListener("scroll", function(){ backFix(); }, {passive: true}); setInterval(backFix, 1500);
-  function start(){ tick(); setInterval(tick, 4000); try { var q = 0; new MutationObserver(function(){ if (!q) q = setTimeout(function(){ q = 0; draw(); if (cur() === "home" && !S) tick(); }, 120); }).observe(document.getElementById("main") || document.body, {childList: true}); } catch(x) {} addEventListener("hashchange", function(){ setTimeout(tick, 80); }); }
+  function start(){ tick(); setInterval(tick, 4000); try { var q = 0; new MutationObserver(function(){ if (!q) q = setTimeout(function(){ q = 0; drawSoon(); if (cur() === "home" && !S) tick(); }, 120); }).observe(document.getElementById("main") || document.body, {childList: true}); } catch(x) {} addEventListener("hashchange", function(){ setTimeout(tick, 80); }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 
   var st = document.createElement("style"); st.textContent =

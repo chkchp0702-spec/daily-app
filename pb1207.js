@@ -502,7 +502,10 @@
     var el = box.querySelector(".pb3");
     var h = homeHtml(); if (!h){ if (el) el.remove(); return; }
     if (!el){ el = D.createElement("div"); el.className = "pb3"; el.setAttribute("data-noemo", "1"); }
-    if (el.previousElementSibling !== head) head.parentNode.insertBefore(el, head.nextSibling);
+    // 🩹 12/16 사용자 「여기서 밑으로 스크롤 안 된다」 — ⏱ 본 뒤 띠(ux1216 #seen-strip)도 「한 문장 바로 아래」 자리를 원해서 둘이 0.2초마다 서로 자리를 뺏음
+    //   → 5,000px 짜리 이 칸이 1초에 5번 빠졌다 다시 붙어 아이폰 손가락 스크롤이 끊겼음. 띠가 있으면 띠 바로 아래가 내 자리(움직이지 않음)
+    var anc = head.nextElementSibling && head.nextElementSibling.id === "seen-strip" ? head.nextElementSibling : head;
+    if (el.previousElementSibling !== anc && el !== anc) anc.parentNode.insertBefore(el, anc.nextSibling);
     if (el.__h !== h){
       // 🩹 12/16 다시 그릴 때(자료 도착·2분마다) 위쪽 칸 높이가 바뀌면 보던 자리가 튀었음 → 화면 맨 위 근처의 칸 제목을 기억했다가 같은 자리로
       var ak = null, at = 0;
@@ -679,7 +682,14 @@
     try { if (cur() === "market") paintMarket(); else D.documentElement.removeAttribute("data-pbl"); } catch(x) { console.warn("pb market", x); }
     if (!FQ) FQ = setTimeout(function(){ try { fixAll(); } catch(x) { FQ = 0; } }, 400);
   }
-  function tick(){ load().then(paint); }
+  /* 🩹 12/16 손가락으로 내리는 중(또는 관성으로 미끄러지는 중)엔 5초마다·자료 도착 때 다시 그리기를 잠깐 미룸 — 그리는 순간 손 밑 칸이 바뀌면 아이폰이 스크롤을 멈춤 · 누른 단추는 바로 그림(이 길 안 탐) */
+  var BZ = window.__uiBusy || (window.__uiBusy = (function(){ var n = 0, t = 0, o = {passive: true, capture: true};
+    addEventListener("touchstart", function(ev){ n = ev.touches ? ev.touches.length : 1; t = Date.now(); }, o);
+    ["touchend", "touchcancel"].forEach(function(k){ addEventListener(k, function(ev){ n = ev.touches ? ev.touches.length : 0; t = Date.now(); }, o); });
+    ["scroll", "wheel"].forEach(function(k){ addEventListener(k, function(){ t = Date.now(); }, o); });
+    return function(){ var a = Date.now() - t; return (n > 0 && a < 8000) || a < 900; }; })()), PQ = 0;
+  function paintSoon(){ if (BZ()){ if (!PQ) PQ = setTimeout(function(){ PQ = 0; paintSoon(); }, 400); return; } paint(); }
+  function tick(){ load().then(paintSoon); }
   D.addEventListener("click", function(ev){
     if (!ev.target.closest) return;
     var q = ev.target.closest("[data-pbq]"); if (q){ ev.stopPropagation(); var qb = q.querySelector("b"), x = QP[+q.dataset.pbq]; if (x) openQ(qb ? qb.textContent : x.q); return; }   // 화면에 보이는 말(쉬운 말로 바뀐 뒤)로 찾음
@@ -697,7 +707,7 @@
   });
   function start(){
     tick(); setInterval(tick, 5000);
-    try { var mq = 0; new MutationObserver(function(){ if (!mq) mq = setTimeout(function(){ mq = 0; paint(); }, 150); }).observe(D.getElementById("main") || D.body, {childList: true, subtree: true}); } catch(x) {}
+    try { var mq = 0; new MutationObserver(function(){ if (!mq) mq = setTimeout(function(){ mq = 0; paintSoon(); }, 150); }).observe(D.getElementById("main") || D.body, {childList: true, subtree: true}); } catch(x) {}
     try { var bq = 0; new MutationObserver(function(m){ if (m.some(function(r){ return [].some.call(r.addedNodes, function(n){ return n.id === "qasheet" || n.id === "opready"; }); })){ if (!bq) bq = setTimeout(function(){ bq = 0; fixAll(); }, 500); } }).observe(D.body, {childList: true}); } catch(x) {}
     addEventListener("hashchange", function(){ setTimeout(tick, 80); });
   }
