@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … shelter.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1237, 1426, 1564, 1743, 1858, 1906, 2125, 2182, 2226]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1237, 1426, 1564, 1743, 1899, 2014, 2062, 2281, 2338, 2382]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -1740,6 +1740,162 @@ __bk(98);
 })();
 ;
 __bk(99);
+/* ======== ux1216b.js ======== */
+/* ⚡ 12/16 A12/16-2 「누르자마자 0.3초 — 지난번 화면이 먼저 뜨고, 숫자만 착착 갈아끼움」 (사용자 12/16 「네 추천대로」)
+   짝: index.html <main> 바로 밑 인라인 <script>(자료 한 번만 받기 · 무거운 자료 잠깐 뒤로 · 그림자 화면 먼저 띄우기)
+   이 파일이 하는 일
+   ① 저장: 🏠 오늘 칸이 다 그려지고 조용해지면(+ 앱을 떠날 때) 화면 위쪽 3장 분량을 이 휴대폰 localStorage("snap1216")에 적음
+      · 그 화면에 쓰인 CSS 규칙만 골라(그림자 안에서 똑같이 보이게) 함께 적음 · 고객 이름 같은 입력값은 안 적음(HTML 글자만)
+   ② 교체: 진짜 화면에 한 문장 카드(.say-head)와 🧾 주문서(.pb3)가 생기고 0.4초 조용하면 → 그림자를 걷고 진짜 화면을 보여 줌
+      · 그림자와 진짜 화면에서 같은 자리 숫자가 달라진 곳만 노랗게 1.2초 반짝(보이는 화면 안 · 30곳 넘으면 날이 바뀐 것이라 반짝 생략)
+   ③ getJSONdrop(새 자료 받기)을 부르면 ①번 「한 번만 받기」 저장도 같이 비움
+   새 판정·새 숫자 없음 · 서버에 아무것도 안 올림. 끄기: index.html 📦list 에서 이 줄 빼기(인라인 쪽은 20초 안전장치로 혼자 걷힘). */
+(function(){
+  var W = window, D = document, KEY = "snap1216", MAXH = 3, CSSAGE = 10 * 60000;
+  var cssCache = null, cssAt = 0, lastSave = 0, quietT = null, mo = null;
+
+  if (W.getJSONdrop && !W.getJSONdrop.__g){ var od = W.getJSONdrop; W.getJSONdrop = function(){ try { if (W.__g1216clr) __g1216clr(); } catch(e) {} return od.apply(this, arguments); }; W.getJSONdrop.__g = 1; }
+
+  function main(){ return D.getElementById("main"); }
+  function onToday(){ var a = D.documentElement; return (a.getAttribute("data-hp") || "today") === "today" && (!a.getAttribute("data-tab") || a.getAttribute("data-tab") === "home"); }
+  function ready(m){ return !!(m && m.querySelector(".say-head") && m.querySelector(".pb3")); }
+
+  /* ---------- ① 저장 ---------- */
+  function pick(m){   // 화면 위쪽 MAXH 장 안에 보이는 칸만 내용째, 나머지는 빈 껍데기(nth-child 규칙이 그대로 맞게)
+    var top = m.getBoundingClientRect().top, lim = W.innerHeight * MAXH, keep = [], out = [];
+    [].forEach.call(m.children, function(c){
+      var r = c.getBoundingClientRect(), vis = r.height > 0 && r.top - top < lim;
+      if (vis && c.tagName !== "SCRIPT" && c.id !== "ghost1216"){ keep.push(c); out.push(c.outerHTML.replace(/<script[\s\S]*?<\/script>/gi, "")); }
+      else out.push("<" + c.tagName.toLowerCase() + (c.className && typeof c.className === "string" ? ' class="' + c.className.replace(/"/g, "") + '"' : "") + ' style="display:none"></' + c.tagName.toLowerCase() + ">");
+    });
+    return {keep: keep, html: out.join("")};
+  }
+  function strip(sel){ return sel.replace(/::?(before|after|placeholder|selection|marker|first-line|first-letter|backdrop|-webkit-[\w-]+|-moz-[\w-]+)(\([^)]*\))?/g, "").replace(/:(hover|active|focus-visible|focus-within|focus|visited|link)\b/g, "").replace(/(^|,)\s*(?=,|$)/g, "$1*"); }
+  function rw(sel){
+    return sel.replace(/:root\b/g, ":host")
+      .replace(/(^|[\s,>+~(])html((?:\[[^\]]*\]|\.[\w-]+|:not\([^)]*\))*)(?![\w-])/g, function(_, p, a){ return p + (a ? ":host(" + a + ")" : ":host"); })
+      .replace(/(^|[\s,>+~(])body(?![\w-])/g, "$1#gwrap");
+  }
+  function collectCSS(m, keep){
+    var acc = [];
+    function hit(sel){
+      var s = strip(sel); if (!s.trim()) return true;
+      try { if (m.matches(s)) return true; for (var i = 0; i < keep.length; i++) if (keep[i].matches(s) || keep[i].querySelector(s)) return true; return false; }
+      catch(e) { return true; }
+    }
+    function walk(rules, out){
+      for (var i = 0; i < rules.length; i++){
+        var r = rules[i];
+        if (r.type === 1){ if (hit(r.selectorText)){ var t = r.cssText, b = t.indexOf("{"); out.push(rw(t.slice(0, b)) + t.slice(b)); } }
+        else if (r.type === 4 || r.type === 12){ var inner = []; try { walk(r.cssRules, inner); } catch(e) {} if (inner.length) out.push((r.type === 4 ? "@media " + r.conditionText : "@supports " + r.conditionText) + "{" + inner.join("") + "}"); }
+        else if (r.type === 7) out.push(r.cssText);
+      }
+    }
+    [].forEach.call(D.styleSheets, function(sh){
+      var o = sh.ownerNode; if (o && (o.id === "g1216d")) return;
+      var rs; try { rs = sh.cssRules; } catch(e) { return; } if (!rs) return;
+      try { walk(rs, acc); } catch(e) {}
+    });
+    return acc.join("\n");
+  }
+  function save(force){
+    try {
+      if (W.__g1216 && !W.__g1216.done) return;          // 그림자가 떠 있는 동안엔 안 적음
+      var m = main(); if (!m || !onToday() || !ready(m)) return;
+      var pb = m.querySelector(".pb3"); if (!pb || pb.getBoundingClientRect().height < 40) return;   // 주문서가 자리 잡기 전(그리는 중간)은 안 적음
+      if (!force && Date.now() - lastSave < 90000) return;
+      var P = pick(m); if (!P.keep.length || P.html.length > 400000) return;
+      if (!cssCache || Date.now() - cssAt > CSSAGE) { cssCache = collectCSS(m, P.keep); cssAt = Date.now(); }
+      var ha = [].map.call(D.documentElement.attributes, function(a){ return [a.name, a.value]; }).filter(function(a){ return a[0] !== "style" && a[0] !== "lang"; });
+      var lk = D.querySelector('link[href^="plus.css"]');
+      var ma = [].map.call(m.attributes, function(a){ return [a.name, a.value]; }).filter(function(a){ return a[0] !== "id"; });
+      var s = {t: Date.now(), pc: lk ? lk.getAttribute("href") : "", ha: ha, ma: ma, h: P.html, css: cssCache};
+      try { localStorage.setItem(KEY, JSON.stringify(s)); }
+      catch(e){ try { localStorage.removeItem(KEY); } catch(x) {} }   // 자리가 없으면 그림자는 포기(다른 저장을 밀어내지 않음)
+      lastSave = Date.now();
+    } catch(e) {}
+  }
+  function watchQuiet(){
+    var m = main(); if (!m || mo) return;
+    try { mo = new MutationObserver(function(){ clearTimeout(quietT); quietT = setTimeout(function(){ save(false); }, 2500); }); mo.observe(m, {childList: true, subtree: true, characterData: true}); } catch(e) {}
+  }
+  D.addEventListener("visibilitychange", function(){ if (D.hidden) save(true); });
+  W.addEventListener("pagehide", function(){ save(true); });
+
+  /* ---------- ② 교체 + 반짝 ---------- */
+  function cls(el){ return el && typeof el.className === "string" ? (el.className.split(" ")[0] || "") : ""; }
+  function leaves(root){   // 자리 이름 = 가장 가까운 id 칸 | 부모 칸 이름 | 자기 태그.칸 이름 | 같은 이름 중 몇 번째(보이는 것만 셈)
+    var out = {}, list = root.querySelectorAll("*"), cnt = {};
+    for (var i = 0; i < list.length && i < 8000; i++){
+      var el = list[i]; if (el.children.length || (el.classList && el.classList.contains("ez-term"))) continue;   // 쉬운 말 밑줄(ez-term)은 늦게 붙어서 셈에서 뺌
+      var t = (el.textContent || "").replace(/\s+/g, " ").trim(); if (!t || t.length > 48 || !/\d/.test(t)) continue;
+      if (!el.getClientRects().length) continue;
+      var p = el.parentElement, id = ""; while (p && p !== root){ if (p.id){ id = p.id; break; } p = p.parentElement; }
+      var k = id + "|" + cls(el.parentElement) + "|" + el.tagName + "." + cls(el);
+      cnt[k] = (cnt[k] || 0) + 1; out[k + "#" + cnt[k]] = {el: el, t: t};
+    }
+    return out;
+  }
+  function shape(t){ return t.replace(/[0-9.,%+\-−~·:]/g, "").replace(/\s+/g, ""); }
+  function swap(){
+    var g = W.__g1216; if (!g || g.done) return;
+    var m = main(), gm = g.sh && g.sh.getElementById("main"), y = W.scrollY, fl = [];
+    try {
+      var a = gm ? leaves(gm) : {};
+      if (W.__g1216off) __g1216off();
+      var b = leaves(m), vh = W.innerHeight;
+      Object.keys(b).forEach(function(k){
+        if (!a[k] || a[k].t === b[k].t) return;
+        if (shape(a[k].t) !== shape(b[k].t)) return;   // 숫자만 다르고 글은 같은 자리만(다른 카드가 그 자리에 온 것은 반짝 안 함)
+        var r = b[k].el.getBoundingClientRect(); if (r.height === 0 || r.bottom < 0 || r.top > vh * 1.5) return;
+        fl.push(b[k].el);
+      });
+      if (fl.length && fl.length <= 30) fl.forEach(function(el){ el.classList.remove("g1216f"); void el.offsetWidth; el.classList.add("g1216f"); setTimeout(function(){ el.classList.remove("g1216f"); }, 1400); });
+      if (Math.abs(W.scrollY - y) > 2) W.scrollTo(0, y);
+      W.__g1216n.dk = [Object.keys(a).length, Object.keys(b).length, Object.keys(b).filter(function(k){ return a[k]; }).length];
+      W.__g1216n.flash = fl.length; W.__g1216n.swapMs = Date.now() - g.t0;
+      try { if (qmo) qmo.disconnect(); } catch(e) {}
+    } catch(e) { if (W.__g1216off) __g1216off(); }
+  }
+  var t0 = Date.now(), rq = 0, qt = null, qmo = null;
+  (function wait(){
+    var m = main(), g = W.__g1216;
+    if (ready(m)){
+      W.__g1216ready = 1;
+      watchQuiet();
+      if (g && !g.done){
+        /* 진짜 화면이 「다 됐다」 = 주문서가 실제로 보이고 · 받는 중인 자료가 없고 0.5초 조용 (또는 1.5초 조용) · 늦어도 10초 */
+        if (!qmo){ var lastMut = Date.now(), t1 = Date.now();
+          qmo = new MutationObserver(function(){ lastMut = Date.now(); }); qmo.observe(m, {childList: true, subtree: true, characterData: true});
+          var pt = null, ps = 0, gk = null, vh = W.innerHeight;
+          try { var gm0 = g.sh.getElementById("main"), L0 = leaves(gm0); gk = Object.keys(L0).filter(function(k){ var r0 = L0[k].el.getBoundingClientRect(); return r0.top < vh && r0.bottom > 0; }); } catch(e) { gk = null; }
+          (function chk(){ var gg = W.__g1216; if (!gg || gg.done) return;
+            /* 첫 화면 몫만 보면 됨: ① 주문서가 첫 화면 안에 자리 잡고(높이 40 넘음) 0.2초 안 움직임
+               ② 그림자 첫 화면의 숫자 자리 60% 이상이 진짜 화면 첫 화면에도 있음(그리는 중간 모양으로 바뀌는 것 막기)
+               — 날이 바뀌어 모양이 달라졌으면 ①만 0.8초 버티면 교체 · 늦어도 10초 */
+            var pb = m.querySelector(".pb3"), r = pb && pb.getBoundingClientRect(), top = r && r.height > 40 && r.top < vh ? Math.round(r.top) : null;
+            if (top !== null && top === pt) ps++; else ps = 0; pt = top;
+            var like = true;
+            if (ps >= 2 && ps < 8 && gk && gk.length >= 5){ var L1 = leaves(m), hit = 0;
+              gk.forEach(function(k){ var x = L1[k]; if (x){ var r1 = x.el.getBoundingClientRect(); if (r1.top < vh * 1.2 && r1.bottom > 0) hit++; } });
+              like = hit >= gk.length * 0.6; W.__g1216n.lk = [hit, gk.length]; }
+            if ((ps >= 2 && like) || ps >= 8 || Date.now() - t1 > 10000) return swap();
+            setTimeout(chk, 100); })(); }
+        return;
+      }
+      setTimeout(function(){ save(true); }, 3000);
+      return;
+    }
+    if (g && !g.done && !onToday()){ if (W.__g1216off) __g1216off(); }
+    if (Date.now() - t0 < 25000) setTimeout(wait, 120);
+  })();
+  /* 그림자를 걷은 뒤 첫 저장(3초 조용 · 그 뒤엔 바뀔 때마다 90초에 한 번 · 앱을 떠날 때 한 번) */
+  var iv = setInterval(function(){ var g = W.__g1216; if (g && !g.done) return; if (W.__g1216ready){ clearInterval(iv); setTimeout(function(){ save(true); }, 3000); } }, 500);
+  /* 🏠 이 아닌 탭에서 열었다가 나중에 🏠 로 오면 그때 저장 시작 */
+  setInterval(function(){ if (!mo && ready(main()) && onToday()){ W.__g1216ready = 1; watchQuiet(); save(false); } }, 5000);
+})();
+;
+__bk(100);
 /* ======== split.js ======== */
 /* CH Investing — 🧩 오늘 화면 나누기 (12/02 사용자 「오늘 칸을 좀 심플하게 · 옆에 한 장은 별거 없으니 어디 합치고 · 시장/종목 카테고리를 만들어 오늘의 기능을 분산」 → 「네 뜻대로 진행」)
    아래 탭: 🏠 오늘 · 🌐 시장 · 🔍 종목 · 📝 제안서(+고객에게 한 장·포트 진단) · 🛍️ 상품   (nav2.js GROUPS)
@@ -1854,7 +2010,7 @@ __bk(99);
   };
 })();
 ;
-__bk(100);
+__bk(101);
 /* ======== stab.js ======== */
 /* 🛡 11/18 안정도 (사용자 「어플 안정도를 좀 높여 포괄적으로」) — 묶음 맨 끝에서 읽힘
    ① 화면 그리기 보호: go()(탭 열기)가 그리다 오류를 내면 전엔 화면이 반쯤 그려진 채 멈추거나 비었음
@@ -1902,7 +2058,7 @@ __bk(100);
   }, 3000);
 })();
 ;
-__bk(101);
+__bk(102);
 /* ======== tm.js ======== */
 /* CH Investing — 📼 타임머신 · 🛡 지킨 돈·놓친 돈 저울 · 🎯 확률 성적표 (12/11 냉정 분석 10차 A2·A4·A5 — 사용자 「A 1,2,4,5 진행」)
    새 판정·새 예측 없음 — 이미 쌓인 기록만 다시 보여 줌:
@@ -2121,7 +2277,7 @@ __bk(101);
   }
 })();
 ;
-__bk(102);
+__bk(103);
 /* ======== selfcheck.js ======== */
 /* CH Investing — 🩺 실기기 자가 진단 (12/11 냉정 분석 10차 C12 — 사용자 「C 12 진행」)
    지금까지 화면 확인은 전부 PC 크롬 390px 흉내였고, 깨진 화면은 사용자가 먼저 발견했음(11/30 「이게 뭐냐 쫌」 · 12/7 「지키기·코스피가 두 줄로 꺾임」).
@@ -2178,7 +2334,7 @@ __bk(102);
   window.__selfcheck = {scan: scan, run: function(){ DONE = {}; run(); return window.__scLast; }};
 })();
 ;
-__bk(103);
+__bk(104);
 /* ======== harvest.js ======== */
 /* CH Investing — 🍂 30일 가을걷이 (12/11 냉정 분석 10차 C14 — 사용자 「C 14 진행」)
    30일 동안 앱 전체에서 2번 이하로 펼쳐진 카드는 그 화면 맨 아래 「🍂 덜 쓰는 카드」 줄 뒤로 접어 둠 — 지우지 않음 · 한 번 누르면 다 보임(그 화면은 계속 다 보임).
@@ -2222,7 +2378,7 @@ __bk(103);
   window.__harvest = {run: run, stats: stats, set: function(u){ U = u; run(); }};
 })();
 ;
-__bk(104);
+__bk(105);
 /* ======== shelter.js ======== */
 /* 🛟 12/11 대피소 안내 띠 (사용자 「같은 어플이 두 개가 된거네」 → 「ㅇㅇ」)
    오라클 서버의 비상용 사본(https://168-110-49-71.sslip.io/market/lab/app/)에서 열었을 때만 맨 위에 띠 한 줄.
@@ -2246,5 +2402,5 @@ __bk(104);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add); else add();
 })();
 ;
-__bk(105);
+__bk(106);
 __be(9);

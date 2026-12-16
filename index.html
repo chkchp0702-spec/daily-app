@@ -428,6 +428,74 @@ em.tk{font-style:normal;font-size:12.5px;color:var(--dim);margin-left:4px;font-w
   <nav class="tabs" id="tabs"></nav>
 </header>
 <main id="main"><div class="wow-sk tall" aria-hidden="true"></div><div class="wow-sk" aria-hidden="true"></div><div class="wow-sk" aria-hidden="true"></div><div class="loading" style="display:none">불러오는 중…</div></main>
+<!-- ⚡ 12/16 A12/16-2 「누르자마자 0.3초」 (사용자 12/16 「네 추천대로」) — 짝: ux1216b.js
+     ① 같은 자료 한 번만: 주소 뒤 ?숫자만 다른 같은 .json 을 30초 안에 또 부르면 하나를 나눠 씀(첫 화면 중복 약 2.4MB)
+     ② 무거운 자료(상품 products·제안서 proposal·사용 기록 usage_pub·섹터 compass)는 오늘 첫 화면이 다 그려질 때까지(최대 4초) 잠깐 뒤로
+     ③ 지난번 다 그려진 🏠 오늘 화면(이 휴대폰 localStorage snap1216)을 앱이 열리자마자 그림자로 먼저 — 진짜 화면이 다 그려지면 바뀐 숫자만 반짝이며 교체
+     끄기: 이 <script> 를 빼고 📦list 에서 ux1216b.js 줄 빼기 -->
+<style id="g1216d">#main.g1216u{position:absolute!important;left:0;right:0;top:0;visibility:hidden!important;height:1px!important;min-height:0!important;overflow:hidden!important;pointer-events:none!important}#ghost1216{display:block;margin:0;padding:0;border:0}@keyframes g1216f{0%{background-color:rgba(255,206,64,.55);box-shadow:0 0 0 3px rgba(255,206,64,.55)}100%{background-color:transparent;box-shadow:0 0 0 3px transparent}}.g1216f{animation:g1216f 1.2s ease-out;border-radius:4px}@media (prefers-reduced-motion:reduce){.g1216f{animation-duration:.01s}}</style>
+<script>(function(){
+  var W = window, D = document, T0 = Date.now();
+  /* ①② 자료 받기 */
+  var F = W.fetch, C = {}, WIN = 30000, HEAVY = /\/(products|proposal|usage_pub|compass)\.json$/;
+  function key(u){ try { var a = new URL(u, location.href); if (!/\.json$/.test(a.pathname)) return null;
+    if (a.origin === location.origin) return a.pathname; if (a.hostname === "raw.githubusercontent.com") return a.origin + a.pathname; } catch(e) {} return null; }
+  function busy(){ if (W.__g1216ready || Date.now() - T0 > 4000) return false; var hp = D.documentElement.getAttribute("data-hp"); return !hp || hp === "today"; }
+  function later(){ return new Promise(function(ok){ (function c(){ if (!busy()) return ok(); setTimeout(c, 150); })(); }); }
+  W.__g1216clr = function(){ C = {}; };
+  W.__g1216n = {dup: 0, held: 0, fly: 0};
+  if (F) W.fetch = function(u, o){
+    var url = typeof u === "string" ? u : (u && u.url), str = typeof u === "string" || (u && u.href);
+    var m = String((o && o.method) || (!str && u && u.method) || "GET").toUpperCase();
+    var k = m === "GET" && url && !(o && (o.cache === "no-store" || o.cache === "reload" || o.body)) && (str || !u.headers || ![].slice.call(u.headers.keys ? u.headers.keys() : []).length) ? key(url) : null;
+    if (!k) return F.apply(this, arguments);
+    var sig = o && o.signal, c = C[k], now = Date.now();
+    if (!c || (c.t && now - c.t > WIN)){
+      var o2 = {}; if (o) for (var x in o) if (x !== "signal") o2[x] = o[x];
+      var hold = HEAVY.test(k) && busy(); if (hold) W.__g1216n.held++;
+      c = C[k] = {t: 0}; W.__g1216n.fly++;
+      c.p = (hold ? later() : Promise.resolve()).then(function(){ return F.call(W, String(url), o2); }).then(function(r){
+        W.__g1216n.fly--; c.t = (!r.ok || r.headers.get("X-From-Cache")) ? 1 : Date.now();   // 실패·저장본(sw 3.5초)은 나눠 쓰기만 하고 다음엔 새로
+        return r; }, function(er){ W.__g1216n.fly--; if (C[k] === c) delete C[k]; throw er; });
+    } else W.__g1216n.dup++;
+    var p = c.p.then(function(r){ return r.clone(); });
+    if (sig) p = new Promise(function(ok, no){ function ab(){ no(new DOMException("Aborted", "AbortError")); }
+      if (sig.aborted) return ab(); sig.addEventListener("abort", ab); p.then(ok, no); });
+    return p;
+  };
+  setInterval(function(){ var n = Date.now(); for (var k in C) if (C[k].t && n - C[k].t > WIN) delete C[k]; }, 15000);
+  /* ③ 그림자 화면 */
+  function off(){ var g = W.__g1216; if (!g || g.done) return; g.done = 1;
+    var m = D.getElementById("main"); if (m) m.classList.remove("g1216u"); if (g.host && g.host.parentNode) g.host.parentNode.removeChild(g.host);
+    D.documentElement.classList.remove("g1216on"); }
+  W.__g1216off = off;
+  try {
+    var h = (location.hash || "").slice(1).split("~")[0]; if (h && h !== "home") return;
+    if (/[?&]embed=1/.test(location.search)) return;
+    var s = JSON.parse(localStorage.getItem("snap1216") || "null"); if (!s || !s.h || !s.css) return;
+    var age = Date.now() - s.t, lk = D.querySelector('link[href^="plus.css"]');
+    if (age < 0 || age > 36 * 3600e3 || s.pc !== (lk ? lk.getAttribute("href") : "")) return;
+    var m = D.getElementById("main"), host = D.createElement("div"); host.id = "ghost1216";
+    (s.ha || []).forEach(function(a){ try { host.setAttribute(a[0], a[1]); } catch(e) {} });
+    if (!host.attachShadow) return;
+    var sh = host.attachShadow({mode: "open"}), d = new Date(s.t + 9 * 3600e3), n = new Date(Date.now() + 9 * 3600e3);
+    var hm = ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2);
+    var day = d.toISOString().slice(0, 10) === n.toISOString().slice(0, 10) ? "" : (age < 48 * 3600e3 && new Date(Date.now() + 9 * 3600e3 - 864e5).toISOString().slice(0, 10) === d.toISOString().slice(0, 10) ? "어제 " : (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + " ");
+    sh.innerHTML = "<style>" + s.css + "</style><style>" +
+      ":host{display:block}#gwrap{position:relative}#main{opacity:.7;filter:saturate(.7)}" +
+      ".g12bar{position:fixed;left:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;padding:6px 12px 7px;border-radius:999px;background:rgba(20,24,34,.92);color:#e8ecf4;font:700 12.5px/1.2 Pretendard Variable,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden}" +
+      ".g12bar i{position:absolute;left:0;bottom:0;height:2px;width:40%;background:#ffce40;animation:g12run 1.1s ease-in-out infinite;border-radius:2px}@keyframes g12run{0%{left:-40%}100%{left:100%}}" +
+      ".g12bar.poke{animation:g12poke .35s}@keyframes g12poke{0%,100%{transform:none}30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}" +
+      ".g12cap{position:absolute;inset:0;z-index:50}.pb3{position:relative}.pb3::after{content:'🔒 새로 받는 중';position:absolute;top:10px;right:10px;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;font-weight:700}" +
+      "</style><div id=\"gwrap\"><div class=\"g12bar\" role=\"status\">⏳ " + day + hm + " 화면 · 새로 받는 중<i></i></div><main id=\"main\">" + s.h + "</main><div class=\"g12cap\"></div></div>";
+    var gm = sh.getElementById("main"); (s.ma || []).forEach(function(a){ try { gm.setAttribute(a[0], a[1]); } catch(e) {} });
+    sh.querySelector(".g12cap").addEventListener("click", function(){ var b = sh.querySelector(".g12bar"); b.firstChild.nodeValue = "⏳ 잠깐만요 · 새 숫자 받는 중 "; b.classList.remove("poke"); void b.offsetWidth; b.classList.add("poke"); });
+    m.parentNode.insertBefore(host, m); m.classList.add("g1216u"); D.documentElement.classList.add("g1216on");
+    W.__g1216 = {host: host, sh: sh, t: s.t, t0: T0, shown: Date.now()};
+    try { new MutationObserver(function(){ var a = D.documentElement.getAttribute("data-tab"), hp = D.documentElement.getAttribute("data-hp"); if ((a && a !== "home") || (hp && hp !== "today")) off(); }).observe(D.documentElement, {attributes: true, attributeFilter: ["data-tab", "data-hp"]}); } catch(e) {}
+    setTimeout(off, 20000);   // 안전장치 — 짝(ux1216b.js)이 못 떠도 20초 뒤엔 진짜 화면
+  } catch(e) { off(); }
+})();</script>
 <footer>※ 참고용 자료입니다. 투자 판단과 책임은 본인에게 있습니다.</footer>
 
 <script src="early.js?v=11"></script>
@@ -1729,7 +1797,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261216h";
+var APPV = "20261216i";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1822,7 +1890,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="app.b06.js?v=6dabe6f07b"></script>
 <script defer src="app.b07.js?v=54a640c18b"></script>
 <script defer src="app.b08.js?v=4549f90067"></script>
-<script defer src="app.b09.js?v=5b7c041c58"></script>
+<script defer src="app.b09.js?v=cb98dfdb93"></script>
 <!--📦list
 <script defer src="views.js?v=38"></script>
 <script defer src="ixchart.js?v=8"></script>
@@ -1927,6 +1995,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="ux1210.js?v=2"></script>   <!· 🛗 12/10 A12/10-1 선 엘리베이터 — 🧾 주문서 「다음 주문 후보」 끝 단추 → 지금·20·50·200일선·규칙선·고점·(미국) 감마 전환선 세로로 · 0.3% 안 겹치면 🧲 (pb1207.js 뒤 · say.json facts · __ezE.grid · archive/x/gex.json) ·>
 <script defer src="ux1211.js?v=2"></script>   <!· 🧾 12/11 A12/11-1 주문마다 「그 뒤」 꼬리표 — 🧾 주문서 「최근 주문」 줄 → 주문 날 종가 → 지금 · 100만원이면 바꾼 덕/탓 · 코스피·S&P ±2% 날엔 주문서 맨 위로 · 📋 고객에게 보내기 ·>
 <script defer src="ux1216.js?v=1"></script>   <!· ⏱ 12/16 A12/16-1 지난번 본 뒤 바뀐 것만 — 🏠 한 문장 아래 「n시간 전 본 뒤」 띠 · 몫·판정 날짜·선 넘음·거리 2%p·☎️·👀 컵·🇨🇳 돌아섬 · 없으면 「그대로 ✓」 (localStorage seen1216) ·>
+<script defer src="ux1216b.js?v=1"></script>   <!· ⚡ 12/16 A12/16-2 누르자마자 0.3초 — 🏠 오늘 화면 위쪽 3장을 저장(localStorage snap1216) · 다음에 열면 그림자로 먼저 · 진짜 화면이 그려지면 바뀐 숫자만 반짝 (짝: <main> 밑 인라인 script) ·>
 <script defer src="split.js?v=3"></script>   <!· 🧩 12/02 오늘 화면 나누기 — 오늘·시장·종목 칸 ·>
 <script defer src="stab.js?v=2"></script>
 <script defer src="tm.js?v=1"></script>
