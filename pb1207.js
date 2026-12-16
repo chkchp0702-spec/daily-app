@@ -302,12 +302,24 @@
       Object.keys(out).forEach(function(k){ out[k].ex = out[k].s / out[k].n; out[k].win = out[k].w / out[k].n * 100; }); } catch(z) {} return out;
   }
   /* 🔎 12/16 사용자 「중국 종목칸이 어디있는겨??」 — 깊이 숨어 있어 메뉴 찾기에서 바로 가게: 오늘으로 가서 🔻 새 돈이면을 열고 🇨🇳 칸까지 내려감 */
+  /* 🩹 12/16 사용자 「나오는데 위에 한국종목까지 다시 올라감」 — 칸까지 내려간 뒤 위쪽 칸(컵 후보·최근 주문 등)이 늦게 그려지며 400~500px 밀려 한국 업종이 보였음
+     → 정한 시간 동안 그 칸을 화면 위(70px)에 붙잡아 둠 · 손가락으로 만지거나 스크롤하면 바로 멈춤 */
+  var PIN = null;
+  function pinTo(sel, ms){
+    if (PIN) PIN.stop();
+    var t0 = Date.now(), alive = true, stop = function(){ alive = false; ["touchstart", "wheel", "keydown", "mousedown"].forEach(function(n){ window.removeEventListener(n, stop, true); }); PIN = null; };
+    ["touchstart", "wheel", "keydown", "mousedown"].forEach(function(n){ window.addEventListener(n, stop, true); });
+    PIN = {stop: stop};
+    (function f(){ if (!alive) return; var b = D.querySelector(sel);
+      if (b){ var dy = b.getBoundingClientRect().top - 70; if (Math.abs(dy) > 6) window.scrollTo(0, Math.max(0, window.scrollY + dy)); }
+      if (Date.now() - t0 < ms) setTimeout(f, 120); else stop(); })();
+  }
   window.__cnGo = function(){
     OPN.f = true; OPN.l = false; OPN.x5 = false; try { localStorage.setItem("pb_open", JSON.stringify(OPN)); } catch(x) {}
     try { if (cur() !== "home" && window.go) go("home"); } catch(x) {}
     var t0 = Date.now(); (function f(){ try { paintHome(); } catch(x) {}
       var b = D.querySelector('[data-pbopen="x5"]');
-      if (b){ window.scrollTo({top: Math.max(0, b.getBoundingClientRect().top + window.scrollY - 70), behavior: "smooth"}); b.classList.add("ms-hi"); setTimeout(function(){ b.classList.remove("ms-hi"); }, 2600); return; }
+      if (b){ b.classList.add("ms-hi"); setTimeout(function(){ var x = D.querySelector('[data-pbopen="x5"]'); if (x) x.classList.remove("ms-hi"); }, 2600); pinTo('[data-pbopen="x5"]', 8000); return; }
       if (Date.now() - t0 < 9000) setTimeout(f, 300); })();
   };
   window.__fnStocks = function(){ try { if (!FL || !SEC) return []; var S = sayNow(), sh = (S && S.shares) || {}, hP = sh.kospi > 0, hQ = sh.kosdaq > 0;
@@ -491,7 +503,13 @@
     var h = homeHtml(); if (!h){ if (el) el.remove(); return; }
     if (!el){ el = D.createElement("div"); el.className = "pb3"; el.setAttribute("data-noemo", "1"); }
     if (el.previousElementSibling !== head) head.parentNode.insertBefore(el, head.nextSibling);
-    if (el.__h !== h){ el.innerHTML = h; el.__h = h; }
+    if (el.__h !== h){
+      // 🩹 12/16 다시 그릴 때(자료 도착·2분마다) 위쪽 칸 높이가 바뀌면 보던 자리가 튀었음 → 화면 맨 위 근처의 칸 제목을 기억했다가 같은 자리로
+      var ak = null, at = 0;
+      try { if (window.scrollY > 200){ var cs = el.querySelectorAll("[data-pbopen], .pb-fs, .pb-fg, .pb-fr .pb-f1"); for (var i = 0; i < cs.length; i++){ var r = cs[i].getBoundingClientRect(); if (r.bottom > 60){ ak = (cs[i].getAttribute("data-pbopen") ? "o:" + cs[i].getAttribute("data-pbopen") : "t:" + cs[i].textContent.slice(0, 40)); at = r.top; break; } } } } catch(x) {}
+      el.innerHTML = h; el.__h = h;
+      if (ak){ try { var cs2 = el.querySelectorAll("[data-pbopen], .pb-fs, .pb-fg, .pb-fr .pb-f1"); for (var j = 0; j < cs2.length; j++){ var k2 = cs2[j].getAttribute("data-pbopen") ? "o:" + cs2[j].getAttribute("data-pbopen") : "t:" + cs2[j].textContent.slice(0, 40); if (k2 === ak){ var d2 = cs2[j].getBoundingClientRect().top - at; if (Math.abs(d2) > 2) window.scrollTo(0, window.scrollY + d2); break; } } } catch(x) {} }
+    }
   }
 
   /* ───────────── 🌐 시황 ───────────── */
