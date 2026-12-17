@@ -553,3 +553,29 @@
     CI.__calm = 1; W.setInterval = CI;
   }
 })();
+
+/* ⏱ 12/17 사용자 「켜면 흰 화면 20초 · 다 켜지는 데 30초」 — 크롬에선 1~4초라 폰에서 무엇이 느린지 직접 재야 함
+   켤 때 첫 화면(한 문장 카드)이 뜨기까지 8초 넘으면: 틀(index.html) 받는 시간 · 서비스 워커 여부 · 새 버전 다시 열기 여부 · 가장 늦은 자료 3개(어느 서버·몇 초)를 익명 오류 기록에 「slow」로 남김 */
+(function(){
+  var W = window, D = document, T = Date.now(), sent = 0;
+  try { if (navigator.webdriver) return; } catch(e) {}
+  function host(u){ try { var a = new URL(u); return (a.hostname.indexOf("sslip") >= 0 ? "오라클" : a.hostname.indexOf("github.io") >= 0 ? "깃헙페이지" : a.hostname.indexOf("githubusercontent") >= 0 ? "깃헙원본" : a.hostname.split(".").slice(-2, -1)[0]) + ":" + a.pathname.split("/").pop().slice(0, 18); } catch(e) { return "?"; } }
+  function rep(why){
+    if (sent) return; sent = 1;
+    try {
+      var nv = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {}, el = Math.round((Date.now() - T) / 100) / 10;
+      var html = nv.responseEnd ? Math.round(nv.responseEnd / 100) / 10 : -1, dcl = nv.domContentLoadedEventEnd ? Math.round(nv.domContentLoadedEventEnd / 100) / 10 : -1;
+      var rs = (performance.getEntriesByType("resource") || []).filter(function(x){ return x.duration > 1500; }).sort(function(a, b){ return b.duration - a.duration; }).slice(0, 3)
+        .map(function(x){ return host(x.name) + " " + Math.round(x.duration / 100) / 10 + "초"; }).join(" / ");
+      var tot = html + el;
+      if (W.chErr) chErr("slow", "켜기 느림 " + why, "", " · 틀 " + html + "초 · DOM " + dcl + "초 · 첫화면 +" + el + "초 · sw " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "o" : "x") + (/[?&]v=/.test(location.search) ? " · 새버전재시작" : "") + (rs ? " · 늦은것 " + rs : "") + " · v" + (typeof APPV !== "undefined" ? APPV : ""));
+    } catch(e) {}
+  }
+  var nv0 = performance.timing || {}, base = (nv0.navigationStart || T);
+  (function chk(){
+    var since = (Date.now() - base) / 1000;
+    if (D.querySelector("#main .say-head")){ if (since > 8) rep(Math.round(since) + "초"); return; }
+    if (since > 40) return rep("40초 넘음");
+    setTimeout(chk, 500);
+  })();
+})();
