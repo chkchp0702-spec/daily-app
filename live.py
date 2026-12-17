@@ -136,7 +136,7 @@ def main():
     for x in rows:
         m = meta.get(x["c"])
         if m:
-            r_ = sub_of(m[0], m[1])
+            r_ = sub_of(m[0], m[1], x["c"])
             if r_:
                 by_s[r_[0]].append(x); SUBI[r_[0]] = r_
             if m[1]:

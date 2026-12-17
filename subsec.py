@@ -61,10 +61,45 @@ for _k, _ic, _nm, _p, _inds in SUB:
     for _i in _inds:
         _EXACT[_i] = (_k, _ic, _nm, _p)
 META = {k: {"icon": ic, "name": nm, "p": p} for k, ic, nm, p, _ in SUB}
+# 🔋 12/17 사용자 「둘 다 바꿔」 — 야후 업종표가 배터리 셀·소재를 「전기장비」「특수화학」으로 넣어 🇰🇷 「전력장비」 대표에 LG에너지솔루션·에코프로비엠이 나왔음
+#   → 한국 2차전지 셀·양극재·음극재·전해질·동박·분리막 종목은 종목코드로 「2차전지」 세부 섹터에 (앱 pb1207.js KRB 와 같은 목록 · 늘리면 둘 다)
+KR_BATT = {"373220", "006400", "003670", "247540", "066970", "020150", "450080", "086520", "361610", "005070",
+           "348370", "078600", "278280", "393890", "121600", "336370"}
+BATT = ("battery", "🔋", "2차전지", "Industrials")
+META["battery"] = {"icon": BATT[1], "name": BATT[2], "p": BATT[3]}
 
 
-def sub_of(sector, industry):
-    """(큰 섹터, 업종) → (key, 아이콘, 이름, 큰 섹터) · 스팩·빈 섹터는 None"""
+def kr_sec_list(flow, compass_sectors):
+    """🔋 12/17 한국 업종 목록(compass KR sectors)에 「2차전지」가 아직 없으면 flow_kr 종목(시총 상위 300)으로 나눠 계산
+       — 2차전지 종목이 섞인 업종은 그 종목을 뺀 시총가중 20·5일 등락으로, 2차전지는 새 줄로 (compass 와 같은 시총가중) · 앱 pb1207.js krSecs 와 같은 셈"""
+    L = [dict(x) for x in (compass_sectors or []) if x.get("r20") is not None]
+    if any(x.get("name") == BATT[2] for x in L) or not flow:
+        return L
+    S = [x for x in flow.get("stocks", []) if x.get("r20") is not None and x.get("mc")]
+    def w(xs, k):
+        t = sum(x["mc"] for x in xs if x.get(k) is not None)
+        return round(sum(x[k] * x["mc"] for x in xs if x.get(k) is not None) / t, 2) if t else None
+    hit = {x.get("sec") for x in S if x["c"] in KR_BATT}
+    for x in L:
+        if x["name"] in hit:
+            rest = [y for y in S if y.get("sec") == x["name"] and y["c"] not in KR_BATT]
+            allm = sum(y["mc"] for y in S if y.get("sec") == x["name"])
+            if len(rest) >= 3 and allm and 1 - sum(y["mc"] for y in rest) / allm >= 0.1:   # 2차전지가 시총 10% 넘게 섞인 업종만 다시 셈
+                x["r20"], x["r5"], x["adj"] = w(rest, "r20"), w(rest, "r5"), 1; x.pop("r1", None)
+    b = [y for y in S if y["c"] in KR_BATT]
+    if len(b) >= 3:
+        L.append({"name": BATT[2], "r20": w(b, "r20"), "r5": w(b, "r5"), "adj": 1})
+    return L
+
+
+def kr_sec_of(code, sec):
+    return BATT[2] if str(code or "")[:6] in KR_BATT else sec
+
+
+def sub_of(sector, industry, code=None):
+    """(큰 섹터, 업종[, 한국 종목코드]) → (key, 아이콘, 이름, 큰 섹터) · 스팩·빈 섹터는 None"""
+    if code and str(code)[:6] in KR_BATT and str(code)[6:] in ("", ".KS", ".KQ"):
+        return BATT
     ind = (industry or "").strip()
     if not sector or any(s in ind for s in SKIP):
         return None

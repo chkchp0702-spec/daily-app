@@ -101,7 +101,7 @@ def sectors():
     out = {}
     for k, v in sec.items():
         if k.endswith((".KS", ".KQ")) and isinstance(v, list) and len(v) >= 2:
-            r = sub_of(v[0], v[1])
+            r = sub_of(v[0], v[1], k)
             if r:
                 out[k[:6]] = [r[2], r[1]]
     return out

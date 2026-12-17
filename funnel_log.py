@@ -35,11 +35,12 @@ def alloc(shares):
 def picks(flow, sec, shares):
     """앱 ③ 🧲 과 같은 기준: 한국 20일 센 업종 6곳(5일 +) 안 · 담는 시장 · 외국인·기관 5일 모두 순매수 · 20일 +"""
     try:
-        top = [x["name"] for x in sorted([x for x in sec["compass"]["KR"]["sectors"] if x.get("r20") is not None and (x.get("r5") or 0) > 0], key=lambda x: -x["r20"])[:6]]
+        from subsec import kr_sec_list, kr_sec_of   # 🔋 12/17 앱과 같은 업종 목록(2차전지 분리)
+        top = [x["name"] for x in sorted([x for x in kr_sec_list(flow, sec["compass"]["KR"]["sectors"]) if (x.get("r5") or 0) > 0], key=lambda x: -x["r20"])[:6]]
         on = {"P": (shares.get("kospi") or 0) > 0, "Q": (shares.get("kosdaq") or 0) > 0}
-        c = [s for s in flow["stocks"] if s.get("sec") in top and on.get(s.get("m")) and (s.get("f5") or 0) > 0 and (s.get("i5") or 0) > 0 and (s.get("r20") or 0) > 0 and s.get("px")]
+        c = [s for s in flow["stocks"] if kr_sec_of(s["c"], s.get("sec")) in top and on.get(s.get("m")) and (s.get("f5") or 0) > 0 and (s.get("i5") or 0) > 0 and (s.get("r20") or 0) > 0 and s.get("px")]
         c.sort(key=lambda s: -(s["f5"] + s["i5"]))
-        return [{"c": s["c"], "n": s["n"], "m": s["m"], "px": s["px"], "sec": s["sec"]} for s in c[:3]]
+        return [{"c": s["c"], "n": s["n"], "m": s["m"], "px": s["px"], "sec": kr_sec_of(s["c"], s["sec"])} for s in c[:3]]
     except Exception:
         return []
 

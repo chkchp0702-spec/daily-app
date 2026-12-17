@@ -449,7 +449,7 @@ def build(daily, hl, mkt_of, dest, hlh=None):
 
         sec, SUBI = defaultdict(list), {}
         for x in rows:
-            r_ = sub_of(x["sec"], x["ind"])
+            r_ = sub_of(x["sec"], x["ind"], x["s"])
             if r_:
                 sec[r_[0]].append(x)
                 SUBI[r_[0]] = r_
