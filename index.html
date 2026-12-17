@@ -11,7 +11,10 @@
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="icon.png?v=2">
 <link rel="icon" href="icon-192.png?v=2">   <!-- ⚡ 10/31 B10 탭 아이콘은 작은 그림(165KB→작게) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- ⚡ 12/17 사용자 「켜면 흰 화면 20초」 — 글꼴 CSS(jsdelivr 외부 서버)가 화면 그리기를 막는 자리(head)에 있었고, 응답이 「불투명」이라 서비스 워커가 저장도 못 해 켤 때마다 인터넷에서 다시 받았음
+     → 그 서버가 느린 망에선 받을 때까지 흰 화면. 이제 화면을 막지 않고(먼저 기본 글꼴로 그리고 오면 바뀜) · crossorigin 으로 받아 서비스 워커가 저장(두 번째부터 인터넷 안 씀) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <!-- marked·pdf.js 는 처음 쓸 때만 받음 (10/11: 첫 화면이 300KB 덜 기다림) — loadLib() -->
 <style>
 :root{
@@ -1800,7 +1803,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261217e";
+var APPV = "20261217f";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
