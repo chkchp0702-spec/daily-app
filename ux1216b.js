@@ -137,7 +137,7 @@
             if (ps >= 2 && ps < 8 && gk && gk.length >= 5){ var L1 = leaves(m), hit = 0;
               gk.forEach(function(k){ var x = L1[k]; if (x){ var r1 = x.el.getBoundingClientRect(); if (r1.top < vh * 1.2 && r1.bottom > 0) hit++; } });
               like = hit >= gk.length * 0.6; W.__g1216n.lk = [hit, gk.length]; }
-            if ((ps >= 2 && like) || ps >= 8 || Date.now() - t1 > 10000) return swap();
+            if ((ps >= 2 && like) || ps >= 8 || Date.now() - t1 > 4000) return swap();   // ⚡ 12/17 늦어도 10→4초
             setTimeout(chk, 100); })(); }
         return;
       }

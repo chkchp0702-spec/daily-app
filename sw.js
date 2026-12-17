@@ -3,9 +3,9 @@
    · 앱 파일(js·css·그림, ?v= 붙은 것): 한 번 받으면 버전이 바뀔 때까지 저장본 → 두 번째부터 바로 뜸
    · 첫 화면(index.html): 새로 받기, 끊기면 저장본
    · 10/11: 저장본을 보여 줄 땐 X-From-Cache·X-Saved-At 머리표 + 화면에 메시지 → 위쪽 「⚠ 연결이 느려 HH:MM 저장본」 띠 · 앱 파일 저장소 이름에 버전 */
-var VER = "20261217c";                                  // 앱 버전과 같이 올림 → 옛 ?v= 파일 저장본은 activate 때 지움
+var VER = "20261217d";                                  // 앱 버전과 같이 올림 → 옛 ?v= 파일 저장본은 activate 때 지움
 try { importScripts("easy.js?v=4"); } catch(x) {}         // 🗣 10/28 쉬운 말 — 푸시 알림 글도 (못 불러와도 알림은 그대로)
-var DC = "ch-data-v1", SC = "ch-static-" + VER;
+var DC = "ch-data-v1", SC = "ch-static";               // ⚡ 12/17 「새로 켜면 흰 화면 20초·다 켜지는 데 30초」 — 전엔 앱 버전이 오를 때마다(하루 여러 번) 앱 파일 저장본을 통째로 지워 50여 개를 다시 받았음 → 이제 하나로 두고 바뀐 파일(?v= 다른 것)만 새로 받음
 var BC = "ch-bundle";                                    // 📦 11/18 앱 조각(app.bNN.js?v=내용해시) — 내용이 같으면 주소가 같으니 앱 버전이 올라가도 안 지움(바뀐 조각만 새로 받음)
 self.addEventListener("install", function(){ self.skipWaiting(); });
 self.addEventListener("activate", function(e){ e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return [DC, SC, BC, "ch-page", "ch-lib", "ch-badge"].indexOf(k) < 0; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); })); });
@@ -31,7 +31,7 @@ function netFirst(req, name, wait, cid){
       var serveOld = function(m, why){ done = true; stale = true; var at = +(m.headers.get("X-Saved-At") || 0);
         tell(cid, {t: "stale", url: req.url, at: at, why: why}); ok(marked_(m)); };
       var t = setTimeout(function(){ old.then(function(m){ if (m && !done) serveOld(m, "slow"); }); }, wait);
-      setTimeout(function(){ if (!done) old.then(function(m){ if (done) return; if (m) serveOld(m, "slow"); else { done = true; no(new Error("timeout")); } }); }, 20000);   // 🛡 11/18 16시: 저장본도 없고 응답도 없으면 20초에 끊음(전엔 영영 대기)
+      setTimeout(function(){ if (!done) old.then(function(m){ if (done) return; if (m) serveOld(m, "slow"); else { done = true; no(new Error("timeout")); } }); }, 10000);   // 12/17 20→10초   // 🛡 11/18 16시: 저장본도 없고 응답도 없으면 20초에 끊음(전엔 영영 대기)
       net.then(function(r){
         // 🩹 11/23 자료를 다시 올리는 사이(GitHub Pages 배포 중) 404·5xx 가 오면 저장본이 있을 땐 저장본 — 전엔 오류 응답을 그대로 줘 「못 불러왔어요」(섹터 빈 화면)
         if (!done && r && !r.ok && name === DC){ old.then(function(m){ if (done) return; clearTimeout(t); if (m) serveOld(m, "off"); else { done = true; ok(r); } }); return; }
@@ -46,8 +46,8 @@ function netFirst(req, name, wait, cid){
 function cacheFirst(req, name){
   return caches.open(name).then(function(c){ return c.match(req).then(function(m){ return m || fetch(req).then(function(res){ if (res && res.ok) c.put(req, res.clone()).catch(function(){}); return res; }); }); });
 }
-function bundleFirst(req){   // 저장본 있으면 그것, 없으면 받아 저장하고 같은 조각의 옛 주소(?v= 다른 것)는 지움
-  return caches.open(BC).then(function(c){ return c.match(req).then(function(m){ return m || fetch(req).then(function(res){
+function bundleFirst(req, nm){   // 저장본 있으면 그것, 없으면 받아 저장하고 같은 조각의 옛 주소(?v= 다른 것)는 지움
+  return caches.open(nm || BC).then(function(c){ return c.match(req).then(function(m){ return m || fetch(req).then(function(res){
     if (res && res.ok) c.put(req, res.clone()).then(function(){ var p = new URL(req.url).pathname; return c.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return new URL(k.url).pathname === p && k.url !== req.url; }).map(function(k){ return c.delete(k); })); }); }).catch(function(){});
     if (res && res.ok) return res;
     return c.match(req, {ignoreSearch: true}).then(function(o){ return o || res; }); }).catch(function(e){   // 🔧 11/20 못 받으면(끊김·느린 망) 같은 조각의 다른 ?v= 저장본이라도 — 조각 하나가 통째로 빠져 「feedView is not defined」(11/20 1대 9번)
@@ -78,12 +78,12 @@ self.addEventListener("fetch", function(e){
   // 🩹 12/7 「자료 멈춤」 공지(notice.js · 11/24 GitHub 막힘용)는 끝 — 11/27부터 오라클 서버로 정상. 폰에 남은 옛 첫 화면이 불러도 빈 파일을 줌(공지 안 뜸)
   if (same && /\/notice\.js$/.test(u.pathname)) { e.respondWith(new Response("/* 공지 끝 (12/7) */", {headers: {"Content-Type": "application/javascript"}})); return; }
   // 11/02: 새 버전으로 다시 열 때(주소에 ?v=)는 느려도 새 화면을 기다림 — 4초 만에 옛 화면을 내줘서 고친 것이 폰에 안 들어가던 것
-  if (r.mode === "navigate") { e.respondWith(netFirst(r, "ch-page", /[?&]v=/.test(u.search) ? 20000 : 4000)); return; }   // 🩹 12/7 첫 화면 틀 저장본 바로 띄우기는 되돌림 — 고친 앱이 폰에 늦게 들어갔음(옛 경보 띠가 계속 뜸)
+  if (r.mode === "navigate") { e.respondWith(netFirst(r, "ch-page", /[?&]v=/.test(u.search) ? 5000 : 3000)); return; }   // ⚡ 12/17 새 버전 다시 열 때 흰 화면으로 최대 20초 기다리던 것 → 5초(넘으면 저장본 화면 + 아래 「새 버전」 띠) · 평소 4→3초   // 🩹 12/7 첫 화면 틀 저장본 바로 띄우기는 되돌림 — 고친 앱이 폰에 늦게 들어갔음(옛 경보 띠가 계속 뜸)
   // 10/19: 자료(JSON)는 브라우저 HTTP 캐시(GitHub Pages 10분)를 건너뛰고 늘 서버에 확인 — 장중 10분마다 바뀌는 파일이 옛것으로 보이던 문제
   if (u.hostname === "raw.githubusercontent.com" || /\.sslip\.io$/.test(u.hostname) || (same && /\.json$/.test(u.pathname))) { e.respondWith(quickFirst(new Request(r, {cache: "no-cache"}), DC, /live|_now|ticks/.test(u.pathname) ? 180e3 : 900e3, 3500, e.clientId)); return; }
   if (/cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com/.test(u.hostname)) { e.respondWith(cacheFirst(r, "ch-lib")); return; }   // 주소에 버전이 박힌 외부 도구 — 앱 버전과 무관
   if (same && /\/app\.b\d+\.js$/.test(u.pathname) && u.search) { e.respondWith(bundleFirst(r)); return; }
-  if (same && /\.(js|css|png|webmanifest)$/.test(u.pathname) && u.search) { e.respondWith(cacheFirst(r, SC)); return; }
+  if (same && /\.(js|css|png|webmanifest)$/.test(u.pathname) && u.search) { e.respondWith(bundleFirst(r, SC)); return; }   // 12/17 같은 파일 옛 ?v= 저장본은 새 것 받을 때 지움
 });
 /* 📛 10/31 C2 앱 아이콘 숫자 배지 — 알림이 올 때마다 +1 (앱을 열어 홈을 보면 0으로). 숫자는 ch-badge 저장소에 */
 function badgeN(){ return caches.open("ch-badge").then(function(c){ return c.match("n").then(function(m){ return m ? m.text() : "0"; }); }).then(function(t){ return +t || 0; }).catch(function(){ return 0; }); }
