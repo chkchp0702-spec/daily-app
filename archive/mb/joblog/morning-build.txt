@@ -1,54 +1,24 @@
-20261216T223704Z.log
-▶ 검산 data/2026-12-17.json
-⚔️ 1:1 대결 새로움 OK — 스콧 베센트 (美 재무장관) vs 미셸 보먼 (연준 부의장 · 금융감독)
+20261217T215604Z.log
+▶ 검산 data/2026-12-18.json
+⚔️ 1:1 대결 새로움 OK — Lynx Equity (美 반도체 리서치) vs 웰스파고 (美 반도체 리서치)
 
 🎯 예고 규칙: 통과
 💬 고객 질문 답 25개 OK
 항목                               입력                 수집                           차이         판정
-S&P500                           6,974              6,974 (4:15 PM EST)          -0         OK
-나스닥 / 美 반도체                      23,449             23,448 (4:15 PM EST)         +0         OK
-美 10년 금리                         4.90%              4.90 (2026-12-16)            +0.00      OK
-코스피 / 코스닥                        5,040              5,040 (12/16/26 JST)         +0         OK
-외국인 코스피 (12/16)                  −9,316억            -9,316 (2026-12-16)          +0         OK
-VIX / 원·달러 / 금                   23.7               23.7 (12/16 17:00)           -0.0       OK
-series foreign_kospi 2026-12-16  -9316              -9,316 (2026-12-16)          +0         OK
-series us10y 2026-12-16          4.9                4.90 (2026-12-16)            +0.00      OK
+S&P500                           7,197              7,197 (4:15 PM EST)          +0         OK
+나스닥 / 美 반도체                      24,420             24,420 (4:15 PM EST)         -0         OK
+美 10년 금리                         4.99%              4.99 (2026-12-17)            +0.00      OK
+코스피 / 코스닥                        5,154              5,154 (12/17/26 JST)         +0         OK
+외국인 코스피 (12/17)                  −4,259억            -4,259 (2026-12-17)          +0         OK
+VIX / 원·달러 / 금                   20.4               20.4 (4:15 PM EST)           +0.0       OK
+series foreign_kospi 2026-12-17  -4259              -4,259 (2026-12-17)          +0         OK
+series us10y 2026-12-17          4.99               4.99 (2026-12-17)            +0.00      OK
 
 어긋남 0건 — 통과
-Crumb fetch rate-limited (HTTP 429), continuing without crumb
-집중:  · 나라 1위 중국 · 성적 41/84
+집중: 반도체 / 혁신 성장 · 나라 1위 일본 · 성적 41/85
 ▶ 리포트 만들기
-[Market_Strategy_Report_2026_12_17_AM] pages=8 p1:+159px p2:+202px p3:+97px p4:+542px p5:+235px p6:+67px p7:+90px p8:+73px
-[Market_Strategy_Summary_2026_12_17_AM] pages=1 p1:+211px
-장부 갱신: ledger/ledger.json (2026-12-17)
-완료 → /srv/msr/runs/morning-build.f9nNs9/repo/reports/2026-12-17_AM
-완료 → /srv/msr/runs/morning-build.f9nNs9/repo/docs/index.html (2026-12-17 AM)
-Crumb fetch rate-limited (HTTP 429), continuing without crumb
-/srv/msr/runs/morning-build.f9nNs9/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-/srv/msr/runs/morning-build.f9nNs9/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-포트 -3.83% vs S&P -8.88% · 53거래일 · 빠진 시세 []
-Crumb fetch rate-limited (HTTP 429), continuing without crumb
-HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
-HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
-$CFLT: possibly delisted; no timezone found
-$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-16)
-
-2 Failed downloads:
-['CFLT']: possibly delisted; no timezone found
-['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-16)
-기본 -3.83% · 킥 -8.92% · 슬리브 -13.95% · 거래 13 · 들고 있는 것 0
-Crumb fetch rate-limited (HTTP 429), continuing without crumb
-🗓 빈 종가 채움 0칸 · []
-/srv/msr/runs/morning-build.f9nNs9/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  x = d + pd.Timedelta(days=1)
-🎯 집중 🔴 아님(S&P 200일선 -5.4%) · -5.19% vs S&P -8.88% · 기본 -3.83 · 킥 -8.92
-홈 · 성적표 7줄 · 신호 색인 246종목 · 단타 오늘 0건
-push.sh: 올림 (1번째)
-보냄 ☕ 12/17 오늘 한 줄 · 아침판 | ⚡ 핵심 소비 +0.7%(예상 0.4%) → 美 10년 4.90%·금 −1.7%인데 SMH +5.5% — 주식이 금리를 무시
-🎯 집중 테마 없음 · LIT 7일째 · SMH 38→2위
-💼 비중 변경: 🧭 전력·인프라 13→11(예고② 12/16 XLU>SPY ✗ 약속) · 금융 6→8(예…
-🎯 어제 예고 보류 ✗ ✗ — 앱에서 결과 보기
-아침 알림 보냄
-✅ 리포트 올림: reports/2026-12-17_AM
+[Market_Strategy_Report_2026_12_18_AM] pages=8 p1:+98px p2:+220px p3:+12px p4:+74px p5:+176px p6:+103px p7:+56px p8:+59px
+  !! page 3: content bottom 3309 vs footer 3321 (여유 12px < 40)
+[Market_Strategy_Summary_2026_12_18_AM] pages=1 p1:+91px
+빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
+✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
