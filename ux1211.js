@@ -78,6 +78,17 @@
     grid().forEach(function(g){ if ((g.key === "kospi" || g.key === "sp500") && g.chg != null && Math.abs(g.chg) > Math.abs(m)){ m = g.chg; k = g.key; } });
     return Math.abs(m) >= BIG ? {k: k, v: m} : null;
   }
+  /* 🔧 12/17 「📋 고객에게 보내기」 글 — 12/16 한 줄 접기 때 이 함수가 빠져 누르면 「text is not defined」 오류였음 */
+  function text(RS){
+    var t = ["🧾 최근 주문 · 그 뒤"];
+    RS.forEach(function(R){
+      var o = R.o, dir = o.from == null ? "주식 " + o.to + "%" : "주식 " + o.from + "→" + o.to + "%";
+      var rr = R.parts.map(function(p){ return p.r == null ? NM[p.k] + " 값 없음" : NM[p.k] + " " + sg(p.r) + "%"; }).join(" · ");
+      t.push("· " + label(R) + " " + md(o.d) + " " + dir + (R.td != null ? " (" + (R.td === 0 ? "오늘 판정" : R.td + "거래일째") + ")" : "") + " → 그 뒤 " + rr + (R.eff != null ? " · 100만원이면 " + effTxt(R.eff) : ""));
+    });
+    t.push("※ 주문 날 종가 → 지금 · 세금·비용 뺀 어림 · 과거 결과이며 앞으로를 보장하지 않음");
+    return t.join("\n");
+  }
   var ATOPEN = false;
   function html(RS, big){   /* 🧊 12/16 11차 ⑨ 한 줄로 접음(크게 움직인 날은 펼침) · ⑬ 📼 지난 판정 기록 줄 */
     var sum = RS.map(function(R){ return e(label(R)).replace(/\s*S&amp;P500·나스닥100/, "") + (R.eff != null ? " " + effTxt(R.eff).replace(/^바꾼 /, "") : ""); }).slice(0, 2).join(" · ");

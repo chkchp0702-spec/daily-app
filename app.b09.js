@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … shelter.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1333, 1522, 1660, 1840, 1997, 2112, 2160, 2379, 2436, 2480]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1333, 1522, 1671, 1851, 2008, 2123, 2171, 2390, 2447, 2491]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -1599,6 +1599,17 @@ __bk(97);
     var m = 0, k = "";
     grid().forEach(function(g){ if ((g.key === "kospi" || g.key === "sp500") && g.chg != null && Math.abs(g.chg) > Math.abs(m)){ m = g.chg; k = g.key; } });
     return Math.abs(m) >= BIG ? {k: k, v: m} : null;
+  }
+  /* 🔧 12/17 「📋 고객에게 보내기」 글 — 12/16 한 줄 접기 때 이 함수가 빠져 누르면 「text is not defined」 오류였음 */
+  function text(RS){
+    var t = ["🧾 최근 주문 · 그 뒤"];
+    RS.forEach(function(R){
+      var o = R.o, dir = o.from == null ? "주식 " + o.to + "%" : "주식 " + o.from + "→" + o.to + "%";
+      var rr = R.parts.map(function(p){ return p.r == null ? NM[p.k] + " 값 없음" : NM[p.k] + " " + sg(p.r) + "%"; }).join(" · ");
+      t.push("· " + label(R) + " " + md(o.d) + " " + dir + (R.td != null ? " (" + (R.td === 0 ? "오늘 판정" : R.td + "거래일째") + ")" : "") + " → 그 뒤 " + rr + (R.eff != null ? " · 100만원이면 " + effTxt(R.eff) : ""));
+    });
+    t.push("※ 주문 날 종가 → 지금 · 세금·비용 뺀 어림 · 과거 결과이며 앞으로를 보장하지 않음");
+    return t.join("\n");
   }
   var ATOPEN = false;
   function html(RS, big){   /* 🧊 12/16 11차 ⑨ 한 줄로 접음(크게 움직인 날은 펼침) · ⑬ 📼 지난 판정 기록 줄 */
