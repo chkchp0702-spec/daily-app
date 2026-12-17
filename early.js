@@ -579,3 +579,21 @@
     setTimeout(chk, 500);
   })();
 })();
+
+/* 📮 12/17 ntfy.sh 가 12/16 밤부터 웹페이지에서 보낸 글을 전부 막음(403 blocked · 어느 사이트든) → 사용 현황·오류 기록·의견함·예측 게임·관심종목 동기화 등이 하루 넘게 안 들어갔음
+   고침: 앱이 보내는 기록을 ntfy 대신 우리 오라클 서버 기록 칸(/log/<주제> · ops/chlog.py)에 직접 쌓음 — 서버는 저장만, GitHub 작업이 거기서 읽어 감(ntsrc.py)
+   기록 칸이 안 되면 예전처럼 ntfy 로 보냄. 받기(GET)·내 폰 알림 시험 같은 다른 주제는 그대로 */
+(function(){
+  var F = window.fetch; if (!F || F.__log) return;
+  var SRV = window.__MSR_SRV || "https://168-110-49-71.sslip.io/";
+  var OK = {"chkchp-ch-open": 1, "chkchp-daily-5821": 1, "chkchp-ch-vote": 1, "chkchp-ch-sync": 1, "chkchp-ch-idea-x7m2q": 1, "chkchp-ch-diag-p4k9": 1, "chkchp-ch-pdzreq-k4r8": 1, "chkchp-ch-pdferr": 1, "chkchp-ch-pdfreq": 1};
+  var RX = /^https:\/\/ntfy\.sh\/([A-Za-z0-9_-]*)(\?[^#]*)?$/, BAD = 0;
+  var lf = function(input, init){
+    var u = typeof input === "string" ? input : "", m = RX.exec(u), meth = String((init && init.method) || "GET").toUpperCase();
+    if (!m || meth === "GET" || BAD > 2 || (m[1] && !OK[m[1]])) return F.apply(this, arguments);
+    var self = this, args = arguments, i2 = {}; for (var k in (init || {})) i2[k] = init[k];
+    return F.call(window, SRV + "log/" + m[1] + (m[2] || ""), i2).then(function(r){ if (r.ok) return r; if (r.status >= 500 || r.status === 404) BAD++; return F.apply(self, args); },
+      function(){ BAD++; return F.apply(self, args); });
+  };
+  lf.__log = 1; lf.__mir = F.__mir; lf.__to = F.__to; lf.__srv = F.__srv; lf.__one = F.__one; lf.__real = F.__real; window.fetch = lf;
+})();

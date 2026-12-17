@@ -94,7 +94,8 @@ def sync_users():
     path = os.path.join(X.OUT, "users.json")
     U = X.jl(path, {}) or {}
     try:
-        txt = http(f"https://ntfy.sh/{SYNC}/json?poll=1&since=24h", timeout=30)
+        from ntsrc import both   # 📮 12/17 ntfy + 서버 기록 칸
+        txt = both(f"https://ntfy.sh/{SYNC}/json?poll=1&since=24h", 30)
     except Exception as e:
         P("동기화 실패", e)
         return U

@@ -37,7 +37,8 @@ def symbols():
         for it in u.get("wl") or []:
             S[str(it[0])] = str(it[1] if len(it) > 1 else it[0])
     try:   # 막 담은 종목(아직 users.json 에 없는 것)
-        for line in http("https://ntfy.sh/chkchp-ch-sync/json?poll=1&since=48h", 30).splitlines():
+        from ntsrc import both   # 📮 12/17 ntfy + 서버 기록 칸
+        for line in both("https://ntfy.sh/chkchp-ch-sync/json?poll=1&since=48h", 30).splitlines():
             try:
                 ev = json.loads(line)
                 if ev.get("event") != "message":

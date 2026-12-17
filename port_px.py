@@ -460,8 +460,8 @@ def ntfy_reqs(Pi):
     """앱에서 보낸 요청: 본문 「코드|이름」 (최근 24시간 · 처리한 id 는 seen 에)"""
     import urllib.request
     try:
-        r = urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/%s/json?poll=1&since=24h" % REQ_TOPIC, headers={"User-Agent": "ch-investing-pdz"}), timeout=30)
-        lines = r.read().decode("utf-8", "ignore").splitlines()
+        from ntsrc import both   # 📮 12/17 ntfy + 서버 기록 칸
+        lines = both("https://ntfy.sh/%s/json?poll=1&since=24h" % REQ_TOPIC, 30).splitlines()
     except Exception as x:
         print("ntfy 못 읽음", x); return []
     seen, out = set(Pi.get("seen") or []), []

@@ -48,7 +48,8 @@ def main():
         db = {"items": [], "seen": []}
     seen = set(db.get("seen", []))
     by_id = {x["id"]: x for x in db["items"]}
-    lines = get(f"https://ntfy.sh/{TOPIC}/json?poll=1&since=all").splitlines()
+    from ntsrc import both   # 📮 12/17 ntfy + 서버 기록 칸
+    lines = both(f"https://ntfy.sh/{TOPIC}/json?poll=1&since=all").splitlines()
     new = []
     for ln in lines:
         try:

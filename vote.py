@@ -67,8 +67,8 @@ def main():
     raw_votes = V.setdefault("raw", {})          # {day: {기기: [p, 별명, "HH:MM"]}}
     seen = set(V.get("seen") or [])
     try:
-        req = urllib.request.Request(f"https://ntfy.sh/{TOPIC}/json?poll=1&since=14h", headers={"User-Agent": "ch-investing-vote"})
-        raw = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", errors="ignore")
+        from ntsrc import both   # 📮 12/17 ntfy + 서버 기록 칸
+        raw = both(f"https://ntfy.sh/{TOPIC}/json?poll=1&since=14h", 60)
     except Exception as e:
         print("ntfy 실패", e)
         raw = ""

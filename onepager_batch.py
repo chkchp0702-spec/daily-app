@@ -82,7 +82,8 @@ def poll(limit=5):
     since = open(SINCE).read().strip() if os.path.exists(SINCE) else "12h"
     url = f"https://ntfy.sh/{REQ_TOPIC}/json?poll=1&since={since}"
     try:
-        raw = urllib.request.urlopen(url, timeout=30).read().decode("utf-8")
+        from ntsrc import both   # 📮 12/17 ntfy + 서버 기록 칸
+        raw = both(url, 30)
     except Exception as e:
         print("요청 읽기 실패", e)
         return

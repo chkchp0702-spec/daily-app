@@ -37,7 +37,7 @@ jobs:
         id: q
         if: steps.m.outputs.mode == 'request'
         run: |
-          N=$(curl -s "https://ntfy.sh/chkchp-ch-pdfreq/json?poll=1&since=2h" | grep -c '"event":"message"' || true)
+          N=$( { curl -s "https://ntfy.sh/chkchp-ch-pdfreq/json?poll=1&since=2h"; echo; curl -s "https://168-110-49-71.sslip.io/log/chkchp-ch-pdfreq/json?poll=1&since=2h"; } | grep -c '"event": \?"message"' || true)   # 📮 12/17 서버 기록 칸도
           echo "n=$N" >> "$GITHUB_OUTPUT"; echo "신청 $N건"
       - uses: actions/checkout@v4
         if: steps.m.outputs.mode != 'request' || steps.q.outputs.n != '0'
