@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1130_overnight.json
 - market/lab/k1130_whyflip.json
 - market/lab/k1201_bigall.json
 - market/lab/k1201_topcap.json
@@ -191,6 +190,7 @@
 - market/lab/k1215_portgreen.json
 - market/lab/k1215_varmgd.json
 - market/lab/k1216_horizon.json
+- market/lab/k1216_tsmom.json
 - market/lab/kr_flow_hist.json
 - market/lab/nt_shadow.json
 - market/lab/pick_shadow.json
