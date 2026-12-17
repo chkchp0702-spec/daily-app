@@ -5,9 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          O="Origin: https://chkchp0702-spec.github.io"
-          echo "== OPTIONS"; curl -s -i -X OPTIONS -H "$O" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: title" https://ntfy.sh/chkchp-probe-1217 | head -20
-          echo "== POST with Origin"; curl -s -i -X POST -H "$O" -d "from-actions-origin" https://ntfy.sh/chkchp-probe-1217 | head -25
-          echo "== POST no Origin"; curl -s -i -X POST -d "from-actions-plain" https://ntfy.sh/chkchp-probe-1217 | head -12
-          echo "== POST Safari UA + Origin"; curl -s -i -X POST -H "$O" -A "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1" -d "from-actions-ios" https://ntfy.sh/chkchp-probe-1217 | head -12
-          echo "== poll"; curl -s "https://ntfy.sh/chkchp-probe-1217/json?poll=1&since=1h" | head -10
+          for O in "https://example.com" "https://chkchp0702-spec.github.io" "https://foo.github.io" "https://claude.ai" "null"; do echo "== $O"; curl -s -o /dev/null -w "%{http_code}\n" -X POST -H "Origin: $O" -d "x" https://ntfy.sh/chkchp-probe-1217; done
+          echo "== referer only"; curl -s -o /dev/null -w "%{http_code}\n" -X POST -H "Referer: https://chkchp0702-spec.github.io/daily-app/" -d "x" https://ntfy.sh/chkchp-probe-1217
+          echo "== other topic gh origin"; curl -s -o /dev/null -w "%{http_code}\n" -X POST -H "Origin: https://chkchp0702-spec.github.io" -d "x" https://ntfy.sh/zz-random-topic-91827
