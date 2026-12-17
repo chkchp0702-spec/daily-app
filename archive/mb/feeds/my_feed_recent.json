@@ -1,6 +1,6 @@
 {
-"at": "2026-12-17 09:30",
-"trim": "최근 36시간 · 986/1088개 · 본문 1500자까지",
+"at": "2026-12-17 09:45",
+"trim": "최근 36시간 · 984/1087개 · 본문 1500자까지",
 "sources": [
 {
 "id": "james_lee_advisors",
@@ -107,7 +107,7 @@
 "name": "김현석 (자본주의 바이어스)",
 "who": "김현석 · 글로벌 시장",
 "ok": true,
-"n": 57,
+"n": 60,
 "url": "https://t.me/s/kimu_nim"
 },
 {
@@ -134,7 +134,7 @@
 "name": "뉴스 · 금리·환율·경제",
 "who": "구글 뉴스 검색",
 "ok": true,
-"n": 28,
+"n": 29,
 "url": "https://news.google.com/rss/search?q=%EA%B8%88%EB%A6%AC+OR+%ED%99%98%EC%9C%A8+OR+%EC%97%B0%EC%A4%80+OR+%EB%AC%BC%EA%B0%80+OR+%EA%B2%BD%EA%B8%B0+when:1d&hl=ko&gl=KR&ceid=KR:ko"
 },
 {
@@ -179,7 +179,7 @@
 "name": "한국경제 증권",
 "who": "언론사 RSS",
 "ok": true,
-"n": 30,
+"n": 29,
 "url": "https://www.hankyung.com/feed/finance"
 },
 {
@@ -188,7 +188,7 @@
 "name": "매일경제 증권",
 "who": "언론사 RSS",
 "ok": true,
-"n": 29,
+"n": 26,
 "url": "https://www.mk.co.kr/rss/50200011/"
 },
 {
@@ -206,7 +206,7 @@
 "name": "Yahoo Finance",
 "who": "언론사 RSS",
 "ok": true,
-"n": 18,
+"n": 17,
 "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,%5EIXIC,%5EDJI,NVDA,AAPL&region=US&lang=en-US"
 },
 {
@@ -260,7 +260,7 @@
 "name": "News · Bloomberg 전체",
 "who": "Google News (bloomberg.com)",
 "ok": true,
-"n": 16,
+"n": 17,
 "url": "https://news.google.com/rss/search?q=site:bloomberg.com+when:1d&hl=en-US&gl=US&ceid=US:en"
 },
 {
@@ -269,7 +269,7 @@
 "name": "뉴스 · 블룸버그 인용",
 "who": "구글 뉴스 검색 (한국 언론이 전한 블룸버그)",
 "ok": true,
-"n": 11,
+"n": 13,
 "url": "https://news.google.com/rss/search?q=%EB%B8%94%EB%A3%B8%EB%B2%84%EA%B7%B8+when:1d&hl=ko&gl=KR&ceid=KR:ko"
 },
 {
@@ -278,7 +278,7 @@
 "name": "Reuters 비즈니스·시장",
 "who": "구글뉴스 site:reuters.com",
 "ok": true,
-"n": 18,
+"n": 19,
 "url": "https://news.google.com/rss/search?q=site:reuters.com+(markets+OR+business+OR+stocks)+when:1d&hl=en-US&gl=US&ceid=US:en"
 },
 {
@@ -386,7 +386,7 @@
 "name": "SCMP 비즈니스",
 "who": "언론사 RSS",
 "ok": true,
-"n": 20,
+"n": 19,
 "url": "https://www.scmp.com/rss/92/feed"
 },
 {
@@ -458,7 +458,7 @@
 "name": "연합뉴스 경제",
 "who": "언론사 RSS",
 "ok": true,
-"n": 11,
+"n": 12,
 "url": "https://www.yna.co.kr/rss/economy.xml"
 },
 {
@@ -467,7 +467,7 @@
 "name": "연합뉴스 마켓",
 "who": "언론사 RSS",
 "ok": true,
-"n": 11,
+"n": 9,
 "url": "https://www.yna.co.kr/rss/market.xml"
 },
 {
@@ -512,7 +512,7 @@
 "name": "조선비즈 증권",
 "who": "구글뉴스 site:biz.chosun.com",
 "ok": true,
-"n": 6,
+"n": 5,
 "url": "https://news.google.com/rss/search?q=site:biz.chosun.com+when:1d&hl=ko&gl=KR&ceid=KR:ko"
 },
 {
@@ -528,7 +528,7 @@
 "id": "thebell",
 "kind": "news",
 "name": "더벨(자본시장)",
-"who": "구글뉴스 site:thebell.co.kr → 빙 뉴스로 대신",
+"who": "구글뉴스 site:thebell.co.kr",
 "ok": true,
 "n": 20,
 "url": "https://news.google.com/rss/search?q=site:thebell.co.kr+when:1d&hl=ko&gl=KR&ceid=KR:ko"
@@ -539,104 +539,187 @@
 "name": "뉴스 · 해외 증시(한글)",
 "who": "구글 뉴스 검색",
 "ok": true,
-"n": 7,
+"n": 9,
 "url": "https://news.google.com/rss/search?q=%EB%89%B4%EC%9A%95%EC%A6%9D%EC%8B%9C+OR+%EB%82%98%EC%8A%A4%EB%8B%A5+OR+%EC%97%94%EB%B9%84%EB%94%94%EC%95%84+OR+%EC%9D%BC%EB%B3%B8%EC%A6%9D%EC%8B%9C+OR+%EC%A4%91%EA%B5%AD%EC%A6%9D%EC%8B%9C+OR+%ED%99%8D%EC%BD%A9%EC%A6%9D%EC%8B%9C+when:1d&hl=ko&gl=KR&ceid=KR:ko"
 }
 ],
 "new": [
-"n/httpskrinvestingcomnewscommoditiesnewsarticle2212500",
-"n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212497",
-"n/httpskrinvestingcomnewsstockmarketnewsarticle2212498",
-"n/httpskrinvestingcomnewsearningsarticle2212495",
-"n/httpskrinvestingcomnewsstockmarketnewsarticle2212494",
-"n/tnewsusstockfuturesupbeataftertechreboundboostswallst5091347",
-"n/httpswwwmkcokrnewsstock12236429",
-"n/httpswwwynacokrviewAKR20261217037751008",
-"n/huTmJlbGk1T1c0Z2pLbHpMYkJUMVEzVmtTT3JMVU9fTXRrX1lOT2VZb3Moc5",
-"n/G1LdVpCUHYzTEYtclhockUyNURjaWpnS2Vza1hQMjdmWDNuS0JtbUVhdwoc5",
-"n/Fsc3R5bGZRLW5BREJmc2RiVmxRb2tiemc5ODhlWF9pM3BaOXZ0amRoZHYoc5",
-"jeunkim/224519835421",
-"YeouidoStory2/121243",
-"n/GdRRnNfRHp2Sno1d1lVZWstU0pELUZNMWQtRHlqTkZybGtuYVc5V05zUQoc5",
-"n/XRxaXRsV2ljeTdjVW9MMFRvLW5MMG9UaVpLcmVmQzBTeGljQWc1cnFFZwoc5",
-"n/httpswwwmkcokrnewsstock12236413",
-"n/R3Q2d3OEFUdHRWa0o5aFFSVGpwSzZ6Q3RMTERsaUd3aHpBTWlwaFZ3Ymcoc5",
-"n/nOTZSaklPV2lTZkZZSFZ0TzJDM08taFlRWlhpMjk2MkpoQVoxTWN5QXU2oc5",
-"n/httpswwwmkcokrnewsstock12236412",
-"n/HBOc0k3SWRfT3FCM3hqYkVUY2FiUkpyekpwSnVsUXJqTG41UFo2OFRzaQoc5",
-"kimu_nim/54199",
-"n/Gp2T1JyZFBGSFZvaVNObk5IQ1RPYVlEVzNWYmRxc2N4azFySGx2dk0xdQoc5",
-"n/WtWMGc2QlZBTE5yUGQ0ZFZObTA3T25ORlRvSTVPQWl6a24zMkFpeTYyRQoc5",
-"n/httpswwwynacokrviewAKR20261217042200054",
-"n/httpwwwedailycokrnewsnewspathaspnewsid33875846645679504",
-"n/E4xdUJzWmVmQ3JxM3lHU0pTdmlSeFB2U3A2eFRHdXNvOU5yNk83enlTUgoc5",
-"n/kwR3Jpc2NRVG9wRUNqZEVvRm1Ubzg3T3JLVEhzdlNmQ0VUZm81M041Tk4oc5",
-"n/httpswwwynacokrviewAKR20261217039900008",
-"kimu_nim/54196",
-"kimu_nim/54197",
-"kimu_nim/54198",
-"n/BOTFhocjNmMFFrWmd4TWgzYVdKUWRvbEtHQkd4c2hUTnFaUnM1VEF2c1Qoc5",
-"n/httpswwwynacokrviewAKR20261217040200008",
-"HANAchina/74134",
-"n/swwwftcomcontent6fbf3c0804f24a4595537e4ffdb92c02syn25a6b1a61",
-"n/NOSmdLRTFyZjJ1bzFJM29NRk85a25DREUzSG1FX1RNa0dFeUxZOXhHa2goc5",
-"n/UpzM1N3NlBzQzBWVDI4ZC14R1A3WWRwNExWeEJxUmlxOFBTYzg1TGM5UQoc5",
-"n/httpswwwynacokrviewAKR20261217039800009",
-"n/5M0laT2dXVUp2NlczQndhRkJVV3JkTkppWk1NZ01uX0MzVVlzcmlsdkdBoc5",
-"n/httpswwwynacokrviewAKR20261217037200008",
-"n/ROG4wNWRSaGFqOTAzbTN3NzBUU2I5ZC1fTHF5dTN4emtuRml2Z0Z1ODJloc5",
-"n/261217globalfundsfavorjapanstocksas2027playbooksmovebeyondai",
-"n/261217australiadecinflationexpectationsfalltolowestsincejuly",
-"n/0261216bankofenglandecbinterestratedecisionsdecember2026html",
-"n/J4N1dRV2pEQjFLZnFGWExVMm9YY1ctd3RjZ2hoN0NuYlFUTDNsdlEzNk0oc5",
-"n/216businessanthropicintalkstoraise17btobuynvidiachipstsrcrss",
-"n/5zc2RidEY5OTNES0ZWa1JhRWN1Ty1iaVMwZUo2ckZ3bl9POWdmMUNWWkEoc5",
-"n/lutm_sourcefeed_news_allutm_mediumreferralfeed_item_typenews",
-"n/LTy1YMUxrVTZqLWpaVGZ1Z0N4c2dGX0R4S1dJWUhMM041YzZpbEdWSFBkoc5",
-"n/mpfc1Y5M3ZpQk5wUjR3OEhwaVlWR1dZNDFGMnNsdWR6aDNpS3FWVWd6WAoc5",
-"n/2tKV2dZaHFTUlM4NUg3UFdEWm5uWnRSRnVmdVhPamRGLXVBb2FmNkpzVgoc5",
-"n/0tveTBGS3BGTkRZeW9zZFI3YURsd25GWFpTbVhDRlFGYWNuTFl1bFYzUQoc5",
-"n/httpwwwedailycokrnewsnewspathaspnewsid01718726645679504",
-"n/GRIVTlIMEFiN2xrWGRQY1pERmFkUXQ1M2tJNTlxcW5MY2RkU2l0T0pGUQoc5",
-"n/ZfSzZoUHo3VGg5WnFpcU5TbjdJQ1k4NEQxV21IX3FaOFV5dGFJeURENGcoc5",
-"n/ItU0NYcXduWTllNFZHejFOQnE3NUlMZ3NpTUgwVlRSR3ZfbTh2YzZEWjUoc5",
-"n/VudkstYXZUNTRpYzh6aUpoS255Qy0zZ3kxZFhjVlJRelpRYndUNUdKR3koc5",
-"n/Ul5THJBc0t0YjF5OXRnYTJSWTBvR0lZWXRWMnB1UDJJbjNFZUNOUGVfTQoc5",
-"n/EZVZIX1FaYWFQVlQwX0FkQ2xzT0JzM1FYUXB2ck5rWFBlazV1b05fUzdRoc5",
-"n/VBTDgzX2hhTWFHTVBnWDctck9LWXczTTlEcmF2RlZhcmwzdm1wWlRBNWMoc5",
-"n/NKREFsQmRockxqWldtODVHX3ByeGJuVkZmN05LNXdOXy0yMmQwVDJ5SkYoc5",
-"n/ETEthNW1icTh2aU1iS3NzUXY1b1ZDTlhTRDNEWXg2WS1MMm45MXhoUzJBoc5",
-"n/WRPVUhBbUVoLTRtS0ZqYlRudlMxZl94SmI3Z2VNWGNQZUhocXZ2TUZxZwoc5",
-"n/ZJMjRwUlYydzN4NDNQSXNXZW5KWnpsU0lNX296eU9NcFJwVzlzeVp3LUUoc5",
-"n/0dVJyRTFkNG5TcVhKWUNZSWZMbU5ZVDhGeGh1V0tUZTU5QkNHd3JhTGZuoc5",
-"n/C1TR2ZMam5ETW85WmVadzhMeF9IMWowMTc4MVRWdFBGUXEzZnctdXcteAoc5",
-"n/B3d1ZzQ28xSGh3M2o5c0VWOFBJVFRTd3g3T1V0SVpXMmFEUkM1YndpVmcoc5",
-"n/HUzRwUXVrc1FSOVQxM1pKdFMwcFNBSm9BQ05XNXJpbkhSaUlqN0JwQU9foc5",
-"n/RRUnM3bm02bm5pVEVFd3IzNDBxel9jRXAteVpoNDZGNTlibnFYMGtSekooc5",
-"n/ONmJuRDJ5b2REc0xiSWczYXFrOS1pdzFoejVTalhNa0puM3lTcUxHMVBYoc5",
-"n/BTHpaU2U2SGw1WGd1Q0UtX0YxMUxUZlgtVFJMM0ZXSXc0SEJsVWZUX053oc5",
-"n/5HU1RJYWZ0RjVOdTNLY19Rb255d0hhekRkeHVIYnRFTm1WNk04VjlIdGMoc5",
-"n/hiVC12TXRlc0NjeHNNd0QxczEtbWhaNlI0cWZtZ3lXMGljeFJLaGo0ZXcoc5",
-"n/KNHAxZUFrb1JnWWVrak5BSWdld0hQaEpDVC04OEJGSGtBZzdndG5DamJnoc5",
-"n/ZaHRxVHRNSGkyd0xXX1IwUllvUGZKNWt0MmxaZzBYRlc3MnVDQXFYWHYwoc5",
-"n/M2eXMxTDVmdnEyVnU1YzZGRUNNaEpGbnFqZ3VoUTRncFlPcTk4ZlVoOTQoc5",
-"n/3WFhLVDRLMjRQWE9rNzdsZWJUam92N1Y4T0hQUzlvZWM5eEpLWTU3QTZJoc5",
-"n/XZjQ3OHBzZm9uYTFaRnBfMjBEZkdpR1RvS1M1aHVPWWdWbnh3Rzk1TGlFoc5",
-"n/JXLUpqeUNNc3EwcDQ5cU8tRkt4cm5wbU9EQ0MtZDR6TlJkN0dDQUtGN2coc5",
-"n/9EN3dfUElacVNRMFNzZ2N4aWo4NFlIUms4QjdZN21KcUVuaVByT0ZuWW0oc5",
-"n/GFVQ0QwejZnOF9WcEk2T2lBZGo4cGZuX1RaSkRJYldyTkdBMWE3UU1yOQoc5",
-"n/Uk5UWxmdkxRd3NlYm1TcGRaUmFGMllhQWxkdmZPa1ZreTJpbm9XbG82agoc5",
-"n/hzT1h1RWQ4RUxhZURWQzZWVnE0MVdiMkExeloweVlsenBNNVJGV19LbUEoc5",
-"n/nRua1AxcEhmT2U2eWVONWk5UHFpMGQ3dVBtbEs5ajItbV9EcHByeDJGMQoc5",
-"n/1hSODJkU2k2NHFDbEhITUsxRkZpZGtQNDJXcDVsakFRLTlzN2NfY19BZwoc5",
-"n/S1KODNVc0VOR1BOdDdvOUQwNEhKWnRzaldxeHpYYkV1SExFX0dWbHpoeAoc5",
-"n/szQzhRSHdxMXVpWWxHdjFnT0dxdHFQMEpfN0x1b2hvWWZmOU4xUTJ1aGsoc5"
+"n/httpskrinvestingcomnewsstockmarketnewsarticle2212518",
+"n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212505",
+"n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212504",
+"n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212503",
+"n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212502",
+"n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212501",
+"n/2xhclgwekVIai1FU0w3ZHAtNTR0bGI3dVVUTExzUlpyTDk2RUxwamNOWQoc5",
+"n/nYUd2b2owcFBFOXNXbEQzLXZUQjZrVHZnX0stenBPaFdkOUw5MjlDNG1Loc5",
+"kimu_nim/54204",
+"n/httpswwwynacokrviewAKR20261217048700002",
+"n/httpswwwynacokrviewAKR20261217048400002",
+"HANAchina/74135",
+"n/httpswwwynacokrviewAKR20261217049300009",
+"n/aalpwUTdKVkUzam9oZW9CQ1NFTnZZNEh4NUFIUVNZRDFDTGdxdFQtUlpBoc5",
+"n/videos20261217lutnickstrikescombativetoneaheadofhearingvideo",
+"n/ndZc1NLdEMtWGxrZmlUODNjNXc2TEtSTXFTNkYzeVVLTWU5QW5jWXQyNAoc5",
+"n/httpswwwynacokrviewAKR20261217050000008",
+"n/httpswwwynacokrviewAKR20261217044800009",
+"n/httpwwwedailycokrnewsnewspathaspnewsid02151686645679504",
+"n/YVTBPR0g3WHRwNC10cHloSVpMTkFoaUlSRFRPOGNoa184Si1tTzBMdHhSoc5",
+"YeouidoStory2/121245",
+"kimu_nim/54203",
+"n/2dmbFpBOUJZeDlXdDdodllIYXB0alBTanVKYW43OXFPYzV0X2FfWUFMUQoc5",
+"n/2cWV3eGxlcHZHTFB2and6dUptTXJRY2dVc2xUbEhoNFR6MXE0Z3NCY2ploc5",
+"n/eos20261217anthropicseeks17billionfornvidiachipssourcesvideo",
+"n/httpswwwynacokrviewAKR20261217048200008",
+"n/httpwwwedailycokrnewsnewspathaspnewsid33879126645679504",
+"kimu_nim/54202",
+"n/VwT1gwNnc0SVVyWG9PYzZaT3hoYzBvVlVBcjRRSVFRYmkwNlBPWGdlekUoc5",
+"n/VFUTR1UXlYMld5N21yUUs1UXd5OEVPRURQY0RKOE11VjlzOHJBcGttTFMoc5",
+"n/DQ5c2pORDFRTVpxRkRJZmo3T00zTkJweDFVMnRfX3pTalNYM2VMcm13Zwoc5",
+"n/dBNGFXWjctZWNWdmxMdk9tUk1kNjg0T1lQYkZGTXRaaXEzWWVtOEgwVGcoc5",
+"n/RqdHlwSC1ORWF1OFhTSzMxZmc4enA4clRxOGoxUUY0cnNpeElMaXBWd3coc5",
+"YeouidoStory2/121244",
+"n/httpswwwynacokrviewAKR20261217047400008",
+"kimu_nim/54201",
+"n/httpswwwynacokrviewAKR20261217043900002",
+"kimu_nim/54200",
+"n/QdDA0UEtuelBUQThtNTFzWHBQLWU3cUZlTEFFUUlMR2pXMmhzNEptUy1Noc5",
+"n/XFGSHVVLWQ1RUVpdFhfZm5KUzZoLTFiU25wOVI4U1l6aDdTSlRYcnBGNAoc5",
+"n/httpswwwynacokrviewAKR20261217039300051",
+"n/httpswwwynacokrviewAKR20261217045900003",
+"n/8zOXlFVGNNU3dtMTlXZ1dLOHFqMTEwSXl1bkpxWFh6RWlLc3NRcVN4M2coc5",
+"n/JHTXR0eVZYanJqVVp1bTIzMG5yQzRhMTVRX0xNZ1NIbmU3TG9VU3BsWE8oc5",
+"n/20261217nidecrisesonprofitoutlookdespitelackofauditorsignoff",
+"n/ElIYnByQ2hJd1FqbHRUOWdNVEppTk5uY0o0UTJReXJFdlhaVWU1djFiUQoc5",
+"n/5Zc0NIMm0xM2diZ0VDZ2pHc1BjVTNOblcwaHNESmtmR2ZBeFY1c3UzQncoc5",
+"n/VNuc1JqbGRqMkRDQVp1M3NldXBkM3B0aFRPeUlGUzJ0ZHRBcndBRklZbwoc5",
+"n/51ZjVCR0RZRm40RjFHb09GMkRwZXhFQXpWSE8xS05VSVVScjBhS2M0NzAoc5",
+"n/3BJQWZQcUVpb2RGYjZONzZDZW9lX3g0SVZZRE5wdkg2RDdrRGhIbGd1dgoc5",
+"n/W1fdXJXR1NqVEFBZU5LbXRyYWh4MjZhQVRtbk9NTUlTWTBPVWl4Uy1tUQoc5",
+"n/Y2UWJ2RldzZGZpYU1tODQyTFpHdlFIdkJMbjlsOFBiaElWRlJrNF9mSjgoc5",
+"n/26andjoeterranovaseesonesourceofsellingpressurefadingtsrcrss",
+"n/VlQRlpzMjZhR1J0MG8tSGlHQlR6RnlJaEhEZ28zaFB5SXdFSjVxN3pWUQoc5",
+"n/lJHVWEza3dSdGVvYjVLMURRdUdvNnE3NU85Yzd2d01iV0wyM1laZExaYgoc5",
+"n/kODd4OG1xWS01S1FIZEdJZDhXOU5GazE0Z0gzdmUxYzZjTkpsWWZPdXNZoc5",
+"n/XlxWVU1YjlNSkNCWVRHaTFmWmhVOWlHSVh0amtlX3ZnUm1nREQ4cHFYTAoc5",
+"n/1dEFBR1FEM1NPR0RxQURHVnRsbE9MV2FSS3Y3TzhOSU9PMzRGRXl1VGs0oc5",
+"n/J0c0VpbWFmVnNuSDdxNWNyWllWU1B3WkxITTZ0UU05QXdmVUQwWjFlZkcoc5",
+"n/UxNVnBwMTY1aG9zbTJXWnVUVWVLYmcyZXhuWjg5WndrbmtDMnUtME9XMAoc5",
+"n/IdElYczlyNGhLQ3JfT1hMZy1ULVBRTFJsa2Y3VGR5NXJvZWV6X21nZ0x3oc5",
+"n/w3N041YjhDZVE2NlNvLTZKVHlaaGpuOUtWR0ZaRTFjdzZGNy1uajFDUDQoc5",
+"n/3BmNndBT29vV0dDZWdQazZHb2tURGZNYy1OMU93R0kyUUZUT3VmU2VhbAoc5",
+"n/1p0cTJBdi1PVXluLW95WmcyNVhBc2lZWTdEcTktelFrMGRVaVRmWWN1UQoc5",
+"n/JmWjZFY2ppTHk1dlAzUEFoU0d4SmJqa1l1cEVxWFk5cE90bHg3SWY4eHUoc5",
+"n/0k4MGhmRVJ6X2Fzc3ZhaEszV0FEM0RXZWN3OTd0LTBwb2N6RUtTNl9sagoc5",
+"n/GNfXy0tc2lYQXh4T1R3R2w2d2Y4eV9YSHhrcTljN1JZUTZGMV9SVVJRYwoc5",
+"n/qUlpEYTctYWgwOHlvckxHQ00xdDNJRGpGT0h2VmpkQ0dBcjVuUk1maC0woc5",
+"n/WYzcXlOb2dSaXI3RDJtdjd2Z09WaFdkUXRRT2NGTVBhbWNJblNBQU5XMAoc5",
+"n/Wgwc2F5bFJwZ1AyM1QxRmhvcVBrVDBwYXJhT0VrTHNUbDBMV3VZX0loQQoc5",
+"n/M2YzJVb1dYY2g4ckNzQm5VSmRJV0RURWZrMjF2ak9ud3ZHbFZYMklYRkEoc5",
+"n/5cWZkYTVzSVJMNnNGUXlaMnlTNUE3aUhIakRvTTUxUHVvWFN2SXZ4RzRRoc5",
+"n/2pMZlRCb3dHak1OUkpxYU15QmRXVzNGd0ZKUW1OTzJzNzBWYnN0M2pXLQoc5",
+"n/0RkNGw4aldQXzhsaW5nVm5pZXlnUDJTMVV4MEdZWmx2ckpuQjJLN2l1Ywoc5",
+"n/lRYcGpCTTRoX2MzTHY4dVY1Wld3ZVVpRWtwekRZelIzbzEtRFIyd21kNAoc5",
+"n/1N1NkbmVFTjRSeEtvbkh6bVpCaHM4MXVxS0RnYXJSX0lldzdLcUx2QmFRoc5",
+"n/9xcWhrRktVS3B0RXB0NkdnM0hPMzBReG5neWZ1TTdvVWs4bWgxdWFNUkkoc5",
+"n/NXSE9MaG9SLWFadUplNHVUa2JrZGdqR0RNWU55M2YwU3dUcG9MLTk3c1Eoc5",
+"n/J3N3BRTTJ2b21rWHoySGVSVTQ0b1JvWlJmd05DdlJvckVjQkZqRUw5UEEoc5",
+"n/ySEhaWkhZOVJNTWxYTGh4OEw2bktsN1hqYkRfaXJ2ZGRERFJNTWRueU40oc5",
+"n/9NdVh6V2NqdmNmMjF1OS1pMm9fTVF2QlBWeFZkSnM0eTdjc19hemVHbVEoc5",
+"n/ZDeGpPbVg0UlI4ejlWVDg2dDE1NVNJSVZobnVGaEh4MGFsZ200NVEyRlEoc5",
+"n/2hObTBNRU4zQkFZLWEwRE5VVnJxWlF6d1p5bzduRGcxbk1GX3Y4Z3c3Ywoc5",
+"n/uUi1kV00zMVFkbVpWWDR6bV9iT0Z0YjBxdDZBcGF6YmdHVTVaOWw2RDVJoc5",
+"n/abjl2Nkk4MUpnYkZYUDFkbTd0bTlBTEdQOFZEZzczVlJSWmV6THo4THRwoc5",
+"n/UwTTRoWXRJa3Z4THJiU2l6V1RfVjNaR3lTY2d1VkVvazhmbE9XR1JmRU4oc5"
 ],
 "items": [
 {
+"id": "n/httpskrinvestingcomnewsstockmarketnewsarticle2212518",
+"title": "증권가, 삼성전자 100조원대 주주환원 주목 ’주가 하단 지지’",
+"at": "2026-12-17 09:45",
+"link": "https://kr.investing.com/news/stock-market-news/article-2212518",
+"text": "증권가, 삼성전자 100조원대 주주환원 주목 ’주가 하단 지지’",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "investing_kr",
+"kind": "news",
+"name": "인베스팅닷컴 뉴스",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212505",
+"title": "Resource Group International, IBEX 주식 약 602만 달러어치 매각",
+"at": "2026-12-17 09:45",
+"link": "https://kr.investing.com/news/insider-trading-news/article-93CH-2212505",
+"text": "Resource Group International, IBEX 주식 약 602만 달러어치 매각",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "investing_kr",
+"kind": "news",
+"name": "인베스팅닷컴 뉴스",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212504",
+"title": "Solid Power 최고제품책임자, 자사주 6,277달러어치 매도",
+"at": "2026-12-17 09:45",
+"link": "https://kr.investing.com/news/insider-trading-news/article-93CH-2212504",
+"text": "Solid Power 최고제품책임자, 자사주 6,277달러어치 매도",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "investing_kr",
+"kind": "news",
+"name": "인베스팅닷컴 뉴스",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212503",
+"title": "Procore Technologies 최고법률책임자, 보통주 24만9,805달러 매도",
+"at": "2026-12-17 09:45",
+"link": "https://kr.investing.com/news/insider-trading-news/article-93CH-2212503",
+"text": "Procore Technologies 최고법률책임자, 보통주 24만9,805달러 매도",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "investing_kr",
+"kind": "news",
+"name": "인베스팅닷컴 뉴스",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212502",
+"title": "NexPoint Real Estate Finance 임원, 자사주 20만2,375달러 매입",
+"at": "2026-12-17 09:45",
+"link": "https://kr.investing.com/news/insider-trading-news/article-93CH-2212502",
+"text": "NexPoint Real Estate Finance 임원, 자사주 20만2,375달러 매입",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "investing_kr",
+"kind": "news",
+"name": "인베스팅닷컴 뉴스",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212501",
+"title": "Cryoport 이사, 회사 주식 18만5,000달러어치 매도",
+"at": "2026-12-17 09:45",
+"link": "https://kr.investing.com/news/insider-trading-news/article-93CH-2212501",
+"text": "Cryoport 이사, 회사 주식 18만5,000달러어치 매도",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "investing_kr",
+"kind": "news",
+"name": "인베스팅닷컴 뉴스",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/httpskrinvestingcomnewscommoditiesnewsarticle2212500",
 "title": "이란의 선박 공격·미국 원유 재고 감소에 유가 상승세 지속",
-"at": "2026-12-17 09:30",
+"at": "2026-12-17 09:45",
 "link": "https://kr.investing.com/news/commodities-news/article-2212500",
 "text": "이란의 선박 공격·미국 원유 재고 감소에 유가 상승세 지속",
 "imgs": [],
@@ -650,7 +733,7 @@
 {
 "id": "n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212497",
 "title": "EchoStar 최고인사책임자, 보통주 81만2,822달러어치 매도",
-"at": "2026-12-17 09:30",
+"at": "2026-12-17 09:45",
 "link": "https://kr.investing.com/news/insider-trading-news/article-93CH-2212497",
 "text": "EchoStar 최고인사책임자, 보통주 81만2,822달러어치 매도",
 "imgs": [],
@@ -664,7 +747,7 @@
 {
 "id": "n/httpskrinvestingcomnewsstockmarketnewsarticle2212498",
 "title": "기술주 반등에 뉴욕증시 회복…미국 주가지수 선물 상승",
-"at": "2026-12-17 09:30",
+"at": "2026-12-17 09:45",
 "link": "https://kr.investing.com/news/stock-market-news/article-2212498",
 "text": "기술주 반등에 뉴욕증시 회복…미국 주가지수 선물 상승",
 "imgs": [],
@@ -678,7 +761,7 @@
 {
 "id": "n/httpskrinvestingcomnewsearningsarticle2212495",
 "title": "Lennar Corp B Q4 실적, 수익 에상치보다 저조",
-"at": "2026-12-17 09:30",
+"at": "2026-12-17 09:45",
 "link": "https://kr.investing.com/news/earnings/article-2212495",
 "text": "Lennar Corp B Q4 실적, 수익 에상치보다 저조",
 "imgs": [],
@@ -690,107 +773,9 @@
 "first": "2026-12-17 09:30"
 },
 {
-"id": "n/httpskrinvestingcomnewsstockmarketnewsarticle2212494",
-"title": "식약처, 프로포폴 투약 연 12회 제한…5세 이하 사용 원칙적 금지",
-"at": "2026-12-17 09:30",
-"link": "https://kr.investing.com/news/stock-market-news/article-2212494",
-"text": "식약처, 프로포폴 투약 연 12회 제한…5세 이하 사용 원칙적 금지",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "investing_kr",
-"kind": "news",
-"name": "인베스팅닷컴 뉴스",
-"first": "2026-12-17 09:30"
-},
-{
-"id": "n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212482",
-"title": "Jack in the Box 임원, 주식 4만2,852달러어치 매도",
-"at": "2026-12-17 09:30",
-"link": "https://kr.investing.com/news/insider-trading-news/article-93CH-2212482",
-"text": "Jack in the Box 임원, 주식 4만2,852달러어치 매도",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "investing_kr",
-"kind": "news",
-"name": "인베스팅닷컴 뉴스",
-"first": "2026-12-17 09:15"
-},
-{
-"id": "n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212481",
-"title": "Capital One 임원 Lia Dean, 주식 43만9,375달러어치 매도",
-"at": "2026-12-17 09:30",
-"link": "https://kr.investing.com/news/insider-trading-news/article-93CH-2212481",
-"text": "Capital One 임원 Lia Dean, 주식 43만9,375달러어치 매도",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "investing_kr",
-"kind": "news",
-"name": "인베스팅닷컴 뉴스",
-"first": "2026-12-17 09:15"
-},
-{
-"id": "n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212480",
-"title": "InfuSystem 이사 Beverly Huss, 자사주 21만481달러 매수",
-"at": "2026-12-17 09:30",
-"link": "https://kr.investing.com/news/insider-trading-news/article-93CH-2212480",
-"text": "InfuSystem 이사 Beverly Huss, 자사주 21만481달러 매수",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "investing_kr",
-"kind": "news",
-"name": "인베스팅닷컴 뉴스",
-"first": "2026-12-17 09:15"
-},
-{
-"id": "n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212479",
-"title": "SouthState 이사, 보통주 30만320달러어치 매수",
-"at": "2026-12-17 09:30",
-"link": "https://kr.investing.com/news/insider-trading-news/article-93CH-2212479",
-"text": "SouthState 이사, 보통주 30만320달러어치 매수",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "investing_kr",
-"kind": "news",
-"name": "인베스팅닷컴 뉴스",
-"first": "2026-12-17 09:15"
-},
-{
-"id": "n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2212478",
-"title": "Jack in the Box CFO Dawn Hooper, 주식 3만8,066달러어치 매도",
-"at": "2026-12-17 09:30",
-"link": "https://kr.investing.com/news/insider-trading-news/article-93CH-2212478",
-"text": "Jack in the Box CFO Dawn Hooper, 주식 3만8,066달러어치 매도",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "investing_kr",
-"kind": "news",
-"name": "인베스팅닷컴 뉴스",
-"first": "2026-12-17 09:00"
-},
-{
-"id": "n/tnewsusstockfuturesupbeataftertechreboundboostswallst5091347",
-"title": "U.S. stock futures upbeat after tech rebound boosts Wall St",
-"at": "2026-12-17 09:30",
-"link": "https://www.investing.com/news/stock-market-news/us-stock-futures-upbeat-after-tech-rebound-boosts-wall-st-5091347",
-"text": "U.S. stock futures upbeat after tech rebound boosts Wall St",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "investing_en",
-"kind": "news",
-"name": "Investing.com 증시",
-"first": "2026-12-17 09:30"
-},
-{
 "id": "n/rketnewsussenatepasseschinesecarbanthroughatleast20425091325",
 "title": "US Senate passes Chinese car ban through at least 2042",
-"at": "2026-12-17 09:30",
+"at": "2026-12-17 09:45",
 "link": "https://www.investing.com/news/stock-market-news/us-senate-passes-chinese-car-ban-through-at-least-2042-5091325",
 "text": "US Senate passes Chinese car ban through at least 2042",
 "imgs": [],
@@ -804,7 +789,7 @@
 {
 "id": "n/ompanieshuntforaccesstoaichipsincatandmousegamewithus5091334",
 "title": "Chinese companies hunt for access to AI chips in cat-and-mouse game with US",
-"at": "2026-12-17 09:30",
+"at": "2026-12-17 09:45",
 "link": "https://www.investing.com/news/stock-market-news/chinese-companies-hunt-for-access-to-ai-chips-in-catandmouse-game-with-us-5091334",
 "text": "Chinese companies hunt for access to AI chips in cat-and-mouse game with US",
 "imgs": [],
@@ -816,9 +801,23 @@
 "first": "2026-12-17 09:15"
 },
 {
+"id": "n/tnewsusstockfuturesupbeataftertechreboundboostswallst5091347",
+"title": "U.S. stock futures upbeat after tech rebound boosts Wall St",
+"at": "2026-12-17 09:45",
+"link": "https://www.investing.com/news/stock-market-news/us-stock-futures-upbeat-after-tech-rebound-boosts-wall-st-5091347",
+"text": "U.S. stock futures upbeat after tech rebound boosts Wall St",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "investing_en",
+"kind": "news",
+"name": "Investing.com 증시",
+"first": "2026-12-17 09:30"
+},
+{
 "id": "n/tockmarketnewstsmcconfirmsnew226billionfactoryintexas5091302",
 "title": "TSMC confirms new $22.6 billion factory in Texas",
-"at": "2026-12-17 09:30",
+"at": "2026-12-17 09:45",
 "link": "https://www.investing.com/news/stock-market-news/tsmc-confirms-new-226-billion-factory-in-texas-5091302",
 "text": "TSMC confirms new $22.6 billion factory in Texas",
 "imgs": [],
@@ -832,7 +831,7 @@
 {
 "id": "n/acteraigetscourtapprovaltosellitsbusinessfor25million5091285",
 "title": "Character.AI gets court approval to sell its business for $25 million",
-"at": "2026-12-17 09:30",
+"at": "2026-12-17 09:45",
 "link": "https://www.investing.com/news/stock-market-news/characterai-gets-court-approval-to-sell-its-business-for-25-million-5091285",
 "text": "Character.AI gets court approval to sell its business for $25 million",
 "imgs": [],
@@ -846,7 +845,7 @@
 {
 "id": "n/ustraliadriveasiaperevivalwithsurgeintakeprivatedeals5091254",
 "title": "Japan, Australia drive Asia PE revival with surge in take-private deals",
-"at": "2026-12-17 09:30",
+"at": "2026-12-17 09:45",
 "link": "https://www.investing.com/news/stock-market-news/japan-australia-drive-asia-pe-revival-with-surge-in-takeprivate-deals-5091254",
 "text": "Japan, Australia drive Asia PE revival with surge in take-private deals",
 "imgs": [],
@@ -860,7 +859,7 @@
 {
 "id": "n/lawmakersyearenddilemmahowtopassmustpassusdefensebill5091255",
 "title": "Lawmakers’ year-end dilemma: How to pass ’must-pass’ US defense bill",
-"at": "2026-12-17 09:30",
+"at": "2026-12-17 09:45",
 "link": "https://www.investing.com/news/stock-market-news/lawmakers-yearend-dilemma-how-to-pass-mustpass-us-defense-bill-5091255",
 "text": "Lawmakers’ year-end dilemma: How to pass ’must-pass’ US defense bill",
 "imgs": [],
@@ -874,7 +873,7 @@
 {
 "id": "n/nternationalkbrriseonspmidcap400andsmallcap600changes5091260",
 "title": "SS&C, Miami International, KBR rise on S&P MidCap 400 and SmallCap 600 changes",
-"at": "2026-12-17 09:30",
+"at": "2026-12-17 09:45",
 "link": "https://www.investing.com/news/stock-market-news/ssc-miami-international-kbr-rise-on-sp-midcap-400-and-smallcap-600-changes-5091260",
 "text": "SS&C, Miami International, KBR rise on S&P MidCap 400 and SmallCap 600 changes",
 "imgs": [],
@@ -888,7 +887,7 @@
 {
 "id": "n/ranthropics17billionchipfinancingbloombergnewsreports5090601",
 "title": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says",
-"at": "2026-12-17 09:30",
+"at": "2026-12-17 09:45",
 "link": "https://www.investing.com/news/stock-market-news/goldman-apollo-in-talks-for-anthropics-17-billion-chip-financing-bloomberg-news-reports-5090601",
 "text": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says",
 "imgs": [],
@@ -902,7 +901,7 @@
 {
 "id": "n/sneysabcextendsjimmykimmelslatenightrunthroughmay20285091151",
 "title": "Disney’s ABC extends Jimmy Kimmel’s late-night run through May 2028",
-"at": "2026-12-17 09:30",
+"at": "2026-12-17 09:45",
 "link": "https://www.investing.com/news/stock-market-news/disneys-abc-extends-jimmykimmels-latenight-run-through-may-2028-5091151",
 "text": "Disney’s ABC extends Jimmy Kimmel’s late-night run through May 2028",
 "imgs": [],
@@ -914,32 +913,588 @@
 "first": "2026-12-17 07:15"
 },
 {
-"id": "n/httpswwwmkcokrnewsstock12236429",
-"title": "코스피, 2~3%대 상승 출발해 5100선 재탈환…코스닥도 1%대 올라",
-"at": "2026-12-17 09:26",
-"link": "https://www.mk.co.kr/news/stock/12236429",
-"text": "코스피, 2~3%대 상승 출발해 5100선 재탈환…코스닥도 1%대 올라\n코스피가 17일 장 초반 2% 넘게 상승해 5100대를 되찾았다. 이날 오전 9시 12분 현재 코스피는 전일 대비 108.07포인트(2.14%) 오른 5147.76에 거래되고 있다..",
+"id": "n/2xhclgwekVIai1FU0w3ZHAtNTR0bGI3dVVUTExzUlpyTDk2RUxwamNOWQoc5",
+"title": "Wall Street Rebounds as Tech Stocks Rally; Gold and Oil Prices",
+"at": "2026-12-17 09:44",
+"link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQQzJucHN2SHNqd1JfZnlZZExHVlRYMW95RFdMbFl6ZU1NWmNfYUllU0ZwclI2Z2NoLUpscU84SUxqMU8teXFqaXd4bnpUQmVGUjhxMzd2cXhRSFA4LWpYR1lITDlGLVRmYWVUQTctN3F6cTJIbm5lelhlQVJ5OHAyYVFwSDhYVkVxY1RfaS1jaTdJdW5MZHBINU44MmdiZ25SVUNDU1N6QVdEbHhSY2xhclgwekVIai1FU0w3ZHAtNTR0bGI3dVVUTExzUlpyTDk2RUxwamNOWQ?oc=5",
+"text": "Wall Street Rebounds as Tech Stocks Rally; Gold and Oil Prices",
 "imgs": [],
-"press": "",
+"press": "Eurasia Business News",
 "full": 0,
-"src": "mk",
+"src": "gn_us_mkt",
 "kind": "news",
-"name": "매일경제 증권",
-"first": "2026-12-17 09:30"
+"name": "News · US markets",
+"first": "2026-12-17 09:45"
 },
 {
-"id": "n/httpswwwynacokrviewAKR20261217037751008",
-"title": "코스피, 장초반 1%대 상승 5,100대 회복…코스닥 0.7%↑(종합)",
-"at": "2026-12-17 09:26",
-"link": "https://www.yna.co.kr/view/AKR20261217037751008",
-"text": "코스피, 장초반 1%대 상승 5,100대 회복…코스닥 0.7%↑(종합)\n(서울=연합뉴스) 곽윤아 기자 = 코스피가 17일 장 초반 1%대의 상승세를 보이며 5,100대 초반에서 등락하고 있다.",
+"id": "n/nYUd2b2owcFBFOXNXbEQzLXZUQjZrVHZnX0stenBPaFdkOUw5MjlDNG1Loc5",
+"title": "아모레퍼시픽미술관, 내년 조선 화원·제니 홀저 전시",
+"at": "2026-12-17 09:42",
+"link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBCdVBwczFtR0JQVFZEWUIydGxMSk1wZ2l2R24xZXVqeTE1MzI5cUJLbmJnYUd2b2owcFBFOXNXbEQzLXZUQjZrVHZnX0stenBPaFdkOUw5MjlDNG1L?oc=5",
+"text": "아모레퍼시픽미술관, 내년 조선 화원·제니 홀저 전시",
+"imgs": [],
+"press": "뉴스핌",
+"full": 0,
+"src": "gn_kr_sector",
+"kind": "news",
+"name": "뉴스 · 반도체·AI·업종",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "kimu_nim/54204",
+"title": ">>중신증권 : MATCH 법안, NDAA와 함께 하원 심의 재개…장비·핵심 부품·소모품의 국산 대체 주목",
+"at": "2026-12-17 09:41",
+"link": "https://t.me/kimu_nim/54204",
+"text": ">>중신증권 : MATCH 법안, NDAA와 함께 하원 심의 재개…장비·핵심 부품·소모품의 국산 대체 주목\n•중국 CITIC은 MATCH 법안이 NDAA와 함께 하원 심의를 재개했으나, 아직 법안 본문에 대한 표결은 이뤄지지 않았으며 MATCH 법안은 여전히 하원 초안 제10323조에 포함돼 있다고 지적\n•초안은 핵심 장비 조달 규제를 강화하고 기존 장비의 유지보수에도 허가를 요구하는 내용을 담고 있음. 이에 따라 국산 장비와 핵심 부품 및 소모품의 도입이 빨라질 가능성이 있음. 다만 실제 매출 실현은 웨이퍼 팹의 장비 설치, 장비 납품 및 관련 제품의 공급 확대에 달려 있음\n•관련 공정별로 이미 납품 실적을 확보한 기업을 우선적으로 주목할 것을 제안",
+"imgs": [],
+"files": [],
+"links": [],
+"full": 1,
+"src": "kimu_nim",
+"kind": "tg",
+"name": "김현석 (자본주의 바이어스)",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpswwwynacokrviewAKR20261217048700002",
+"title": "[경제스냅] 손보·생보협회, 보험범죄방지 유공자 124명 시상",
+"at": "2026-12-17 09:41",
+"link": "https://www.yna.co.kr/view/AKR20261217048700002",
+"text": "[경제스냅] 손보·생보협회, 보험범죄방지 유공자 124명 시상\n▲ 손해보험·생명보험협회는 17일 오전 중구 은행회관에서 보험범죄 근절에 공로가 큰 경찰수사관 및 보험업계 보험범죄 특별조사팀(SIU)을 대상으...",
 "imgs": [],
 "press": "",
 "full": 0,
 "src": "yna_eco",
 "kind": "news",
 "name": "연합뉴스 경제",
-"first": "2026-12-17 09:30"
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpswwwynacokrviewAKR20261217048400002",
+"title": "신복위-서금원-소공연, 경영위기 소상공인 재기 지원 협력",
+"at": "2026-12-17 09:41",
+"link": "https://www.yna.co.kr/view/AKR20261217048400002",
+"text": "신복위-서금원-소공연, 경영위기 소상공인 재기 지원 협력\n(서울=연합뉴스) 김지연 기자 = 신용회복위원회와 서민금융진흥원은 지난 16일 소상공인연합회와 '경영위기 소상공인의 생활 안정과 경제적 재기를 ...",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "yna_mkt",
+"kind": "news",
+"name": "연합뉴스 마켓",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "HANAchina/74135",
+"title": ">>중신증권 : MATCH 법안, NDAA와 함께 하원 심의 재개…장비·핵심 부품·소모품의 국산 대체 주목",
+"at": "2026-12-17 09:40",
+"link": "https://t.me/HANAchina/74135",
+"text": ">>중신증권 : MATCH 법안, NDAA와 함께 하원 심의 재개…장비·핵심 부품·소모품의 국산 대체 주목\n•중국 CITIC은 MATCH 법안이 NDAA와 함께 하원 심의를 재개했으나, 아직 법안 본문에 대한 표결은 이뤄지지 않았으며 MATCH 법안은 여전히 하원 초안 제10323조에 포함돼 있다고 지적\n•초안은 핵심 장비 조달 규제를 강화하고 기존 장비의 유지보수에도 허가를 요구하는 내용을 담고 있음. 이에 따라 국산 장비와 핵심 부품 및 소모품의 도입이 빨라질 가능성이 있음. 다만 실제 매출 실현은 웨이퍼 팹의 장비 설치, 장비 납품 및 관련 제품의 공급 확대에 달려 있음\n•관련 공정별로 이미 납품 실적을 확보한 기업을 우선적으로 주목할 것을 제안",
+"imgs": [],
+"files": [],
+"links": [],
+"full": 1,
+"src": "HANAchina",
+"kind": "tg",
+"name": "하나 중국/신흥국 전략",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpswwwynacokrviewAKR20261217049300009",
+"title": "UBS 수석전략가 \"몇주 안에 반도체 재진입 기회 온다\"",
+"at": "2026-12-17 09:39",
+"link": "https://www.yna.co.kr/view/AKR20261217049300009",
+"text": "UBS 수석전략가 \"몇주 안에 반도체 재진입 기회 온다\"\n(서울=연합뉴스) 정주호 기자 = UBS 투자은행은 미국 증시에서 알고리즘 등에 따른 기계적 매도가 수주 안에 끝나면 반도체를 중심으로 인공지능...",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "yna_mkt",
+"kind": "news",
+"name": "연합뉴스 마켓",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/aalpwUTdKVkUzam9oZW9CQ1NFTnZZNEh4NUFIUVNZRDFDTGdxdFQtUlpBoc5",
+"title": "Why did the Dow Jones Industrial Average fall 786 points? Hot inflation and Nvidia erase its 2026 gains",
+"at": "2026-12-17 09:38",
+"link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBaNEJDSDRPQmlqaExKLTFQazRuaElNbnFpdmlRazVxd0RaalpwUTdKVkUzam9oZW9CQ1NFTnZZNEh4NUFIUVNZRDFDTGdxdFQtUlpB?oc=5",
+"text": "Why did the Dow Jones Industrial Average fall 786 points? Hot inflation and Nvidia erase its 2026 gains",
+"imgs": [],
+"press": "شبكة تواصل الإخبارية",
+"full": 0,
+"src": "gn_us_fed",
+"kind": "news",
+"name": "News · Fed·macro",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/videos20261217lutnickstrikescombativetoneaheadofhearingvideo",
+"title": "Lutnick Strikes Combative Tone Ahead of Hearing on Nvidia Chips",
+"at": "2026-12-17 09:38",
+"link": "https://www.bloomberg.com/news/videos/2026-12-17/lutnick-strikes-combative-tone-ahead-of-hearing-video",
+"text": "Lutnick Strikes Combative Tone Ahead of Hearing on Nvidia Chips\nCommerce Secretary Howard Lutnick lashed out at critics and defended his actions ahead of a congressional hearing where he’s expected to face questioning about how Nvidia's advanced microchips reached China on his watch. Bloomberg's Jeff Mason says Lutnick is likely to face rough questioning from both sides of the aisle. (Source: Bloomberg)",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "bbg_tech",
+"kind": "news",
+"name": "Bloomberg Technology",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/ndZc1NLdEMtWGxrZmlUODNjNXc2TEtSTXFTNkYzeVVLTWU5QW5jWXQyNAoc5",
+"title": "【M18精選】明年恒指趨波動 A股料領跑",
+"at": "2026-12-17 09:38",
+"link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQMjB4RHQxVDhiT3N3ZUFLNG9EVDR3MmtQSjhqVTZQSlhJLVh6RjdvUnRhb3JqLW90c1VaOThuUHBQemhrcHlzMlZ0TkV5dTRYMjk5SFdTeWFnemN5ZmdOeUVESXBPendZc1NLdEMtWGxrZmlUODNjNXc2TEtSTXFTNkYzeVVLTWU5QW5jWXQyNA?oc=5",
+"text": "【M18精選】明年恒指趨波動 A股料領跑",
+"imgs": [],
+"press": "on.cc東網",
+"full": 0,
+"src": "gn_hk",
+"kind": "news",
+"name": "新聞 · 홍콩·중국 증시",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpswwwynacokrviewAKR20261217050000008",
+"title": "[인사] NH투자증권",
+"at": "2026-12-17 09:38",
+"link": "https://www.yna.co.kr/view/AKR20261217050000008",
+"text": "[인사] NH투자증권\n&lt;신규선임&gt;",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "yna_eco",
+"kind": "news",
+"name": "연합뉴스 경제",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpswwwynacokrviewAKR20261217044800009",
+"title": "폭스바겐 노사 2차 임단협 결렬…\"1월 파업 가능성 고조\"",
+"at": "2026-12-17 09:37",
+"link": "https://www.yna.co.kr/view/AKR20261217044800009",
+"text": "폭스바겐 노사 2차 임단협 결렬…\"1월 파업 가능성 고조\"\n(서울=연합뉴스) 이성한 기자 = 독일 자동차 업체 폭스바겐과 노동조합의 2차 임금 및 단체 협상이 결렬돼 내년 1월 파업 가능성이 한층 커졌다...",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "yna_mkt",
+"kind": "news",
+"name": "연합뉴스 마켓",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpwwwedailycokrnewsnewspathaspnewsid02151686645679504",
+"title": "라온피플, VLM 기반 해양안전 플랫폼 구축",
+"at": "2026-12-17 09:37",
+"link": "http://www.edaily.co.kr/news/newspath.asp?newsid=02151686645679504",
+"text": "라온피플, VLM 기반 해양안전 플랫폼 구축\n갯바위와 갯벌 등 감시 사각지대가 넓고 접근이 어려운 연안해역의 안전관리가 사후 대응에서 사전 예측 중심으로 바뀐다. 라온피플(300120)은 과학기술정보통신부와 해양경찰청이 추진하는 연안관제 고도화 사업을 통해 비전언어모델(VLM) 기반 인공지능(AI) 해양안전 플랫폼 기술을 개발했다고 17일 밝혔다.(사진=라온피플)기존 영상관제 시스템은 CCTV 화면...",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "edaily",
+"kind": "news",
+"name": "이데일리 증권",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/YVTBPR0g3WHRwNC10cHloSVpMTkFoaUlSRFRPOGNoa184Si1tTzBMdHhSoc5",
+"title": "'비둘기파' 윌리엄스의 변심…美 연준, 관세발 2차 인플레 경계",
+"at": "2026-12-17 09:36",
+"link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBvZU9COUt0VFAwaVVTU2drdnk0c3F6NW1PblZSbUYzejd5YkhJVDRoUkJIdm94ZHZ4ZE9jOFQ1cm1OLWFtVjRmcm5YVTBPR0g3WHRwNC10cHloSVpMTkFoaUlSRFRPOGNoa184Si1tTzBMdHhS?oc=5",
+"text": "'비둘기파' 윌리엄스의 변심…美 연준, 관세발 2차 인플레 경계",
+"imgs": [],
+"press": "조세일보",
+"full": 0,
+"src": "gn_kr_macro",
+"kind": "news",
+"name": "뉴스 · 금리·환율·경제",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "YeouidoStory2/121245",
+"title": "GPU 확보 넘어 ‘토큰 생산’ 경쟁…래블업, AI 추론 시장 공략",
+"at": "2026-12-17 09:35",
+"link": "https://t.me/YeouidoStory2/121245",
+"text": "GPU 확보 넘어 ‘토큰 생산’ 경쟁…래블업, AI 추론 시장 공략\n https://n.news.naver.com/mnews/article/018/0006426766?sid=105",
+"imgs": [],
+"files": [],
+"links": [
+"https://n.news.naver.com/mnews/article/018/0006426766?sid=105"
+],
+"full": 1,
+"src": "YeouidoStory2",
+"kind": "tg",
+"name": "여의도스토리",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "kimu_nim/54203",
+"title": "[현대차증권 건설/유틸리티 신동현]",
+"at": "2026-12-17 09:35",
+"link": "https://t.me/kimu_nim/54203",
+"text": "[현대차증권 건설/유틸리티 신동현]\nHL D&I BUY/3,400원(유지/유지)\n<흔들리지 않을 실적 성장>\n■ 투자포인트 및 결론\n- 연결 영업이익은 2026F 1,212억원(+51.9% yoy), 2027F 1,585억원(+30.8% yoy)으로 큰 폭의 성장을 이어갈 전망. 자체사업 매출액 증가와 도급사업 수익성 개선이 크게 기여할 것으로 추정\n■ 주요이슈 및 실적전망\n- 동사의 자체사업 매출액은 2026F 2,599억원(+50.4% yoy), 2027F 3,257억원(+25.3% yoy)으로 지속 증가 전망. 주요 사업지인 이천아미1지구 도시개발사업(4,697억원, 4Q27 준공)과 울산 에피트 태화강(1,751억원, 3Q27 준공)의 3Q26 누적 진행률은 각각 29.4%, 62.0%에 불과해 2027년까지 빠르게 매출화되며 실적에 기여할 것으로 추정됨. 도급사업의 경우 입찰 GPM에 대한 보수적 리스크 관리와 선별수주 전략을 바탕으로 2026F 15.9% 전망(2022년 9.2% 이후 매년 상승)\n■ BUY(유지) / TP 3,400원(유지) = 12m Fwd. EPS 1,899원 * Target P/E 1.73x\n- 12m Fwd. EPS 1,899원에 직전과 동일한 Target P/E 1.73x(동사의 자체사업 매출비중이 고점을 기록했던 2024년 밴드 하단)를 적용. 업황이 전반적으로 부진한 탓에 멀티플은 2008년 금융위기 이후 최저점까지 내려온 상황. 이에 반해 매출액 및 영업이익의 성장은 지속될 전망. 목표주가 3,400원, 투자의견 BUY 유지\n* URL: https://buly.kr/EdwXPAD \n** 동 자료는 compliance 규정을 준수하여 사전 공표된 자료이며, 고객의 증권 투자 결과에 대한 법적 책임소재의 증빙자료로 사용될 수 없습니다.",
+"imgs": [],
+"files": [],
+"links": [
+"https://buly.kr/EdwXPAD"
+],
+"full": 1,
+"src": "kimu_nim",
+"kind": "tg",
+"name": "김현석 (자본주의 바이어스)",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/2dmbFpBOUJZeDlXdDdodllIYXB0alBTanVKYW43OXFPYzV0X2FfWUFMUQoc5",
+"title": "아슬아슬 코스피…올 상승분 모두 반납한 나스닥",
+"at": "2026-12-17 09:35",
+"link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBLaU84SC1SblhqdGFIamJwb3h4YXpJd3hsb2didHVUWlB2SkVITlJEN2dmbFpBOUJZeDlXdDdodllIYXB0alBTanVKYW43OXFPYzV0X2FfWUFMUQ?oc=5",
+"text": "아슬아슬 코스피…올 상승분 모두 반납한 나스닥",
+"imgs": [],
+"press": "한국경제",
+"full": 0,
+"src": "gn_kr_mkt",
+"kind": "news",
+"name": "뉴스 · 국내 증시",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/2cWV3eGxlcHZHTFB2and6dUptTXJRY2dVc2xUbEhoNFR6MXE0Z3NCY2ploc5",
+"title": "한국전력 주가 상승 중",
+"at": "2026-12-17 09:35",
+"link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAybEpNZngyR0VZZ2RyQW1oeXpfNE1OTDYxQjE4clJYcjYzcl9rNlZhZWw2cWV3eGxlcHZHTFB2and6dUptTXJRY2dVc2xUbEhoNFR6MXE0Z3NCY2pl?oc=5",
+"text": "한국전력 주가 상승 중",
+"imgs": [],
+"press": "아시아뉴스통신",
+"full": 0,
+"src": "gn_kr_sector",
+"kind": "news",
+"name": "뉴스 · 반도체·AI·업종",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/eos20261217anthropicseeks17billionfornvidiachipssourcesvideo",
+"title": "Anthropic Seeks $17 Billion For Nvidia Chips: Sources",
+"at": "2026-12-17 09:35",
+"link": "https://www.bloomberg.com/news/videos/2026-12-17/anthropic-seeks-17-billion-for-nvidia-chips-sources-video",
+"text": "Anthropic Seeks $17 Billion For Nvidia Chips: Sources\nAnthropic is in talks with lenders to raise about $17 billion to buy chips from Nvidia, the first such deal out of a $500 billion partnership Jensen Huang’s firm announced earlier this year. Apollo, Blackstone and Goldman Sachs are in discussions to arrange the chip deal, according to people familiar with the matter. Bloomberg's Mandeep Singh has more. (Source: Bloomberg)",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "bbg_tech",
+"kind": "news",
+"name": "Bloomberg Technology",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpswwwynacokrviewAKR20261217048200008",
+"title": "[특징주] 해약환금급준비금 제도 완화 관측에 보험주 강세",
+"at": "2026-12-17 09:35",
+"link": "https://www.yna.co.kr/view/AKR20261217048200008",
+"text": "[특징주] 해약환금급준비금 제도 완화 관측에 보험주 강세\n(서울=연합뉴스) 김유아 기자 = 금융당국이 보험사의 해약환급금준비금 제도 완화를 연내 추진한다는 소식으로 투자자들의 기대가 커지며 17일 장 ...",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "yna_eco",
+"kind": "news",
+"name": "연합뉴스 경제",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpwwwedailycokrnewsnewspathaspnewsid33879126645679504",
+"title": "고성능 반도체 기판 생산거점 확대 추진…투자 자금 배분이 고민이라면?",
+"at": "2026-12-17 09:35",
+"link": "http://www.edaily.co.kr/news/newspath.asp?newsid=33879126645679504",
+"text": "고성능 반도체 기판 생산거점 확대 추진…투자 자금 배분이 고민이라면?",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "edaily",
+"kind": "news",
+"name": "이데일리 증권",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "kimu_nim/54202",
+"title": "[현대차증권 건설/유틸리티 신동현]",
+"at": "2026-12-17 09:34",
+"link": "https://t.me/kimu_nim/54202",
+"text": "[현대차증권 건설/유틸리티 신동현]\n현대코퍼레이션 BUY/30,000원(유지/하향)\n<끝까지 업황 호조 지속>\n■ 투자포인트 및 결론\n- 올해에는 중동 전쟁에 따른 유가 상승과 북미 철강 및 배전변압기 시황 호조, 승용차 판매 증가 등을 바탕으로 연말까지 매출 및 영업이익의 yoy 성장 지속 전망\n■ 주요이슈 및 실적전망\n- 철강부문은 북미향 판매가 지속적으로 매출을 견인하고 있음. 3Q26 일시적인 인도 지연(수송선 집중으로 인한 파나마 운하 체선 발생)이 있었으나 이는 북미향 수요가 여전히 견조하다는 반증. 유럽과 인도향 거래까지 늘고 있어 꾸준한 매출 확대 예상\n- 에너지상용부품부문은 북미 배전변압기 판매의 기여가 높은 상황. 유틸리티향 판매가 메인이지만 최근 DC사업자향 판매도 증가하는 것이 포착되고 있음. 국내 변압기 수출금액 역시 지속 증가 추세이므로 동 부문 실적호조 역시 지속 가능할 것\n■ BUY(유지) / TP 30,000원(하향) = 12m Fwd. EPS 10,088원 * Target P/E 2.98x\n- 12m Fwd. EPS 10,088원에 Target P/E 2.98x(국내 Peer 종합상사(포스코인터내셔널, LX인터내셔널)의 12m Fwd. P/E 평균)를 적용(기존 Target P/E 4.18x)\n- Peer 멀티플 하락을 반영해 목표주가를 37,000원 → 30,000원으로 -18.9% 하향하나 부문별 업황 호조가 이어지고 있음을 고려해 투자의견 BUY 유지\n* URL: https://buly.kr/5fFtNXB \n** 동 자료는 compliance 규정을 준수하여 사전 공표된 자료이며, 고객의 증권 투자 결과에 대한 법적 책임소재의 증빙자료로 사용될 수 없습니다.",
+"imgs": [],
+"files": [],
+"links": [
+"https://buly.kr/5fFtNXB"
+],
+"full": 1,
+"src": "kimu_nim",
+"kind": "tg",
+"name": "김현석 (자본주의 바이어스)",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/VwT1gwNnc0SVVyWG9PYzZaT3hoYzBvVlVBcjRRSVFRYmkwNlBPWGdlekUoc5",
+"title": "코스피, 장 초반 1.5% 상승…반도체주 강세에 5100선 회복",
+"at": "2026-12-17 09:33",
+"link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9TZmx2UzdmdHNIdm1ubk84N1hjZXZueVdiZFBHdk5xSzhzVGFZSTlCdThhLUNRR1Zqem9JZFVwT1gwNnc0SVVyWG9PYzZaT3hoYzBvVlVBcjRRSVFRYmkwNlBPWGdlekU?oc=5",
+"text": "코스피, 장 초반 1.5% 상승…반도체주 강세에 5100선 회복",
+"imgs": [],
+"press": "강원도민일보",
+"full": 0,
+"src": "gn_kr_mkt",
+"kind": "news",
+"name": "뉴스 · 국내 증시",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/VFUTR1UXlYMld5N21yUUs1UXd5OEVPRURQY0RKOE11VjlzOHJBcGttTFMoc5",
+"title": "반도체주 강세에…코스피, 3% 급등해 5192.30 출발",
+"at": "2026-12-17 09:33",
+"link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1YYml3N2c1ZUNoYnItX1lkNHhScTh5RG01cXVFUTR1UXlYMld5N21yUUs1UXd5OEVPRURQY0RKOE11VjlzOHJBcGttTFM?oc=5",
+"text": "반도체주 강세에…코스피, 3% 급등해 5192.30 출발",
+"imgs": [],
+"press": "전자신문",
+"full": 0,
+"src": "gn_kr_mkt",
+"kind": "news",
+"name": "뉴스 · 국내 증시",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/DQ5c2pORDFRTVpxRkRJZmo3T00zTkJweDFVMnRfX3pTalNYM2VMcm13Zwoc5",
+"title": "코스피, 3%대 급등 출발 후 상승폭 축소…장 초반 5130선",
+"at": "2026-12-17 09:33",
+"link": "https://news.google.com/rss/articles/CBMickFVX3lxTE81NkNHaFByUW00aVdsSVBGek9UczRXdUdRa0VOQXRyU25uQS1TS2Y5RkxSSGtYRzk4U3NNUnpZZmFlamVWWmNZWDQ5c2pORDFRTVpxRkRJZmo3T00zTkJweDFVMnRfX3pTalNYM2VMcm13Zw?oc=5",
+"text": "코스피, 3%대 급등 출발 후 상승폭 축소…장 초반 5130선",
+"imgs": [],
+"press": "인더스트리뉴스",
+"full": 0,
+"src": "gn_kr_mkt",
+"kind": "news",
+"name": "뉴스 · 국내 증시",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/dBNGFXWjctZWNWdmxMdk9tUk1kNjg0T1lQYkZGTXRaaXEzWWVtOEgwVGcoc5",
+"title": "코스피, 5100선 회복… 美 반도체 훈풍에 삼전닉스 '쑥'",
+"at": "2026-12-17 09:33",
+"link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAzZHhsZDFFWXV4ZThwZGVrd01vOGpYcmE1eloyeXJQczBPMmktZHRTLUFyWnpqSm5TRWFGdWdGVS1jTzFRNUJYaklGX3d6OXFYb2pCdnc3U1FTTkpEd2tTbG84ZTdxM2th0gFuQVVfeXFMTUR4UXd3MTB2Z1lOWldVQmh5Z3haSW1iNXdhU2pUUS1kSVVrWUM4TjU4cG5SUDc4V3dQd3JlX2UzTnJYYzdBNGFXWjctZWNWdmxMdk9tUk1kNjg0T1lQYkZGTXRaaXEzWWVtOEgwVGc?oc=5",
+"text": "코스피, 5100선 회복… 美 반도체 훈풍에 삼전닉스 '쑥'",
+"imgs": [],
+"press": "머니투데이",
+"full": 0,
+"src": "gn_kr_mkt",
+"kind": "news",
+"name": "뉴스 · 국내 증시",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/RqdHlwSC1ORWF1OFhTSzMxZmc4enA4clRxOGoxUUY0cnNpeElMaXBWd3coc5",
+"title": "“삼성전자, 환율 낮춰도 2027년 최대 이익”…DS투자증권, 목표가 53만원 유지",
+"at": "2026-12-17 09:33",
+"link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9RaEZrTVhBdFg2d3l1TTAzUm0xM1JTWFlMMzdrejlWNFRqdHlwSC1ORWF1OFhTSzMxZmc4enA4clRxOGoxUUY0cnNpeElMaXBWd3c?oc=5",
+"text": "“삼성전자, 환율 낮춰도 2027년 최대 이익”…DS투자증권, 목표가 53만원 유지",
+"imgs": [],
+"press": "매일경제 마켓",
+"full": 0,
+"src": "gn_kr_macro",
+"kind": "news",
+"name": "뉴스 · 금리·환율·경제",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "YeouidoStory2/121244",
+"title": "https://yeouidonews.com/p/1093116",
+"at": "2026-12-17 09:32",
+"link": "https://t.me/YeouidoStory2/121244",
+"text": "https://yeouidonews.com/p/1093116",
+"imgs": [],
+"files": [],
+"links": [
+"https://yeouidonews.com/p/1093116"
+],
+"full": 1,
+"src": "YeouidoStory2",
+"kind": "tg",
+"name": "여의도스토리",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpswwwynacokrviewAKR20261217047400008",
+"title": "[특징주] 차기작 업데이트 영상 공개한 펄어비스, 장초반 11% 하락",
+"at": "2026-12-17 09:32",
+"link": "https://www.yna.co.kr/view/AKR20261217047400008",
+"text": "[특징주] 차기작 업데이트 영상 공개한 펄어비스, 장초반 11% 하락\n(서울=연합뉴스) 임은진 기자 = 최근 차기작 '도깨비' 개발 현황 업데이트 영상을 공개한 펄어비스[263750]가 17일 장 초반 하락 중이다...",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "yna_mkt",
+"kind": "news",
+"name": "연합뉴스 마켓",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "kimu_nim/54201",
+"title": "금양그린파워, 국내 최대 연료전지 건설 참여로 내년 초에 수주 기대",
+"at": "2026-12-17 09:31",
+"link": "https://t.me/kimu_nim/54201",
+"text": "금양그린파워, 국내 최대 연료전지 건설 참여로 내년 초에 수주 기대\n-강동그린에너지에 5.4% 지분 참여 공시. 내년 초 파이낸싱 완료 시 최종 지분율은 추가로 높아질 수 있어\n-강동그린에너지는 108MW로 국내 연료전지 단지 중 최대 규모. 100MW 이상의 단지는 가스공사로부터 연료 직도입 가능. 직도입이 도시가스 사업자로부터 구입하는 것보다 연료비 저렴\n-이번 프로젝트는 경북도와 정부의 지역활성화 투자 펀드도 지분을 참여했고, REC 판매도 민간 발전사업자들에게 완료된 상태여서 사업 안정성 높아\n-연료전지는 Bloom Energy로부터 공급 받고, EPC업체는 SK에코플랜트\n-금양그린파워는 관련 전기 공사 수주가 예상되고, 완공 후에는 지분율에 따라 배당 받는 구조\n https://n.news.naver.com/article/003/0014388175?sid=101",
+"imgs": [],
+"files": [],
+"links": [
+"https://n.news.naver.com/article/003/0014388175?sid=101"
+],
+"full": 1,
+"src": "kimu_nim",
+"kind": "tg",
+"name": "김현석 (자본주의 바이어스)",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpswwwynacokrviewAKR20261217043900002",
+"title": "AI 에이전트 시대…금감원, 은행권 내부통제 강화 주문",
+"at": "2026-12-17 09:31",
+"link": "https://www.yna.co.kr/view/AKR20261217043900002",
+"text": "AI 에이전트 시대…금감원, 은행권 내부통제 강화 주문\n(서울=연합뉴스) 김지연 기자 = 금융감독원이 인공지능(AI) 에이전트 등 신기술 활용에 따른 보안 위협과 금융소비자 피해를 예방하기 위해 은행...",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "yna_eco",
+"kind": "news",
+"name": "연합뉴스 경제",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "kimu_nim/54200",
+"title": "[by kimuda]",
+"at": "2026-12-17 09:30",
+"link": "https://t.me/kimu_nim/54200",
+"text": "[by kimuda]\n아침 증권사 리포트 | 12월 17일 09:30\n대상: 12/16 16:30 이후~12/17 09:30 공개 확인분\n코스피200·코스닥150 | 7종목·8건\n1. 한화(000880) | 흥국증권\n투자의견: 매수·유지\n목표주가: 115,000 → 120,000원·상향\n자회사 실적과 지분가치 상승, 주주환원 확대가 지주회사 할인율 축소로 이어질 것으로 평가.\n https://www.equity.co.kr/reports/company/846213 \n2. 하이트진로(000080) | 현대차증권\n투자의견: 매수·유지\n목표주가: 20,000 → 22,000원·상향\n주류 소비 부진에도 희망퇴직 효과와 비용 효율화로 이익 체력이 점진적으로 개선될 것으로 전망.\n https://www.equity.co.kr/reports/company/846206 \n3. NAVER(035420) | 하나증권\n투자의견: 매수·유지\n목표주가: 340,000 → 260,000원·하향\n합병·법제화 지연에 따른 평가배수 조정으로 목표가는 낮췄지만, AI 에이전트 ‘버드’의 초기 이용자 확보에 주목.\n https://www.hanaw.com/main/research/research/download.cmd?attachFileSeq=1&bbsCd=2224&bbsSeq=1290039 \n4. 디앤디파마텍(347850) | IBK투자증권\n투자의견: 매수·신규\n목표주가: 51,000원·신규\n계약 불확실성의 주가 반영과 주요 신약 파이프라인의 기술이전 가능성에 주목하며 분석 개시.\n https://www.equity.co.kr/reports/company/846194 \n5. 삼성전자(005930) | 하나증권\n투자의견: 매수·유지\n목표주가: 400,000원·유지\nB2C 출하 부진으로 4분기 이익 추정치를 낮췄지만, 서버·HBM 수요와 신규 주주환원 정책 기대는 유지.\n https://www.hanaw.com/main/research/research/download.cmd?attachFileSeq=1&bbsCd=2224&bbsSeq=1290040 \n6. 삼성전자(005930) | DS투자증권\n투자의견: 매수·유지\n목표주가: 530,000원·유지\n메모리 현물가 하락에도 확정된 고객 계약과 공급 제약을 근거로 내년 최대 이익 전망 유지.\n https://files.newsis.com/view/NISX20261217_0003912381 \n7. SK(034730) | NH투자증권\n투자의견: 매수·유지\n목표주가: 680,000원·유지\n자사주 소각과 계열사 현금흐름 개선, AI·반도체 중심 사업 재편에 따른 주주환원 확대 기대.\n https://www.equity.co.kr/reports/company/846198 \n8. KB금융(105560) | 키움증권\n투자의견: 매수·유지\n목표주가: 230,000원·유지\n높아진 자기자본이익률(ROE)을 바탕으로 주주환원율 60% 도달 가능성에 주목.\n https://www.equity.co.kr/reports/company/846202 \n※ 신…",
+"imgs": [],
+"files": [],
+"links": [
+"https://www.equity.co.kr/reports/company/846213",
+"https://www.equity.co.kr/reports/company/846206",
+"https://www.hanaw.com/main/research/research/download.cmd?attachFileSeq=1&bbsCd=2224&bbsSeq=1290039",
+"https://www.equity.co.kr/reports/company/846194",
+"https://www.hanaw.com/main/research/research/download.cmd?attachFileSeq=1&bbsCd=2224&bbsSeq=1290040"
+],
+"full": 1,
+"src": "kimu_nim",
+"kind": "tg",
+"name": "김현석 (자본주의 바이어스)",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/QdDA0UEtuelBUQThtNTFzWHBQLWU3cUZlTEFFUUlMR2pXMmhzNEptUy1Noc5",
+"title": "한미반도체 주가 상승 중",
+"at": "2026-12-17 09:30",
+"link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBORXZzY1hKWHhZbUFqa09raWFVajdsRVl5OTkwcHY2S0FFVS03R3RmMFZQdDA0UEtuelBUQThtNTFzWHBQLWU3cUZlTEFFUUlMR2pXMmhzNEptUy1N?oc=5",
+"text": "한미반도체 주가 상승 중",
+"imgs": [],
+"press": "아시아뉴스통신",
+"full": 0,
+"src": "gn_kr_sector",
+"kind": "news",
+"name": "뉴스 · 반도체·AI·업종",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/XFGSHVVLWQ1RUVpdFhfZm5KUzZoLTFiU25wOVI4U1l6aDdTSlRYcnBGNAoc5",
+"title": "港股ADR預計恆指今早低開233點 報21,724點",
+"at": "2026-12-17 09:30",
+"link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTVFJdy1kOEl6ajQ3bEp5RTJ6Skg2alczT00zd2FHdmprTXJqQ3MyM2hJc0Nxa21lWEhFRzNWR0Fhd1hjRld5cUs2eHR0dV8zVV9EWFNuMldDQXFGSHVVLWQ1RUVpdFhfZm5KUzZoLTFiU25wOVI4U1l6aDdTSlRYcnBGNA?oc=5",
+"text": "港股ADR預計恆指今早低開233點 報21,724點",
+"imgs": [],
+"press": "AAstocks",
+"full": 0,
+"src": "gn_hk",
+"kind": "news",
+"name": "新聞 · 홍콩·중국 증시",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/httpswwwynacokrviewAKR20261217039300051",
+"title": "부산 대연3구역 1천839억 추가 공사비 갈등…입주 연기될까",
+"at": "2026-12-17 09:30",
+"link": "https://www.yna.co.kr/view/AKR20261217039300051",
+"text": "부산 대연3구역 1천839억 추가 공사비 갈등…입주 연기될까\n(부산=연합뉴스) 오수희 기자 = 부산 최대 재개발 단지인 남구 대연3구역 주택재개발 정비사업(대연 디아이엘) 시공사와 조합이 1천800억원대 ...",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "yna_eco",
+"kind": "news",
+"name": "연합뉴스 경제",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/e86603ccbbb2f48b8b6b3efc3dowjonesfutures3Aaileadshtmltsrcrss",
+"title": "Dow Jones Futures: AI Leads Market Bounce With Micron Earnings, Lutnick Testimony Due; Tesla's Big California Move",
+"at": "2026-12-17 09:28",
+"link": "https://finance.yahoo.com/m/2b3ea87e-8660-3ccb-bb2f-48b8b6b3efc3/dow-jones-futures%3A-ai-leads.html?.tsrc=rss",
+"text": "Dow Jones Futures: AI Leads Market Bounce With Micron Earnings, Lutnick Testimony Due; Tesla's Big California Move\nAI stocks fueled a market bounce with Micron earnings and Commerce Secretary Lutnick's testimony ahead. F5 Networks, 10X Genomics led new buys.",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "yahoo",
+"kind": "news",
+"name": "Yahoo Finance",
+"first": "2026-12-17 07:00"
+},
+{
+"id": "n/httpswwwynacokrviewAKR20261217045900003",
+"title": "SM그룹, 건설 우수협력사 시상…우오현 \"AI·로봇, 신성장 기회\"",
+"at": "2026-12-17 09:28",
+"link": "https://www.yna.co.kr/view/AKR20261217045900003",
+"text": "SM그룹, 건설 우수협력사 시상…우오현 \"AI·로봇, 신성장 기회\"\n(서울=연합뉴스) 임성호 기자 = SM그룹은 지난 16일 서울 용산구 피스앤파크 컨벤션에서 '2026 건설부문 우수협력사 시상식'을 열고 품질과...",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "yna_eco",
+"kind": "news",
+"name": "연합뉴스 경제",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/8zOXlFVGNNU3dtMTlXZ1dLOHFqMTEwSXl1bkpxWFh6RWlLc3NRcVN4M2coc5",
+"title": "코스피, 2~3%대 상승 출발해 5100선 재탈환…코스닥도 1%대 올라",
+"at": "2026-12-17 09:26",
+"link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9oV2JsTHF4ZU1ybjI2LURwN3lTdFY5SEI2U0lfdGNVUF8zOXlFVGNNU3dtMTlXZ1dLOHFqMTEwSXl1bkpxWFh6RWlLc3NRcVN4M2c?oc=5",
+"text": "코스피, 2~3%대 상승 출발해 5100선 재탈환…코스닥도 1%대 올라",
+"imgs": [],
+"press": "매일경제 마켓",
+"full": 0,
+"src": "gn_kr_mkt",
+"kind": "news",
+"name": "뉴스 · 국내 증시",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/JHTXR0eVZYanJqVVp1bTIzMG5yQzRhMTVRX0xNZ1NIbmU3TG9VU3BsWE8oc5",
+"title": "코스피, 장초반 1%대 상승 5,100대 회복…코스닥 0.7%↑(종합)",
+"at": "2026-12-17 09:26",
+"link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9heXNtUHgyWWtfSDU1Yk9rbEZhcElHZExFVGlDdnBxdXpmOVRwTGVvVi1BdXdNU25kRU9aVFRpRGZXZW9fM0k1Y2RJWExibTh0ejRVVGFyY255ZUXSAWBBVV95cUxPYW9zY3NVWGVXOXNTcDZuYnZKcXliNlU4Q1VvM1BjY3JtMVVEQTdrR24wQjFsWXJHTXR0eVZYanJqVVp1bTIzMG5yQzRhMTVRX0xNZ1NIbmU3TG9VU3BsWE8?oc=5",
+"text": "코스피, 장초반 1%대 상승 5,100대 회복…코스닥 0.7%↑(종합)",
+"imgs": [],
+"press": "연합뉴스",
+"full": 0,
+"src": "gn_kr_mkt",
+"kind": "news",
+"name": "뉴스 · 국내 증시",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/20261217nidecrisesonprofitoutlookdespitelackofauditorsignoff",
+"title": "Nidec Rises on Profit Outlook Despite Lack of Auditor Sign-Off",
+"at": "2026-12-17 09:26",
+"link": "https://www.bloomberg.com/news/articles/2026-12-17/nidec-rises-on-profit-outlook-despite-lack-of-auditor-sign-off",
+"text": "Nidec Rises on Profit Outlook Despite Lack of Auditor Sign-Off\nNidec Corp.’s shares rose after the company raised its profit guidance and reported a strong first half, even as it failed to obtain its auditors’ sign-off on its financial results.",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "bbg_mkt",
+"kind": "news",
+"name": "Bloomberg Markets",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/huTmJlbGk1T1c0Z2pLbHpMYkJUMVEzVmtTT3JMVU9fTXRrX1lOT2VZb3Moc5",
@@ -954,6 +1509,20 @@
 "kind": "news",
 "name": "뉴스 · 국내 증시",
 "first": "2026-12-17 09:30"
+},
+{
+"id": "n/ElIYnByQ2hJd1FqbHRUOWdNVEppTk5uY0o0UTJReXJFdlhaVWU1djFiUQoc5",
+"title": "[e마켓오프닝] SK하이닉스 5% 급등···코스피 5192 출발",
+"at": "2026-12-17 09:25",
+"link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5TdTdmZERDUW1sZ2F0SEFPSm5oZDg1Z2pDVmtDM1VGVmNFQWJNWVY0V2hZTkhBTk5YazBFSld4WmUyeWZFeVczVElIYnByQ2hJd1FqbHRUOWdNVEppTk5uY0o0UTJReXJFdlhaVWU1djFiUQ?oc=5",
+"text": "[e마켓오프닝] SK하이닉스 5% 급등···코스피 5192 출발",
+"imgs": [],
+"press": "시사저널e",
+"full": 0,
+"src": "gn_kr_mkt",
+"kind": "news",
+"name": "뉴스 · 국내 증시",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/G1LdVpCUHYzTEYtclhockUyNURjaWpnS2Vza1hQMjdmWDNuS0JtbUVhdwoc5",
@@ -1047,18 +1616,18 @@
 "first": "2026-12-17 09:30"
 },
 {
-"id": "n/httpswwwmkcokrnewsstock12236413",
+"id": "n/5Zc0NIMm0xM2diZ0VDZ2pHc1BjVTNOblcwaHNESmtmR2ZBeFY1c3UzQncoc5",
 "title": "[MK시그널] LG이노텍, FC-BGA 대규모 투자와 AI 기판 성장 모멘텀 등에 주가 상승세... MK시그널 추천 후 상승률 20.18% 기록",
 "at": "2026-12-17 09:23",
-"link": "https://www.mk.co.kr/news/stock/12236413",
-"text": "[MK시그널] LG이노텍, FC-BGA 대규모 투자와 AI 기판 성장 모멘텀 등에 주가 상승세... MK시그널 추천 후 상승률 20.18% 기록\n12월 17일 LG이노텍(011070)이 상승 중이다. 전 거래일 LG이노텍 주가는 종가기준 314,500원 하락으로 마감했다. 현재 317,500원으로 (9시 10분 기준) 전일..",
+"link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9fUG51ZExiakFoZVVWanBGNURLeEQ0OUx0enp0OTRtak5Zc0NIMm0xM2diZ0VDZ2pHc1BjVTNOblcwaHNESmtmR2ZBeFY1c3UzQnc?oc=5",
+"text": "[MK시그널] LG이노텍, FC-BGA 대규모 투자와 AI 기판 성장 모멘텀 등에 주가 상승세... MK시그널 추천 후 상승률 20.18% 기록",
 "imgs": [],
-"press": "",
+"press": "매일경제 마켓",
 "full": 0,
-"src": "mk",
+"src": "gn_kr_sector",
 "kind": "news",
-"name": "매일경제 증권",
-"first": "2026-12-17 09:30"
+"name": "뉴스 · 반도체·AI·업종",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/R3Q2d3OEFUdHRWa0o5aFFSVGpwSzZ6Q3RMTERsaUd3aHpBTWlwaFZ3Ymcoc5",
@@ -1073,6 +1642,20 @@
 "kind": "news",
 "name": "뉴스 · 한국은행·정부 경제 발표",
 "first": "2026-12-17 09:30"
+},
+{
+"id": "n/VNuc1JqbGRqMkRDQVp1M3NldXBkM3B0aFRPeUlGUzJ0ZHRBcndBRklZbwoc5",
+"title": "경기 안산서 시비 붙은 남성 밀쳐 엘리베이터 통로로 추락‥20대 체포",
+"at": "2026-12-17 09:22",
+"link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5BRE55ZjhrV3NNYmVDWXZUNnFiRW55d29YeWZfUlNKc2swcWt3NGtTY1BhREZpdnRjdXJHVGFqUE5lem1WTVdIdElEcVk5MDB1bkpTTF96SmQzcW5wOFk0akVvQndDRHRvcGlidHZvTXN6X2FtY2szZNIBeEFVX3lxTFB4eHdxTW1XZ1F4RnNJSEItYjZOTl9jd3dqYUJLRkJJN3htRVlCU3o2OTNaTl8wd09xVU9wODAxeGdUUmV4c1RCQmM4TldrdVNuc1JqbGRqMkRDQVp1M3NldXBkM3B0aFRPeUlGUzJ0ZHRBcndBRklZbw?oc=5",
+"text": "경기 안산서 시비 붙은 남성 밀쳐 엘리베이터 통로로 추락‥20대 체포",
+"imgs": [],
+"press": "MBC 뉴스",
+"full": 0,
+"src": "gn_kr_macro",
+"kind": "news",
+"name": "뉴스 · 금리·환율·경제",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/nOTZSaklPV2lTZkZZSFZ0TzJDM08taFlRWlhpMjk2MkpoQVoxTWN5QXU2oc5",
@@ -1134,6 +1717,20 @@
 "first": "2026-12-17 09:30"
 },
 {
+"id": "n/51ZjVCR0RZRm40RjFHb09GMkRwZXhFQXpWSE8xS05VSVVScjBhS2M0NzAoc5",
+"title": "[속보] 코스피, 3.03% 오른 5,192.30 개장",
+"at": "2026-12-17 09:21",
+"link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8xLVU2MXdqMkZFOVFpRjI4ZVRjNmFoa1RqdWctRlRrMW1KNnFEbnUxajhqajF6OHlGeUxGTG51ZjVCR0RZRm40RjFHb09GMkRwZXhFQXpWSE8xS05VSVVScjBhS2M0NzA?oc=5",
+"text": "[속보] 코스피, 3.03% 오른 5,192.30 개장",
+"imgs": [],
+"press": "연합뉴스TV",
+"full": 0,
+"src": "gn_kr_mkt",
+"kind": "news",
+"name": "뉴스 · 국내 증시",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/Gp2T1JyZFBGSFZvaVNObk5IQ1RPYVlEVzNWYmRxc2N4azFySGx2dk0xdQoc5",
 "title": "東証寄り付き 日経平均は反発で始まる AI半導体が全面高、上げ幅800円超",
 "at": "2026-12-17 09:21",
@@ -1146,6 +1743,20 @@
 "kind": "news",
 "name": "ニュース · 일본 증시",
 "first": "2026-12-17 09:30"
+},
+{
+"id": "n/3BJQWZQcUVpb2RGYjZONzZDZW9lX3g0SVZZRE5wdkg2RDdrRGhIbGd1dgoc5",
+"title": "경기 평택 자원순환시설서 폐타이어 절단하던 노동자‥기계에 팔 끼어 중상",
+"at": "2026-12-17 09:20",
+"link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBMNVdaaFJqSmJGVDJOaXN0bzJRcnlmSVgwLVhNWjBMRERpaFk2N01OWjFXSGh2WUxjY1A5bmNyZ3B2RmZvSzdYYkthLW1UOFVvX0RPWDR2VDNfeFRZZ1poNUJ4N292b2pmU014cEpnOVk5ZXZHSXZPVdIBeEFVX3lxTE4zR2tJMWFnOGNfY09BU2JiOTd5YjJqZnI3NGJfMXBXWk1xczQ3OHVwQkpycVVINXZQVGlORFl0aHdTb1doWllub3RrYWthM3BJQWZQcUVpb2RGYjZONzZDZW9lX3g0SVZZRE5wdkg2RDdrRGhIbGd1dg?oc=5",
+"text": "경기 평택 자원순환시설서 폐타이어 절단하던 노동자‥기계에 팔 끼어 중상",
+"imgs": [],
+"press": "MBC 뉴스",
+"full": 0,
+"src": "gn_kr_macro",
+"kind": "news",
+"name": "뉴스 · 금리·환율·경제",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/WtWMGc2QlZBTE5yUGQ0ZFZObTA3T25ORlRvSTVPQWl6a24zMkFpeTYyRQoc5",
@@ -1190,18 +1801,18 @@
 "first": "2026-12-17 09:30"
 },
 {
-"id": "n/E4xdUJzWmVmQ3JxM3lHU0pTdmlSeFB2U3A2eFRHdXNvOU5yNk83enlTUgoc5",
-"title": "[속보] 코스피, 애플·마이크론 반도체 공동 개발 소식에 3% 급등 출발",
-"at": "2026-12-17 09:18",
-"link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTTJOTVRqb0U5cElrVFFORHViLU41TXN4NWN5M3FOSHNQRVFBM043N1NYNWRYbC04N2Zsalh2V0E4Q2Juei14eFN5WTZTOXhzNWVfLUFnbE1YdENodmstN29NcnYyOWJUVl9lQ3cxNWRsMjA1VGpCVjNUTnN1NVBwNkxqamJ4Rkhh0gGcAUFVX3lxTE9KZzUzbHFPQUVTNkdhT0Zkbjh3VDc4bWJzTmMyUkttMVpTM0xRc2g2aWY0X0l2dnlza2l0VGRrUTVOblh1cEhWcWxNTlhXdkNOMnNHYjk1dXBvNjNBUEstTjFqUDRoLUJzNDVfNVhveFJJRE4xdUJzWmVmQ3JxM3lHU0pTdmlSeFB2U3A2eFRHdXNvOU5yNk83enlTUg?oc=5",
-"text": "[속보] 코스피, 애플·마이크론 반도체 공동 개발 소식에 3% 급등 출발",
+"id": "n/W1fdXJXR1NqVEFBZU5LbXRyYWh4MjZhQVRtbk9NTUlTWTBPVWl4Uy1tUQoc5",
+"title": "日経平均は反発で寄り付く、米ＡＩ・半導体株の上昇を好感 ハイテク優位に",
+"at": "2026-12-17 09:19",
+"link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTGJ1eU5kSFlXb2llN1ZzeDgyb0gzbXprMURaR2E0STRnUHB4NHNZakkweXhscTdxNVRuNWJYckY1bEpOemR2Z0ZsYmxjcEJNSEJJVHNwQlpXYXgwVW1fdXJXR1NqVEFBZU5LbXRyYWh4MjZhQVRtbk9NTUlTWTBPVWl4Uy1tUQ?oc=5",
+"text": "日経平均は反発で寄り付く、米ＡＩ・半導体株の上昇を好感 ハイテク優位に",
 "imgs": [],
-"press": "Chosunbiz",
+"press": "Reuters",
 "full": 0,
-"src": "gn_kr_mkt",
+"src": "gn_jp",
 "kind": "news",
-"name": "뉴스 · 국내 증시",
-"first": "2026-12-17 09:30"
+"name": "ニュース · 일본 증시",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/kwR3Jpc2NRVG9wRUNqZEVvRm1Ubzg3T3JLVEhzdlNmQ0VUZm81M041Tk4oc5",
@@ -1359,6 +1970,20 @@
 "first": "2026-12-17 09:15"
 },
 {
+"id": "n/nRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aAoc5",
+"title": "US stocks rally, powered by tech shares",
+"at": "2026-12-17 09:14",
+"link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWJZSE1KUmZuVF9nclFsaDZkZHFESThiVjg5VXBseHIyVmVSTlFUd1ZSRHZ1V0RZaTYzRzFyYldxMEJiX1NjZE9RRXk3SFY3YmE4MUwtSGZfdVk5TmYxaG1qQ0VFNEJ4Y3FjMDlNNnRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aA?oc=5",
+"text": "US stocks rally, powered by tech shares",
+"imgs": [],
+"press": "Reuters",
+"full": 0,
+"src": "gn_us_mkt",
+"kind": "news",
+"name": "News · US markets",
+"first": "2026-12-17 04:00"
+},
+{
 "id": "n/swwwftcomcontent6fbf3c0804f24a4595537e4ffdb92c02syn25a6b1a61",
 "title": "Anthropic data centre partner pays steep borrowing cost on $5bn debt sale",
 "at": "2026-12-17 09:14",
@@ -1385,20 +2010,6 @@
 "kind": "news",
 "name": "뉴스 · 해외 증시(한글)",
 "first": "2026-12-17 09:30"
-},
-{
-"id": "n/oZVF1Zzh2MkVRXzJYTjNDZ0l3ZWZpYlBxd1VILXZrY3l5b0Q5OXFTT0hfoc5",
-"title": "KT, AI 위험 592개로 세분화…피지컬 AI까지 안전성 검증",
-"at": "2026-12-17 09:13",
-"link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBaWUlMV293WXF0MURpWm02cUFCV2pGNXlPVlBqUzd1bEVhYWVNNFNRN2ZoZVF1Zzh2MkVRXzJYTjNDZ0l3ZWZpYlBxd1VILXZrY3l5b0Q5OXFTT0hf?oc=5",
-"text": "KT, AI 위험 592개로 세분화…피지컬 AI까지 안전성 검증",
-"imgs": [],
-"press": "뉴스핌",
-"full": 0,
-"src": "gn_kr_sector",
-"kind": "news",
-"name": "뉴스 · 반도체·AI·업종",
-"first": "2026-12-17 09:15"
 },
 {
 "id": "n/UpzM1N3NlBzQzBWVDI4ZC14R1A3WWRwNExWeEJxUmlxOFBTYzg1TGM5UQoc5",
@@ -1533,18 +2144,32 @@
 "first": "2026-12-17 09:15"
 },
 {
-"id": "n/ROG4wNWRSaGFqOTAzbTN3NzBUU2I5ZC1fTHF5dTN4emtuRml2Z0Z1ODJloc5",
-"title": "미 반도체·AI 관련주 급반등…코스피, 2% 넘게 상승해 5100대",
-"at": "2026-12-17 09:07",
-"link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8ybjZucnZmdnZjejZzM1lUYmU4QUVoUlh1SU5kUGZVUWdqelVTRU5VVUo0VXRRS1FDLV9LN3oxWlZCaml6aUEwU09ROG4wNWRSaGFqOTAzbTN3NzBUU2I5ZC1fTHF5dTN4emtuRml2Z0Z1ODJl?oc=5",
-"text": "미 반도체·AI 관련주 급반등…코스피, 2% 넘게 상승해 5100대",
+"id": "n/Y2UWJ2RldzZGZpYU1tODQyTFpHdlFIdkJMbjlsOFBiaElWRlJrNF9mSjgoc5",
+"title": "“삼성전자 주식 다시 오를까”…반토막 난 주가에도 ‘과도한 조정’ 나오는 이유",
+"at": "2026-12-17 09:08",
+"link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBQSGhRUUh1eFprbWl1WEkzUTdyUlJzMm5xWUZKZmY0TTNSWTZ4dnR2RWY2UWJ2RldzZGZpYU1tODQyTFpHdlFIdkJMbjlsOFBiaElWRlJrNF9mSjg?oc=5",
+"text": "“삼성전자 주식 다시 오를까”…반토막 난 주가에도 ‘과도한 조정’ 나오는 이유",
 "imgs": [],
-"press": "부산일보",
+"press": "경기일보",
 "full": 0,
-"src": "gn_kr_mkt",
+"src": "gn_kr_sector",
 "kind": "news",
-"name": "뉴스 · 국내 증시",
-"first": "2026-12-17 09:30"
+"name": "뉴스 · 반도체·AI·업종",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/26andjoeterranovaseesonesourceofsellingpressurefadingtsrcrss",
+"title": "The S&P 500 Is Fighting to Stay Positive for 2026 and Joe Terranova Sees One Source of Selling Pressure Fading",
+"at": "2026-12-17 09:07",
+"link": "https://247wallst.com/investing/2026/12/16/the-sp-500-is-fighting-to-stay-positive-for-2026-and-joe-terranova-sees-one-source-of-selling-pressure-fading/?.tsrc=rss",
+"text": "The S&P 500 Is Fighting to Stay Positive for 2026 and Joe Terranova Sees One Source of Selling Pressure Fading\nTax-loss selling is about to loosen its grip on the market, according to one CNBC regular. But a bigger force may keep pushing stocks down after the calendar flips, and one IRS rule could quietly cost retirement savers.",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "yahoo",
+"kind": "news",
+"name": "Yahoo Finance",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/261217globalfundsfavorjapanstocksas2027playbooksmovebeyondai",
@@ -1714,91 +2339,6 @@
 "kind": "news",
 "name": "News · Bloomberg 전체",
 "first": "2026-12-17 08:30"
-},
-{
-"id": "kimu_nim/54179",
-"title": "https://imnews.imbc.com/news/2026/world/article/10001153_36925.html",
-"at": "2026-12-17 09:04",
-"link": "https://t.me/kimu_nim/54179",
-"text": "https://imnews.imbc.com/news/2026/world/article/10001153_36925.html",
-"imgs": [],
-"files": [],
-"links": [
-"https://imnews.imbc.com/news/2026/world/article/10001153_36925.html"
-],
-"full": 1,
-"src": "kimu_nim",
-"kind": "tg",
-"name": "김현석 (자본주의 바이어스)",
-"first": "2026-12-17 09:15"
-},
-{
-"id": "kimu_nim/54180",
-"title": "https://www.edaily.co.kr/News/Read?newsId=01256246645679504",
-"at": "2026-12-17 09:04",
-"link": "https://t.me/kimu_nim/54180",
-"text": "https://www.edaily.co.kr/News/Read?newsId=01256246645679504",
-"imgs": [],
-"files": [],
-"links": [
-"https://www.edaily.co.kr/News/Read?newsId=01256246645679504"
-],
-"full": 1,
-"src": "kimu_nim",
-"kind": "tg",
-"name": "김현석 (자본주의 바이어스)",
-"first": "2026-12-17 09:15"
-},
-{
-"id": "kimu_nim/54181",
-"title": "https://zdnet.co.kr/view/?no=20261216084019",
-"at": "2026-12-17 09:04",
-"link": "https://t.me/kimu_nim/54181",
-"text": "https://zdnet.co.kr/view/?no=20261216084019",
-"imgs": [],
-"files": [],
-"links": [
-"https://zdnet.co.kr/view/?no=20261216084019"
-],
-"full": 1,
-"src": "kimu_nim",
-"kind": "tg",
-"name": "김현석 (자본주의 바이어스)",
-"first": "2026-12-17 09:15"
-},
-{
-"id": "kimu_nim/54182",
-"title": "https://www.sedaily.com/article/20127494",
-"at": "2026-12-17 09:04",
-"link": "https://t.me/kimu_nim/54182",
-"text": "https://www.sedaily.com/article/20127494",
-"imgs": [],
-"files": [],
-"links": [
-"https://www.sedaily.com/article/20127494"
-],
-"full": 1,
-"src": "kimu_nim",
-"kind": "tg",
-"name": "김현석 (자본주의 바이어스)",
-"first": "2026-12-17 09:15"
-},
-{
-"id": "kimu_nim/54183",
-"title": "https://www.yna.co.kr/view/AKR20261217008700075",
-"at": "2026-12-17 09:04",
-"link": "https://t.me/kimu_nim/54183",
-"text": "https://www.yna.co.kr/view/AKR20261217008700075",
-"imgs": [],
-"files": [],
-"links": [
-"https://www.yna.co.kr/view/AKR20261217008700075"
-],
-"full": 1,
-"src": "kimu_nim",
-"kind": "tg",
-"name": "김현석 (자본주의 바이어스)",
-"first": "2026-12-17 09:15"
 },
 {
 "id": "kimu_nim/54184",
@@ -2014,6 +2554,91 @@
 "files": [],
 "links": [
 "https://www.fnnews.com/news/202612170521508049"
+],
+"full": 1,
+"src": "kimu_nim",
+"kind": "tg",
+"name": "김현석 (자본주의 바이어스)",
+"first": "2026-12-17 09:15"
+},
+{
+"id": "kimu_nim/54179",
+"title": "https://imnews.imbc.com/news/2026/world/article/10001153_36925.html",
+"at": "2026-12-17 09:04",
+"link": "https://t.me/kimu_nim/54179",
+"text": "https://imnews.imbc.com/news/2026/world/article/10001153_36925.html",
+"imgs": [],
+"files": [],
+"links": [
+"https://imnews.imbc.com/news/2026/world/article/10001153_36925.html"
+],
+"full": 1,
+"src": "kimu_nim",
+"kind": "tg",
+"name": "김현석 (자본주의 바이어스)",
+"first": "2026-12-17 09:15"
+},
+{
+"id": "kimu_nim/54180",
+"title": "https://www.edaily.co.kr/News/Read?newsId=01256246645679504",
+"at": "2026-12-17 09:04",
+"link": "https://t.me/kimu_nim/54180",
+"text": "https://www.edaily.co.kr/News/Read?newsId=01256246645679504",
+"imgs": [],
+"files": [],
+"links": [
+"https://www.edaily.co.kr/News/Read?newsId=01256246645679504"
+],
+"full": 1,
+"src": "kimu_nim",
+"kind": "tg",
+"name": "김현석 (자본주의 바이어스)",
+"first": "2026-12-17 09:15"
+},
+{
+"id": "kimu_nim/54181",
+"title": "https://zdnet.co.kr/view/?no=20261216084019",
+"at": "2026-12-17 09:04",
+"link": "https://t.me/kimu_nim/54181",
+"text": "https://zdnet.co.kr/view/?no=20261216084019",
+"imgs": [],
+"files": [],
+"links": [
+"https://zdnet.co.kr/view/?no=20261216084019"
+],
+"full": 1,
+"src": "kimu_nim",
+"kind": "tg",
+"name": "김현석 (자본주의 바이어스)",
+"first": "2026-12-17 09:15"
+},
+{
+"id": "kimu_nim/54182",
+"title": "https://www.sedaily.com/article/20127494",
+"at": "2026-12-17 09:04",
+"link": "https://t.me/kimu_nim/54182",
+"text": "https://www.sedaily.com/article/20127494",
+"imgs": [],
+"files": [],
+"links": [
+"https://www.sedaily.com/article/20127494"
+],
+"full": 1,
+"src": "kimu_nim",
+"kind": "tg",
+"name": "김현석 (자본주의 바이어스)",
+"first": "2026-12-17 09:15"
+},
+{
+"id": "kimu_nim/54183",
+"title": "https://www.yna.co.kr/view/AKR20261217008700075",
+"at": "2026-12-17 09:04",
+"link": "https://t.me/kimu_nim/54183",
+"text": "https://www.yna.co.kr/view/AKR20261217008700075",
+"imgs": [],
+"files": [],
+"links": [
+"https://www.yna.co.kr/view/AKR20261217008700075"
 ],
 "full": 1,
 "src": "kimu_nim",
@@ -2333,20 +2958,6 @@
 "first": "2026-12-17 09:15"
 },
 {
-"id": "n/httpswwwynacokrviewAKR20261216186500057",
-"title": "울산시, 공동주택 용적률 최대 10% 완화…층간소음 방지 등 조건",
-"at": "2026-12-17 09:00",
-"link": "https://www.yna.co.kr/view/AKR20261216186500057",
-"text": "울산시, 공동주택 용적률 최대 10% 완화…층간소음 방지 등 조건\n(울산=연합뉴스) 장지현 기자 = 울산에서 공동주택을 지을 때 층간소음 방지 대책을 적용하거나 주차장을 확충하면 기준용적률의 최대 10%까지 인...",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "yna_eco",
-"kind": "news",
-"name": "연합뉴스 경제",
-"first": "2026-12-17 09:15"
-},
-{
 "id": "n/NKcGJwUngtcHZBMUl1elhLaHVUZWdXZldVQ0tIbmVMbnhnb2ZtUEg2ZGcoc5",
 "title": "[스팟]코스피 152.61포인트(3.03%) 오른 5192.30 출발",
 "at": "2026-12-17 09:00",
@@ -2502,9 +3113,9 @@
 "imgs": [],
 "press": "머니투데이",
 "full": 0,
-"src": "gn_kr_mkt",
+"src": "gn_kr_macro",
 "kind": "news",
-"name": "뉴스 · 국내 증시",
+"name": "뉴스 · 금리·환율·경제",
 "first": "2026-12-17 09:15"
 },
 {
@@ -2611,6 +3222,20 @@
 "kind": "tg",
 "name": "하나 중국/신흥국 전략",
 "first": "2026-12-17 09:00"
+},
+{
+"id": "n/VlQRlpzMjZhR1J0MG8tSGlHQlR6RnlJaEhEZ28zaFB5SXdFSjVxN3pWUQoc5",
+"title": "'영재발굴단' 유서진 발명품·김태인 AI 주가 예측 도전…시청률 1.8%",
+"at": "2026-12-17 08:54",
+"link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1UVnNPTUg5UW15ZlhiYUhpdnFtWGV2SWZpaGxNZFV3dUdBV1NfbkhjVk9DYkVHMldXUWx6SjdaLVNFVXdyVjdlVVlQRlpzMjZhR1J0MG8tSGlHQlR6RnlJaEhEZ28zaFB5SXdFSjVxN3pWUQ?oc=5",
+"text": "'영재발굴단' 유서진 발명품·김태인 AI 주가 예측 도전…시청률 1.8%",
+"imgs": [],
+"press": "톱스타뉴스",
+"full": 0,
+"src": "gn_kr_sector",
+"kind": "news",
+"name": "뉴스 · 반도체·AI·업종",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/GZmNXcXBGLTNaVVVHWVdEQUdtVlB0bnFWNkZzVHhyMi1FUDN2YVUyQlhVoc5",
@@ -2755,20 +3380,6 @@
 "first": "2026-12-17 09:00"
 },
 {
-"id": "n/httpswwwynacokrviewAKR20261217031700060",
-"title": "경기도, 농식품부 베스트 도축장·집유장 평가서 '최우수'",
-"at": "2026-12-17 08:51",
-"link": "https://www.yna.co.kr/view/AKR20261217031700060",
-"text": "경기도, 농식품부 베스트 도축장·집유장 평가서 '최우수'\n(의정부=연합뉴스) 노승혁 기자 = 경기도는 농림축산식품부 주최, 한국소비자연맹 주관으로 열린 '2026년 소비자가 뽑은 베스트 도축장·집유장 ...",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "yna_eco",
-"kind": "news",
-"name": "연합뉴스 경제",
-"first": "2026-12-17 09:00"
-},
-{
 "id": "n/httpswwwynacokrviewAKR20261217034000505",
 "title": "[부고] 박지영(미래에셋자산운용 매니저)씨 외조모상",
 "at": "2026-12-17 08:51",
@@ -2819,9 +3430,9 @@
 "imgs": [],
 "press": "뉴스핌",
 "full": 0,
-"src": "gn_kr_sector",
+"src": "gn_kr_strat",
 "kind": "news",
-"name": "뉴스 · 반도체·AI·업종",
+"name": "뉴스 · 증권사 전략·리포트",
 "first": "2026-12-17 09:00"
 },
 {
@@ -2833,23 +3444,9 @@
 "imgs": [],
 "press": "",
 "full": 0,
-"src": "yna_eco",
+"src": "yna_mkt",
 "kind": "news",
-"name": "연합뉴스 경제",
-"first": "2026-12-17 09:00"
-},
-{
-"id": "n/httpswwwynacokrviewAKR20261217031600003",
-"title": "LH, 정선 등 지방 5곳에 마을정비형 공공주택 404호 착공",
-"at": "2026-12-17 08:49",
-"link": "https://www.yna.co.kr/view/AKR20261217031600003",
-"text": "LH, 정선 등 지방 5곳에 마을정비형 공공주택 404호 착공\n(서울=연합뉴스) 임기창 기자 = 한국토지주택공사(LH)는 이달 강원 정선 등 비수도권 5곳에서 1천426억원 규모로 마을정비형 공공주택 건설사...",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "yna_eco",
-"kind": "news",
-"name": "연합뉴스 경제",
+"name": "연합뉴스 마켓",
 "first": "2026-12-17 09:00"
 },
 {
@@ -2951,6 +3548,20 @@
 "first": "2026-12-17 09:00"
 },
 {
+"id": "n/lJHVWEza3dSdGVvYjVLMURRdUdvNnE3NU85Yzd2d01iV0wyM1laZExaYgoc5",
+"title": "前場に注目すべき3つのポイント～半導体やAI関連株の自律反発～",
+"at": "2026-12-17 08:47",
+"link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE45R21zT29CTHJWNkZUc3RHOHgxTklrRV8tbUJILXo4Q2ZMZ2lsckh5WHJ0cFh4WlJHVWEza3dSdGVvYjVLMURRdUdvNnE3NU85Yzd2d01iV0wyM1laZExaYg?oc=5",
+"text": "前場に注目すべき3つのポイント～半導体やAI関連株の自律反発～",
+"imgs": [],
+"press": "株探",
+"full": 0,
+"src": "gn_jp",
+"kind": "news",
+"name": "ニュース · 일본 증시",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/httpwwwedailycokrnewsnewspathaspnewsid01915526645679504",
 "title": "삼정KPMG, AI 기반 정보보호 공시 자동화 플랫폼 내년 출시",
 "at": "2026-12-17 08:46",
@@ -2963,55 +3574,6 @@
 "kind": "news",
 "name": "이데일리 증권",
 "first": "2026-12-17 09:00"
-},
-{
-"id": "kimu_nim/54159",
-"title": "https://n.news.naver.com/mnews/ranking/article/366/0001212196?ntype=RANKING",
-"at": "2026-12-17 08:45",
-"link": "https://t.me/kimu_nim/54159",
-"text": "https://n.news.naver.com/mnews/ranking/article/366/0001212196?ntype=RANKING",
-"imgs": [],
-"files": [],
-"links": [
-"https://n.news.naver.com/mnews/ranking/article/366/0001212196?ntype=RANKING"
-],
-"full": 1,
-"src": "kimu_nim",
-"kind": "tg",
-"name": "김현석 (자본주의 바이어스)",
-"first": "2026-12-17 09:00"
-},
-{
-"id": "kimu_nim/54160",
-"title": "안녕 하세요~",
-"at": "2026-12-17 08:45",
-"link": "https://t.me/kimu_nim/54160",
-"text": "안녕 하세요~\niM증권 Morning briefing(26.12.17.) 입니다.\n[iM증권 김준영]\n[주식전략]\n★ 산타 랠리를 기다리면서 지켜봐야 하는 포인트 (준클리 호외)\n ▶️ 산타 랠리는 기대할 만한 구간, 1분기까지 이어질지는 확인 필요\n- 1996년 이후 S&P5500이 12월 중순에 52주 고점보다 10% 이상 낮았던 해는 7번. 7번 모두 산타 랠리 기간(12월 마지막주부터 1월 첫째주까지)에 상승했으며 중간값은 +1.8%.\n- 다만 랠리가 3월까지 이어진 해는 3번뿐. 나머지 4번은 3월 말 지수가 산타 랠리 종료일보다 1.5~14.0% 낮았음.\n- 기다리는 동안 점검할 신호는 달러/소비재/금리\n ▶️ 달러 강세와 함께 달라진 외국인 매도, 원화 약세 동반 시작\n- 달러 지수는 12월 15일 장중 106pt를 넘으며 2025년 3월 이후 최고. 원/달러 환율은 하루 22.1원 오른 1,344.4원.\n- 외국인은 최근 8거래일 동안 코스피 10.6조원 순매도. 같은 기간 환율은 1,318원에서 1,344원으로 상승. 9~10월에는 약 40조원 순매도에도 환율이 1,367원에서 1,334원으로 하락했던 것과 다른 흐름.\n- 11월 말 이후 비트코인 -25.2%/금 +1.8%. 달러와 금이 강하고 비트코인이 약한 조합은 안전자산 선호 심리로 판단.\n ▶️ 미국 소비재는 경기에 민감한 순서대로 하락, 금리 하락은 성장 둔화의 반영\n- 11월 말 이후 메이시스 -25.2%, 콜스 -18.0%, 딜라즈 -16.8%, 베스트바이 -8.3%\n- 반면 맥도날드 +3.3%, 얌브랜즈 +3.6%로 외식은 상승. 소비 지표는 양호하지만 경기에 민감한 소비재부터 주가가 먼저 움직이는 중\n- 다음 순서는 필수소비재. 11월 27일 고점 이후 -4.2%로 S&P500(-4.3%)과 비슷한 수준. 하락 폭이 S&P500보다 커지면 리스크 오프 시그널\n- 연준은 12월 기준금리를 4.25%로 인상하고 2027년 말 점도표 중간값도 4.6%로 상향. 골드만삭스는 2027년 미국 성장률 전망을 2.3%에서 2.0%로 하향\n- 미국 10년물은 10월 평균 5.13%에서 4.85%로 하락. 성장 둔화를 반영한 움직임으로 주식시장의 호재로 보기에는 무리. 유가는 내려왔음에도 시장 추세 전환에 큰 영향 없는 상황.\n- 외국인 매도와 환율 진정 여부, 필수소비재로의 하락 확산 여부, 비트코인 대비 금 강세 지속 여부를 확인할 필요\n[iM증권 이상수(자동차/로보틱스)]\n(자동차/Overweight)\n★ Tesla 유럽 FSD 승인: 얼마 남지 않은 시간\n ▶️ Tesla FSD 유럽 승인: 기존 규정의 충족이 아닌 예외의 인정\n- 12/15 EU 회원국의 Tesla FSD 역내 전역 허용안 가결. 기존 승인 12개국의 인구는 EU 전체의 29%에 불과했으나, 이번 결정으로 독일·프랑스 등 핵심 시장 진출 가능\n- 현행 국제 기준(UN R171)을 충족한 것이 아닌, 기존 규정으로 담을 수 없는 신기술에 대한 예외 승인이라는 점에 주목. 향후 도심 핸즈오프의 표준…",
-"imgs": [],
-"files": [],
-"links": [],
-"full": 1,
-"src": "kimu_nim",
-"kind": "tg",
-"name": "김현석 (자본주의 바이어스)",
-"first": "2026-12-17 09:00"
-},
-{
-"id": "kimu_nim/54158",
-"title": "*마이클 버리 포지션",
-"at": "2026-12-17 08:45",
-"link": "https://t.me/kimu_nim/54158",
-"text": "*마이클 버리 포지션\n보유하고 있던 풋 포지션 잔량 모두 청산\n-> 엔비디아 콜옵션 매수\n 버리는 석달만에 풋옵션을 모두 청산하고 콜옵션으로 전환",
-"imgs": [
-"https://cdn5.telesco.pe/file/VVl3OpxJkz0X2kGgcqDd5I_kQz3aAyj3Mq2uEn7ZHFrbA-EbrEBco8EnTyASFqa5CjFyDXjg7EUSQcZ2e_MNPpchOJcTv-ZK6Y5ykBNrwcCnmXnRjl7rAov3r4Z_yA3qO9BpAdVhBViormmDm40ZT9XrniPgSaEQ9ru6e6MmicDLZUBhygVDoQAlYVSzVqGIl3Ef_F0HPK60AOlerWCvh8AckZQj25yJDSoB1gZQu4W4zRzX5TXAtSDtWk-AexOEeCCj3sjaes3IZGfNZw4trbLeSSWEEaTCFvWdsZ7RLS6G7bA7OJaVU7GtI9whR533ikloYIlOPnlaptQNIg1HKg.jpg"
-],
-"files": [],
-"links": [],
-"full": 1,
-"src": "kimu_nim",
-"kind": "tg",
-"name": "김현석 (자본주의 바이어스)",
-"first": "2026-12-17 08:45"
 },
 {
 "id": "n/iTG9FdXFtWnN3VzVSUFVmTkc1ckJ1NEFPZFlKTHJlWHlLMjJPR2c2aUd1oc5",
@@ -3040,40 +3602,6 @@
 "kind": "news",
 "name": "CNBC Top News",
 "first": "2026-12-17 09:15"
-},
-{
-"id": "kimu_nim/54156",
-"title": "마이클 버리가 하루 만에 엔비디아(NVDA) 풋옵션에서 콜옵션으로 전환 ",
-"at": "2026-12-17 08:44",
-"link": "https://t.me/kimu_nim/54156",
-"text": "마이클 버리가 하루 만에 엔비디아(NVDA) 풋옵션에서 콜옵션으로 전환 \n 이번 포지션의 주된 목적은 AI 관련주의 급격한 반등에 대비하기 위한 것입니다. \n버리는 수요일 자신의 서브스택 ‘Cassandra Unchained’를 통해 엔비디아 풋옵션 잔량을 모두 청산한 직후 장기 외가격 콜옵션(LEAPS)을 매수했다고 밝혔습니다.\n \"어제 장 후반에 엔비디아 풋옵션 잔량을 모두 청산했다. 그리고 지금은 장기 콜옵션을 매수하고 있다.\" \n버리는 이번 포지션에 대해 다음과 같이 평가했습니다.\n \"헤지 목적으로 시작했지만 점점 역발상 가치투자 기회처럼 보이고 있다. 가치투자 측면은 추가적인 보너스다.\" \n https://www.benzinga.com/trading-ideas/movers/26/12/64226041/michael-burry-finds-a-contrarian-value-play-in-cheap-nvidia-calls?utm",
-"imgs": [],
-"files": [],
-"links": [
-"https://www.benzinga.com/trading-ideas/movers/26/12/64226041/michael-burry-finds-a-contrarian-value-play-in-cheap-nvidia-calls?utm"
-],
-"full": 1,
-"src": "kimu_nim",
-"kind": "tg",
-"name": "김현석 (자본주의 바이어스)",
-"first": "2026-12-17 08:45"
-},
-{
-"id": "kimu_nim/54157",
-"title": "https://www.munhwa.com/article/11639317?ref=naver",
-"at": "2026-12-17 08:44",
-"link": "https://t.me/kimu_nim/54157",
-"text": "https://www.munhwa.com/article/11639317?ref=naver",
-"imgs": [],
-"files": [],
-"links": [
-"https://www.munhwa.com/article/11639317?ref=naver"
-],
-"full": 1,
-"src": "kimu_nim",
-"kind": "tg",
-"name": "김현석 (자본주의 바이어스)",
-"first": "2026-12-17 08:45"
 },
 {
 "id": "n/uVkpxZVhjWmJkRHRTS0xCSmhPSmZaeks5eEwwN2tnYko5Q0owWnJkS0tBoc5",
@@ -3163,20 +3691,6 @@
 "first": "2026-12-17 08:45"
 },
 {
-"id": "n/httpswwwynacokrviewAKR20261217030300009",
-"title": "오픈AI, 2월말 IPO 서류 공개 논의…\"'마통' 확대는 차질\"",
-"at": "2026-12-17 08:41",
-"link": "https://www.yna.co.kr/view/AKR20261217030300009",
-"text": "오픈AI, 2월말 IPO 서류 공개 논의…\"'마통' 확대는 차질\"\n(서울=연합뉴스) 정주호 기자 = 오픈AI가 내년 2월 말 기업공개(IPO) 서류를 공개하는 방안을 논의하는 가운데 월가의 일부 은행은 상장 전...",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "yna_mkt",
-"kind": "news",
-"name": "연합뉴스 마켓",
-"first": "2026-12-17 09:00"
-},
-{
 "id": "YeouidoStory2/121233",
 "title": "https://n.news.naver.com/mnews/article/366/0001212208?sid=001",
 "at": "2026-12-17 08:40",
@@ -3253,32 +3767,18 @@
 "first": "2026-12-17 09:00"
 },
 {
-"id": "n/FMtSnYtdGJwQ3hTVVBVRHJXdU5RYU16bkg2Q2dLMFNmTUR4dzUzalhLUQoc5",
-"title": "[증시 포인트] 상승 출발 기대...외국인 매도 축소 여부 주목",
+"id": "n/kODd4OG1xWS01S1FIZEdJZDhXOU5GazE0Z0gzdmUxYzZjTkpsWWZPdXNZoc5",
+"title": "IMM 에어퍼스트 장기보유, 컨티뉴에이션의 경제학",
 "at": "2026-12-17 08:38",
-"link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9ROEhyUzR4WVQ5UG00bjFINXpuRFdiSkRsVnZWSnUyYkRKZ3psaTViWm9sc18wTnl4TkhMNkdyS2VpcjVVZ0ZzcFMtSnYtdGJwQ3hTVVBVRHJXdU5RYU16bkg2Q2dLMFNmTUR4dzUzalhLUQ?oc=5",
-"text": "[증시 포인트] 상승 출발 기대...외국인 매도 축소 여부 주목",
+"link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNYU9CbnlsaVhkVWpRSjNGWjQtd1k2OU9ObGI5aDNYUlZPdWRicnc0aF9pak5IbFpDVE1kaGJTamlEUmE2OUlXWFF0RFcwc3VoTXVsYWs2U1I2VFY3M192YjRkODd4OG1xWS01S1FIZEdJZDhXOU5GazE0Z0gzdmUxYzZjTkpsWWZPdXNZ?oc=5",
+"text": "IMM 에어퍼스트 장기보유, 컨티뉴에이션의 경제학",
 "imgs": [],
-"press": "오피니언뉴스",
+"press": "더벨",
 "full": 0,
-"src": "gn_kr_mkt",
+"src": "thebell",
 "kind": "news",
-"name": "뉴스 · 국내 증시",
-"first": "2026-12-17 08:45"
-},
-{
-"id": "n/WVaX1ByWFRhcjgyQ0JHYXJBY3JFUW9wVUV1Nk9SSXVQWFFJMW5lUjdDcwoc5",
-"title": "AI 투자 열기 식자 전 세계 증시, 올해 상승분 반납 위기",
-"at": "2026-12-17 08:38",
-"link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5JSjNGSjJjc2tGTWVNamxnWXN5M2hVaHdVS3NSMkFBQWl3NXRTTk5lRVlJWkhqdmpxSWVaX1ByWFRhcjgyQ0JHYXJBY3JFUW9wVUV1Nk9SSXVQWFFJMW5lUjdDcw?oc=5",
-"text": "AI 투자 열기 식자 전 세계 증시, 올해 상승분 반납 위기",
-"imgs": [],
-"press": "더구루",
-"full": 0,
-"src": "gn_kr_mkt",
-"kind": "news",
-"name": "뉴스 · 국내 증시",
-"first": "2026-12-17 09:00"
+"name": "더벨(자본시장)",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/s20261216pipelinefirmspushcongresstooverhaulustransportrules",
@@ -3293,6 +3793,20 @@
 "kind": "news",
 "name": "Bloomberg Markets",
 "first": "2026-12-17 09:00"
+},
+{
+"id": "n/XlxWVU1YjlNSkNCWVRHaTFmWmhVOWlHSVh0amtlX3ZnUm1nREQ4cHFYTAoc5",
+"title": "두차례 특검 철저 수사에도 혐의 없다고 했는데…조희대 탄핵 사유될까",
+"at": "2026-12-17 08:36",
+"link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAySFktSWhJMnBqcnJ1MS1WYS1pai1HaU1DdzNxeGRvRzZTbUYwSzdJREg1QzlrX3NoWXhtSmhDZU1BUHBVbDl1eWJod3hxemp3S0FwWnQ0WTFzWkprV0RtMFE1T0s2dzV0cExN0gFwQVVfeXFMUFV4RjZUUU41aENDc2tGSDFrNVp2dGEzZjZONFNtOUMxN0xiak85TFpxeFQ1MkdieTVPRkNPZjFBcXFTUnFZUXlxWVU1YjlNSkNCWVRHaTFmWmhVOWlHSVh0amtlX3ZnUm1nREQ4cHFYTA?oc=5",
+"text": "두차례 특검 철저 수사에도 혐의 없다고 했는데…조희대 탄핵 사유될까",
+"imgs": [],
+"press": "머니투데이",
+"full": 0,
+"src": "mt_stock",
+"kind": "news",
+"name": "머니투데이 증권",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/wVC1pM3J1NVlYMElfazJlUi1HbTFZNUtZU1Ayd1RIMmJrZVJzV1NfeURPoc5",
@@ -3337,32 +3851,18 @@
 "first": "2026-12-17 09:30"
 },
 {
-"id": "n/httpswwwynacokrviewAKR20261217029200008",
-"title": "SK증권 \"AI에이전트, 네카오에 구조적 위협…수익 배분 주목\"",
-"at": "2026-12-17 08:33",
-"link": "https://www.yna.co.kr/view/AKR20261217029200008",
-"text": "SK증권 \"AI에이전트, 네카오에 구조적 위협…수익 배분 주목\"\n(서울=연합뉴스) 곽윤아 기자 = SK증권은 17일 인공지능(AI) 에이전트 산업이 네이버[035420]와 카카오[035720] 등 기존 플랫폼...",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "yna_mkt",
-"kind": "news",
-"name": "연합뉴스 마켓",
-"first": "2026-12-17 08:45"
-},
-{
-"id": "n/httpswwwynacokrviewAKR20261217028600008",
-"title": "DB증권 \"은행 순이자마진, 4분기도 하락세…내년 1분기 상승 전환\"",
+"id": "n/1dEFBR1FEM1NPR0RxQURHVnRsbE9MV2FSS3Y3TzhOSU9PMzRGRXl1VGs0oc5",
+"title": "SGC그린파워 M&A, 매도자가 인수펀드에 400억 대는 이유는",
 "at": "2026-12-17 08:32",
-"link": "https://www.yna.co.kr/view/AKR20261217028600008",
-"text": "DB증권 \"은행 순이자마진, 4분기도 하락세…내년 1분기 상승 전환\"\n(서울=연합뉴스) 김유아 기자 = DB증권[016610]은 은행의 핵심 수익지표 중 하나인 순이자마진(NIM)이 4분기 대부분 은행에서 하락세를...",
+"link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQQnduQ2lTZEQ3ZUlNMjB5cnh1b0hSSkRvbGJxdmNPYktXM1pIQVZWY0hxVjNUU3VQU0dQd2NiTlpxU3FIRmJTLUhjQkgyendkaVNXb0lSTGwxeHlRYzQyTUo1dEFBR1FEM1NPR0RxQURHVnRsbE9MV2FSS3Y3TzhOSU9PMzRGRXl1VGs0?oc=5",
+"text": "SGC그린파워 M&A, 매도자가 인수펀드에 400억 대는 이유는",
 "imgs": [],
-"press": "",
+"press": "더벨",
 "full": 0,
-"src": "yna_mkt",
+"src": "thebell",
 "kind": "news",
-"name": "연합뉴스 마켓",
-"first": "2026-12-17 08:45"
+"name": "더벨(자본시장)",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "jeunkim/224519252772",
@@ -3451,34 +3951,6 @@
 "first": "2026-12-17 08:45"
 },
 {
-"id": "n/e86603ccbbb2f48b8b6b3efc3dowjonesfutures3Aaileadshtmltsrcrss",
-"title": "Dow Jones Futures: AI Leads Market Bounce With Micron Earnings, Lutnick Testimony Due; Tesla's Big California Move",
-"at": "2026-12-17 08:28",
-"link": "https://finance.yahoo.com/m/2b3ea87e-8660-3ccb-bb2f-48b8b6b3efc3/dow-jones-futures%3A-ai-leads.html?.tsrc=rss",
-"text": "Dow Jones Futures: AI Leads Market Bounce With Micron Earnings, Lutnick Testimony Due; Tesla's Big California Move\nAI stocks fueled a market bounce with Micron earnings and Commerce Secretary Lutnick's testimony ahead. F5 Networks, 10X Genomics led new buys.",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "yahoo",
-"kind": "news",
-"name": "Yahoo Finance",
-"first": "2026-12-17 07:00"
-},
-{
-"id": "n/httpswwwynacokrviewAKR20261217028300008",
-"title": "키움증권 \"KB금융, 역대 최대 실적·주주환원율 60% 임박\"",
-"at": "2026-12-17 08:28",
-"link": "https://www.yna.co.kr/view/AKR20261217028300008",
-"text": "키움증권 \"KB금융, 역대 최대 실적·주주환원율 60% 임박\"\n(서울=연합뉴스) 김태종 기자 = 키움증권은 17일 KB금융[105560]에 대해 \"올해 역대 최대 실적 달성이 확실시되며, 업계 처음 주주환원...",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "yna_mkt",
-"kind": "news",
-"name": "연합뉴스 마켓",
-"first": "2026-12-17 08:45"
-},
-{
 "id": "n/httpwwwedailycokrnewsnewspathaspnewsid01856486645679504",
 "title": "애드포러스, 광고 플랫폼 성장에 온더플래닛 시너지…주당 1.1만원 적정-밸류파인더",
 "at": "2026-12-17 08:28",
@@ -3507,18 +3979,18 @@
 "first": "2026-12-17 08:30"
 },
 {
-"id": "n/httpswwwynacokrviewAKR20261217027600091",
+"id": "n/J0c0VpbWFmVnNuSDdxNWNyWllWU1B3WkxITTZ0UU05QXdmVUQwWjFlZkcoc5",
 "title": "IPO로도 부족했나…앤트로픽, 엔비디아칩 사려고 23조원 조달",
 "at": "2026-12-17 08:27",
-"link": "https://www.yna.co.kr/view/AKR20261217027600091",
-"text": "IPO로도 부족했나…앤트로픽, 엔비디아칩 사려고 23조원 조달\n(샌프란시스코=연합뉴스) 권영전 특파원 = 인공지능(AI) 기업 앤트로픽이 엔비디아의 반도체를 구매하기 위해 170억 달러(약 23조원) 규모의...",
+"link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fRU5DeDVrREh1Vlp6TlQxRWJXU2x0SGlYbjdIaUVVeFN1S3k1UHN3MnU2cElDalF5WkUxZzljWGl4VS10QmM0SlZLVUI0b0tpQWVlT0xadjhHd0XSAWBBVV95cUxQTHNfcHZuSXBtSjdNc3FJX0gxdklyOHZnZ0FETlVhOUtPSFYxUE1RU29QWkRHZ0J0c0VpbWFmVnNuSDdxNWNyWllWU1B3WkxITTZ0UU05QXdmVUQwWjFlZkc?oc=5",
+"text": "IPO로도 부족했나…앤트로픽, 엔비디아칩 사려고 23조원 조달",
 "imgs": [],
-"press": "",
+"press": "연합뉴스",
 "full": 0,
-"src": "yna_mkt",
+"src": "gn_kr_global",
 "kind": "news",
-"name": "연합뉴스 마켓",
-"first": "2026-12-17 08:30"
+"name": "뉴스 · 해외 증시(한글)",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/lutm_sourcefeed_news_allutm_mediumreferralfeed_item_typenews",
@@ -3664,20 +4136,6 @@
 "first": "2026-12-17 08:30"
 },
 {
-"id": "n/nOEtsbVktRjVRNk0tQThTT3VoTVEzNl9Mc3ZITkdTR0lNRHRaVTl2bjRUoc5",
-"title": "[모닝 리포트] \"코스피 가격 매력↑…보유 전략 유효\"",
-"at": "2026-12-17 08:22",
-"link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5EelprMVRCTWNmM09DWGtrVjFJVnl6OUVxM2tiS1lQaENmdDZzN1ljb3lnOEtsbVktRjVRNk0tQThTT3VoTVEzNl9Mc3ZITkdTR0lNRHRaVTl2bjRU?oc=5",
-"text": "[모닝 리포트] \"코스피 가격 매력↑…보유 전략 유효\"",
-"imgs": [],
-"press": "뉴스핌",
-"full": 0,
-"src": "gn_kr_mkt",
-"kind": "news",
-"name": "뉴스 · 국내 증시",
-"first": "2026-12-17 08:45"
-},
-{
 "id": "n/vZkwtNlM4SUlPVTJlMFdZQlc4NExFdUJQcE1tX0hJXzZOWlFVSjBxNVhUoc5",
 "title": "[모닝 리포트] 현대차증권 \"현대코퍼레이션, 업황 호조 지속…목표가 3만원\"",
 "at": "2026-12-17 08:22",
@@ -3796,20 +4254,6 @@
 "first": "2026-12-17 08:45"
 },
 {
-"id": "n/httpswwwynacokrviewAKR20261217027900008",
-"title": "한투증권 \"프로티나, SPID 플랫폼의 매출 가능성이 투자 매력\"",
-"at": "2026-12-17 08:21",
-"link": "https://www.yna.co.kr/view/AKR20261217027900008",
-"text": "한투증권 \"프로티나, SPID 플랫폼의 매출 가능성이 투자 매력\"\n(서울=연합뉴스) 임은진 기자 = 한국투자증권은 17일 AI 신약 개발 기업인 프로티나[468530]에 대해 단백질 간 상호 작용을 분석할 수 ...",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "yna_mkt",
-"kind": "news",
-"name": "연합뉴스 마켓",
-"first": "2026-12-17 08:30"
-},
-{
 "id": "YeouidoStory2/121227",
 "title": "https://www.newsprime.co.kr/news/article/?no=759571",
 "at": "2026-12-17 08:20",
@@ -3825,20 +4269,6 @@
 "kind": "tg",
 "name": "여의도스토리",
 "first": "2026-12-17 08:30"
-},
-{
-"id": "n/kZSalI2ZVZFZGtHRVZ1NDFKTG1TUVo3Nm43MS0xanZJc2htSlgwdEJCdQoc5",
-"title": "美연준 매파 부의장 \"인플레 억제가 최대 과제⋯물가 여전히 높아\"",
-"at": "2026-12-17 08:20",
-"link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB1VHpRVXNjZ1B3eTZYYU1fMW9zbDAyNTZrYklHQXNsN1M0VkZSalI2ZVZFZGtHRVZ1NDFKTG1TUVo3Nm43MS0xanZJc2htSlgwdEJCdQ?oc=5",
-"text": "美연준 매파 부의장 \"인플레 억제가 최대 과제⋯물가 여전히 높아\"",
-"imgs": [],
-"press": "이투데이",
-"full": 0,
-"src": "gn_kr_macro",
-"kind": "news",
-"name": "뉴스 · 금리·환율·경제",
-"first": "2026-12-17 09:15"
 },
 {
 "id": "n/httpswwwhankyungcomarticle202612164478i",
@@ -3897,20 +4327,6 @@
 "first": "2026-12-17 08:45"
 },
 {
-"id": "n/5ZWRJX0ZfNGNleDlCRkV4OWVwQW5Uekd2Y2c2alFXbVZxb0ZWOUVlRmNnoc5",
-"title": "美연준 \"투자수익 회수 소수 대형 AI업체 쏠림…거시경제 변수 부상\"",
-"at": "2026-12-17 08:18",
-"link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9qV2RaRkk2dVNUTDlPbmFwOXhYNnVFbzFjV20tVDJUUWtyb3Y5ZWRJX0ZfNGNleDlCRkV4OWVwQW5Uekd2Y2c2alFXbVZxb0ZWOUVlRmNn?oc=5",
-"text": "美연준 \"투자수익 회수 소수 대형 AI업체 쏠림…거시경제 변수 부상\"",
-"imgs": [],
-"press": "지디넷코리아",
-"full": 0,
-"src": "gn_kr_macro",
-"kind": "news",
-"name": "뉴스 · 금리·환율·경제",
-"first": "2026-12-17 09:15"
-},
-{
 "id": "n/BjYnNFS1BRZTNOUlpSNFJvZGdwNmc2UWRTX3FnUS1EVHlEaGxVaXZUaUYoc5",
 "title": "[뉴욕환시] 금리도 증시도 美 독주…달러인덱스, 21개월來 최고",
 "at": "2026-12-17 08:18",
@@ -3953,18 +4369,18 @@
 "first": "2026-12-17 08:30"
 },
 {
-"id": "n/httpswwwynacokrviewAKR20261217027300009",
-"title": "신흥국 시장, 2년 랠리 끝 5주 연속 242억달러 순유출",
+"id": "n/UxNVnBwMTY1aG9zbTJXWnVUVWVLYmcyZXhuWjg5WndrbmtDMnUtME9XMAoc5",
+"title": "Real-Estate Investors Have Found a Neat New Way to Offset Tax: Buy a Carwash",
 "at": "2026-12-17 08:18",
-"link": "https://www.yna.co.kr/view/AKR20261217027300009",
-"text": "신흥국 시장, 2년 랠리 끝 5주 연속 242억달러 순유출\n(서울=연합뉴스) 이성한 기자 = 미국 연방준비제도(Fed.연준)의 긴축 우려가 커지면서 2년간 랠리를 이어온 신흥국 채권 펀드에서 외국인 자금...",
+"link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdE1Md1cyd3Z0R0F3cUpLRXpROHhpYUMtTEY5bUFUd2E5UVdoM3ItaUNMZ2ZoRUFMeHhLMFhLMkdfOFhsN1NQem92TjRwZlh0d2pmMG0zZEt2ZElDVW42bmpJRDl0VkVmTXlvZjZDOWQta19Gckc2cWFMZ25CemRwRDJ1WndaRlU1enliVHRVRjVESlgybUxNVnBwMTY1aG9zbTJXWnVUVWVLYmcyZXhuWjg5WndrbmtDMnUtME9XMA?oc=5",
+"text": "Real-Estate Investors Have Found a Neat New Way to Offset Tax: Buy a Carwash",
 "imgs": [],
-"press": "",
+"press": "WSJ",
 "full": 0,
-"src": "yna_mkt",
+"src": "wsj",
 "kind": "news",
-"name": "연합뉴스 마켓",
-"first": "2026-12-17 08:45"
+"name": "Wall Street Journal",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/BRlNTdmctQl82dTVBU0FoOUZXVkNBVXdya2RuWnJwOEZ2RzlBVWNiVTJloc5",
@@ -3979,6 +4395,20 @@
 "kind": "news",
 "name": "뉴스 · 반도체·AI·업종",
 "first": "2026-12-17 08:30"
+},
+{
+"id": "n/1hDUjdHLV9tS3FXcGlZQkszRnBVUi1fU0FseVBOZWxWVXlGeVdodjJBOAoc5",
+"title": "EU Leaders Will Commit to ‘Substantially Reduce’ Russian Visas",
+"at": "2026-12-17 08:17",
+"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPQWhWZEFLTk0wcFcxNWRDZ2Zja1JTV3ZXZ1RMdFNfdjF3Z3NDNDZCNW1HT3JWa09XTzNPa2J0dS1ZTDYxSFpOUUJRMktKS3hPcTVIOHJvSEwyZFk5RmFVTld4ajMyYTB4aFBDeWp4SDVlMjJYdUNzNW9HcFV5ckZDVWQ2TnJic1hDUjdHLV9tS3FXcGlZQkszRnBVUi1fU0FseVBOZWxWVXlGeVdodjJBOA?oc=5",
+"text": "EU Leaders Will Commit to ‘Substantially Reduce’ Russian Visas",
+"imgs": [],
+"press": "Bloomberg",
+"full": 0,
+"src": "gn_bbg",
+"kind": "news",
+"name": "News · Bloomberg 전체",
+"first": "2026-12-17 06:30"
 },
 {
 "id": "n/uUjk2OUJpaF9TTmkzOThJTWZEZEZyaVR3S1B6bHd5cFFNLW5qTUczUWN4oc5",
@@ -4020,20 +4450,6 @@
 "src": "gn_bbg",
 "kind": "news",
 "name": "News · Bloomberg 전체",
-"first": "2026-12-17 08:30"
-},
-{
-"id": "n/3lwWlpHcHFTaTduOWdwMDktS21CZWhUYmhad2tMSTdtb1gwNDY0QTVQdwoc5",
-"title": "\"AI 투자 불확실에 인도 증시 부상…외인 순매수 역대 최대\"",
-"at": "2026-12-17 08:15",
-"link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TVVlnVVgtMjlUTl8zZ2hiVUluRGY5OGxYcGxwWUExSlVveDRsWTNhV3lwWlpHcHFTaTduOWdwMDktS21CZWhUYmhad2tMSTdtb1gwNDY0QTVQdw?oc=5",
-"text": "\"AI 투자 불확실에 인도 증시 부상…외인 순매수 역대 최대\"",
-"imgs": [],
-"press": "한국경제",
-"full": 0,
-"src": "gn_kr_mkt",
-"kind": "news",
-"name": "뉴스 · 국내 증시",
 "first": "2026-12-17 08:30"
 },
 {
@@ -4125,20 +4541,6 @@
 "kind": "news",
 "name": "CNBC Top News",
 "first": "2026-12-17 08:30"
-},
-{
-"id": "n/TVHRGTUFzWkRUalQtRHlhQ1pHUTkzMjZveXNYVEg3ekpDY2tnNkEzay1ioc5",
-"title": "노타, '2027 추론 경제 리포트' 발간",
-"at": "2026-12-17 08:13",
-"link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5tWjRGdlJiVWNUelhtdVBxYWU1Q2JaSG8tMnZhd0hDa0RRbTI2UVctTDdTVHRGTUFzWkRUalQtRHlhQ1pHUTkzMjZveXNYVEg3ekpDY2tnNkEzay1i?oc=5",
-"text": "노타, '2027 추론 경제 리포트' 발간",
-"imgs": [],
-"press": "뉴스핌",
-"full": 0,
-"src": "gn_kr_sector",
-"kind": "news",
-"name": "뉴스 · 반도체·AI·업종",
-"first": "2026-12-17 08:15"
 },
 {
 "id": "n/httpswwwbloombergcomnewsvideos20261216theclose12162026video",
@@ -4258,20 +4660,6 @@
 "first": "2026-12-17 08:15"
 },
 {
-"id": "n/5WVBWNXR4aTdJWktjUVh3VTEyQUZSbHYzSUtiQVgtMEgtWlJsQXVQTXE2oc5",
-"title": "[모닝 리포트] \"유가 급락에 제주항공 날개…목표가 30% 상향\"",
-"at": "2026-12-17 08:08",
-"link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5KWWRoV2NsV2dkNGdfQnlsS2Q3azFKY1F1N242bTNNeVFLaldaaXVvN0J5WVBWNXR4aTdJWktjUVh3VTEyQUZSbHYzSUtiQVgtMEgtWlJsQXVQTXE2?oc=5",
-"text": "[모닝 리포트] \"유가 급락에 제주항공 날개…목표가 30% 상향\"",
-"imgs": [],
-"press": "뉴스핌",
-"full": 0,
-"src": "gn_kr_strat",
-"kind": "news",
-"name": "뉴스 · 증권사 전략·리포트",
-"first": "2026-12-17 08:15"
-},
-{
 "id": "n/httpswwwhankyungcomarticle2026121752136",
 "title": "해킹 뚫릴수록 삼전닉스에 기회…\"AI 보안에 반도체 더 필요\"",
 "at": "2026-12-17 08:07",
@@ -4359,18 +4747,32 @@
 "first": "2026-12-17 08:15"
 },
 {
-"id": "n/zVJQzVzRFBfVVpaMV9XQUphc29XcnFlU09sMklKdDBVa0h3cDcta2loQQoc5",
-"title": "アンソロピック、エヌビディアの半導体購入で170億ドル調達へ",
-"at": "2026-12-17 08:02",
-"link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOQjg0V2tPYkVYWUdKbnlUSlBHUFp4elZ3ZEV1T1BWYzVSYURxeURHRFB1U3lXVUUtRlNtakJVRnVncGdvbm5fUmVjYlhMdEpMaklRM1VVMlJyNXYzQzVJQzVzRFBfVVpaMV9XQUphc29XcnFlU09sMklKdDBVa0h3cDcta2loQQ?oc=5",
-"text": "アンソロピック、エヌビディアの半導体購入で170億ドル調達へ",
+"id": "n/IdElYczlyNGhLQ3JfT1hMZy1ULVBRTFJsa2Y3VGR5NXJvZWV6X21nZ0x3oc5",
+"title": "케이스티파이·샤오홍슈 투자한 C캐피탈, 한국 사무소 열었다",
+"at": "2026-12-17 08:04",
+"link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQV1NLd204VzRtN3lPQUhrN3doLWVscHg5RllxWUJ6cmk4UjctRnlXWmRZc01QalFwR2lXTXJyXzJXVHZtT0VBQnMxWWNTRmdteDZ2eWpKV2dXNlpkdEZpZ3FIdElYczlyNGhLQ3JfT1hMZy1ULVBRTFJsa2Y3VGR5NXJvZWV6X21nZ0x3?oc=5",
+"text": "케이스티파이·샤오홍슈 투자한 C캐피탈, 한국 사무소 열었다",
 "imgs": [],
-"press": "Reuters",
+"press": "더벨",
 "full": 0,
-"src": "gn_jp",
+"src": "thebell",
 "kind": "news",
-"name": "ニュース · 일본 증시",
-"first": "2026-12-17 08:30"
+"name": "더벨(자본시장)",
+"first": "2026-12-17 09:45"
+},
+{
+"id": "n/w3N041YjhDZVE2NlNvLTZKVHlaaGpuOUtWR0ZaRTFjdzZGNy1uajFDUDQoc5",
+"title": "경기도교육청, 사람 중심 AI 교육대전환 추진…2027 경기교육 기본계획 발표",
+"at": "2026-12-17 08:02",
+"link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9CTTNqcHlTc2xreS01VWhvZ3dIRWFWT0I5YlBOQlVFdEVtNS1RN0xwVzlJNWZJOVhSU1NpZmw3N041YjhDZVE2NlNvLTZKVHlaaGpuOUtWR0ZaRTFjdzZGNy1uajFDUDQ?oc=5",
+"text": "경기도교육청, 사람 중심 AI 교육대전환 추진…2027 경기교육 기본계획 발표",
+"imgs": [],
+"press": "경기도정신문",
+"full": 0,
+"src": "gn_kr_macro",
+"kind": "news",
+"name": "뉴스 · 금리·환율·경제",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/omnewsarticles20261216latestoilmarketnewsandanalysisfordec17",
@@ -4533,20 +4935,6 @@
 "first": "2026-12-17 08:00"
 },
 {
-"id": "n/HNuczYzVUxRTE45QTYtVWFRZWptQWEzLWxhWkFLcWRWc2hYR2JKZjJ4Ywoc5",
-"title": "１７日の株式相場見通し＝反発か、米ハイテク株高受け買い戻し",
-"at": "2026-12-17 08:00",
-"link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9yQ09iV2tNZDZjN3ZCUHRyblZyeGVaNXZ3ZFlPMV9aZ1hveEd0UWtlLWFULUFnZHNuczYzVUxRTE45QTYtVWFRZWptQWEzLWxhWkFLcWRWc2hYR2JKZjJ4Yw?oc=5",
-"text": "１７日の株式相場見通し＝反発か、米ハイテク株高受け買い戻し",
-"imgs": [],
-"press": "株探",
-"full": 0,
-"src": "gn_jp",
-"kind": "news",
-"name": "ニュース · 일본 증시",
-"first": "2026-12-17 08:15"
-},
-{
 "id": "n/httpwwwedailycokrnewsnewspathaspnewsid01767926645679504",
 "title": "'훈풍' 분 반도체주, 뉴욕증시 상승 이끌었다[뉴스새벽배송]",
 "at": "2026-12-17 08:00",
@@ -4559,6 +4947,20 @@
 "kind": "news",
 "name": "이데일리 증권",
 "first": "2026-12-17 08:15"
+},
+{
+"id": "n/3BmNndBT29vV0dDZWdQazZHb2tURGZNYy1OMU93R0kyUUZUT3VmU2VhbAoc5",
+"title": "日経平均株価の指数情報・推移",
+"at": "2026-12-17 07:58",
+"link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5SRDk1ZENIQUIzSUZyMHZRNHpCR2xlcTI5UTJRYXVoMDBrM3BmNndBT29vV0dDZWdQazZHb2tURGZNYy1OMU93R0kyUUZUT3VmU2VhbA?oc=5",
+"text": "日経平均株価の指数情報・推移",
+"imgs": [],
+"press": "Yahoo!ファイナンス",
+"full": 0,
+"src": "gn_jp",
+"kind": "news",
+"name": "ニュース · 일본 증시",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "YeouidoStory2/121223",
@@ -5013,6 +5415,20 @@
 "first": "2026-12-17 08:00"
 },
 {
+"id": "n/1p0cTJBdi1PVXluLW95WmcyNVhBc2lZWTdEcTktelFrMGRVaVRmWWN1UQoc5",
+"title": "[오늘의 글로벌마켓] 뉴욕증시, AI 및 반도체 강세 속 3대지수 일제히 상승",
+"at": "2026-12-17 07:46",
+"link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBQbGZBYVNMUTFzUXdpTmVoaE5fcTQtN2QyNWYwQkZMUm9tMzMxdFlKZ0dPMi1QZTBOblVVSUVSbTA2THlodDRfV1p0cTJBdi1PVXluLW95WmcyNVhBc2lZWTdEcTktelFrMGRVaVRmWWN1UQ?oc=5",
+"text": "[오늘의 글로벌마켓] 뉴욕증시, AI 및 반도체 강세 속 3대지수 일제히 상승",
+"imgs": [],
+"press": "오피니언뉴스",
+"full": 0,
+"src": "gn_kr_global",
+"kind": "news",
+"name": "뉴스 · 해외 증시(한글)",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/httpswwwcnbccom20261216uberstockrobotaxipressureshtml",
 "title": "Uber snaps record losing streak as robotaxi pressure drags on the stock",
 "at": "2026-12-17 07:45",
@@ -5083,20 +5499,6 @@
 "first": "2026-12-17 08:45"
 },
 {
-"id": "n/httpwwwedailycokrnewsnewspathaspnewsid01718726645679504",
-"title": "네이버, AI ‘버드’에 주가 반등 달렸다…목표가는 하향-하나",
-"at": "2026-12-17 07:42",
-"link": "http://www.edaily.co.kr/news/newspath.asp?newsid=01718726645679504",
-"text": "네이버, AI ‘버드’에 주가 반등 달렸다…목표가는 하향-하나\n하나증권은 17일 NAVER(035420)(네이버)에 대해 신규 인공지능(AI) 에이전트 ‘버드’의 초기 시장 점유율 확보가 주가 반등의 관건이 될 것으로 평가했다. 투자의견은 ‘매수’를 유지하고 목표주가는 기존 34만원에서 26만원으로 23.5% 하향했다. 전 거래일 종가 기준 상승 여력은 76%다.네이버 AI 일상 에이전트 '버드(Bird)'(사진=네...",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "edaily",
-"kind": "news",
-"name": "이데일리 증권",
-"first": "2026-12-17 09:30"
-},
-{
 "id": "n/JBWWYxZ2Fxa2JFd3hPX0dBV2lpSjc4U2V2b080bUw3Qjg5amdTOU5DZGMoc5",
 "title": "\"100억 아파트 사는데 60억 대출\" 어떻게?…'대통령 방식' 전국 확산",
 "at": "2026-12-17 07:42",
@@ -5109,20 +5511,6 @@
 "kind": "news",
 "name": "머니투데이 증권",
 "first": "2026-12-16 09:00"
-},
-{
-"id": "n/httpwwwedailycokrnewsnewspathaspnewsid01712166645679504",
-"title": "\"LS머트리얼즈, 연료전지용 UC 매출 본격화…내년 흑자전환 전망\"-키움",
-"at": "2026-12-17 07:41",
-"link": "http://www.edaily.co.kr/news/newspath.asp?newsid=01712166645679504",
-"text": "\"LS머트리얼즈, 연료전지용 UC 매출 본격화…내년 흑자전환 전망\"-키움\n키움증권은 LS머트리얼즈(417200)에 대해 내년부터 연료전지용 울트라커패시터(UC) 매출이 본격적으로 발생하면서 실적 개선세가 나타날 것으로 전망했다. UC 적용처 다변화에 따른 외형 성장과 수익성 개선에 힘입어 내년 영업이익이 흑자 전환할 것이라는 분석이다.(자료=키움증권)17일 조재원 키움증권 연구원은 “LS머트리얼즈는 지금까지 미국 연료전지 고객...",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "edaily",
-"kind": "news",
-"name": "이데일리 증권",
-"first": "2026-12-17 07:45"
 },
 {
 "id": "jeunkim/224518663585",
@@ -5424,32 +5812,18 @@
 "first": "2026-12-17 07:45"
 },
 {
-"id": "n/V1VFU0VkN3a3VoeTNWQWEtY2diWFcxdTJ2M0o5ZDNUWkNwdGZLWEplNXcoc5",
-"title": "[오늘의 이슈]반도체지수 6%↑ 뉴욕 반등, 환율은 1350원",
-"at": "2026-12-17 07:29",
-"link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9lVTdTS0lqYkJNdnBqSkVJMU1QLTA1eV84Ql9mYm5lZFZNUEFhanlxN0psd2EzMVpRUEQ0Wl9XWHhuZnpoREFSaEZSS1ZoZmdXRGp5SXBIUS1Md2xSX0s5UzQwbXVyd9IBakFVX3lxTE5xWm9PcFBVRXJQRXRrb0pWUzhPckE0THhJSGFZUzZoWF9pdV9RSi1aSnEweGliVzROaHFOb3JfbGV1VFU0VkN3a3VoeTNWQWEtY2diWFcxdTJ2M0o5ZDNUWkNwdGZLWEplNXc?oc=5",
-"text": "[오늘의 이슈]반도체지수 6%↑ 뉴욕 반등, 환율은 1350원",
-"imgs": [],
-"press": "센트럴경제",
-"full": 0,
-"src": "gn_kr_macro",
-"kind": "news",
-"name": "뉴스 · 금리·환율·경제",
-"first": "2026-12-17 08:15"
-},
-{
-"id": "n/GRIVTlIMEFiN2xrWGRQY1pERmFkUXQ1M2tJNTlxcW5MY2RkU2l0T0pGUQoc5",
+"id": "n/JmWjZFY2ppTHk1dlAzUEFoU0d4SmJqa1l1cEVxWFk5cE90bHg3SWY4eHUoc5",
 "title": "엔비디아 등 반도체주 동반 급등…미·중 협력 기대",
-"at": "2026-12-17 07:28",
-"link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBxdl9WUGdqa0k1b3RETWVmMVBMQkxuUS13Y09JZGVCcUlWbzdSNTFxdU9rclI2RUVMVGZMQWxUVEZ4RkFrQlhNdGRIVTlIMEFiN2xrWGRQY1pERmFkUXQ1M2tJNTlxcW5MY2RkU2l0T0pGUQ?oc=5",
+"at": "2026-12-17 07:29",
+"link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5zdnBKb21rcUxGaE9JTVN5aTNzbGEzdFM1Z1JGQjBCRGlHTHVEUlpfSnVEMW9MSGxQUWVjWHloMUpCcmdUVVJmWjZFY2ppTHk1dlAzUEFoU0d4SmJqa1l1cEVxWFk5cE90bHg3SWY4eHU?oc=5",
 "text": "엔비디아 등 반도체주 동반 급등…미·중 협력 기대",
 "imgs": [],
-"press": "KB Think",
+"press": "연합인포맥스",
 "full": 0,
-"src": "gn_kr_sector",
+"src": "gn_kr_global",
 "kind": "news",
-"name": "뉴스 · 반도체·AI·업종",
-"first": "2026-12-17 09:30"
+"name": "뉴스 · 해외 증시(한글)",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/DYxblFBMDZGeTZjU1lKa2pkaDlQTTZiSjJyUkUxM2pjSnRmaFpkNHhHWgoc5",
@@ -5481,20 +5855,6 @@
 "kind": "tg",
 "name": "하나 중국/신흥국 전략",
 "first": "2026-12-17 07:30"
-},
-{
-"id": "n/TZabjZFNWZiTnRBRjdZaGVEalJERHZnYWhxS29lX2Fqc1hXeFRCaGFxYwoc5",
-"title": "국제 금값, 美 금리 인상 전망에 급락⋯금 선물 2.7%↓",
-"at": "2026-12-17 07:27",
-"link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1xZ3VsNzNPVnZNRWIxaWdMUE9BZ3pTUDdxbWhPZGpQNlZTNTZabjZFNWZiTnRBRjdZaGVEalJERHZnYWhxS29lX2Fqc1hXeFRCaGFxYw?oc=5",
-"text": "국제 금값, 美 금리 인상 전망에 급락⋯금 선물 2.7%↓",
-"imgs": [],
-"press": "이투데이",
-"full": 0,
-"src": "gn_kr_macro",
-"kind": "news",
-"name": "뉴스 · 금리·환율·경제",
-"first": "2026-12-17 07:45"
 },
 {
 "id": "HANAchina/74128",
@@ -5587,34 +5947,6 @@
 "first": "2026-12-17 07:30"
 },
 {
-"id": "n/greatnewsfornvidiarefyahoofinancetlnkyf261216w8x9mw59tsrcrss",
-"title": "Meta Met Its 2026 Data Center Capacity Target Early and Is Already Building for 2027. That’s Great News for Nvidia",
-"at": "2026-12-17 07:21",
-"link": "https://www.tikr.com/blog/meta-met-its-2026-data-center-capacity-target-early-and-is-already-building-for-2027-thats-great-news-for-nvidia?ref=yahoofinance&tlnk=yf-261216-w8x9mw59&.tsrc=rss",
-"text": "Meta Met Its 2026 Data Center Capacity Target Early and Is Already Building for 2027. That’s Great News for Nvidia\nKey TakeawaysMeta said today that it met its 2026 data center capacity target ahead of year-end and is already building capacity for 2027. Meta’s early start on 2027 cuts against the view that AI spending peaks next year, which is great news for Nvidia and Arista Networks.",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "yahoo",
-"kind": "news",
-"name": "Yahoo Finance",
-"first": "2026-12-17 07:45"
-},
-{
-"id": "n/tm_mediumpartnerutm_campaignsubspartneryahoofinanceAItsrcrss",
-"title": "Jensen Huang and Nvidia face scrutiny over Megaspeed timeline",
-"at": "2026-12-17 07:21",
-"link": "https://www.axios.com/2026/12/16/jensen-huang-howard-lutnick-megaspeed#utm_source=yahoo_finance&utm_medium=partner&utm_campaign=subs-partner-yahoo-finance-AI?.tsrc=rss",
-"text": "Jensen Huang and Nvidia face scrutiny over Megaspeed timeline\nCommerce Secretary Howard Lutnick is set to testify before Congress on Thursday about his handling of chip exports, and it might be the most consequential testimony yet for Nvidia CEO Jensen Huang.",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "yahoo",
-"kind": "news",
-"name": "Yahoo Finance",
-"first": "2026-12-17 08:00"
-},
-{
 "id": "n/FxOUVEV1RnTmw0Z3NMM2tidEVDV05mamJPMzBDTmU3ZDB0TnZTMmFEX3coc5",
 "title": "[글로벌증시] 반도체 반등에 뉴욕증시 일제 상승",
 "at": "2026-12-17 07:20",
@@ -5627,20 +5959,6 @@
 "kind": "news",
 "name": "뉴스 · 국내 증시",
 "first": "2026-12-17 08:45"
-},
-{
-"id": "n/ItU0NYcXduWTllNFZHejFOQnE3NUlMZ3NpTUgwVlRSR3ZfbTh2YzZEWjUoc5",
-"title": "How major US stock indexes fared Wednesday 12/16/2026",
-"at": "2026-12-17 07:20",
-"link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQamg0emZXbmxNeVNQanNxQzRaNEtkQ3ZpV3BmZE81ZE9nNmZJRTYyeld1WThLUG5lTU01RGZIWG16TnVNeURxYUNSQmhRa2c2YzJ5WkY5WkV0T2p4bHc0V24xNXp5NV80bFNIdjNJY1JYbFlCOVZUTk1kbjNGQ0hDZG42VGZNc0RrcEZ1T0ZUbEVnUTJKdDJhMXhUejQ5aFU1M2ZqTnh1SEZvVFliaG9kTUNmQnZ2clRlMHItU0NYcXduWTllNFZHejFOQnE3NUlMZ3NpTUgwVlRSR3ZfbTh2YzZEWjU?oc=5",
-"text": "How major US stock indexes fared Wednesday 12/16/2026",
-"imgs": [],
-"press": "kens5.com",
-"full": 0,
-"src": "gn_us_mkt",
-"kind": "news",
-"name": "News · US markets",
-"first": "2026-12-17 09:30"
 },
 {
 "id": "n/k12Nm9TSmUzR2NLemE3R2ROMmhJVjRtQ1F5QVVZMmtOc2lpWFF5cmpHbwoc5",
@@ -5968,10 +6286,10 @@
 "first": "2026-12-17 08:15"
 },
 {
-"id": "n/3czc3bmFkeWdfREVRYjEtcm5ZT2hmR3dWOTcyc1g5TU9KUzJfaUZEdE5joc5",
+"id": "n/0k4MGhmRVJ6X2Fzc3ZhaEszV0FEM0RXZWN3OTd0LTBwb2N6RUtTNl9sagoc5",
 "title": "隔夜美股 | 三大指數上漲 費城半導體指數漲近6% 美元指數延續漲勢",
 "at": "2026-12-17 07:00",
-"link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOaVp2VkxXQ1dvMXV5ZDY0OVVNMGtfWno0S2o3bVN3d29fMjJfU2ZkWEIyYjlNUDRSdVJocEFqaTFTZE5JbzBMelZhWWg4MUN5SlNldWJ0cWNHdjllODJOUW5XTE5DMUhMcFByT0VDM294WUI2d0hQajg3czc3bmFkeWdfREVRYjEtcm5ZT2hmR3dWOTcyc1g5TU9KUzJfaUZEdE5j?oc=5",
+"link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPeG9UaGJxZ3FESVVvRUFRaURiWGctbFdPLTVWaWFaWXVWN0VwckZrT0dsZWx3eFZDcVZ6aE9tbS11VmZCdFA0NzhZeWJUWXlGTHU2X0lHMUQxdVEzNHhaaVVTV0k4MGhmRVJ6X2Fzc3ZhaEszV0FEM0RXZWN3OTd0LTBwb2N6RUtTNl9sag?oc=5",
 "text": "隔夜美股 | 三大指數上漲 費城半導體指數漲近6% 美元指數延續漲勢",
 "imgs": [],
 "press": "AAstocks",
@@ -5979,7 +6297,7 @@
 "src": "gn_hk",
 "kind": "news",
 "name": "新聞 · 홍콩·중국 증시",
-"first": "2026-12-17 07:45"
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/mNBRWVVWlc5VGpBdlczeGFWUU4ya3YyaTMxcEF5bWtkVjhqRy14a2ZvZwoc5",
@@ -6010,6 +6328,20 @@
 "first": "2026-12-17 07:30"
 },
 {
+"id": "n/GNfXy0tc2lYQXh4T1R3R2w2d2Y4eV9YSHhrcTljN1JZUTZGMV9SVVJRYwoc5",
+"title": "Bessent Says Fed Looking Backwards, Signals It’s Hitting Stocks",
+"at": "2026-12-17 06:55",
+"link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQV1hLWWVfVk5lV3dwczBHdmIwd2t5aGtWTUxWLWNJX1lkVUFwNG1wNmtkRzcxQk05OU9UN056eFprTzVJbkZLTXNXTzdFd3p2dXVTZ0tIN2dDMmZYSXlPdDdZUk1lY2J3LV9FTjRDbUh3OGRaWEJlWWdqX0JhcE5FNmJnemdwcXVzUGNfXy0tc2lYQXh4T1R3R2w2d2Y4eV9YSHhrcTljN1JZUTZGMV9SVVJRYw?oc=5",
+"text": "Bessent Says Fed Looking Backwards, Signals It’s Hitting Stocks",
+"imgs": [],
+"press": "Bloomberg",
+"full": 0,
+"src": "gn_bbg",
+"kind": "news",
+"name": "News · Bloomberg 전체",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/swwwftcomcontente8ebf4a9e2964b8da351bdad5a1823ecsyn25a6b1a61",
 "title": "Argentina cancels 2027 primary elections in boost to Milei",
 "at": "2026-12-17 06:55",
@@ -6024,20 +6356,6 @@
 "first": "2026-12-17 07:30"
 },
 {
-"id": "n/VweHFBY2NtUWJHNlJsUkxsYWszQ1B2eFdrLXFaMFA5VDgzNkVoMlVTdVEoc5",
-"title": "[N2 포커스] 금리 인상에도 은행주 ‘와르르’…무색해진 방어주 공식",
-"at": "2026-12-17 06:54",
-"link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE84SDFIOXlNZkZhWk1ySHpVY3BMcEt4MzBaRm9yUnU0QUtuTHdLd0dERnBMOTVweHFBY2NtUWJHNlJsUkxsYWszQ1B2eFdrLXFaMFA5VDgzNkVoMlVTdVE?oc=5",
-"text": "[N2 포커스] 금리 인상에도 은행주 ‘와르르’…무색해진 방어주 공식",
-"imgs": [],
-"press": "뉴스투데이",
-"full": 0,
-"src": "gn_kr_macro",
-"kind": "news",
-"name": "뉴스 · 금리·환율·경제",
-"first": "2026-12-17 07:00"
-},
-{
 "id": "n/ajorgrowthbutwallstreetisjitterybeea1707modmw_rss_topstories",
 "title": "Micron’s earnings report is expected to show major growth — but Wall Street is jittery",
 "at": "2026-12-17 06:54",
@@ -6050,20 +6368,6 @@
 "kind": "news",
 "name": "MarketWatch",
 "first": "2026-12-17 07:00"
-},
-{
-"id": "n/VFLUnRmWnVHQU0wbUlKMlNaTUJ6ZlRkZnZCZkNwSEtBVEY5ZWg3TDhvUQoc5",
-"title": "Dollar Inches Closer to Erasing Losses From 2025 Trump Tariffs",
-"at": "2026-12-17 06:52",
-"link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNX2xrRHdRaEI2ZnZRcnE4ejAxWnBGekF1M3BpUkFDaTluREVZN1NIS2pBMzIyWGFZdDc5UmdVeTBJMFVIdmNPSGkwYWxwTmEyNXJWTUQyZHRzcXM5U0pHVkhHcVZjd3d0c2R6VUdtYTZhd2RhUTU3b3B3a2hOM3gwME1vY3dIQWhWOVFLUnRmWnVHQU0wbUlKMlNaTUJ6ZlRkZnZCZkNwSEtBVEY5ZWg3TDhvUQ?oc=5",
-"text": "Dollar Inches Closer to Erasing Losses From 2025 Trump Tariffs",
-"imgs": [],
-"press": "Bloomberg",
-"full": 0,
-"src": "gn_bbg",
-"kind": "news",
-"name": "News · Bloomberg 전체",
-"first": "2026-12-17 06:15"
 },
 {
 "id": "n/les20261216decosgetseuleadersgreenlighttosucceedlagardeatecb",
@@ -6220,20 +6524,6 @@
 "first": "2026-12-17 09:15"
 },
 {
-"id": "n/EZVZIX1FaYWFQVlQwX0FkQ2xzT0JzM1FYUXB2ck5rWFBlazV1b05fUzdRoc5",
-"title": "[뉴욕증시] 애플·마이크론 85억 달러 계약...나스닥 342P 급등",
-"at": "2026-12-17 06:36",
-"link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNT2dScmpVamtoOVpYSW8xYXVobzFWZ1hRMXFIMEl1aGRKXzgwdk9KUTNpMTJKZ0dKNUdNU195TXptZkRFN1dJaEpGdVpBbVVlUEY4Y2YwZF9EZVZIX1FaYWFQVlQwX0FkQ2xzT0JzM1FYUXB2ck5rWFBlazV1b05fUzdR?oc=5",
-"text": "[뉴욕증시] 애플·마이크론 85억 달러 계약...나스닥 342P 급등",
-"imgs": [],
-"press": "글로벌이코노믹",
-"full": 0,
-"src": "gn_kr_global",
-"kind": "news",
-"name": "뉴스 · 해외 증시(한글)",
-"first": "2026-12-17 09:30"
-},
-{
 "id": "n/kU2MHhfZ2VxcVZTbU4wQWFMb3hDYXhCdThzMlhsUTdMaWVwTFI5dHM5Ugoc5",
 "title": "年末株「節税売り」に注意 モーサテNY市場リポートでポイント解説",
 "at": "2026-12-17 06:34",
@@ -6332,20 +6622,6 @@
 "first": "2026-12-16 23:00"
 },
 {
-"id": "n/nRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aAoc5",
-"title": "US stocks rally, powered by tech shares",
-"at": "2026-12-17 06:25",
-"link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWJZSE1KUmZuVF9nclFsaDZkZHFESThiVjg5VXBseHIyVmVSTlFUd1ZSRHZ1V0RZaTYzRzFyYldxMEJiX1NjZE9RRXk3SFY3YmE4MUwtSGZfdVk5TmYxaG1qQ0VFNEJ4Y3FjMDlNNnRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aA?oc=5",
-"text": "US stocks rally, powered by tech shares",
-"imgs": [],
-"press": "Reuters",
-"full": 0,
-"src": "gn_us_mkt",
-"kind": "news",
-"name": "News · US markets",
-"first": "2026-12-17 04:00"
-},
-{
 "id": "n/mnewsvideos20261216micronjumpson85bappledealclosingbellvideo",
 "title": "Micron Surges 8% on $8.5 Billion Apple Partnership as Chip Stocks Rally | Closing Bell",
 "at": "2026-12-17 06:24",
@@ -6374,6 +6650,20 @@
 "first": "2026-12-17 09:15"
 },
 {
+"id": "n/qUlpEYTctYWgwOHlvckxHQ00xdDNJRGpGT0h2VmpkQ0dBcjVuUk1maC0woc5",
+"title": "[금/유가] 중동 유조선 피격에 유가 3% 급등…금리 우려 속 금값 2주래 최저",
+"at": "2026-12-17 06:23",
+"link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9xUXBpZnNUaGFYTkJmcHVERG1jS2tUR05FcnIxcVRnSTQ2UmNKeFVUOERqUlpEYTctYWgwOHlvckxHQ00xdDNJRGpGT0h2VmpkQ0dBcjVuUk1maC0w?oc=5",
+"text": "[금/유가] 중동 유조선 피격에 유가 3% 급등…금리 우려 속 금값 2주래 최저",
+"imgs": [],
+"press": "뉴스핌",
+"full": 0,
+"src": "gn_kr_macro",
+"kind": "news",
+"name": "뉴스 · 금리·환율·경제",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/hEc3RBMXY1X05aZDFleDc3dUZmYmVpMV83UDJjNmtvWEpkSzBSTGhDYUcoc5",
 "title": "[뉴욕증시] 애플이 확인해준 반도체 수요…필리지수 6%↑ 마감",
 "at": "2026-12-17 06:21",
@@ -6382,10 +6672,24 @@
 "imgs": [],
 "press": "연합인포맥스",
 "full": 0,
-"src": "gn_kr_mkt",
+"src": "einfomax",
 "kind": "news",
-"name": "뉴스 · 국내 증시",
+"name": "연합인포맥스",
 "first": "2026-12-17 06:30"
+},
+{
+"id": "n/WYzcXlOb2dSaXI3RDJtdjd2Z09WaFdkUXRRT2NGTVBhbWNJblNBQU5XMAoc5",
+"title": "How major US stock indexes fared Wednesday 12/16/2026",
+"at": "2026-12-17 06:20",
+"link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNRGpOVU1sZ0hYaHJYSVJ5QjNoV29kaWw1SlFWM1FrRXo4QnNSUEZJT1RCRU84S3NzVkJNc1psR3FBWEV0NFZ0b3NkSlg1SjJfczVNd3daRUpZWlpDU0x6MFlDRWJPZmlFcmZSUW1vNlRmUld5dkVycTdEU2FYOVZha0ZMS05kSmI0UXE4cXZqYWpCOWhSa3h4ZS1YNkhfMTk0bkFEQjRBZUplN2xCakxaWkhXQ3d0MkZHOWYzcXlOb2dSaXI3RDJtdjd2Z09WaFdkUXRRT2NGTVBhbWNJblNBQU5XMA?oc=5",
+"text": "How major US stock indexes fared Wednesday 12/16/2026",
+"imgs": [],
+"press": "10TV",
+"full": 0,
+"src": "gn_us_mkt",
+"kind": "news",
+"name": "News · US markets",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/bergcomnewsvideos20261216howmuchshouldaibeusedinschoolsvideo",
@@ -6456,20 +6760,6 @@
 "kind": "news",
 "name": "ニュース · 일본 증시",
 "first": "2026-12-17 06:30"
-},
-{
-"id": "n/loVlE2VGYtbXpxWlBaMHE3bXBUU29yMFhSYy1uR05IcnlCaVozRG9iSXIoc5",
-"title": "◇내일의 경기(18일)",
-"at": "2026-12-17 06:15",
-"link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5oNnFTdmt3dFRiWnZRTnZNbjJKN191dE02bHpvWmo2MlY5Mm42WmRCQVc1eHQzQ2lLLVFKeGd5YUtGdDZPT3l2VlRwSVZId2xVWUxocEZudUs5LWfSAWBBVV95cUxQVWRYQ2NFWjlabHZBUmh4dTdJREM3R3VGb1NVQTRYaVhFMTl1aGZ2OVQta1d0NVloVlE2VGYtbXpxWlBaMHE3bXBUU29yMFhSYy1uR05IcnlCaVozRG9iSXI?oc=5",
-"text": "◇내일의 경기(18일)",
-"imgs": [],
-"press": "연합뉴스",
-"full": 0,
-"src": "gn_kr_macro",
-"kind": "news",
-"name": "뉴스 · 금리·환율·경제",
-"first": "2026-12-17 09:15"
 },
 {
 "id": "n/wwcnbccom20261216howardlutnicktestimonysenatenvidiachipshtml",
@@ -6696,20 +6986,6 @@
 "first": "2026-12-17 06:15"
 },
 {
-"id": "n/ETEthNW1icTh2aU1iS3NzUXY1b1ZDTlhTRDNEWXg2WS1MMm45MXhoUzJBoc5",
-"title": "VRAMShare enables direct sharing of VRAM between NVIDIA's GeForce and AMD's Radeon graphics cards.",
-"at": "2026-12-17 06:00",
-"link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBfSnMwN1ZVWThld19sVFJqNEJuZDhKZ1oxYlVwdnVUVzNnMEVtYWV2bTVQT1FVS1VETEthNW1icTh2aU1iS3NzUXY1b1ZDTlhTRDNEWXg2WS1MMm45MXhoUzJB?oc=5",
-"text": "VRAMShare enables direct sharing of VRAM between NVIDIA's GeForce and AMD's Radeon graphics cards.",
-"imgs": [],
-"press": "GIGAZINE",
-"full": 0,
-"src": "gn_us_tech",
-"kind": "news",
-"name": "News · 반도체·AI(영문)",
-"first": "2026-12-17 09:30"
-},
-{
 "id": "n/WRPVUhBbUVoLTRtS0ZqYlRudlMxZl94SmI3Z2VNWGNQZUhocXZ2TUZxZwoc5",
 "title": "HBM 경쟁 ‘높이’에서 ‘효율’로… 삼성·SK, 빅테크 비용 절감 요구에 대응 고민",
 "at": "2026-12-17 06:00",
@@ -6722,20 +6998,6 @@
 "kind": "news",
 "name": "조선비즈 증권",
 "first": "2026-12-17 09:30"
-},
-{
-"id": "n/zhjUWlHOTI0QUxITjA5VjJ0T21TRl93MXMtYzZDblFhcjhocW5ZekhXMQoc5",
-"title": "경기 김포서 음주 역주행 사고로 4명 부상‥40대 운전자 입건",
-"at": "2026-12-17 05:59",
-"link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBUOHRfVTVjdERJZEZINlowTTZzWlYybm9YNDktT1NtNmNqcjVKMzlFT3h1SlF2aW0wYi1DQTcwblV6dHUtVE9pT3RrNnpoWnJnZjY1b0QwX2NlSWNCY3pMOXFJcnEzRHRKaVBNNEFjRXJmSkNITzFnUNIBeEFVX3lxTFBobzdlRUdUWWhHUlBIVnVPaFRqRTRmM3FhTjFackFuSGFrVjBjSDdOT1p2ZU5jTlA4c05ST1ZIOUd1NnBLQlpvalpUamRfUzhjUWlHOTI0QUxITjA5VjJ0T21TRl93MXMtYzZDblFhcjhocW5ZekhXMQ?oc=5",
-"text": "경기 김포서 음주 역주행 사고로 4명 부상‥40대 운전자 입건",
-"imgs": [],
-"press": "MBC 뉴스",
-"full": 0,
-"src": "gn_kr_macro",
-"kind": "news",
-"name": "뉴스 · 금리·환율·경제",
-"first": "2026-12-17 06:45"
 },
 {
 "id": "n/0261216wherebrucerichardsisfindingopportunitiesincreditvideo",
@@ -6780,32 +7042,18 @@
 "first": "2026-12-17 06:15"
 },
 {
-"id": "n/61216carmaxprivatelysellsnonprimeautoloansindebuttransaction",
+"id": "n/Wgwc2F5bFJwZ1AyM1QxRmhvcVBrVDBwYXJhT0VrTHNUbDBMV3VZX0loQQoc5",
 "title": "CarMax Privately Sells Non-Prime Auto Loans in Debut Transaction",
 "at": "2026-12-17 05:58",
-"link": "https://www.bloomberg.com/news/articles/2026-12-16/carmax-privately-sells-non-prime-auto-loans-in-debut-transaction",
-"text": "CarMax Privately Sells Non-Prime Auto Loans in Debut Transaction\nCarMax Inc. sold $200 million of non-prime auto loans to a single investor last month, in a private deal that allows the used-car retailer to finance more loans to lower-credit-quality customers as it’s looking to boost the business.",
+"link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRW9ZUzZkNGNyVGlxa015SmlmbkJLNllCWFE5dU9wY180dHVRUjVxSktBR2xueUFOQWFPc1pjalpkd0swSTBQdy11YUkzRmI1dVh5QXcyVFRXRUp2czVRMzlRM2J5MnVrTmV6QUcwdlU2akVhc0FiUzJOZWlCcmhUSmZJbVRyNl91bTFiQWgwc2F5bFJwZ1AyM1QxRmhvcVBrVDBwYXJhT0VrTHNUbDBMV3VZX0loQQ?oc=5",
+"text": "CarMax Privately Sells Non-Prime Auto Loans in Debut Transaction",
 "imgs": [],
-"press": "",
+"press": "Bloomberg",
 "full": 0,
-"src": "bbg_mkt",
+"src": "gn_bbg",
 "kind": "news",
-"name": "Bloomberg Markets",
-"first": "2026-12-17 06:15"
-},
-{
-"id": "n/VzZTY4YjVySF9pZEU3N3dTMFhVRWtiTEF3WmNPajZCWnB4aTc3bDdPb0Uoc5",
-"title": "오라클, 오픈AI 상장 지연 따른 재무적 우려에도 주가 4%↑",
-"at": "2026-12-17 05:56",
-"link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1MTGJOSEZaSVdWM2lIaTExaG5YWUJNMVRIU3U1WUFld0E5dk9LZGRXWU1PU2JteTMxaG4tWVpDTzBwNVlna0dTZVVzZTY4YjVySF9pZEU3N3dTMFhVRWtiTEF3WmNPajZCWnB4aTc3bDdPb0U?oc=5",
-"text": "오라클, 오픈AI 상장 지연 따른 재무적 우려에도 주가 4%↑",
-"imgs": [],
-"press": "마켓인",
-"full": 0,
-"src": "gn_kr_sector",
-"kind": "news",
-"name": "뉴스 · 반도체·AI·업종",
-"first": "2026-12-17 06:15"
+"name": "News · Bloomberg 전체",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/assivetradejusthappenedinanthropicwatchoptionsactionlivehtml",
@@ -6904,20 +7152,6 @@
 "kind": "news",
 "name": "Barron's",
 "first": "2026-12-17 08:00"
-},
-{
-"id": "n/40UDV0TENmWWs3TDBQTHE0ME5Kekk0UklmeVROblliaGxxNTdtSmNySW8oc5",
-"title": "알파벳, 역대 최강 사이버 보안 AI ‘제미나이 티타늄’ 출시…주가↑",
-"at": "2026-12-17 05:40",
-"link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBYZVdReEVkdEpYT21hMWpmeFpuaGxjY3VkTzdjVnM3aTU1cmV3RTVRSTJSaWZ0REJhME5JRXJXUDNObkVfVlVqWU40UDV0TENmWWs3TDBQTHE0ME5Kekk0UklmeVROblliaGxxNTdtSmNySW8?oc=5",
-"text": "알파벳, 역대 최강 사이버 보안 AI ‘제미나이 티타늄’ 출시…주가↑",
-"imgs": [],
-"press": "마켓인",
-"full": 0,
-"src": "gn_kr_sector",
-"kind": "news",
-"name": "뉴스 · 반도체·AI·업종",
-"first": "2026-12-17 06:00"
 },
 {
 "id": "n/EJlTTdBTk1XTlVfTlAtcW92S1ZZbGNkZ1ZXX3drLXo4SnRQa2t0ZEZWdwoc5",
@@ -7382,6 +7616,20 @@
 "first": "2026-12-17 05:00"
 },
 {
+"id": "n/Ccy1rLUkwVHBHVk5HNVlBUi1NRF9iVHpMcnI1dmxzUWczbE1BUE1zVU5Voc5",
+"title": "States sue OpenAI, Anthropic, other labs to halt frontier AI development",
+"at": "2026-12-17 04:44",
+"link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE51UkxPTHlUWnNYc3hQd2g3SllRZ0gyZTNhcHVKX0s1VG1pTnZfVWtuNnhabHMtOWphWVhLcWozX01abklwSUNrM0dCcy1rLUkwVHBHVk5HNVlBUi1NRF9iVHpMcnI1dmxzUWczbE1BUE1zVU5V?oc=5",
+"text": "States sue OpenAI, Anthropic, other labs to halt frontier AI development",
+"imgs": [],
+"press": "Axios",
+"full": 0,
+"src": "axios_mkt",
+"kind": "news",
+"name": "Axios Markets",
+"first": "2026-12-16 21:30"
+},
+{
 "id": "n/httpswwwmkcokrnewsit12235652",
 "title": "“LA보다 억만장자가 많은 회사” … 역대 최대 IPO가 만든 앤트로픽 ‘개미’들 [앤트로픽 100]",
 "at": "2026-12-17 04:40",
@@ -7536,34 +7784,6 @@
 "first": "2026-12-17 05:00"
 },
 {
-"id": "n/Ccy1rLUkwVHBHVk5HNVlBUi1NRF9iVHpMcnI1dmxzUWczbE1BUE1zVU5Voc5",
-"title": "States sue OpenAI, Anthropic, other labs to halt frontier AI development",
-"at": "2026-12-17 04:28",
-"link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE51UkxPTHlUWnNYc3hQd2g3SllRZ0gyZTNhcHVKX0s1VG1pTnZfVWtuNnhabHMtOWphWVhLcWozX01abklwSUNrM0dCcy1rLUkwVHBHVk5HNVlBUi1NRF9iVHpMcnI1dmxzUWczbE1BUE1zVU5V?oc=5",
-"text": "States sue OpenAI, Anthropic, other labs to halt frontier AI development",
-"imgs": [],
-"press": "Axios",
-"full": 0,
-"src": "axios_mkt",
-"kind": "news",
-"name": "Axios Markets",
-"first": "2026-12-16 21:30"
-},
-{
-"id": "n/videos20261216exluxpartnerdeenashakirlaunches100maifundvideo",
-"title": "Ex-Lux Partner Deena Shakir Launches $100M AI Fund",
-"at": "2026-12-17 04:20",
-"link": "https://www.bloomberg.com/news/videos/2026-12-16/ex-lux-partner-deena-shakir-launches-100m-ai-fund-video",
-"text": "Ex-Lux Partner Deena Shakir Launches $100M AI Fund\nFormer Lux Capital partner Deena Shakir is launching Consequential Ventures, a $100 million early-stage fund backing founders using AI to transform health care, financial services and society. Shakir discusses how AI agents are enabling her to operate as a solo investor, why the next wave of health care startups will focus on improving patient outcomes and why a potential AI market correction could create an attractive entry point for venture investors. She joins Ed Ludlow on \"Bloomberg Tech.\" (Source: Bloomberg)",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "bbg_tech",
-"kind": "news",
-"name": "Bloomberg Technology",
-"first": "2026-12-17 04:30"
-},
-{
 "id": "n/216argentinaenteredtechnicalrecessionassignsofrecoveryemerge",
 "title": "Argentina Entered Technical Recession As Signs of Recovery Emerge",
 "at": "2026-12-17 04:20",
@@ -7634,20 +7854,6 @@
 "first": "2026-12-17 04:30"
 },
 {
-"id": "n/20261216palmerluckeybetsonamericancapitaltocounterchinavideo",
-"title": "Erebor Bank Teams Up With Taiwan to Counter Chinese Investment",
-"at": "2026-12-17 04:16",
-"link": "https://www.bloomberg.com/news/videos/2026-12-16/palmer-luckey-bets-on-american-capital-to-counter-china-video",
-"text": "Erebor Bank Teams Up With Taiwan to Counter Chinese Investment\nErebor Bank is partnering with Taiwan to mobilize billions of dollars in American capital as an alternative to Chinese investment in AI, energy and critical materials. Founder Palmer Luckey discusses why he views American capital markets as a strategic advantage, how Silicon Valley Bank’s collapse inspired Erebor’s creation and how the bank has amassed more than $10 billion in assets in just ten months. He joins Ed Ludlow on \"Bloomberg Tech.\" (Source: Bloomberg)",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "bbg_tech",
-"kind": "news",
-"name": "Bloomberg Technology",
-"first": "2026-12-17 04:30"
-},
-{
 "id": "n/fourstatessueanthropicopenaimetaspacexoversafetyconcernshtml",
 "title": "Anthropic, OpenAI, Meta, SpaceX, Alphabet sued by four states over safety concerns",
 "at": "2026-12-17 04:15",
@@ -7660,20 +7866,6 @@
 "kind": "news",
 "name": "CNBC Top News",
 "first": "2026-12-17 01:45"
-},
-{
-"id": "n/1hDUjdHLV9tS3FXcGlZQkszRnBVUi1fU0FseVBOZWxWVXlGeVdodjJBOAoc5",
-"title": "EU Will Commit to ‘Substantially Reduce’ Russian Visas",
-"at": "2026-12-17 04:15",
-"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPQWhWZEFLTk0wcFcxNWRDZ2Zja1JTV3ZXZ1RMdFNfdjF3Z3NDNDZCNW1HT3JWa09XTzNPa2J0dS1ZTDYxSFpOUUJRMktKS3hPcTVIOHJvSEwyZFk5RmFVTld4ajMyYTB4aFBDeWp4SDVlMjJYdUNzNW9HcFV5ckZDVWQ2TnJic1hDUjdHLV9tS3FXcGlZQkszRnBVUi1fU0FseVBOZWxWVXlGeVdodjJBOA?oc=5",
-"text": "EU Will Commit to ‘Substantially Reduce’ Russian Visas",
-"imgs": [],
-"press": "Bloomberg",
-"full": 0,
-"src": "gn_bbg",
-"kind": "news",
-"name": "News · Bloomberg 전체",
-"first": "2026-12-17 06:30"
 },
 {
 "id": "n/swwwftcomcontent3712688207b04905be2b3f07de47f34esyn25a6b1a61",
@@ -7743,20 +7935,6 @@
 "src": "ft_co",
 "kind": "news",
 "name": "Financial Times Companies",
-"first": "2026-12-17 04:00"
-},
-{
-"id": "n/ktDaXJqdGlmRmZlbVk3QXd3UG9VM1ZQakVUcG5WZ3BhNjVXcjUtS09MQQoc5",
-"title": "보우먼 연준 부의장 \"물가 안정 최우선…금리 인상은 점진적으로\"",
-"at": "2026-12-17 03:51",
-"link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9VdHp5Y1FBRXZrUC00TzF3MUJKcURBUnZlbE5iZ0gzdDJaUVlXZXE0NktDaXJqdGlmRmZlbVk3QXd3UG9VM1ZQakVUcG5WZ3BhNjVXcjUtS09MQQ?oc=5",
-"text": "보우먼 연준 부의장 \"물가 안정 최우선…금리 인상은 점진적으로\"",
-"imgs": [],
-"press": "파이낸셜뉴스",
-"full": 0,
-"src": "gn_kr_macro",
-"kind": "news",
-"name": "뉴스 · 금리·환율·경제",
 "first": "2026-12-17 04:00"
 },
 {
@@ -7954,20 +8132,6 @@
 "kind": "news",
 "name": "CNBC Top News",
 "first": "2026-12-17 03:30"
-},
-{
-"id": "n/C1TR2ZMam5ETW85WmVadzhMeF9IMWowMTc4MVRWdFBGUXEzZnctdXcteAoc5",
-"title": "10-year Treasury yield rises to 4.899% as retail sales come in flat",
-"at": "2026-12-17 03:02",
-"link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPb01ERVJhYnoyWDZYek9jdy1hSUJ6TWlHM0txaWJucWlxVG1BRDYyeGU5SjlkUlMzSE54TFppODdmX3hwQkktNmhBVjlvbTRWVnlwVGNuUTBNd2RyRDVCN29RUzhhYmJNcFZVMWFqMC1TR2ZMam5ETW85WmVadzhMeF9IMWowMTc4MVRWdFBGUXEzZnctdXcteA?oc=5",
-"text": "10-year Treasury yield rises to 4.899% as retail sales come in flat",
-"imgs": [],
-"press": "PrimeXBT",
-"full": 0,
-"src": "gn_us_mkt",
-"kind": "news",
-"name": "News · US markets",
-"first": "2026-12-17 09:30"
 },
 {
 "id": "n/lbUZrbS15UzloX2xqM19Heks2WUxyRmJxMDBqS3VzUWhTN29pSnVnWjJRoc5",
@@ -8208,6 +8372,20 @@
 "first": "2026-12-16 12:45"
 },
 {
+"id": "n/M2YzJVb1dYY2g4ckNzQm5VSmRJV0RURWZrMjF2ak9ud3ZHbFZYMklYRkEoc5",
+"title": "Soldier’s $400,000 Maduro Bet Profit Dwarfed Others’, US Says",
+"at": "2026-12-17 02:36",
+"link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUlFzaThIRnFkTVNjRUhOWFZiSEFBc1lwZExUMDVDbGlUX0tfRW5tdnZ1ZTMwRW14N2piZDZxQVBncEhIelhfQThNSFM4aHkwYi1MdU5zLTZsdTFfdGpxRlV1aTY3U1hJbmhxMldfcjBNV216bzk4MkhrOEIyTmdtWHpVcjM2YzJVb1dYY2g4ckNzQm5VSmRJV0RURWZrMjF2ak9ud3ZHbFZYMklYRkE?oc=5",
+"text": "Soldier’s $400,000 Maduro Bet Profit Dwarfed Others’, US Says",
+"imgs": [],
+"press": "Bloomberg",
+"full": 0,
+"src": "gn_bbg",
+"kind": "news",
+"name": "News · Bloomberg 전체",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/RaVDBhNVNBN01aZ2U5c0M3UVdLdFBWX0hhQ1FTbDRHYU1JU05ZVHZ2WG8oc5",
 "title": "Samsung Raises U.S. Semiconductor Investment Plans to $133 Billion",
 "at": "2026-12-17 02:34",
@@ -8418,6 +8596,20 @@
 "first": "2026-12-16 21:15"
 },
 {
+"id": "n/hlVkZMMlNDd0x0VXJLQkZaX0hnaHBDYkdURWkxR1kxWFBPQTl6QWxUcWEoc5",
+"title": "美 민간경기 확장세 9개월來 최저…성장 둔화에도 비용↑(종합)",
+"at": "2026-12-17 02:08",
+"link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5SMU5rLU9uSmNMQUtiWUN3SFRNWDZiUW1EUEpvcEkteWJ3MW95azJXRzZrRFRGdzg0ZF9pSG9SeHVadU1YUHhlVkZMMlNDd0x0VXJLQkZaX0hnaHBDYkdURWkxR1kxWFBPQTl6QWxUcWE?oc=5",
+"text": "美 민간경기 확장세 9개월來 최저…성장 둔화에도 비용↑(종합)",
+"imgs": [],
+"press": "연합인포맥스",
+"full": 0,
+"src": "gn_kr_macro",
+"kind": "news",
+"name": "뉴스 · 금리·환율·경제",
+"first": "2026-12-17 02:30"
+},
+{
 "id": "n/UlPWTBTM3FNVFdMWkpQQ0tKRmtLNUY4R2M0V3FJMl9XRmw5MzYxUzh4Ywoc5",
 "title": "Exclusive | Mark Walter and TWG Global Are in Talks to Resolve Criminal Probe",
 "at": "2026-12-17 02:08",
@@ -8432,20 +8624,6 @@
 "first": "2026-12-17 01:45"
 },
 {
-"id": "n/hlVkZMMlNDd0x0VXJLQkZaX0hnaHBDYkdURWkxR1kxWFBPQTl6QWxUcWEoc5",
-"title": "美 민간경기 확장세 9개월來 최저…성장 둔화에도 비용↑(종합)",
-"at": "2026-12-17 02:08",
-"link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5SMU5rLU9uSmNMQUtiWUN3SFRNWDZiUW1EUEpvcEkteWJ3MW95azJXRzZrRFRGdzg0ZF9pSG9SeHVadU1YUHhlVkZMMlNDd0x0VXJLQkZaX0hnaHBDYkdURWkxR1kxWFBPQTl6QWxUcWE?oc=5",
-"text": "美 민간경기 확장세 9개월來 최저…성장 둔화에도 비용↑(종합)",
-"imgs": [],
-"press": "연합인포맥스",
-"full": 0,
-"src": "einfomax",
-"kind": "news",
-"name": "연합인포맥스",
-"first": "2026-12-17 02:30"
-},
-{
 "id": "n/httpswwwmkcokrnewsstock12235744",
 "title": "이틀간 ‘삼전닉스’ 2.5조 던진 외국인, 오히려 반도체 ETF는 샀다…왜?",
 "at": "2026-12-17 02:03",
@@ -8458,20 +8636,6 @@
 "kind": "news",
 "name": "매일경제 증권",
 "first": "2026-12-16 17:15"
-},
-{
-"id": "n/GbW1Ra1ZPb2RtREdGcjR0RGUzZjI2TlJNWXAtQkJBVjBQZW9CS3kwSllBoc5",
-"title": "Tesla Seeks California’s Blessing to Test Driverless Vehicles",
-"at": "2026-12-17 02:02",
-"link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPemhYZ1JzeWxkZjM1VzBGT3pxWlRhbEZwUE4yOXVxdkVzUktRejlsYlZhMWQ1bXNQNVNvTDdBLWR1a1JkSkVpMEY0NlNyT0MySGJ2QmsxMlhPSlBmMkJDQW9KaTZ5bk9ySTRJeTN1andhWEk5bVhxeE9rM2c5X1hwbDN5aUppQm1GbW1Ra1ZPb2RtREdGcjR0RGUzZjI2TlJNWXAtQkJBVjBQZW9CS3kwSllB?oc=5",
-"text": "Tesla Seeks California’s Blessing to Test Driverless Vehicles",
-"imgs": [],
-"press": "Bloomberg",
-"full": 0,
-"src": "gn_bbg",
-"kind": "news",
-"name": "News · Bloomberg 전체",
-"first": "2026-12-17 03:15"
 },
 {
 "id": "n/B3d1ZzQ28xSGh3M2o5c0VWOFBJVFRTd3g3T1V0SVpXMmFEUkM1YndpVmcoc5",
@@ -8712,20 +8876,6 @@
 "first": "2026-12-17 02:45"
 },
 {
-"id": "n/CdmxNMVM1anRjY08wcTMzT0pUVVdTdGMwa19nN0gzN1N3Z2xWNU1NNl9Boc5",
-"title": "恒指科指跨市場底背馳利好|香港經濟日報",
-"at": "2026-12-17 01:14",
-"link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNRTgtNThYanNiYlI5Um5KLWlzbWRKMmdqb1phbWhEdGtqZ1ZENi1fSUNlcGxPNFo1OVYwRkJUX1FQNkN4RUV5aGJrYzFrYVhDNEp6OXlVZWZkQXVvT3NyTTZJNzRZRW84SGVuYVVDQTh1UDN1SjhfWnZKUEtnY2hkb19tVV9vTHhSZ3dxYm9lbjMzMGlubTJWWjVwbEZybm0wWGJZVzgwZjFVTGVkejlGWXBUOEVQbTRCdmxNMVM1anRjY08wcTMzT0pUVVdTdGMwa19nN0gzN1N3Z2xWNU1NNl9B?oc=5",
-"text": "恒指科指跨市場底背馳利好|香港經濟日報",
-"imgs": [],
-"press": "香港經濟日報HKET",
-"full": 0,
-"src": "gn_hk",
-"kind": "news",
-"name": "新聞 · 홍콩·중국 증시",
-"first": "2026-12-17 08:00"
-},
-{
 "id": "n/sWkE4SmhHc00zbEJNSkpadVZ2V0FNUlRBdW5rTGlzaHd5bmw1SXU0UE1Boc5",
 "title": "Why Goldman Is Betting on Unloved Steel Stock Cleveland-Cliffs",
 "at": "2026-12-17 01:06",
@@ -8950,6 +9100,20 @@
 "first": "2026-12-17 01:15"
 },
 {
+"id": "n/5cWZkYTVzSVJMNnNGUXlaMnlTNUE3aUhIakRvTTUxUHVvWFN2SXZ4RzRRoc5",
+"title": "블룸버그 뉴스 \"테슬라, 캘리포니아주에서 무인 차량 시험 운행 허가 신청\"",
+"at": "2026-12-17 00:39",
+"link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5OYXl3RVp5dTFSeEhJbTdQYkVZdVgzb2ZHZm05bkg5Vk5yY1Rab2ViSm5Eb1ZtalkxdnZteUhUdHcwZTU1OGlKZ2ZUWmE5cWZkYTVzSVJMNnNGUXlaMnlTNUE3aUhIakRvTTUxUHVvWFN2SXZ4RzRR?oc=5",
+"text": "블룸버그 뉴스 \"테슬라, 캘리포니아주에서 무인 차량 시험 운행 허가 신청\"",
+"imgs": [],
+"press": "TradingView",
+"full": 0,
+"src": "gn_kr_bbg",
+"kind": "news",
+"name": "뉴스 · 블룸버그 인용",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/FhZQzV3QmZ5MkVhVkVpdG9OTUY0d3JUMU1kczJqOWhrUlhrLTliQmJVQQoc5",
 "title": "U.S., Europe Falter as Asia Prospers, Business Surveys Show",
 "at": "2026-12-17 00:36",
@@ -8976,20 +9140,6 @@
 "kind": "news",
 "name": "뉴스 · 금리·환율·경제",
 "first": "2026-12-17 00:45"
-},
-{
-"id": "n/VJFZEl4ZVRYaHRLRFFXT2VacWFKMlljVWQ4NnNYdjVwUnpSaHBRSXhaUQoc5",
-"title": "NYダウ、一進一退で始まる 利上げ観測重荷も半導体株に買い",
-"at": "2026-12-17 00:32",
-"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5WOWFqaUYySV9RUkwwNnpEcTlyMFE0X3NDci1QZnd1ODNoSlA2SDlBSnBxTWsteEd6UWtGOW4xdGdLTVJFZEl4ZVRYaHRLRFFXT2VacWFKMlljVWQ4NnNYdjVwUnpSaHBRSXhaUQ?oc=5",
-"text": "NYダウ、一進一退で始まる 利上げ観測重荷も半導体株に買い",
-"imgs": [],
-"press": "日本経済新聞",
-"full": 0,
-"src": "gn_jp",
-"kind": "news",
-"name": "ニュース · 일본 증시",
-"first": "2026-12-17 01:45"
 },
 {
 "id": "n/TOEo0RkM4TEg4X3RWejItaHB6VTloQXVtNm42VUJxZlRSek9ySk02WXZJoc5",
@@ -9032,20 +9182,6 @@
 "kind": "news",
 "name": "한국경제 증권",
 "first": "2026-12-17 01:15"
-},
-{
-"id": "n/VPZS1zeWZ4WVRWNDVnVWtGaE01bXl0VkVrVXNqcG5wM2xzRkRucjdpODYoc5",
-"title": "No AI Slowdown Here: GE Vernova Just Doubled Its Dividend",
-"at": "2026-12-17 00:25",
-"link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMDQ1U0tnMVh3NG1kbGVrQnoxN2Fiand0Q0RpWUNJNlhyQ3FhWWtVQ1plbERyQUtzc2lyY3RDZnAxWC1NY0c0dzlWYzdmS3N2bUI5cTRaYUVodEVPZS1zeWZ4WVRWNDVnVWtGaE01bXl0VkVrVXNqcG5wM2xzRkRucjdpODY?oc=5",
-"text": "No AI Slowdown Here: GE Vernova Just Doubled Its Dividend",
-"imgs": [],
-"press": "Barron's",
-"full": 0,
-"src": "barrons",
-"kind": "news",
-"name": "Barron's",
-"first": "2026-12-17 07:00"
 },
 {
 "id": "n/0261216canadapopulationgrowthplungestolowestsinceatleast1947",
@@ -9108,6 +9244,20 @@
 "first": "2026-12-17 04:15"
 },
 {
+"id": "n/2pMZlRCb3dHak1OUkpxYU15QmRXVzNGd0ZKUW1OTzJzNzBWYnN0M2pXLQoc5",
+"title": "\"환율 내려온 지금 달러 예금 할까\"…채권 전문가가 추천한 '절세 투자처'는",
+"at": "2026-12-17 00:14",
+"link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1kTFM1bTdubm8teXM2NHoyYkZhdTFYbUM2d1JEenljcFZ1Y05LVFM3WEtPcGo1UEgxa3p6QVZwUzdpa1dpXzdnWEszaExMNXk1TjYyWXlZQzloT2VIUlJyY9IBeEFVX3lxTFBLNmVUV1h5OXVOWWM4UldFRm12ejBBQVJBNzdkcGlFLXVjRHpzMkhrY0tTU3RKNWVnQW1nMERMUHV2RmhHY2l5OHNsMkhIQ2pMZlRCb3dHak1OUkpxYU15QmRXVzNGd0ZKUW1OTzJzNzBWYnN0M2pXLQ?oc=5",
+"text": "\"환율 내려온 지금 달러 예금 할까\"…채권 전문가가 추천한 '절세 투자처'는",
+"imgs": [],
+"press": "뉴시스",
+"full": 0,
+"src": "gn_kr_macro",
+"kind": "news",
+"name": "뉴스 · 금리·환율·경제",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/les20261216hollywoodpayrollfirmfacessteepcosttorefinancedebt",
 "title": "Hollywood Payroll Firm Faces Steep Cost to Refinance Debt",
 "at": "2026-12-17 00:14",
@@ -9136,20 +9286,6 @@
 "first": "2026-12-17 01:15"
 },
 {
-"id": "n/httpswwwmkcokrnewsstock12235607",
-"title": "브룩필드·네이버 데이터센터, 국내 첫 GPU 파이낸싱 약정 눈앞",
-"at": "2026-12-17 00:09",
-"link": "https://www.mk.co.kr/news/stock/12235607",
-"text": "브룩필드·네이버 데이터센터, 국내 첫 GPU 파이낸싱 약정 눈앞\n10.7조 물량 모두 채워 KB주선 신한·하나 등 참여 亞 GPU, 차주 확보에 성패 갈려 印尼 잔코어는 셀다운 지연[본 기사는 12월 16일(15:04) 매일경제 자본시장 전문 ..",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "mk",
-"kind": "news",
-"name": "매일경제 증권",
-"first": "2026-12-16 15:15"
-},
-{
 "id": "n/0WUxVRnNQT2ctZ1MwWXYzWTdvdTRHalVON2pPNnBQSEd4T20weFR5dVF3oc5",
 "title": "Lemme becomes the third Kardashian unicorn",
 "at": "2026-12-17 00:06",
@@ -9176,20 +9312,6 @@
 "kind": "news",
 "name": "Barron's",
 "first": "2026-12-17 06:30"
-},
-{
-"id": "n/RRUnM3bm02bm5pVEVFd3IzNDBxel9jRXAteVpoNDZGNTlibnFYMGtSekooc5",
-"title": "뉴욕증시, 기술주 저가매수 속 혼조 출발",
-"at": "2026-12-17 00:03",
-"link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1yRUk3aGlOM1NYTFVnNnBkTDlubVg1XzJWRUlfV0pKV2hlSno0NnMxcXJXdU1jdURzRnZMMGhZRkZTWVhoZFRjMUdKckt0WlMxWmZfV3hab0N1ZTTSAWBBVV95cUxOMlh6YWZ1WWZUcDJ3YUFGajBRLS04dUl2Z1p3QWNkUlRiNW5Udy1PUW1VSXhxVlRRUnM3bm02bm5pVEVFd3IzNDBxel9jRXAteVpoNDZGNTlibnFYMGtSeko?oc=5",
-"text": "뉴욕증시, 기술주 저가매수 속 혼조 출발",
-"imgs": [],
-"press": "연합뉴스",
-"full": 0,
-"src": "gn_kr_mkt",
-"kind": "news",
-"name": "뉴스 · 국내 증시",
-"first": "2026-12-17 09:30"
 },
 {
 "id": "n/aRUIzLVlVdkI3dXFvOTNneFBodDZBNEJiTmhMLWpxWkpSX0RoemlnUGl3oc5",
@@ -9360,6 +9482,20 @@
 "first": "2026-12-17 00:15"
 },
 {
+"id": "n/VPZS1zeWZ4WVRWNDVnVWtGaE01bXl0VkVrVXNqcG5wM2xzRkRucjdpODYoc5",
+"title": "No AI Slowdown Here: GE Vernova Just Doubled Its Dividend",
+"at": "2026-12-16 23:45",
+"link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMDQ1U0tnMVh3NG1kbGVrQnoxN2Fiand0Q0RpWUNJNlhyQ3FhWWtVQ1plbERyQUtzc2lyY3RDZnAxWC1NY0c0dzlWYzdmS3N2bUI5cTRaYUVodEVPZS1zeWZ4WVRWNDVnVWtGaE01bXl0VkVrVXNqcG5wM2xzRkRucjdpODY?oc=5",
+"text": "No AI Slowdown Here: GE Vernova Just Doubled Its Dividend",
+"imgs": [],
+"press": "Barron's",
+"full": 0,
+"src": "barrons",
+"kind": "news",
+"name": "Barron's",
+"first": "2026-12-17 07:00"
+},
+{
 "id": "n/es20261216openaisaysmorewebsitesgrantaccesstochatgptaiagents",
 "title": "OpenAI Says Fewer Websites Are Blocking ChatGPT AI Agents",
 "at": "2026-12-16 23:44",
@@ -9430,6 +9566,20 @@
 "first": "2026-12-17 08:45"
 },
 {
+"id": "n/0RkNGw4aldQXzhsaW5nVm5pZXlnUDJTMVV4MEdZWmx2ckpuQjJLN2l1Ywoc5",
+"title": "Why everyone in Washington seems sick right now",
+"at": "2026-12-16 23:32",
+"link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOTHFBUlpoWHY1d3dUdXpvY1EzaTRGNzdsOVI3Y3JaQVdfdUV3Ym14dUtFdWpoNFJXaTQ3R0xWMFNRUmZKMDFKWVRrVFNBbnhqOVNlMHZ4ZUktYWhfRG5wVG1LV0JIUTVKWWplYnVQNnFxNGZsZXlfbDdrb0RkNGw4aldQXzhsaW5nVm5pZXlnUDJTMVV4MEdZWmx2ckpuQjJLN2l1Yw?oc=5",
+"text": "Why everyone in Washington seems sick right now",
+"imgs": [],
+"press": "Axios",
+"full": 0,
+"src": "axios_mkt",
+"kind": "news",
+"name": "Axios Markets",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/laVkhpc0w0TnpzTTFKMGxkLTNIYnd4R0RxMnJWQTUzaEoxTzlEc0lXTm0oc5",
 "title": "마이크론·애플, 美 메모리 반도체 생산 협력…85억달러 규모 계약",
 "at": "2026-12-16 23:32",
@@ -9458,6 +9608,20 @@
 "first": "2026-12-16 23:30"
 },
 {
+"id": "n/lRYcGpCTTRoX2MzTHY4dVY1Wld3ZVVpRWtwekRZelIzbzEtRFIyd21kNAoc5",
+"title": "Dow Jones, S&P 500 and Nasdaq Futures Rise as Inflation and Interest Rate Concerns Persist",
+"at": "2026-12-16 23:23",
+"link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE8zQjVIZ0VGaEpBNHBkSndaZkNSRHZyUFdVcUFNcXVKWVNCNE9wbmVrT0lKQ3JfdUdpXzFRRUtCbXdRN05LZmhDUGhzUldvRkhpTlRYcGpCTTRoX2MzTHY4dVY1Wld3ZVVpRWtwekRZelIzbzEtRFIyd21kNA?oc=5",
+"text": "Dow Jones, S&P 500 and Nasdaq Futures Rise as Inflation and Interest Rate Concerns Persist",
+"imgs": [],
+"press": "Yahoo Finance UK",
+"full": 0,
+"src": "gn_us_fed",
+"kind": "news",
+"name": "News · Fed·macro",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/20261216usmanufacturingoutputdeclinesforfirsttimesinceaugust",
 "title": "US Manufacturing Output Declines for First Time Since August",
 "at": "2026-12-16 23:19",
@@ -9472,6 +9636,20 @@
 "first": "2026-12-16 23:45"
 },
 {
+"id": "n/1N1NkbmVFTjRSeEtvbkh6bVpCaHM4MXVxS0RnYXJSX0lldzdLcUx2QmFRoc5",
+"title": "AI anxiety moves from layoff worries to existential fears",
+"at": "2026-12-16 23:18",
+"link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPU0lnbURHRUVkb0xsczAzN1VPNU93NGZwY3hNYWdVNDZ4NUtfaFRHbjgyNkUwaUl3cHVVbDVxUnJ4aVJhR2tHVkVHVWRYMjhFVldtZmNBZ0NXRUtxQ283dW0yRmdYdTZNelctMS1ET2Fka1ZFREFRb3BvUGdjNHIxT3VvY2hFcU1DeTdpSjBBNHhhX241N1NkbmVFTjRSeEtvbkh6bVpCaHM4MXVxS0RnYXJSX0lldzdLcUx2QmFR?oc=5",
+"text": "AI anxiety moves from layoff worries to existential fears",
+"imgs": [],
+"press": "Reuters",
+"full": 0,
+"src": "reuters",
+"kind": "news",
+"name": "Reuters 비즈니스·시장",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/3pwNjVUX1ZGMHlNTi1jSTJhb0NpVm8tODZlNUUwNDBRaEN0ZWJJeWp4SAoc5",
 "title": "Gold and silver prices slide as as markets digest mixed U.S. retail sales – Kitco AM Report",
 "at": "2026-12-16 23:14",
@@ -9484,20 +9662,6 @@
 "kind": "news",
 "name": "News · Fed·macro",
 "first": "2026-12-16 23:45"
-},
-{
-"id": "n/FvYU9OMDFFakQ1NWJlY2lCeVQ4dFBVdDdxU1pmcGVxb2tGc1lHLWdJa0Eoc5",
-"title": "Retail sales flatten in November from October as shoppers spent less on gas",
-"at": "2026-12-16 23:09",
-"link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPc2tROTdMaGxFeTBvcW0yZkxoVE85dlJwekQ5Q1NlMkw0UlRscGxxOGQ3MlRLR0tWSkNBZWFRUnZrTm5BaFFnRURGUDViekJHMktUczg2T3pTNlRxbjgtdkhSb2RMdHplWFN4bld0SEZKMlFTbXlKQ29QendOQ2tkbm52aXhILWVCYzRMdW9GTEpPczBXS0JZMkVQcXQxQ1JG0gGmAUFVX3lxTE93R1dqRzJTZnZUdjVTUmpTdGgyNndNa1dlZmNrVkY4ck9iVW1BNUlwOXlkdzZSMzh0NmpmaEZlT194MWwtekRtYXhnUEtFRENWeC1ZbjR3N0lDVlIxamYta3ZhZEh6S093RGgwTkZuMDVRZnlFckp5SjNNdTFvYU9OMDFFakQ1NWJlY2lCeVQ4dFBVdDdxU1pmcGVxb2tGc1lHLWdJa0E?oc=5",
-"text": "Retail sales flatten in November from October as shoppers spent less on gas",
-"imgs": [],
-"press": "ABC News - Breaking News, Latest News and Videos",
-"full": 0,
-"src": "gn_us_fed",
-"kind": "news",
-"name": "News · Fed·macro",
-"first": "2026-12-17 09:00"
 },
 {
 "id": "n/jRrTzdlRS02dTVDaFVhQnA4dkZEQXNmdEdyQU5lY29zeElJTkdmcW8yUQoc5",
@@ -9554,6 +9718,20 @@
 "kind": "news",
 "name": "뉴스 · 블룸버그 인용",
 "first": "2026-12-17 05:15"
+},
+{
+"id": "n/9xcWhrRktVS3B0RXB0NkdnM0hPMzBReG5neWZ1TTdvVWs4bWgxdWFNUkkoc5",
+"title": "Mortgage Rates Forecast For 2027: Experts Predict Whether Interest Rates Will Drop",
+"at": "2026-12-16 22:53",
+"link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9kMlJHRWhRY2owbnpsZWhWOHVVZFR1ZmM3NzhqTUVEVnpHR2xlMHp0QnR2eXFwV2wzQ2FMbXZTN3lTLUJ5OHgxdnk0S3Z2Q3hEQ2pEYW9xcWhrRktVS3B0RXB0NkdnM0hPMzBReG5neWZ1TTdvVWs4bWgxdWFNUkk?oc=5",
+"text": "Mortgage Rates Forecast For 2027: Experts Predict Whether Interest Rates Will Drop",
+"imgs": [],
+"press": "Forbes",
+"full": 0,
+"src": "gn_us_fed",
+"kind": "news",
+"name": "News · Fed·macro",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/9MQWFhd1FyRXlXbEFnX3hDMG8ybUtYSFdIUE1fY2dKdkY2emlNeTVodXMoc5",
@@ -9654,20 +9832,6 @@
 "kind": "news",
 "name": "Bloomberg Economics",
 "first": "2026-12-16 22:45"
-},
-{
-"id": "n/5HU1RJYWZ0RjVOdTNLY19Rb255d0hhekRkeHVIYnRFTm1WNk04VjlIdGMoc5",
-"title": "UBS: After the technical selloff subsides,...",
-"at": "2026-12-16 22:30",
-"link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4xZk5xM3hMSEc3b0RudjVQbTBHdjJvUnlTcW9SQWJqVDFjRVVOc3BSRk5HU1RJYWZ0RjVOdTNLY19Rb255d0hhekRkeHVIYnRFTm1WNk04VjlIdGM?oc=5",
-"text": "UBS: After the technical selloff subsides,...",
-"imgs": [],
-"press": "ChainCatcher",
-"full": 0,
-"src": "gn_us_fed",
-"kind": "news",
-"name": "News · Fed·macro",
-"first": "2026-12-17 09:30"
 },
 {
 "id": "n/xoSEVhV1N2T2txRDNZcXFjTWxIc0ZZLXFHbFRsWll5T2M3RVRiU3otN0Eoc5",
@@ -9782,18 +9946,18 @@
 "first": "2026-12-16 13:30"
 },
 {
-"id": "n/KNHAxZUFrb1JnWWVrak5BSWdld0hQaEpDVC04OEJGSGtBZzdndG5DamJnoc5",
-"title": "Markets Mixed as Sticky US Inflation Hits Risk Appetite",
-"at": "2026-12-16 21:47",
-"link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUm5kTEl3d0VMelZ0YVpYNHM4SmtvVDE0ZzBJY1FaS09sMTI4VDg5SmE1QllneTl0NUtaenZEQk1aZk41cEpyZHBsdzdjNnd1Skk5aEFIZDVGb3g2VUthYVpDdWhKNHAxZUFrb1JnWWVrak5BSWdld0hQaEpDVC04OEJGSGtBZzdndG5DamJn?oc=5",
-"text": "Markets Mixed as Sticky US Inflation Hits Risk Appetite",
+"id": "n/NXSE9MaG9SLWFadUplNHVUa2JrZGdqR0RNWU55M2YwU3dUcG9MLTk3c1Eoc5",
+"title": "수개월 걸리는 문신을 5시간 만에…발리 '전신마취 타투', 안전은 물음표",
+"at": "2026-12-16 21:52",
+"link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5lZ2FsY3B5LUlTeV9xMGt5YnVRY2lWdnFLNkdaQ0kyWTR5eWRMWXhreGs3Wk5PZnpiYWd1Vkk0ZXM3d2dkclBKbzB3ejBLQkdDdXowSUkwSnppUnkwY0Y4QmFhTEJIb3JP0gFuQVVfeXFMTlpLYWNlTWtQOXJWZDdDV1hzaURmVHhmalJVczFGM1ViMW5HSDR6OWEzVnJBMTJ0UV9hVkFMTTEzZnRIaHNXSE9MaG9SLWFadUplNHVUa2JrZGdqR0RNWU55M2YwU3dUcG9MLTk3c1E?oc=5",
+"text": "수개월 걸리는 문신을 5시간 만에…발리 '전신마취 타투', 안전은 물음표",
 "imgs": [],
-"press": "Mena FN",
+"press": "머니투데이",
 "full": 0,
-"src": "gn_us_fed",
+"src": "mt_stock",
 "kind": "news",
-"name": "News · Fed·macro",
-"first": "2026-12-17 09:30"
+"name": "머니투데이 증권",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "pokara61/224519405234",
@@ -10075,6 +10239,20 @@
 "first": "2026-12-16 21:15"
 },
 {
+"id": "n/J3N3BRTTJ2b21rWHoySGVSVTQ0b1JvWlJmd05DdlJvckVjQkZqRUw5UEEoc5",
+"title": "Robot Suppliers Await More Than Just Orders",
+"at": "2026-12-16 20:33",
+"link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPcXBnNWdSRms0aEtUV0NWbXUwZjZoSTY2OU9lc1NwdXdnUW93RjFadTFhLUxqR01KNzBjd3NxYXVwSnN3ejZ5RUpVdkZac0VHbEJFanNSOEFOMm9BZmtNUDBZZGRPNWNSRmdmYzdDd2lhNFFhM3NFR3JNMTNyN3J3N3BRTTJ2b21rWHoySGVSVTQ0b1JvWlJmd05DdlJvckVjQkZqRUw5UEE?oc=5",
+"text": "Robot Suppliers Await More Than Just Orders",
+"imgs": [],
+"press": "Gasgoo",
+"full": 0,
+"src": "gn_us_tech",
+"kind": "news",
+"name": "News · 반도체·AI(영문)",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "HANAchina/74125",
 "title": ">>SK하이닉스와 삼성전자, 차세대 메모리 기술 공개",
 "at": "2026-12-16 20:31",
@@ -10176,20 +10354,6 @@
 "first": "2026-12-17 08:30"
 },
 {
-"id": "n/3WFhLVDRLMjRQWE9rNzdsZWJUam92N1Y4T0hQUzlvZWM5eEpLWTU3QTZJoc5",
-"title": "A股創業板指漲超1% 機器人板塊領漲- 財經",
-"at": "2026-12-16 20:11",
-"link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA1MVFGbUxSZWQ2eXRza29qVmYxWU1RLVlad0FQcE9sX0E2cUpENTZXVEpTcFFRUVUxQXA4Tmh5NmRBR1ExQ2VVemJVcFc3WFhLVDRLMjRQWE9rNzdsZWJUam92N1Y4T0hQUzlvZWM5eEpLWTU3QTZJ?oc=5",
-"text": "A股創業板指漲超1% 機器人板塊領漲- 財經",
-"imgs": [],
-"press": "香港文匯報",
-"full": 0,
-"src": "gn_hk",
-"kind": "news",
-"name": "新聞 · 홍콩·중국 증시",
-"first": "2026-12-17 09:30"
-},
-{
 "id": "n/DFmbS1lNVlhY3ZCdlVrX1QyT3k3TU9yMDF2clU1d3ROaWlaU2RzNlYybAoc5",
 "title": "Presidential Office Denies Report Lutnick Sought 15% Samsung Stake",
 "at": "2026-12-16 20:08",
@@ -10286,20 +10450,6 @@
 "kind": "news",
 "name": "뉴스 · 한국은행·정부 경제 발표",
 "first": "2026-12-17 07:00"
-},
-{
-"id": "n/XZjQ3OHBzZm9uYTFaRnBfMjBEZkdpR1RvS1M1aHVPWWdWbnh3Rzk1TGlFoc5",
-"title": "Connecting the dots: What Micron's earnings could tell us about the inflation story",
-"at": "2026-12-16 19:40",
-"link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeGdNcDR1TzJGYWFMbzJ1cmFSSFprVmlUamtERWt3cFFBVlg5WkF1WEtfNTRWQVJDcVVYamRWU3M3RTdtYjM1aXdmUEl3dllSWXlfQ0hpdkZzU2J0R1hzYktJd3JUbS1keXpjRzEwaGgyc0djNGJoeGkwQUNLbXJIcmV2Z0FETU4tb1VBcHpOQ2FXZjQ3OHBzZm9uYTFaRnBfMjBEZkdpR1RvS1M1aHVPWWdWbnh3Rzk1TGlF?oc=5",
-"text": "Connecting the dots: What Micron's earnings could tell us about the inflation story",
-"imgs": [],
-"press": "investingLive",
-"full": 0,
-"src": "gn_us_fed",
-"kind": "news",
-"name": "News · Fed·macro",
-"first": "2026-12-17 09:30"
 },
 {
 "id": "n/wZ1V2LUpJbERnX1Z1OVVXNzNsQk92aEsybDlPMjFrMXpnRWZvZjB6T1Fnoc5",
@@ -10603,6 +10753,20 @@
 "first": "2026-12-17 03:00"
 },
 {
+"id": "n/ySEhaWkhZOVJNTWxYTGh4OEw2bktsN1hqYkRfaXJ2ZGRERFJNTWRueU40oc5",
+"title": "The Dow Plunged 3,000 Points in 4 Days. JPMorgan Warns the Fed Could Make It Worse. Here's What to Do Now.",
+"at": "2026-12-16 18:43",
+"link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNMXUxNkRVeGJqdnpWbS1wMmVPTURMU3haaXJtUF82ajNGZmwtWEMxaHkxUGxkMUpTQUM5Q1NNdzdRSHc5MHhMWFltUFNiYkR3b0FCSkN3SnRBdGI3a1Y5emM3MlM5TFNEelZqMWpFNWdUd2F3cHpPdTRWbDZZUm4zLUxaTkMwU3NqNURjNkdUaEhFRnh3VHFMZC1UaEtHYkk3cHQ1bjdlQklhMjZHSmVXUklqT3FQZk82VTg1TkZxQ3JsTlVQNlhmSzZlQVhDeEt1SzdEOGdoODVDTzlTUkZNVUkzNXRySEhaWkhZOVJNTWxYTGh4OEw2bktsN1hqYkRfaXJ2ZGRERFJNTWRueU40?oc=5",
+"text": "The Dow Plunged 3,000 Points in 4 Days. JPMorgan Warns the Fed Could Make It Worse. Here's What to Do Now.",
+"imgs": [],
+"press": "The Globe and Mail",
+"full": 0,
+"src": "gn_us_fed",
+"kind": "news",
+"name": "News · Fed·macro",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/zNTNDOVdPY0YxQ01OZ04xTkd2Zmt3ZXF6WGxSTHBFQU9YY196dHd3ZnpBoc5",
 "title": "Home Prices Fall After Two Years, Yet Seoul Sticks to Loan Caps",
 "at": "2026-12-16 18:31",
@@ -10629,34 +10793,6 @@
 "kind": "news",
 "name": "News · Fed·macro",
 "first": "2026-12-16 11:15"
-},
-{
-"id": "n/JXLUpqeUNNc3EwcDQ5cU8tRkt4cm5wbU9EQ0MtZDR6TlJkN0dDQUtGN2coc5",
-"title": "European Stocks Extend Losing Streak to 5 Days as AI Doubts, Sticky Inflation Bite",
-"at": "2026-12-16 18:26",
-"link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE14YXdnS1ZSSUZ2Qkp0UVVUSkhfOUdod0V5Y0pLUnJUODNXRWZ2RUQ0LWQ1Qm5wRzdPM05uNkRnSVByaDZrXzBGdWdkSGJXLUpqeUNNc3EwcDQ5cU8tRkt4cm5wbU9EQ0MtZDR6TlJkN0dDQUtGN2c?oc=5",
-"text": "European Stocks Extend Losing Streak to 5 Days as AI Doubts, Sticky Inflation Bite",
-"imgs": [],
-"press": "BigGo Finance",
-"full": 0,
-"src": "gn_us_fed",
-"kind": "news",
-"name": "News · Fed·macro",
-"first": "2026-12-17 09:30"
-},
-{
-"id": "n/4a25ndkFickFuSlpqbXpjajRkamlpN0hnRWlGRllhWDRwUjhHQlo5djhioc5",
-"title": "Sweden’s Riksbank Holds Key Rate, Keeps 2027 Hike in Play",
-"at": "2026-12-16 18:26",
-"link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPckF0YkJvN1hMWFp6Qm5CLU0xRkdSRkdCUzlQVXdWbldHR0hJdGZldFJvaGtrNmVlN1NQSXRJdUQtQ0E4ZlR6Mm9MVWxYS2RrYXNhM1VWeE11YzJrV0U5czVVVF9COTdsOWRyc2NUOEJNNWFOa01wMnNwT2FvYk96UlJ4a25ndkFickFuSlpqbXpjajRkamlpN0hnRWlGRllhWDRwUjhHQlo5djhi?oc=5",
-"text": "Sweden’s Riksbank Holds Key Rate, Keeps 2027 Hike in Play",
-"imgs": [],
-"press": "WSJ",
-"full": 0,
-"src": "wsj",
-"kind": "news",
-"name": "Wall Street Journal",
-"first": "2026-12-17 09:15"
 },
 {
 "id": "n/FBtSFJMVE10R09lQy1uSFBITGljNXIyUDJERmo0bVRpd1o3U0ZTbkIwSAoc5",
@@ -10687,20 +10823,6 @@
 "first": "2026-12-17 00:30"
 },
 {
-"id": "n/3A2QUVsTUpXVjNqOVJNMjRvUW5ZTmZnV3J2cGowMnlZV3luSXZnWGhzMAoc5",
-"title": "The Dow Plunged 3,000 Points in 4 Days. JPMorgan Warns the Fed Could Make It Worse. Here's What to Do Now.",
-"at": "2026-12-16 18:23",
-"link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPejk3UkVQamtLTGphT1U4TVdwQ014bVNzd08xYmdmVkNvbHJyNDNFVzAzd052N25RRHk5Um5aaVZxTml2LVBFdnd0NnpBX2xlQnAyQmhtQ19CSG4zVnhRNGN2OV9JTnFEY3JaMkZTV0xpVjhtcnVZUTBwM0JVMnoxbEFtUTFFQlAxMWlGSVh5empjVlc0YWJQd3BoVE9jLU10X19UazNtLUZLZ29haS1NSllmRzExSndDY0VaNVVaU3dSTWFDNGFkSTdaUmI0YU9QSzluVWR2UmZYMWJGRjRNT1ZTeHlmYjA0N3A2QUVsTUpXVjNqOVJNMjRvUW5ZTmZnV3J2cGowMnlZV3luSXZnWGhzMA?oc=5",
-"text": "The Dow Plunged 3,000 Points in 4 Days. JPMorgan Warns the Fed Could Make It Worse. Here's What to Do Now.",
-"imgs": [],
-"press": "The Globe and Mail",
-"full": 0,
-"src": "gn_us_fed",
-"kind": "news",
-"name": "News · Fed·macro",
-"first": "2026-12-17 09:00"
-},
-{
 "id": "n/JZl9MNUt4V0VONWpRdG1tVnNtWDlYc0k3OTRNZUYwU0VKc3BqT3dMNVNuoc5",
 "title": "'배민'으로 간판 바꾼 우아한형제들, 사업 재편 의지",
 "at": "2026-12-16 18:19",
@@ -10727,6 +10849,20 @@
 "kind": "news",
 "name": "한국경제 증권",
 "first": "2026-12-16 18:45"
+},
+{
+"id": "n/9NdVh6V2NqdmNmMjF1OS1pMm9fTVF2QlBWeFZkSnM0eTdjc19hemVHbVEoc5",
+"title": "US Federal Reserve Board Issues Report On Efforts To Improve The US Payment System",
+"at": "2026-12-16 18:16",
+"link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOa1p2ZWRCT290aFQ1MXhDcjhtNUtvQ1U2Y3ZzMHEwTFBkTjBFeEZpdTNxd0RaRHFsQy1ab1h6MXB5NjJZajE3WEdXU09GMWZRSkk2VWJfZkREZC1TZEk2T2Zaemt3UUZ0eTM4NnFJV2NFS3J4UEZnUXA3VWNKZmg2RTh2YlVaUktoV3hVSDFTdzJ6b3RkVl9neUxnOEJ4ejVYeU02VlpBYXlPbmpTblFUNFpxQllnTDZNcWZ6STVPSl9NdVh6V2NqdmNmMjF1OS1pMm9fTVF2QlBWeFZkSnM0eTdjc19hemVHbVE?oc=5",
+"text": "US Federal Reserve Board Issues Report On Efforts To Improve The US Payment System",
+"imgs": [],
+"press": "Legal 500",
+"full": 0,
+"src": "gn_us_fed",
+"kind": "news",
+"name": "News · Fed·macro",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "pillion21/224519179710",
@@ -10783,6 +10919,20 @@
 "kind": "news",
 "name": "서울경제 증권",
 "first": "2026-12-17 04:30"
+},
+{
+"id": "n/ZDeGpPbVg0UlI4ejlWVDg2dDE1NVNJSVZobnVGaEh4MGFsZ200NVEyRlEoc5",
+"title": "Labor Market Weakness? Not So Fast",
+"at": "2026-12-16 17:56",
+"link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTXFNcVEwTnJZRE01NnNTUFpwN2Vud2VnUnpVRHhLMi1PbjIya3QtYlUyekppeU9WQXkxNnBfM3NfQWlDVWEyOVJFdXNRZHhwbjBkUms2Y2NIcVlfdXlPdVp4WHdRLV93TnZDeGpPbVg0UlI4ejlWVDg2dDE1NVNJSVZobnVGaEh4MGFsZ200NVEyRlE?oc=5",
+"text": "Labor Market Weakness? Not So Fast",
+"imgs": [],
+"press": "The Heritage Foundation",
+"full": 0,
+"src": "gn_us_fed",
+"kind": "news",
+"name": "News · Fed·macro",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/FGSWRVRlZmWTNWSFZmZXE4ekVyejRqR0VPUnBSTHB6ZVNlZ0xaaXhuaHcoc5",
@@ -10898,20 +11048,6 @@
 "kind": "news",
 "name": "Reuters 비즈니스·시장",
 "first": "2026-12-17 00:45"
-},
-{
-"id": "n/httpswwwhankyungcomarticle2026121646121",
-"title": "아슬아슬 코스피…올 상승분 모두 반납한 나스닥",
-"at": "2026-12-16 17:38",
-"link": "https://www.hankyung.com/article/2026121646121",
-"text": "아슬아슬 코스피…올 상승분 모두 반납한 나스닥",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "hankyung",
-"kind": "news",
-"name": "한국경제 증권",
-"first": "2026-12-17 03:00"
 },
 {
 "id": "n/httpswwwhankyungcomarticle2026121646111",
@@ -11174,18 +11310,18 @@
 "first": "2026-12-16 17:00"
 },
 {
-"id": "n/vestorsreassessnvidiavaluationaftersharestumble50alltimehigh",
+"id": "n/2hObTBNRU4zQkFZLWEwRE5VVnJxWlF6d1p5bzduRGcxbk1GX3Y4Z3c3Ywoc5",
 "title": "Investors reassess Nvidia valuation after shares tumble 50% from all-time high",
 "at": "2026-12-16 16:53",
-"link": "https://www.scmp.com/tech/tech-trends/article/3378294/investors-reassess-nvidia-valuation-after-shares-tumble-50-all-time-high",
-"text": "Investors reassess Nvidia valuation after shares tumble 50% from all-time high\nInvestors are aggressively reassessing Nvidia’s valuation as a 50 per cent plunge in the artificial intelligence chipmaker’s share price wipes out about US$2.9 trillion in market value amid congressional scrutiny of CEO Jensen Huang and mounting export barriers in Asia.\nThe stock fell 3.6 per cent to US$119.22 on Tuesday, down 50.2 per cent from its record close of US$239.24 on October 6. Nvidia has lost 36 per cent this year, while the PHLX Semiconductor Index has gained about 25 per cent.\nAt...",
+"link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOeS1Dc25HekhCYTRVRXhWWm9TQS1zckZKMUhaNzBrOGJSVlM0NHo2T08ySWZOblNQRl95YlFVRkkxaW5uRWZqZm9CZHNyTkgxNWcwbkVlQlNLd2tVWUQzWDdXeU1sTm5VbVJobjdySndaaVF3OUEwYnFLRTNCa2tpNl9hRThqNnVaZU1iVHkxSmlsVkFvcEdsbFZmb0xQWkp1VUFZd0NoYjloTjROSWpvTVVISDFLTWtEbUlyM2E2VWltY3JDa2hObTBNRU4zQkFZLWEwRE5VVnJxWlF6d1p5bzduRGcxbk1GX3Y4Z3c3Yw?oc=5",
+"text": "Investors reassess Nvidia valuation after shares tumble 50% from all-time high",
 "imgs": [],
-"press": "",
+"press": "South China Morning Post",
 "full": 0,
-"src": "scmp_biz",
+"src": "gn_us_tech",
 "kind": "news",
-"name": "SCMP 비즈니스",
-"first": "2026-12-17 09:15"
+"name": "News · 반도체·AI(영문)",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/l9EQVF4UDVYYUZ0ejNHTkt5WFQxOVRPdF9pNElxMjFHQWVJMHR2U3d0Zwoc5",
@@ -11233,6 +11369,20 @@
 "first": "2026-12-16 17:00"
 },
 {
+"id": "n/uUi1kV00zMVFkbVpWWDR6bV9iT0Z0YjBxdDZBcGF6YmdHVTVaOWw2RDVJoc5",
+"title": "Stock Bull Run Powers Ahead as US Economy Roars: Markets Wrap",
+"at": "2026-12-16 16:45",
+"link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOWXRUT0RtWmJ5RlhWSkRDU2tHQmhLNEZUSVd6OVhiQU9fVFUtbF9LTENKQ3pLMmMwUnQyVkFjeGFhN1ZNWVJDajhIREkzRGNwMmhLNkJKT3dudWM5SkVUODZqbUFjNWxYcmlsbFc2TC1SM0tKM2xyelUzTGRENi04TUxlSE9LRWh3eW9nM2JJb9IBlwFBVV95cUxNczQyVEt4YjAyeVpyRnV5NjBWQWJKYi1id2FBLTFSQjBzdzMtbnN6RERya3hRVVJMdjE2XzJIVkg4a1NRZzR4eU1sZEpzamIyQUFFeGNtTC02UDBLeEVEZ2NvTThNWGx6QUppcV9uUi1kV00zMVFkbVpWWDR6bV9iT0Z0YjBxdDZBcGF6YmdHVTVaOWw2RDVJ?oc=5",
+"text": "Stock Bull Run Powers Ahead as US Economy Roars: Markets Wrap",
+"imgs": [],
+"press": "NDTV Profit",
+"full": 0,
+"src": "gn_us_fed",
+"kind": "news",
+"name": "News · Fed·macro",
+"first": "2026-12-17 09:45"
+},
+{
 "id": "n/U1wYk1xWHg5ZGRTb21zRXUxSGxQbXZJOUlhLXBQcXJtRElmQjg2amNXQQoc5",
 "title": "한은 세종 이전설에 신현송 총재까지 반발…금감원·기업은행 노조도 대정부 압박",
 "at": "2026-12-16 16:45",
@@ -11259,20 +11409,6 @@
 "kind": "news",
 "name": "연합인포맥스",
 "first": "2026-12-16 21:45"
-},
-{
-"id": "n/0MVdXbDRPYWt5NGozcEFYX2RXN0p4cHEycUg2QnpfLXpsbTV1MjZPSElnoc5",
-"title": "[건설부동산 풍향계] 상장리츠 운용 키워드, '배당 마지노선' 방어",
-"at": "2026-12-16 16:43",
-"link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNXNuTXNuT3ZKSkpaemRwRU5ibWlLNHJVRWRtQVFJX3BYLWUzQktLX1V1bzBxWnNUS3NmbXROcHJfZGhQdEtFSi13RktSZ3A4TUx2Wkp4V2wtZHFXS2NJRFg0MVdXbDRPYWt5NGozcEFYX2RXN0p4cHEycUg2QnpfLXpsbTV1MjZPSEln?oc=5",
-"text": "[건설부동산 풍향계] 상장리츠 운용 키워드, '배당 마지노선' 방어",
-"imgs": [],
-"press": "더벨",
-"full": 0,
-"src": "thebell",
-"kind": "news",
-"name": "더벨(자본시장)",
-"first": "2026-12-17 08:30"
 },
 {
 "id": "n/NRYkZUYXNMaHM4NXZwWFB0OTI3bnlycGVUWDMzZEJJb1lxZlNxYkZ6T0Eoc5",
@@ -11380,20 +11516,6 @@
 "kind": "tg",
 "name": "여의도스토리",
 "first": "2026-12-16 16:30"
-},
-{
-"id": "n/kZEhKMVE5QnNLYlVsNWlrel9SanA4RUtUTm83V2NyLW9pZi0zcTRnTE1noc5",
-"title": "삼성전자, AI 글라스 35만대 목표…메타 독주에 도전",
-"at": "2026-12-16 16:26",
-"link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOTVVLdXpKNmpSQndqcWNaLVFUcEU3cVJfSXpCTGZZWjhqZG1hMFdLRE96UU1YbnF3U3B1MnNYWFRXeGloS3puSWp6bGsySnNfSVE4UnN0dDJoUXI4OUx4ZkdkZEhKMVE5QnNLYlVsNWlrel9SanA4RUtUTm83V2NyLW9pZi0zcTRnTE1n?oc=5",
-"text": "삼성전자, AI 글라스 35만대 목표…메타 독주에 도전",
-"imgs": [],
-"press": "더벨",
-"full": 0,
-"src": "thebell",
-"kind": "news",
-"name": "더벨(자본시장)",
-"first": "2026-12-17 07:45"
 },
 {
 "id": "n/3ZyOWJCX29aY1ZpRElVeXM5VHI0RTFaZEJJNmdWczh6UWlVNEF4cE42TQoc5",
@@ -11834,20 +11956,6 @@
 "kind": "news",
 "name": "Reuters 비즈니스·시장",
 "first": "2026-12-17 09:00"
-},
-{
-"id": "n/GFVQ0QwejZnOF9WcEk2T2lBZGo4cGZuX1RaSkRJYldyTkdBMWE3UU1yOQoc5",
-"title": "원/달러 환율 5.6원 오른 1350.0원",
-"at": "2026-12-16 15:37",
-"link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9sWEctbkVJX1RWSk5xanBTWUdNd21vV1JYaEJfY0dsYzlfLUd5Y2hieUZWeEhuTkl0NmxWX2ViV0ZaUGE2c1VYcDJsa1M3SDAzSzU5blVnSnh4aUpJVXg1WkRmSVFUZ1dBRV9V0gFwQVVfeXFMTkV1NHJFRWFyMXl5b0w1WnlwUW5CdXA3YnV1TWwzeGJROUo4dHFYVDJmaTVXMGUwX0FjZS1SSkc4a09yNXl3RGFVQ0QwejZnOF9WcEk2T2lBZGo4cGZuX1RaSkRJYldyTkdBMWE3UU1yOQ?oc=5",
-"text": "원/달러 환율 5.6원 오른 1350.0원",
-"imgs": [],
-"press": "머니투데이",
-"full": 0,
-"src": "mt_stock",
-"kind": "news",
-"name": "머니투데이 증권",
-"first": "2026-12-17 09:30"
 },
 {
 "id": "YeouidoStory2/121210",
@@ -12679,23 +12787,6 @@
 "first": "2026-12-16 20:00"
 },
 {
-"id": "YeouidoStory2/121203",
-"title": "성호전자 \"자회사 ADS테크, 올해 신규수주 876억…CPO 사업확대\"",
-"at": "2026-12-16 13:41",
-"link": "https://t.me/YeouidoStory2/121203",
-"text": "성호전자 \"자회사 ADS테크, 올해 신규수주 876억…CPO 사업확대\"\n https://naver.me/5ECIFz5s",
-"imgs": [],
-"files": [],
-"links": [
-"https://naver.me/5ECIFz5s"
-],
-"full": 1,
-"src": "YeouidoStory2",
-"kind": "tg",
-"name": "여의도스토리",
-"first": "2026-12-16 13:45"
-},
-{
 "id": "n/LSUg4Q04wOHpiN2d0cGk5OTVFcFpDemtaWURsS0ctOTQ0RGVISDVSSW1Roc5",
 "title": "트럼프·시진핑, 반도체 협력 합의… “中에 더 많은 반도체 수출”",
 "at": "2026-12-16 13:40",
@@ -12845,23 +12936,6 @@
 "first": "2026-12-17 05:15"
 },
 {
-"id": "YeouidoStory2/121202",
-"title": "https://n.news.naver.com/mnews/article/001/0016502628?sid=104",
-"at": "2026-12-16 13:23",
-"link": "https://t.me/YeouidoStory2/121202",
-"text": "https://n.news.naver.com/mnews/article/001/0016502628?sid=104",
-"imgs": [],
-"files": [],
-"links": [
-"https://n.news.naver.com/mnews/article/001/0016502628?sid=104"
-],
-"full": 1,
-"src": "YeouidoStory2",
-"kind": "tg",
-"name": "여의도스토리",
-"first": "2026-12-16 13:30"
-},
-{
 "id": "n/DZHlmdHBac0lBR1RUS2hBRW1YS19lTEJySzJqQnoySWpQdm1Ia2o2aXV0oc5",
 "title": "[중국 특징주] GCL그룹, 증권당국 조사 소식에 계열사 주가 폭락",
 "at": "2026-12-16 13:20",
@@ -12949,20 +13023,6 @@
 "kind": "tg",
 "name": "하나 중국/신흥국 전략",
 "first": "2026-12-16 13:15"
-},
-{
-"id": "n/FItbnBGV1MzSWlkMmF1ZWNaZ21FMElVYTJhakN6TXpWM2xCT2VuV2xDUQoc5",
-"title": "China’s military wanted banned Nvidia chips. One tender pointed them at the northern Philippines",
-"at": "2026-12-16 13:11",
-"link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4tb0tMUTlvUGtPSXBzbUhnM1RGM20tR1p6UlNPUEIzR2FHNzVjZWlwVUhqb1ZoRldUcnVEb3JZaWJBZGhhNnFibXh4T3BUby0xLXlWVFItbnBGV1MzSWlkMmF1ZWNaZ21FMElVYTJhakN6TXpWM2xCT2VuV2xDUQ?oc=5",
-"text": "China’s military wanted banned Nvidia chips. One tender pointed them at the northern Philippines",
-"imgs": [],
-"press": "astig.ph",
-"full": 0,
-"src": "gn_us_tech",
-"kind": "news",
-"name": "News · 반도체·AI(영문)",
-"first": "2026-12-17 09:15"
 },
 {
 "id": "HANAchina/74108",
@@ -13356,20 +13416,6 @@
 "first": "2026-12-17 06:15"
 },
 {
-"id": "n/BMnBoQ2FXaUpQQll0T0xNR0ZmenFibTFJOVlpUWp0RHYzZE9OWnNraG8woc5",
-"title": "'12.6조' 네이버 GPU 투자, 브룩필드와 대주단의 회수 셈법은",
-"at": "2026-12-16 12:00",
-"link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPR2hmNEdySkoxUElSQnBlUE9FakY4UTZodXBFZVNfX1h5NUNvay1JYlRQR2VJODBVZC1vYzZQT01DU3lZcG5rVXc3VlFYeGdZdS00ejE1MXdRMkxEdzlLWTRBMnBoQ2FXaUpQQll0T0xNR0ZmenFibTFJOVlpUWp0RHYzZE9OWnNraG8w?oc=5",
-"text": "'12.6조' 네이버 GPU 투자, 브룩필드와 대주단의 회수 셈법은",
-"imgs": [],
-"press": "더벨",
-"full": 0,
-"src": "thebell",
-"kind": "news",
-"name": "더벨(자본시장)",
-"first": "2026-12-17 08:30"
-},
-{
 "id": "n/nRua1AxcEhmT2U2eWVONWk5UHFpMGQ3dVBtbEs5ajItbV9EcHByeDJGMQoc5",
 "title": "RBI may hold rates until April 2027 as inflation pressures begin to ease: SBI Research",
 "at": "2026-12-16 11:53",
@@ -13413,18 +13459,18 @@
 "first": "2026-12-16 12:00"
 },
 {
-"id": "n/FHenpwUEc2RExySE1QeTI2WGdyazhfVm1xYlBrdjNsUU5oYktHbG95c2soc5",
-"title": "Australia's Westpac warns of rising stress among home and business borrowers",
-"at": "2026-12-16 11:33",
-"link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOV0dpMDg5UklrU0lCdk5ZNUhIVy1oM0ZEVkJHZWZHZTM4bWNVU2FGZ3lwaU9tTFBzSEIwUWxIeURpX2ZTdHFvZ1FBVVUyN3o2SmV3bFlBQ2hObmVzbGx5STZqRl9LNDFfMjVrMTVpV3lTM0lEMThQNWRYNU01c1hMWDl1TXpKU2pfVzUyM3pJUl9OVTVCYjFHenpwUEc2RExySE1QeTI2WGdyazhfVm1xYlBrdjNsUU5oYktHbG95c2s?oc=5",
-"text": "Australia's Westpac warns of rising stress among home and business borrowers",
+"id": "n/abjl2Nkk4MUpnYkZYUDFkbTd0bTlBTEdQOFZEZzczVlJSWmV6THo4THRwoc5",
+"title": "Gold Climbs as Investors Await US Inflation Data",
+"at": "2026-12-16 11:37",
+"link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1BeTBaTU91NW1jRDhtWFZZckVxb3piLTRSdHk5aGdTdWVuUlRWNllmSHJabjl2Nkk4MUpnYkZYUDFkbTd0bTlBTEdQOFZEZzczVlJSWmV6THo4THRw?oc=5",
+"text": "Gold Climbs as Investors Await US Inflation Data",
 "imgs": [],
-"press": "Reuters",
+"press": "وكالة الأنباء العمانية (العمانية)",
 "full": 0,
-"src": "reuters",
+"src": "gn_us_fed",
 "kind": "news",
-"name": "Reuters 비즈니스·시장",
-"first": "2026-12-17 09:15"
+"name": "News · Fed·macro",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "n/jd2JFM1pUSHpDNFZvcTJlcVhIUjVScG9UZUtSU3VPajN3NzdnWHA0MlpCoc5",
@@ -13476,6 +13522,20 @@
 "kind": "blog",
 "name": "포카라의 실전투자",
 "first": "2026-12-16 11:45"
+},
+{
+"id": "n/UwTTRoWXRJa3Z4THJiU2l6V1RfVjNaR3lTY2d1VkVvazhmbE9XR1JmRU4oc5",
+"title": "경기침체 경종일까…美국채 장단기 금리차 역전 눈앞",
+"at": "2026-12-16 11:21",
+"link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5uNTdTa0xWMTY4LVRwbG00WjRXTm9TZEdYdUJKVThOeUtGUmNMcmVtRmJpbTdpLXJ0WWpCaDdxT0FGbEZwdC01Z2RSUUhiSHFYYUdmVnI3dEdJcEXSAWBBVV95cUxQcHBfd2JZcHN0Mjc1b0laQ0lCemg5WVdOdkpib0UwX05jT0dFb0M1VWZJRm91VzUwTTRoWXRJa3Z4THJiU2l6V1RfVjNaR3lTY2d1VkVvazhmbE9XR1JmRU4?oc=5",
+"text": "경기침체 경종일까…美국채 장단기 금리차 역전 눈앞",
+"imgs": [],
+"press": "연합뉴스",
+"full": 0,
+"src": "gn_kr_bbg",
+"kind": "news",
+"name": "뉴스 · 블룸버그 인용",
+"first": "2026-12-17 09:45"
 },
 {
 "id": "HANAchina/74097",
@@ -13583,20 +13643,6 @@
 "first": "2026-12-16 11:45"
 },
 {
-"id": "n/1hSODJkU2k2NHFDbEhITUsxRkZpZGtQNDJXcDVsakFRLTlzN2NfY19BZwoc5",
-"title": "Gold eases on prospects of further Fed rate hikes",
-"at": "2026-12-16 11:02",
-"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNU1p0RENsNXZYWGR0eU5QR1BfUW44WjRPemVXQTZibFJBS2FEQnNzS2hmSEY5ZmluODZkV0F2ekctSGtlOUFWOF9Qd1Z6dUdVYmtXVGJmVkZIRk5Gbi15T2h1RFN4cHBEUDh6dDZmc2sxZEw1RlhzaWpGMGZXc1VTVTlUbzlfa3h4Zy1VbmtKNC04TFZ4em1IVFRmNjZ1STJwRU1yYjZkX2xkQlVqQlJmTdIBtgFBVV95cUxPSDNMU0plZVk2VEt1Ml9LM3lyU19uWnhOdS1icV9fdTI3NGY0WjQyZGh1VXV5R20teG9Ga2loVEVSVFBvcW9rbWtSNkxIOUVoajB3X3NON2xQQ20zaHhKQzVqZUN0UUQ2TDB6YzJhT1BHdlFORXA5Z1FvRk16WmxQQ29lSUtqaHdBQUJaN1hSODJkU2k2NHFDbEhITUsxRkZpZGtQNDJXcDVsakFRLTlzN2NfY19BZw?oc=5",
-"text": "Gold eases on prospects of further Fed rate hikes",
-"imgs": [],
-"press": "The Economic Times",
-"full": 0,
-"src": "gn_us_fed",
-"kind": "news",
-"name": "News · Fed·macro",
-"first": "2026-12-17 09:30"
-},
-{
 "id": "n/gtcHo5bjl4OVQ4MEFqZk9hQjdRaFFuTHhhRDMzMzM0bXdkSjN4NGhWWUQoc5",
 "title": "코레일, 철도 이용객 늘어도 빚갚기 버겁다",
 "at": "2026-12-16 11:02",
@@ -13665,23 +13711,6 @@
 "kind": "news",
 "name": "연합인포맥스",
 "first": "2026-12-16 13:15"
-},
-{
-"id": "HANAchina/74094",
-"title": ">>데이터센터에 ‘에너지 소비세’ 부과! 민주당 내부에서 지지 확산",
-"at": "2026-12-16 10:56",
-"link": "https://t.me/HANAchina/74094",
-"text": ">>데이터센터에 ‘에너지 소비세’ 부과! 민주당 내부에서 지지 확산\n•민주당은 AI 데이터센터의 전력 소비량에 따라 누진세를 부과하는 방안을 추진하고 있음. 최대 전력 사용량이 20MW인 데이터센터에는 kWh당 10센트, 500MW인 데이터센터에는 20센트를 부과하는 방식으로, 향후 10년간 4,400억 달러 이상의 세수를 확보할 것으로 예상\n•이에 따라 Amazon, Microsoft, Meta 등 기술 대기업과 Equinix 등 데이터센터 운영업체의 비용 부담이 직접적으로 커질 전망\n•이번 방안은 진보 성향의 Elizabeth Warren 의원과 온건파인 Schneider 의원이 계파를 넘어 공동 추진한다는 점에서 이례적임. Schneider 의원은 친기업 성향의 ‘신민주당연합(New Democrat Coalition)’ 의장이기도 함\n>对数据中心征“能源消耗税”！这一想法在民主党内部获得支持 https://wallstreetcn.com/articles/3788205#from=ios",
-"imgs": [],
-"files": [],
-"links": [
-"https://wallstreetcn.com/articles/3788205#from=ios"
-],
-"full": 1,
-"src": "HANAchina",
-"kind": "tg",
-"name": "하나 중국/신흥국 전략",
-"first": "2026-12-16 11:00"
 },
 {
 "id": "n/tUdXdBVnQtY3d4WjZaX0MtSFBabEtMYmQ3NEpmZElSSkV5bFJDOHY1dGQoc5",
@@ -14028,20 +14057,6 @@
 "first": "2026-12-16 20:00"
 },
 {
-"id": "n/wRmw0eFZ5NENHUjZhdlBWWV8xMS1VWm5LWWd5MWYtZl9fZzlJTUZxNFN3oc5",
-"title": "Oracle jumps but US stocks close down as energy shares weigh",
-"at": "2026-12-16 09:55",
-"link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQT3A3Tl9NbTNHdExmQUhVQ1pIOUdqbFJtZFpPcjQydnBYTlpVdkktaHFiZE5DOV9SRGE3RXhtZUN2OHNnMjlYeThDZVJieUEzTXBmWkFPUm81WFFBQ0QyUlhlODZFQ0x3QVVWZDJQNmVhRTI4Mzk1LUd3RlZwRmw0eFZ5NENHUjZhdlBWWV8xMS1VWm5LWWd5MWYtZl9fZzlJTUZxNFN3?oc=5",
-"text": "Oracle jumps but US stocks close down as energy shares weigh",
-"imgs": [],
-"press": "Reuters",
-"full": 0,
-"src": "gn_us_fed",
-"kind": "news",
-"name": "News · Fed·macro",
-"first": "2026-12-17 03:00"
-},
-{
 "id": "n/VBubHczY20tZG5pVHpQUWFDaDJJcXo2RndBQkZSRkhaZV96V2l1dVRIdwoc5",
 "title": "테더, 이더리움 제치고 시총 2위…블룸버그 전략가 \"위험자산에 부정적\"",
 "at": "2026-12-16 09:55",
@@ -14054,6 +14069,20 @@
 "kind": "news",
 "name": "뉴스 · 블룸버그 인용",
 "first": "2026-12-16 10:15"
+},
+{
+"id": "n/wRmw0eFZ5NENHUjZhdlBWWV8xMS1VWm5LWWd5MWYtZl9fZzlJTUZxNFN3oc5",
+"title": "Oracle jumps but US stocks close down as energy shares weigh",
+"at": "2026-12-16 09:55",
+"link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQT3A3Tl9NbTNHdExmQUhVQ1pIOUdqbFJtZFpPcjQydnBYTlpVdkktaHFiZE5DOV9SRGE3RXhtZUN2OHNnMjlYeThDZVJieUEzTXBmWkFPUm81WFFBQ0QyUlhlODZFQ0x3QVVWZDJQNmVhRTI4Mzk1LUd3RlZwRmw0eFZ5NENHUjZhdlBWWV8xMS1VWm5LWWd5MWYtZl9fZzlJTUZxNFN3?oc=5",
+"text": "Oracle jumps but US stocks close down as energy shares weigh",
+"imgs": [],
+"press": "Reuters",
+"full": 0,
+"src": "reuters",
+"kind": "news",
+"name": "Reuters 비즈니스·시장",
+"first": "2026-12-17 03:00"
 },
 {
 "id": "n/RrM0ZkWUw5bDQwU2tacy14TlVLcnFkM2Jkaks2aTVfel9YN3UtTDdvUmIoc5",
@@ -14082,48 +14111,6 @@
 "kind": "news",
 "name": "Nikkei Asia",
 "first": "2026-12-17 03:45"
-},
-{
-"id": "n/kUtOUdKZ1VxaEx2WUpKanJWQjdXcUdLVnhULUs0ZUFhMDcyZlZrMFRndwoc5",
-"title": "[속보]靑 \"18일 美 마러라고, 李대통령-트럼프 정상회담\"",
-"at": "2026-12-16 09:43",
-"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04TzRPZHhIM0hmcVVoakowbnV1SFJmdG8yRndjdVJWYndNVmJDMWsteEZKWWwzQzFEVmd2aGg0Tzh5X1o0SE95U0d4Y0diT3VOMmJYc2xDZzRlYXNJY1Q2Qy1wUm03aVFDUkxQWdIBckFVX3lxTFBkQl9HR2hDMFdYcEJxSG5rNHkxN0JFOHhMLXRZQTNLUVBVRHJNTi13TVJFYWVxSUhHRC04eFhHNGRZalRqc3pnUkUtOUdKZ1VxaEx2WUpKanJWQjdXcUdLVnhULUs0ZUFhMDcyZlZrMFRndw?oc=5",
-"text": "[속보]靑 \"18일 美 마러라고, 李대통령-트럼프 정상회담\"",
-"imgs": [],
-"press": "머니투데이",
-"full": 0,
-"src": "mt_stock",
-"kind": "news",
-"name": "머니투데이 증권",
-"first": "2026-12-16 13:30"
-},
-{
-"id": "n/jFlVFYweHROdEtRV0FoMmZoRE5tYVJLaUVRenplYXJvWGloREI1S250Qgoc5",
-"title": "[특징주] 스페코, 시가총액 미달 관리종목 지정에 20%대 급락",
-"at": "2026-12-16 09:40",
-"link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdFV5NHl3SFBBZm1jbXBUM2FKenBISy1KZkNxRENhLWFRTFNMZnpVaTFBRjQxa25Na1llZjlKTkhveGZ0SGkzNUJ2LW1vNkY0cGtGZElTM0ZZdi1Dem96OWxYTGowUm9HZGNWeEZIb1g1VXpDZWMzTUJicG9EV0cxTkdSRDhrOGdz0gGcAUFVX3lxTE0xQVN3MThpampfTFl4dE5kWC0yUGtGVXFhTHczUHhDaWsxZHAwa3FobEhFdURadnRWYkVuTkxFVmFodzk2c2J6WWZ1Xy1iSzJJcFBLMVJOU0pzNFpIbnlnRGl4bWpQZU82bmN5c0ZFakRqUjFlVFYweHROdEtRV0FoMmZoRE5tYVJLaUVRenplYXJvWGloREI1S250Qg?oc=5",
-"text": "[특징주] 스페코, 시가총액 미달 관리종목 지정에 20%대 급락",
-"imgs": [],
-"press": "Chosunbiz",
-"full": 0,
-"src": "chosunbiz",
-"kind": "news",
-"name": "조선비즈 증권",
-"first": "2026-12-17 08:15"
-},
-{
-"id": "n/0trMm5yUDNoYS1qZUtUcXNyY0tRLVlubHVqcWNvV1JVdTA5XzJrTThpMAoc5",
-"title": "\"Gazillion dollar question\": Inside Dems' messy fight over who will write the rules on AI",
-"at": "2026-12-16 09:35",
-"link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNLVluTEF2LXlmb2ZoWmtydlFYX1VFd1J6VnJOa1NDSWV2YXdvdDQxLUFYNl8wd1VFampDUS1FTWgya01uUVZzemdvWkxldFpySEdJWWg2R3hxb0trMm5yUDNoYS1qZUtUcXNyY0tRLVlubHVqcWNvV1JVdTA5XzJrTThpMA?oc=5",
-"text": "\"Gazillion dollar question\": Inside Dems' messy fight over who will write the rules on AI",
-"imgs": [],
-"press": "Axios",
-"full": 0,
-"src": "axios_mkt",
-"kind": "news",
-"name": "Axios Markets",
-"first": "2026-12-17 07:45"
 },
 {
 "id": "globalmktinsight/8120",
@@ -14817,26 +14804,6 @@
 "kind": "news",
 "name": "SCMP 비즈니스",
 "first": "2026-12-15 22:00"
-},
-{
-"id": "pokara61/224517628140",
-"title": "인텔리빅스, 한국피아이엠, 27년 수출 유망 산업.",
-"at": "2026-12-15 21:35",
-"link": "https://m.blog.naver.com/pokara61/224517628140",
-"text": "<포카라 네프콘 관심주> 인텔리빅스, 한국피아이엠, 27년 수출 유망 산업.\n인텔리빅스 : CCTV를 '읽고 판단하는' AI 관제 강자.\n인텔리빅스는 시총이 1,500억 원대로 소형주라서 좀 그렇긴 한데 로봇 테마주에 속해서 들여다봅니다. 때가 때인지라.... 13년 연속 흑자라는 게 맘에 든다. 과연 경제적 해자는 있는 기업인가?\n인텔리빅스의 킬러 기술은 “가벼운 AI로 먼저 거르고, 안전 특화 VLM으로 다시 확인하 는 2단계 추론(VIX 2.0)”이다. 같은 서버로 일반 VLM 방식보다 약 9배 많은 CCTV를 분석한다.\n공모가 9,000원에서 첫날 31,000원까지 올랐다가 3분기 적자 확인과 공모주 한파로 6,200원까지 하락했었다. 26년 추정 순이익 기준 PER은 약 21 배다.\n남은 수급 고비는 2027년 4월 30일 6개월 보호예수 해제(약 189만 주, 16.6%)다. 이 중 약 101만 주는 임원 물량이라, 경영진이 지분을 얼마나 지키는지가 관건이다.\n한국피아이엠 : 첫 양산 수주!\n한국피아이엠 기술은 금속분말을 사출기로 찍어내는 것이다. 초소형 감속기 제조에 맞다. 이게 MIM 이다. 이걸 하는 회사가 세계적으로 드물다. 그리고 손가락에 들어가는 감속기나 부품은 아무 작아야 한다. 이건 절삭으로 만들기 어렵고 MIM으로 밖에 만들지 못한다. 그래서 앞으로 여러 기업이 한국피아이엠 한테 달려들 것이다.\n북미 휴머노이드 기업(BD 가능성이 크다. 테슬라로 추정하기도 한다)이 2종을 양산해달라고 했는데 어깨 팔, 골반 다리에 필요한 부품이다. 손가락 관련 부품이나 초소형 감속기가 아니다. 이게 진짜 돈 되는 제품인데 아직은 아니다. 오늘 기사를 토대로 수주 내용이 갖는 의미를 알아보겠다.\n① 첫 양산 발주는 손가락 감속기가 아니라 어깨·팔, 골반·다리 관절 소재 2종이다.\n② 어깨·팔은 원래 계획에 있던 품목이고, 골반·다리는 새로 이름이 나온 부위다. 사용처 확장은 절반만 맞다.\n③ 진짜 큰 숫자는 아직 남아 있는 손가락 감속기 발주에서 나온다.\n2027년 수출 유망 섹터 vs 부진 섹터 : 반도체 쏠림 속 화장품이 1등 후보\n6개 주요 수출 품목의 2027년 전망을 증가율로 소팅해 봤습니다. 내년 투자에 참고하세요.\n① 2027년 한국 수출은 18.6% 늘어 2026년(66.4%)보다 크게 둔화되고, 16개 품목 순증가분의 약 90%를 반도체 혼자 책임진다.\n② 유망 TOP5는 반도체·컴퓨터(SSD)·선박·화장품·바이오헬스다. 이 중 숫자의 가시성은 소모품인 화장품이 가장 높다.\n③ 부진 TOP5는 석유제품·가전·석유화학·철강·자동차다. 원인은 '단가 하락'과 '해외 현지 생산' 두 갈래로 나뉜다.\n*\n포카라 네프콘 오늘의 라이브러리 (12/15)\n포카라의 주식 및 경제 분석 : 네이버 프리미엄콘텐츠 바로 가기",
-"imgs": [
-"https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTVfMjQ3/MDAxNzk3MzM4MDI2MTc1.8799Par1Vng7EblF7ZtPK4Ct71hI8ZPwBUb9AEkHt9cg.a1GCKa2J8jP8zPuyY897p1jZVEi7uK5gMBY_OQZJ3FMg.JPEG/1.jpg?type=w773"
-],
-"tags": [
-"인텔리빅스",
-"한국피아이엠",
-"포카라네프콘"
-],
-"full": 1,
-"src": "pokara61",
-"kind": "blog",
-"name": "포카라의 실전투자",
-"first": "2026-12-15 21:45"
 },
 {
 "id": "n/I5dmp5d3BkUU80NktUT1pRM2NRMzZBRkdDcGVUcVNpNjA4N0F5UjVGY0Eoc5",
