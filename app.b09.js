@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … shelter.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1333, 1522, 1660, 1840, 1996, 2111, 2159, 2378, 2435, 2479]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1333, 1522, 1660, 1840, 1997, 2112, 2160, 2379, 2436, 2480]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -1898,6 +1898,7 @@ __bk(99);
   function save(force){
     try {
       if (W.__g1216 && !W.__g1216.done) return;          // 그림자가 떠 있는 동안엔 안 적음
+      if (W.__safe) return;                              // 🛟 12/17 안전 모드(지난번 보던 중 꺼짐 · early.js) 동안엔 그림자 화면을 안 적음
       var m = main(); if (!m || !onToday() || !ready(m)) return;
       var pb = m.querySelector(".pb3"); if (!pb || pb.getBoundingClientRect().height < 40) return;   // 주문서가 자리 잡기 전(그리는 중간)은 안 적음
       if (!force && Date.now() - lastSave < 90000) return;

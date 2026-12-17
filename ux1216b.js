@@ -58,6 +58,7 @@
   function save(force){
     try {
       if (W.__g1216 && !W.__g1216.done) return;          // 그림자가 떠 있는 동안엔 안 적음
+      if (W.__safe) return;                              // 🛟 12/17 안전 모드(지난번 보던 중 꺼짐 · early.js) 동안엔 그림자 화면을 안 적음
       var m = main(); if (!m || !onToday() || !ready(m)) return;
       var pb = m.querySelector(".pb3"); if (!pb || pb.getBoundingClientRect().height < 40) return;   // 주문서가 자리 잡기 전(그리는 중간)은 안 적음
       if (!force && Date.now() - lastSave < 90000) return;

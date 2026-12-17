@@ -485,3 +485,71 @@
   rf.__real = 1; rf.__fresh = F.__fresh; rf.__mir = F.__mir; rf.__to = F.__to; window.fetch = rf;
   window.__realIx = ix;
 })();
+
+/* 🛟 12/17 사용자 「어플 또 다운….. 제발 안정화 좀 해줄래?」 (🧾 주문서 아래가 안 그려진 채 멈춘 화면)
+   크롬(390px 휴대폰 흉내 · 느린 CPU · 7분)으로는 오류·멈춤·메모리 늘어남이 하나도 안 잡혀서, 아이폰에서만 나는 일을 ① 정확히 잡고 ② 덜 일어나게 ③ 나면 다음엔 가볍게:
+   ① 블랙박스: 보는 동안 3초마다 「지금 탭·스크롤 위치·칸 수·켠 지 몇 초·마지막으로 누른 것」을 이 휴대폰에 적어 둠 · 앱을 내리면 「정상 종료」 표시
+      → 다음에 열 때 표시가 없으면 = 보던 중 꺼진 것 → 오류 기록(errors.json)에 「crash」로 남김(어느 화면·어디서·무엇 누른 뒤인지)
+      · 화면이 3초 넘게 얼면(손가락이 안 먹는 상태) 「hang」으로 남김
+   ② 숨 고르기: 10초보다 짧게 도는 화면 고치기 타이머 30여 개는 손가락이 화면에 닿아 있거나 스크롤 중(멈춘 지 0.9초 안)·앱이 뒤에 있을 땐 그 차례를 건너뜀
+      → 아이폰이 스크롤 그리기에 집중(🧾 주문서처럼 긴 칸을 내릴 때 숨 막힘 줄임) · 결과는 다음 차례에 똑같이 나옴
+   ③ 안전 모드: 꺼진 적이 있으면 12시간 동안 「그림자 첫 화면(snap1216)」을 안 띄우고 안 적음(첫 화면에 같은 화면을 두 벌 그리던 것) · 저절로 풀림
+   서버로 보내는 것: 익명 오류 기록(early.js ① 과 같은 길) 뿐 · 규칙·숫자 바뀜 없음 */
+(function(){
+  var W = window, D = document, KB = "bb1217", KS = "safe1217", T0 = Date.now(), LA = "", now = Date.now();
+  function rd(k){ try { return JSON.parse(localStorage.getItem(k) || "null"); } catch(e) { return null; } }
+  function wr(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+  var robot = false; try { robot = !!navigator.webdriver || /HeadlessChrome|Playwright|puppeteer/i.test(navigator.userAgent); } catch(e) {}
+  function tab(){ try { return String((typeof cur !== "undefined" && cur) || (location.hash || "#").slice(1).split("~")[0] || "home").slice(0, 12); } catch(e) { return "?"; } }
+  function info(b){ return " · " + b.k + " · y" + b.y + " · h" + b.h + " · n" + b.n + " · 켠 지 " + Math.round((b.t - b.s) / 1000) + "초" + (b.a ? " · " + b.a : "") + (b.v ? " · v" + b.v : ""); }
+
+  /* ① 지난번에 보던 중 꺼졌나 */
+  var prev = rd(KB), sf = rd(KS);
+  if (prev && prev.c === 0 && prev.t && now - prev.t < 6 * 3600e3 && now - prev.t > 0 && !robot){
+    var bb = prev; setTimeout(function(){ if (W.chErr) chErr("crash", "보던 중 앱이 꺼짐", "", info(bb)); }, 4000);
+    sf = {u: now + 12 * 3600e3, n: (sf && sf.u > now ? sf.n || 0 : 0) + 1, at: now, k: prev.k}; wr(KS, sf);
+    try { localStorage.removeItem("snap1216"); } catch(e) {}
+  }
+  W.__safe = !!(sf && sf.u > now);
+  W.__bb = {prev: prev, safe: sf};
+
+  function beat(clean){
+    try {
+      var se = D.scrollingElement || D.documentElement;
+      wr(KB, {t: Date.now(), s: T0, c: clean ? 1 : 0, k: tab(), y: Math.round(W.scrollY || 0), h: se ? se.scrollHeight : 0, n: D.getElementsByTagName("*").length, a: LA, v: typeof APPV !== "undefined" ? APPV : ""});
+    } catch(e) {}
+  }
+  D.addEventListener("click", function(ev){ try { var t = ev.target && ev.target.closest ? ev.target.closest("button,a,summary,[data-go],[data-pbopen],[data-pbstep]") || ev.target : ev.target; LA = "누름 " + String((t.getAttribute && (t.getAttribute("data-pbopen") || t.getAttribute("data-pbstep") || t.getAttribute("data-go"))) || (t.textContent || "").replace(/\s+/g, " ").trim()).slice(0, 18).replace(/[0-9]{3,}/g, "#"); } catch(e) {} }, true);
+  D.addEventListener("visibilitychange", function(){ beat(D.visibilityState === "hidden"); });
+  W.addEventListener("pagehide", function(){ beat(true); });
+  W.addEventListener("pageshow", function(){ beat(false); });
+
+  /* 손가락·스크롤 감지 (say.js · pb1207.js 의 __uiBusy 와 같은 기준 — 여기서 먼저 만들어 두면 둘 다 이걸 씀) */
+  var BZ = W.__uiBusy || (W.__uiBusy = (function(){ var n = 0, t = 0, o = {passive: true, capture: true};
+    addEventListener("touchstart", function(ev){ n = ev.touches ? ev.touches.length : 1; t = Date.now(); }, o);
+    ["touchend", "touchcancel"].forEach(function(k){ addEventListener(k, function(ev){ n = ev.touches ? ev.touches.length : 0; t = Date.now(); }, o); });
+    ["scroll", "wheel"].forEach(function(k){ addEventListener(k, function(){ t = Date.now(); }, o); });
+    return function(){ var a = Date.now() - t; return (n > 0 && a < 8000) || a < 900; }; })());
+
+  /* 3초 맥박 + 멈춤 감시(타이머가 3초 넘게 늦으면 = 그동안 화면이 얼었던 것) */
+  var exp = Date.now() + 1000, lastHang = 0, beats = 0, visAt = Date.now();
+  D.addEventListener("visibilitychange", function(){ if (!D.hidden) visAt = Date.now(); });
+  (function loop(){
+    var t = Date.now(), late = t - exp;
+    if (late > 3000 && !D.hidden && t - visAt > late + 1500 && t - lastHang > 60000 && !robot){ lastHang = t; var b0 = {t: t, s: T0, k: tab(), y: Math.round(W.scrollY || 0), h: (D.scrollingElement || D.documentElement).scrollHeight, n: D.getElementsByTagName("*").length, a: LA, v: typeof APPV !== "undefined" ? APPV : ""};
+      if (W.chErr) chErr("hang", "화면 멈춤 " + Math.round(late / 1000) + "초", "", info(b0)); }
+    if (!D.hidden && ++beats % 3 === 0) beat(false);
+    exp = Date.now() + 1000; setTimeout(loop, 1000);
+  })();
+
+  /* ② 숨 고르기 — 짧은 타이머는 만질 때·뒤에 있을 때 건너뜀 */
+  var SI = W.setInterval;
+  if (SI && !SI.__calm){
+    var CI = function(f, ms){
+      if (typeof f !== "function" || !(ms < 10000)) return SI.apply(W, arguments);
+      var a = [].slice.call(arguments, 2);
+      return SI.call(W, function(){ if (D.hidden || BZ()) return; return f.apply(W, a); }, ms);
+    };
+    CI.__calm = 1; W.setInterval = CI;
+  }
+})();
