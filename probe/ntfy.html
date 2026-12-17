@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>ntfy probe</title>
+<pre id="o">testing…</pre>
+<script>
+/* 12/17 진단용 — 브라우저에서 ntfy 보내기가 되는지 방식별로 시험 (시험 주제에만 보냄) */
+var T = "chkchp-probe-1217", o = document.getElementById("o"), L = [];
+function log(s){ L.push(s); o.textContent = L.join("\n"); }
+var V = [
+  ["simple", {method: "POST", body: "simple"}],
+  ["title-hdr", {method: "POST", body: "title-hdr", headers: {"Title": "t"}}],
+  ["keepalive", {method: "POST", body: "keepalive", keepalive: true}],
+  ["title+keep", {method: "POST", body: "title+keep", headers: {"Title": "t"}, keepalive: true}],
+  ["title-query", {method: "POST", body: "title-query"}, "?title=t"]
+];
+V.reduce(function(p, v){ return p.then(function(){ var t0 = Date.now();
+  return fetch("https://ntfy.sh/" + T + (v[2] || ""), v[1]).then(function(r){ return r.text().then(function(x){ log(v[0] + " → " + r.status + " " + (Date.now() - t0) + "ms " + x.slice(0, 120)); }); }, function(e){ log(v[0] + " → ERROR " + (e && (e.name + ": " + e.message)) + " " + (Date.now() - t0) + "ms"); }); }); }, Promise.resolve())
+.then(function(){ log("done"); });
+</script>
