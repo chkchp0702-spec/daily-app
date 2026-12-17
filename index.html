@@ -1825,7 +1825,9 @@ function chkVer(auto){
     verPill(v);
   }).catch(function(){});
 }
-chkVer(true);
+/* 🎯 12/17 사용자 「화면 나오고 또 업데이트 10초」 — 켤 때 새 버전이면 화면을 한 번 더 통째로 다시 열던 것을 뺌.
+   새 틀은 서비스 워커가 뒤에서 받아 두니 다음에 켤 때 저절로 새 버전(3분 넘게 나갔다 돌아올 때 · 아래 띠는 그대로) */
+try { if (window.caches) { caches.delete("ch-data-v1"); caches.delete("ch-page"); } } catch(e) {}   // 옛 자료 저장소(수만 벌 쌓인 것) 지우기 — 서비스 워커가 늦게 바뀌어도
 document.addEventListener("visibilitychange", function(){ if (document.hidden){ HIDE_AT = Date.now(); return; } chkVer(HIDE_AT && Date.now() - HIDE_AT > 180000); });
 setInterval(function(){ if (!document.hidden) chkVer(false); }, 30 * 60e3);
 /* ---------- 시작 ---------- */

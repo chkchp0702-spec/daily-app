@@ -5,10 +5,15 @@
    · 10/11: 저장본을 보여 줄 땐 X-From-Cache·X-Saved-At 머리표 + 화면에 메시지 → 위쪽 「⚠ 연결이 느려 HH:MM 저장본」 띠 · 앱 파일 저장소 이름에 버전 */
 var VER = "20261217g";                                  // 앱 버전과 같이 올림 → 옛 ?v= 파일 저장본은 activate 때 지움
 try { importScripts("easy.js?v=4"); } catch(x) {}         // 🗣 10/28 쉬운 말 — 푸시 알림 글도 (못 불러와도 알림은 그대로)
-var DC = "ch-data-v1", SC = "ch-static";               // ⚡ 12/17 「새로 켜면 흰 화면 20초·다 켜지는 데 30초」 — 전엔 앱 버전이 오를 때마다(하루 여러 번) 앱 파일 저장본을 통째로 지워 50여 개를 다시 받았음 → 이제 하나로 두고 바뀐 파일(?v= 다른 것)만 새로 받음
+/* 🎯 12/17 사용자 「흰 화면 20초 · 제대로 좀 고쳐라」 — 진짜 원인: 자료 저장소(ch-data-v1)가 두 달 동안 한 번도 안 비워졌음.
+   자료 주소 끝엔 몇 분마다 바뀌는 숫자(?2995813)가 붙는데 저장을 「주소 전체」로 해서 같은 파일이 수천 벌씩 쌓임(파일 80개 × 날마다 수백 벌)
+   → 켤 때 자료 80개마다 그 수만~수십만 벌을 처음부터 훑어 찾느라(ignoreSearch) 오래 쓴 폰일수록 느려짐(재현: 1만5천 벌만 넣어도 첫 화면 1.1초 → 7.4초) · 저장 공간도 계속 먹음
+   고침: 저장 이름을 「숫자 뗀 주소」 하나로(파일마다 딱 한 벌 · 바로 찾음) · 새 저장소 v2 로 옮기고 옛 v1 은 통째로 지움 */
+var DC = "ch-data-v2", PC = "ch-page2", SC = "ch-static";
+function K(req){ var u = new URL(typeof req === "string" ? req : req.url); return u.origin + u.pathname; }               // ⚡ 12/17 「새로 켜면 흰 화면 20초·다 켜지는 데 30초」 — 전엔 앱 버전이 오를 때마다(하루 여러 번) 앱 파일 저장본을 통째로 지워 50여 개를 다시 받았음 → 이제 하나로 두고 바뀐 파일(?v= 다른 것)만 새로 받음
 var BC = "ch-bundle";                                    // 📦 11/18 앱 조각(app.bNN.js?v=내용해시) — 내용이 같으면 주소가 같으니 앱 버전이 올라가도 안 지움(바뀐 조각만 새로 받음)
 self.addEventListener("install", function(){ self.skipWaiting(); });
-self.addEventListener("activate", function(e){ e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return [DC, SC, BC, "ch-page", "ch-lib", "ch-badge"].indexOf(k) < 0; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); })); });
+self.addEventListener("activate", function(e){ e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return [DC, SC, BC, PC, "ch-lib", "ch-badge"].indexOf(k) < 0; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); })); });
 // 화면에 알리기: 저장본을 보여 줌(stale) · 새 것이 옴(fresh) · 끝내 못 받음(fail) → 앱 위쪽 띠 (10/11)
 function tell(id, msg){ if (!id) return; self.clients.get(id).then(function(c){ if (c) c.postMessage(msg); }).catch(function(){}); }
 // 저장할 때 받은 시각을 붙여 둠 → 저장본을 보여 줄 때 「HH:MM 저장본」
@@ -24,8 +29,8 @@ function marked_(m){
 }
 function netFirst(req, name, wait, cid){
   return caches.open(name).then(function(c){
-    var net = fetch(name === "ch-page" ? new Request(req.url, {cache: "no-cache", credentials: "same-origin"}) : req).then(function(res){ if (res && res.ok) stamp(res.clone()).then(function(r2){ return c.put(req, r2); }).catch(function(){}); return res; });
-    var old = c.match(req, {ignoreSearch: true});
+    var net = fetch(name === PC ? new Request(req.url, {cache: "no-cache", credentials: "same-origin"}) : req).then(function(res){ if (res && res.ok) stamp(res.clone()).then(function(r2){ return c.put(K(req), r2); }).catch(function(){}); return res; });
+    var old = c.match(K(req));
     return new Promise(function(ok, no){
       var done = false, stale = false;
       var serveOld = function(m, why){ done = true; stale = true; var at = +(m.headers.get("X-Saved-At") || 0);
@@ -64,9 +69,9 @@ function quickFirst(req, name, maxAge, wait, cid){
   var s = SEEN[cid || "_"] = SEEN[cid || "_"] || {_t0: Date.now()};
   if (Date.now() - s._t0 > 12000 && s[key]) return netFirst(req, name, wait, cid);   // 켠 뒤 12초 지나 다시 부르면 늘 새로
   var first = !s[key]; s[key] = 1;
-  return caches.open(name).then(function(c){ return c.match(req, {ignoreSearch: true}).then(function(m){
+  return caches.open(name).then(function(c){ return c.match(K(req)).then(function(m){
     if (!m || ageOf(m) > maxAge) return netFirst(req, name, wait, cid);
-    if (first) fetch(req).then(function(res){ if (res && res.ok) return stamp(res.clone()).then(function(r2){ return c.put(req, r2); }); }).catch(function(){});   // 뒤에서 새로(경로마다 한 번)
+    if (first) fetch(req).then(function(res){ if (res && res.ok) return stamp(res.clone()).then(function(r2){ return c.put(K(req), r2); }); }).catch(function(){});   // 뒤에서 새로(경로마다 한 번)
     return m;
   }); }).catch(function(){ return netFirst(req, name, wait, cid); });
 }
@@ -81,11 +86,11 @@ self.addEventListener("fetch", function(e){
   if (r.mode === "navigate") {
     /* ⚡ 12/17 사용자 「똑같다… 켜면 흰 화면 20초」 — 첫 화면 틀(index.html)을 인터넷에서 받아 올 때까지 흰 화면이었음(망이 느리면 길게).
        → 평소엔 저장해 둔 틀을 바로 띄우고 새 틀은 뒤에서 받아 저장(다음에 열 때 적용) · 새 버전 다시 열기(?v=)만 인터넷 먼저(최대 5초) */
-    if (/[?&]v=/.test(u.search)) { e.respondWith(netFirst(r, "ch-page", 5000)); return; }
-    e.respondWith(caches.open("ch-page").then(function(c){ return c.match(r, {ignoreSearch: true}).then(function(m){
-      var net = fetch(new Request(r.url, {cache: "no-cache", credentials: "same-origin"})).then(function(res){ if (res && res.ok) stamp(res.clone()).then(function(r2){ return c.put(r, r2); }).catch(function(){}); return res; });
+    if (/[?&]v=/.test(u.search)) { e.respondWith(netFirst(r, PC, 5000)); return; }
+    e.respondWith(caches.open(PC).then(function(c){ return c.match(K(r)).then(function(m){
+      var net = fetch(new Request(r.url, {cache: "no-cache", credentials: "same-origin"})).then(function(res){ if (res && res.ok) stamp(res.clone()).then(function(r2){ return c.put(K(r), r2); }).catch(function(){}); return res; });
       if (m){ e.waitUntil(net.catch(function(){})); return m; }
-      return netFirst(r, "ch-page", 5000);
+      return netFirst(r, PC, 5000);
     }); }).catch(function(){ return fetch(r); }));
     return;
   }   // ⚡ 12/17 새 버전 다시 열 때 흰 화면으로 최대 20초 기다리던 것 → 5초(넘으면 저장본 화면 + 아래 「새 버전」 띠) · 평소 4→3초   // 🩹 12/7 첫 화면 틀 저장본 바로 띄우기는 되돌림 — 고친 앱이 폰에 늦게 들어갔음(옛 경보 띠가 계속 뜸)
