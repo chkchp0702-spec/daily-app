@@ -9,7 +9,8 @@ echo "📮 기록 칸 설치 시작 ($(date '+%F %T'))"
 [ -f "$F" ] || { echo "❌ $F 없음 — 이 화면 사진을 Claude 에게"; exit 1; }
 sudo mkdir -p /srv/chlog
 sudo curl -fsSL "$RAW" -o /srv/chlog/chlog.py || { echo "❌ chlog.py 못 받음 — 이 화면 사진을 Claude 에게"; exit 1; }
-python3 -m py_compile /srv/chlog/chlog.py || { echo "❌ chlog.py 문법 오류 — 이 화면 사진을 Claude 에게"; exit 1; }
+python3 -c "import ast; ast.parse(open('/srv/chlog/chlog.py').read())" ||   # 12/18 py_compile 은 /srv/chlog 에 __pycache__ 를 쓰려다 권한 오류 → 읽기만 하는 검사로
+  { echo "❌ chlog.py 문법 오류 — 이 화면 사진을 Claude 에게"; exit 1; }
 PORT=8097
 for p in 8097 8096 8095 8094; do if ! ss -ltn 2>/dev/null | grep -q ":$p "; then PORT=$p; break; fi; done
 grep -q "reverse_proxy 127.0.0.1:" "$F" && grep -q "handle /log/\*" "$F" && PORT=$(grep -A1 "handle /log/\*" "$F" | grep -oE '127\.0\.0\.1:[0-9]+' | cut -d: -f2)
