@@ -41,6 +41,11 @@ def texts():
         out.append(("아침판 오늘 장 준비", " → ".join(str(t.get(x) or "") for x in ("signal", "claim", "dist"))))
     for a in ((mo.get("actions") or {}).get("hold") or []) + ((mo.get("actions") or {}).get("down") or []) + ((mo.get("actions") or {}).get("up") or []):
         out.append(("아침판 할 일 「" + str(a.get("name")) + "」", " ".join(str(a.get(x) or "") for x in ("why", "cond", "chg"))))
+    day = sorted(x for x in os.listdir(os.path.join(APP, "archive", "market")) if re.match(r"\d{4}-\d\d-\d\d_", x))[-1:]   # 🔒 12/18 시황 탭이 실제로 읽는 글
+    dj = jread(os.path.join(APP, "archive", "market", day[0], "data.json"), {}) if day else {}
+    for k_, v_ in (("한 줄", dj.get("one_liner")), ("킥", (dj.get("kick") or {}).get("so")), ("판단", " / ".join((dj.get("decision") or {}).get("badges") or [])), ("요약", (dj.get("summary") or {}).get("decision_line"))):
+        if v_:
+            out.append(("시황 탭 " + k_, re.sub(r"<[^>]+>", "", str(v_))))
     qa = jread(os.path.join(MSR, "market", "qa.json"), {}) or {}
     for it in qa.get("items") or []:
         out.append(("고객 질문 답 「" + str(it.get("q"))[:24] + "」", str(it.get("a") or "") + " " + " ".join(str(p.get("t") or "") for p in (it.get("pts") or []))))
@@ -74,6 +79,10 @@ def main():
     for k_, m_ in (FCJ.get("markets") or {}).items():
         for b_ in (m_.get("bad") or []):
             add("점검표 칸 값", "바닥 점검표 " + str(m_.get("name")), b_, "그 칸 자료(받는 곳·열 이름)를 확인")
+    led_now = ((jread(os.path.join(MSR, "ledger", "ledger.json"), {}) or {}).get("skeleton") or {}).get("now")
+    us_st = next((m.get("stage") for m in S.get("markets") or [] if m.get("key") == "us"), None)
+    if led_now and us_st and led_now != us_st:
+        add("장부와 다름", "ledger.json", f"장부 {led_now} ↔ 오늘 화면 {us_st}", "tools/ledger_guard.py 가 장부를 맞추는지 확인")
     F = S.get("facts") or {}
     # 🩹 12/11 냉정 분석 10차 F1 — 「선 숫자 다름」이 12/1부터 8거래일 내리 뜬 진짜 원인:
     #   선(이동평균)은 종가마다 바뀌는데(코스피 50일선 하루 30p씩), 글은 종가 「전」에 쓰이고 원본은 종가 「뒤」(16:02)에 새 선으로 바뀜
@@ -137,6 +146,9 @@ def main():
                     add("미국 옛말", where, s, "미국(포트) " + str(us.get("share_txt")) + " · " + str(us.get("cond")))
                 if re.search(r"(S&P\s?500|나스닥|미국)[^/]{0,14}주식 0%", s) and us.get("share") not in (0, None):
                     add("미국 옛말", where, s, "미국(포트) " + str(us.get("share_txt")))
+                # 🔒 12/18 오늘은 0% 인데 시황·고객 답은 「미국 주식 절반·현금 57.5」 — 그날 검사가 「문제 없음」이라 했던 것
+                if us.get("stage") == "down_all" and re.search(r"(미국|美|해외)[^.·]{0,10}(주식[^.·]{0,6})?절반(?!도)|현금[^.]{0,6}57\.5|판정 대기", s) and not re.search(r"→|에서|줄였|나머지 절반도", s):
+                    add("미국 옛말", where, s, "미국(포트) 주식 0% · " + str(us.get("cond")))
             # ④ 거리 방향
             if re.search(r"(일선|평균선)\s*[−\-]\d+(?:\.\d+)?%", s):
                 add("거리 방향", where, s, "「+n% 남음」 한 방향 (RULES.md 말 사전)")

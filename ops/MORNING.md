@@ -60,6 +60,7 @@
 ## 3-C. 💼 포트 점검 — 뼈대는 검증한 규칙 + 🧭 섹터 칸은 리포트의 섹터 판단 그대로 (RULES 1-E)
 1. $M 의 port.json(stat·hold·views), kick.json stat, conc.json regime(🟢/🔴 · S&P 200일선 ±%)을 읽는다(서버가 06:15 에 갱신).
 2. **뼈대 맞추기**: RULES.md 와 ledger.skeleton(up/down/now)·지금 장부의 규칙 그대로 — 판정이 바뀐 날만 allocation 을 skeleton 값으로 바꾸고 ledger.skeleton.now 와 ledger.change_note {"date","why"} 를 쓰고 decision.badges 에 「비중 바꿈」. 같으면 바꾸지 않는다. 「🧭 섹터 칸」 줄은 {"sleeve": true} 그대로 pct 만(칸별 줄을 직접 쓰지 않는다). ※ 11월 중 미국 몫 나눠 줄이기·us_regime 규칙 등 장부·RULES 에 더 새 규칙이 있으면 그것이 우선.
+   - **🔒 12/18 사용자 「오늘이랑 시황이 같은 말 하고 있는거 맞아?」**: 서버 fetch 가 바꾼 미국 몫 단계가 장부에 안 남는 고장이 있음. 리포트를 쓰기 전 `python3 tools/ledger_guard.py --dry` 를 돌려(읽기만) 「→」 가 나오면 **그 단계로 장부(skeleton.now·cut·allocation)를 고쳐 보내고 글도 그 단계로** 쓴다. 「조건 충족·서버 판정 대기」라고 쓰지 않는다. (sparse-checkout 에 /tools/ledger_guard.py 추가)
 3. **🧭 섹터 칸 = ledger.sector_views.views (실제 돈)**: 칸마다 「지금 새로 산다면 이 비율로 살까?」. 「약함」 이틀째이고 이유가 깨졌으면 줄이고, 🎯 집중 테마가 사흘 이상 「강함」이고 과열이 아니면 늘리거나(최대 +5) 새 칸(최대 5), 한 번에 합계 10 이내. **바꾼 날은 실제 돈으로도 적고** ledger.change_note 를 남긴다. 글과 돈이 같아야 한다 — 섹터 판단을 글로만 쓰고 sector_views 를 안 고치는 일이 없게.
 4. 판정일 ledger.skeleton.sleeve.review(12/23): port.views.edge 를 숫자로 쓰고 제안만.
 5. decision.reasons 에 한 줄: "💼 기본 ±x.x% · ⚡ 킥 ±y.y% · 🎯 집중 ±w.w% · S&P ±z.z% · 판정 🟢/🔴(200일선 ±a%) · 🧭 섹터 칸 코어 대비 ±b%p". 포트가 S&P 에 5거래일 넘게 뒤지면 원인을 1쪽에 숨기지 말고 쓴다.
