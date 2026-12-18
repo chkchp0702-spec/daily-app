@@ -74,6 +74,14 @@ def rd(p):
         return None
 
 
+def drop_open(days, closes, now=None):
+    """🩹 12/18 아침 08:40 예약이 11:42 에야 돌아 장중 값이 「12/18 종가」로 판정됨 → 중국·홍콩이 다 마감되고 시세 늦음까지 지난 17:25(한국) 전엔 오늘 봉을 뺌"""
+    now = now or dt.datetime.now(KST)
+    if days and days[-1] >= now.strftime("%Y-%m-%d") and now.hour * 60 + now.minute < 17 * 60 + 25:
+        return days[:-1], closes[:-1]
+    return days, closes
+
+
 def prices(syms):
     """{sym: [종가…]} (오래된 → 최근)"""
     if TEST:
@@ -99,8 +107,9 @@ def prices(syms):
         for s in part:
             try:
                 col = df[s]["Close"].dropna()
-                if len(col) >= 15:
-                    out[s] = {"c": [round(float(x), 4) for x in col.tolist()], "d": str(col.index[-1])[:10]}
+                ds_, cs_ = drop_open([str(i)[:10] for i in col.index], col.tolist())
+                if len(cs_) >= 15:
+                    out[s] = {"c": [round(float(x), 4) for x in cs_], "d": ds_[-1]}
             except Exception:
                 pass
         time.sleep(1.0)
@@ -207,7 +216,7 @@ def main():
         return 1 if not old else 0
     day = max(x["d"] for x in got)
     # 그림자 채점
-    log = rd(LOG) or {}
+    log = {d: v for d, v in (rd(LOG) or {}).items() if d <= day}   # 🩹 12/18 장중 값으로 적힌 줄 버림(마감 뒤 다시 적음)
     log[day] = {"go": [x["t"] for x in rows if x["state"] == "go"], "px": {x["t"]: x["px"] for x in got}}
     ds = sorted(log)
     ex, n, w = [], 0, 0

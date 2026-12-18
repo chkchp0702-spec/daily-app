@@ -3,7 +3,7 @@ name: cn_growth
 on:
   schedule:
     - cron: "40 23 * * 0-4"   # KST 08:40 월~금 (전날 종가)
-    - cron: "20 8 * * 1-5"    # KST 17:20 (중국·홍콩 마감 뒤)
+    - cron: "35 8 * * 1-5"    # KST 17:35 (중국·홍콩 마감 뒤)
   push:
     branches: [main]
     paths: [cn_growth.py, .github/workflows/cn_growth.yml]

@@ -85,6 +85,33 @@ def yh_rows(sym, period="10y"):
     return out
 
 
+# 🩹 12/18 「🪜 힘 순서」·🧺 장바구니 채점이 10:33 장중 값을 12/18 「종가」로 씀 → 13곳은 그 시장이 마감되고 시세 늦음까지 지난 뒤(한국 시각 · 분)에만 오늘 봉을 씀
+#   환율·금·유가·금리·VIX 는 하루 종일 거래돼 그대로 둠. 앱 🔦 은 오늘 움직임을 실시간 값으로 덧붙이므로 장중에도 그대로 보임
+SHUT = {"kospi": 950, "kosdaq": 950, "nikkei": 960, "shanghai": 980, "shenzhen": 980, "star50": 980, "chinext": 980, "hsi": 1045, "hscei": 1045, "hstech": 1045}
+
+
+def drop_open(k, rows, now):
+    if not rows:
+        return rows
+    if k in SHUT:
+        day, shut = now.date().isoformat(), now.hour * 60 + now.minute >= SHUT[k]
+    elif k in US_SIDE:
+        from zoneinfo import ZoneInfo
+        ny = now.astimezone(ZoneInfo("America/New_York"))
+        day, shut = ny.date().isoformat(), ny.hour * 60 + ny.minute >= 980
+    else:
+        return rows
+    return rows[:-1] if rows[-1][0] >= day and not shut else rows
+
+
+def shut_since(hist_at, now):
+    """지난번 받은 뒤로 마감된 아시아 시장이 있나 → 6시간이 안 지났어도 종가를 새로 받음"""
+    if now.weekday() > 4:
+        return False
+    m0 = dt.datetime(now.year, now.month, now.day, tzinfo=KST)
+    return any(hist_at < m0 + dt.timedelta(minutes=v) <= now for v in set(SHUT.values()))
+
+
 def tc_rows(code, n=2600):
     url = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=%s,day,,,%d,qfq" % (code, n)
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://gu.qq.com/"})
@@ -427,6 +454,8 @@ def main():
     age = 1e9
     try:
         age = (now - dt.datetime.fromisoformat(prev.get("hist_at"))).total_seconds()
+        if shut_since(dt.datetime.fromisoformat(prev.get("hist_at")), now):
+            age = 1e9
     except Exception:
         pass
     force = "--full" in sys.argv
@@ -463,6 +492,7 @@ def main():
                 H[k] = best
             else:
                 bad.append(k)
+        H = {k: drop_open(k, v, now) for k, v in H.items()}
         H = {k: v for k, v in H.items() if v and len(v) >= 260}
         try:
             out["ladder"] = ladder_now(H)
