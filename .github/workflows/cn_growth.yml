@@ -6,7 +6,7 @@ on:
     - cron: "35 8 * * 1-5"    # KST 17:35 (중국·홍콩 마감 뒤)
   push:
     branches: [main]
-    paths: [cn_growth.py, .github/workflows/cn_growth.yml]
+    paths: [cn_growth.py, strong_cn.py, .github/workflows/cn_growth.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,5 +24,6 @@ jobs:
           python-version: "3.12"
       - run: pip install -q yfinance pandas numpy
       - run: python cn_growth.py
+      - run: python strong_cn.py || true   # 🇨🇳🇭🇰 12/18 새 돈이면 ② 중국 본토·홍콩 센 업종(걸러서 다시 셈)
       - name: 저장
-        run: bash scripts/push.sh "cn_growth $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/cn_growth.json archive/x/cn_growth_log.json
+        run: bash scripts/push.sh "cn_growth $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/cn_growth.json archive/x/cn_growth_log.json archive/x/strong_cn.json

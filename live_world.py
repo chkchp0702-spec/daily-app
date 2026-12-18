@@ -45,7 +45,7 @@ def is_open(cfg):
 
 
 def is_mine(s, cfg):
-    return ("." not in s and "^" not in s) if cfg["suffix"] is None else s.endswith(cfg["suffix"])
+    return ("." not in s and "^" not in s) if cfg["suffix"] is None else s.endswith(cfg["suffix"]) and not (cfg["suffix"] == ".HK" and s.startswith("43") and len(s) == 7)   # 12/18 43xx = 홍콩에 이름만 올라 있는 미국 주식(거래 없음)
 SECTOR_KO = {
     "Technology": ("💻", "IT·기술"), "Financial Services": ("🏦", "금융"), "Healthcare": ("💊", "헬스케어"),
     "Consumer Cyclical": ("🛍️", "경기소비재"), "Consumer Defensive": ("🛒", "필수소비재"), "Industrials": ("🏭", "산업재"),

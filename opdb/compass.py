@@ -427,6 +427,8 @@ def build(daily, hl, mkt_of, dest, hlh=None):
         rows = []
         import re as _re
         for s in today.index:
+            if mkt == "HK" and s.startswith("43") and len(s) == 7:
+                continue                                   # 12/18 홍콩에 이름만 올라 있는 미국 주식(시스코 4333·인텔 4335 …) — 거래가 없어 늘 0%인데 시총이 커서 업종 평균을 끌어내림
             m = meta.get(s) or ["", "", 0]
             if mkt == "KR" and _re.search(r"우[A-Z]?$|우\(.*\)$", names.get(s, "")):
                 continue                                   # 우선주는 대표 종목에서 빼기
