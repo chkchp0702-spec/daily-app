@@ -1,6 +1,6 @@
 /* 📦 app.b01.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 1/9 (views.js … mine.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(1,0,["views.js", "ixchart.js", "compass.js", "problive.js", "prob.js", "flow.js", "divc.js", "verdict.js", "mine.js"],[4, 589, 905, 1337, 1389, 1738, 1926, 2544, 2636]);
+__bs(1,0,["views.js", "ixchart.js", "compass.js", "problive.js", "prob.js", "flow.js", "divc.js", "verdict.js", "mine.js"],[4, 589, 905, 1337, 1389, 1739, 1927, 2545, 2637]);
 /* ======== views.js ======== */
 /* CH Investing — 탭별 화면 (그림·차트 우선, PDF는 아래 접어두기) */
 (function(){
@@ -1617,13 +1617,14 @@ __bk(3);
     var up = C.p >= 0.6, A = C["전체"];
     return '<div class="pr-anc">🎯 <b class="' + (up ? 'up' : 'dn') + '">오늘은 자신 있는 날 — ' + (up ? '오를 쪽 ' : '내릴 쪽 ') + pc(up ? C.p : 1 - C.p) + '</b> <small class="mut">이런 날만 골랐을 때 과거 적중 ' + A.sel_hit + '% (모든 날 ' + A.all_hit + '%) · 아래 🌊 카드에 근거</small></div>';
   }
+  function vpc(p){ return p != null && p < 0.01 ? "1% 안팎" : pc(p); }   // 🌊 12/18: 「0%」 장담 막기 — 0% 라고 했던 날도 실제론 100일에 1번꼴
   function volCard(mk, D){
     var V0 = D.vol && D.vol[mk]; if (!V0 || !V0.t) return '';
     var rows = ["big1", "dn2", "dn5"].map(function(k){ var t = V0.t[k]; if (!t || t.p == null) return '';
       var v = t.val || {}, a = v["전체"] || {}, ok = t.ok, d = t.base != null ? (t.p - t.base) * 100 : null;
       var lvl = t.base ? t.p / t.base : 1, cl = k === "big1" ? "" : (lvl >= 2 ? "dn" : lvl <= 0.6 ? "up" : "");
       return '<div class="pr-m"><div class="pr-mh"><span class="hm-i">' + ({big1: "🌊", dn2: "⚠️", dn5: "📉"})[k] + '</span><b>' + e(t.name) + '</b>' +
-        '<span class="pr-mp"><span class="' + cl + '">' + (ok ? pc(t.p) : '<span class="mut">' + pc(t.base) + '</span>') + '</span><small>평소 ' + pc(t.base) + (ok && t.base ? ' · ' + (lvl >= 1.15 ? '평소의 ' + lvl.toFixed(1) + '배' : lvl <= 0.87 ? '평소보다 낮음' : '평소쯤') : '') + '</small></span></div>' +
+        '<span class="pr-mp"><span class="' + cl + '">' + (ok ? vpc(t.p) : '<span class="mut">' + pc(t.base) + '</span>') + '</span><small>평소 ' + pc(t.base) + (ok && t.base ? ' · ' + (lvl >= 1.15 ? '평소의 ' + lvl.toFixed(1) + '배' : lvl <= 0.87 ? '평소보다 낮음' : '평소쯤') : '') + '</small></span></div>' +
         '<small class="pr-ev">' + (ok ? '✅ 검증 통과 — 2006년부터 해마다 그 전 자료로만 맞춰 다음 해를 맞힌 성적이 평소 비율보다 ' + a.skill + '% 나음(앞 ' + (v["앞"] || {}).skill + ' · 뒤 ' + (v["뒤"] || {}).skill + ' · 최근3년 ' + (v["최근3년"] || {}).skill + ' · 구별력 AUC ' + v.auc + ')' + (t.k ? ' · 과거 비슷한 확률이 나온 ' + t.k + '일의 실제 비율로 보정' : '') + (t.opt ? ' · 근거에 미국 옵션 ' + e(t.opt) + ' 포함' : '') + (t.cv ? ' · 근거에 ' + e(t.cv) + ' 포함' : '')
           : '➖ 검증 미달(앞·뒤 기간 모두 평소보다 나아야 함) — 평소 비율만 보여요') + '</small></div>'; }).join("");
     var C = V0.conf, cf = '';
