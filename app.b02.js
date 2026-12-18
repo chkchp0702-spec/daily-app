@@ -2147,8 +2147,8 @@ __bk(15);
   // 🌐 시장 한 장 — 고객이 한눈에: 코스피 큰 숫자+오늘 흐름+한 달 흐름 · 세계 시장 타일 · 업종 열지도 · 시장 온도(오른 종목) · 테마 · 환율·유가·금 · 일정 · 자산배분
   function mkMarket(){
     var it = latest("market");
-    return Promise.all([window.__pbbrief ? __pbbrief() : null, gj("archive/x/live_kr.json" + q()), gj("archive/x/live_us_pre.json" + q()), it ? gj(file("market", it.id, "data.json")) : null, gj(RAWM + "ledger/ledger.json"), kospiHist(), gj("archive/x/wl_live.json" + q()), gj(RAWM + "market/bear.json" + q())]).then(function(r){
-      var PB = r[0], L = r[1], U = r[2], D = r[3] || {}, LG = r[4], KH = r[5], WLJ = r[6], BR = r[7];
+    return Promise.all([window.__pbbrief ? __pbbrief() : null, gj("archive/x/live_kr.json" + q()), gj("archive/x/live_us_pre.json" + q()), it ? gj(file("market", it.id, "data.json")) : null, gj(RAWM + "ledger/ledger.json"), kospiHist(), gj("archive/x/wl_live.json" + q()), gj(RAWM + "market/bear.json" + q()), gj(RAWM + "market/say.json" + q())]).then(function(r){
+      var PB = r[0], L = r[1], U = r[2], D = r[3] || {}, LG = r[4], KH = r[5], WLJ = r[6], BR = r[7], SY = r[8];
       var live = !!(L && L.date === today() && L.index && L.index.length), liveMode = !!(PB && PB.mode === "장중" && live);
       var ix = {}; (live ? L.index : []).forEach(function(x){ ix[x.name] = x; });
       var ks = ix["코스피"] || {}, kq = ix["코스닥"] || {};
@@ -2200,8 +2200,10 @@ __bk(15);
         var on_ = bk.analog ? 0 : (bk.checks || []).filter(function(c){ return c.on && (c.use == null || c.use); }).length;   // 🌱 11/09 시장별 다시 사기 규칙(rule)
         if (bk.analog || (bk.rule && !bk.nuse)){} else if (bk.checks && bk.checks.length) bearN.t += " · 다시 사는 조건 " + on_ + "/" + (bk.nuse || bk.checks.length) + "개 켜짐";
         var sp_ = (BR.markets || []).filter(function(m){ return m.key === "sp500"; })[0];   // 🧭 11/10 결론 통일 — 해외 ETF 포트는 S&P500 판정을 따름
-        if (sp_ && sp_.state !== bk.state) bearN.t += " | 🌏 해외 주식(포트)은 S&P500 " + sp_.state + (sp_.state === "🟢" ? " 정상 → 배분 그대로" : " → " + (sp_.to || "현금") + " " + (sp_.cash || 0) + "%");
-        bearN.max = 4;
+        // 🩹 12/18 낙폭 딱지(🟢)만 보고 「정상 → 배분 그대로」라고 쓰던 것 → 홈과 같은 판정(say.json us 주식 몫 · 조건). 없으면 계기판 analog, 둘 다 없으면 아무 말도 안 함
+        var uS = SY && SY.us && SY.us.share != null ? {s: SY.us.share, c: SY.us.cond} : sp_ && sp_.analog && sp_.analog.stock != null ? {s: sp_.analog.stock, c: sp_.analog.next} : null;
+        if (uS) bearN.t += " | 🌏 해외 주식(포트)은 S&P500 규칙 — 주식 " + uS.s + "%" + (uS.s < 100 && uS.c ? " · " + uS.c : "");
+        bearN.max = 6;
         if (adv && adv.plan) adv.plan = adv.plan.filter(function(x){ return !/상승 추세|비중을 그대로/.test(x); });
       }
       // 🧊 11/09 ⑰ 「다음에 볼 것」 한 줄 — 오늘이 아닌 가장 가까운 일정 → 고객이 다음 한 장을 기다리게

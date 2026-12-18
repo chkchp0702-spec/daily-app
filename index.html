@@ -1803,7 +1803,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261218f";
+var APPV = "20261218g";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1891,7 +1891,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <!-- 📦JS -->
 <!-- 📦 JS 묶음 (tools/bundle.py) — 아래 📦list 주석 안 목록 순서대로 합쳐 약 320KB 씩 나눈 조각들. 새 .js 는 목록에 줄을 넣고 python3 tools/bundle.py (push 때 Actions 가 자동으로도 돌림) -->
 <script defer src="app.b01.js?v=85d01f924b"></script>
-<script defer src="app.b02.js?v=119844ff17"></script>
+<script defer src="app.b02.js?v=d9ed7dd273"></script>
 <script defer src="app.b03.js?v=fba8b824fc"></script>
 <script defer src="app.b04.js?v=d0e69ebb59"></script>
 <script defer src="app.b05.js?v=ebb8d7914f"></script>
@@ -1917,7 +1917,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="usage.js?v=6"></script>   <!· 📈 10/28 사용 현황(익명) ·>
 <script defer src="plus.js?v=5"></script>
 <script defer src="cpin.js?v=1"></script>   <!· 📌 10/28 내 고객 상품 ·>
-<script defer src="onepage.js?v=40"></script>   <!· 📨 10/28 고객에게 보내기 한 장 ·>
+<script defer src="onepage.js?v=41"></script>   <!· 📨 10/28 고객에게 보내기 한 장 ·>
 <script defer src="pbcard.js?v=6"></script>   <!· 👔 10/28 PB 한 장 카드(장중 매시간) ·>
 <script defer src="plus2.js?v=4"></script>
 <script defer src="plus3.js?v=22"></script>
