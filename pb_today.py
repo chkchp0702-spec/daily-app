@@ -493,6 +493,16 @@ def main():
             else:
                 bad.append(k)
         H = {k: drop_open(k, v, now) for k, v in H.items()}
+        # 🩹 12/18 야후가 코스닥 12/17 종가를 빠뜨림 → 판정 원본(say.json facts)의 마감 종가로 그 날만 채움(직전 값과 12% 넘게 다르면 안 채움)
+        facts = (rd("archive/mb/market/say.json") or {}).get("facts") or {}
+        for k in ("kospi", "kosdaq"):
+            f, r = facts.get(k) or {}, H.get(k)
+            if r and f.get("asof") and f.get("close"):
+                i = len([x for x in r if x[0] < f["asof"]])
+                if i and (i == len(r) or r[i][0] != f["asof"]) and abs(f["close"] / r[i - 1][1] - 1) < 0.12:
+                    r = r[:i] + [(f["asof"], float(f["close"]))] + r[i:]
+                    H[k] = drop_open(k, r, now)
+                    print("빠진 종가 채움", k, f["asof"], f["close"])
         H = {k: v for k, v in H.items() if v and len(v) >= 260}
         try:
             out["ladder"] = ladder_now(H)
