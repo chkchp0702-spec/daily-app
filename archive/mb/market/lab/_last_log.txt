@@ -1,58 +1,83 @@
-=== src/lab/k1218_semihalf.py 2026-12-18 03:21:09 KST
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
-$WBA: possibly delisted; no timezone found
-$BK: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-17)
+=== src/lab/k1218_nfshare.py 2026-12-18 12:24:09 KST
+000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
 
-2 Failed downloads:
-['WBA']: possibly delisted; no timezone found
-['BK']: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-17)
-/tmp/tmp.g13tyg84ss/r/src/lab/k1218_semihalf.py:145: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
-  dd = pd.concat({'up': up, 'usd': btc_raw, 'fx': krw.reindex(btc_raw.index, method='ffill')}, axis=1).dropna()
-ACC 앞 21.53 -17.0 | 뒤 31.77 -25.2 1.55 | h2 23.44 -25.2 최악 -19.9 배율 93.1
-ACC_K4 앞 22.31 -15.8 | 뒤 28.47 -24.4 1.42 | h2 21.12 -24.4 최악 -20.0 배율 93.1
-ACC_c25 앞 18.65 -17.4 | 뒤 28.36 -27.1 1.41 | h2 20.28 -27.1 최악 -21.7 배율 93.1
-ACC_s0 앞 13.96 -18.5 | 뒤 25.05 -24.3 1.27 | h2 19.81 -24.3 최악 -20.0 배율 93.1
-ACC_NONV 앞 21.53 -17.0 | 뒤 29.05 -25.2 1.46 | h2 19.21 -25.2 최악 -19.9 배율 93.1
-ACC_noBTC 앞 20.78 -17.0 | 뒤 26.54 -23.0 1.32 | h2 21.64 -23.0 최악 -18.7 배율 93.1
-P_ACC 앞 19.99 -14.8 | 뒤 28.77 -18.8 1.66 | h2 21.93 -18.8 최악 -11.5 배율 78.7
-S33 앞 21.58 -17.0 | 뒤 33.54 -25.0 1.56 | h2 25.47 -25.0 최악 -19.8 배율 93.1
-S50 앞 21.6 -16.9 | 뒤 34.42 -24.9 1.55 | h2 26.48 -24.9 최악 -19.7 배율 93.1
-S66 앞 21.6 -17.0 | 뒤 35.24 -25.2 1.54 | h2 27.42 -25.2 최악 -19.6 배율 93.1
-S80 앞 21.59 -17.5 | 뒤 35.95 -26.3 1.53 | h2 28.23 -26.3 최악 -19.6 배율 93.1
-S100 앞 21.56 -18.1 | 뒤 36.94 -27.7 1.52 | h2 29.36 -27.7 최악 -19.5 배율 93.1
-S100_K4 앞 21.9 -17.7 | 뒤 33.37 -28.4 1.4 | h2 26.7 -28.4 최악 -19.5 배율 93.1
-S100_c25 앞 18.68 -19.0 | 뒤 33.4 -28.0 1.4 | h2 26.05 -28.0 최악 -21.3 배율 93.1
-S100_s0 앞 13.85 -24.6 | 뒤 28.06 -28.4 1.21 | h2 23.29 -28.4 최악 -21.9 배율 93.1
-S100_noBTC 앞 20.92 -18.1 | 뒤 32.02 -28.0 1.31 | h2 28.08 -28.0 최악 -18.3 배율 93.1
-S100_NONV 앞 21.56 -18.1 | 뒤 34.17 -26.6 1.45 | h2 25.01 -26.6 최악 -19.5 배율 93.1
-P_S100 앞 20.25 -15.8 | 뒤 33.71 -22.2 1.63 | h2 28.04 -22.2 최악 -11.0 배율 78.7
-P_S50 앞 20.16 -14.5 | 뒤 31.28 -20.4 1.66 | h2 25.03 -20.4 최악 -11.2 배율 78.7
-S50_c25 앞 18.71 -17.4 | 뒤 30.95 -26.8 1.42 | h2 23.24 -26.8 최악 -21.5 배율 93.1
-S50_K4 앞 22.15 -16.2 | 뒤 30.99 -26.2 1.43 | h2 24.0 -26.2 최악 -19.7 배율 93.1
-S50_s0 앞 13.95 -21.2 | 뒤 26.64 -26.3 1.25 | h2 21.65 -26.3 최악 -20.9 배율 93.1
-S50_NONV 앞 21.6 -16.9 | 뒤 31.68 -24.9 1.47 | h2 22.19 -24.9 최악 -19.7 배율 93.1
-CHIP_noNV 앞 23.43 -17.6 | 뒤 38.51 -27.2 1.56 | h2 31.45 -27.2 최악 -18.9 배율 93.1
-CHIP_noNV_b5noNV 앞 23.43 -17.6 | 뒤 35.7 -26.0 1.49 | h2 27.02 -26.0 최악 -18.9 배율 93.1
-X_SMH 앞 21.3 -17.2 | 뒤 38.02 -26.9 1.57 | h2 30.9 -26.9 최악 -19.5 배율 93.1
-X_XLK 앞 20.94 -15.6 | 뒤 33.45 -23.0 1.57 | h2 25.34 -23.0 최악 -18.4 배율 93.1
-X_IGV 앞 21.44 -16.3 | 뒤 30.79 -27.0 1.45 | h2 20.82 -27.0 최악 -19.8 배율 93.1
-X_IBB 앞 23.62 -18.3 | 뒤 27.29 -23.1 1.47 | h2 20.26 -23.1 최악 -17.8 배율 93.1
-X_XLV 앞 20.98 -13.0 | 뒤 28.74 -16.3 1.73 | h2 21.57 -16.3 최악 -13.1 배율 93.1
-X_XLY 앞 23.91 -15.5 | 뒤 28.27 -25.6 1.47 | h2 19.77 -25.6 최악 -20.0 배율 93.1
-X_XLF 앞 23.71 -16.4 | 뒤 28.92 -18.5 1.62 | h2 22.16 -18.5 최악 -13.2 배율 93.1
-X_XLE 앞 19.16 -21.5 | 뒤 29.1 -20.7 1.59 | h2 27.68 -17.1 최악 1.6 배율 93.1
-X_XLI 앞 22.4 -16.3 | 뒤 28.89 -18.9 1.64 | h2 21.38 -18.9 최악 -13.3 배율 93.1
-X_XLP 앞 21.1 -12.2 | 뒤 26.63 -14.0 1.74 | h2 19.81 -14.0 최악 -11.5 배율 93.1
-X_XLU 앞 19.44 -15.8 | 뒤 26.15 -15.1 1.66 | h2 19.84 -15.1 최악 -11.7 배율 93.1
-X_XLB 앞 19.26 -21.6 | 뒤 28.04 -18.2 1.6 | h2 20.2 -18.2 최악 -14.5 배율 93.1
-X_ITA 앞 23.84 -17.0 | 뒤 30.21 -18.6 1.65 | h2 23.12 -18.1 최악 -7.9 배율 93.1
-X_XHB 앞 25.15 -17.5 | 뒤 29.64 -22.4 1.54 | h2 21.69 -22.4 최악 -18.1 배율 93.1
-X_IYT 앞 22.49 -14.9 | 뒤 27.13 -21.0 1.5 | h2 19.16 -21.0 최악 -17.0 배율 93.1
-X_KRE 앞 24.64 -19.4 | 뒤 26.81 -21.9 1.36 | h2 20.24 -21.9 최악 -12.9 배율 93.1
-X_XME 앞 16.88 -32.2 | 뒤 30.54 -24.2 1.44 | h2 25.19 -24.2 최악 -11.9 배율 93.1
-X_XOP 앞 18.92 -30.2 | 뒤 26.21 -26.5 1.25 | h2 25.9 -20.5 최악 1.0 배율 93.1
-X_VGT 앞 21.27 -16.3 | 뒤 33.55 -23.7 1.58 | h2 25.1 -23.7 최악 -18.9 배율 93.1
-X_FDN 앞 24.17 -17.7 | 뒤 28.82 -29.5 1.39 | h2 18.98 -29.5 최악 -23.2 배율 93.1
-X_IWM 앞 22.68 -16.7 | 뒤 27.05 -22.0 1.45 | h2 19.18 -22.0 최악 -16.5 배율 93.1
-X_SPY 앞 21.3 -15.4 | 뒤 29.46 -20.2 1.62 | h2 22.35 -20.2 최악 -15.9 배율 93.1
+1 Failed download:
+['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
+399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
+skip {} t 81
+verdict {"picked": "T0_50", "front": false, "back": true, "robust": {"dd16": false, "dd24": false, "t-0.2": false, "t+0.2": false, "lag4": false, "lag6": false}, "robust_back": {"dd16": true, "dd24": false, "t-0.2": true, "t+0.2": false, "lag4": true, "lag6": true}, "mark": "🟡", "offsets_dd20_h126_pass": [true, true, true, true, true]}
+placebo {'n': 100, 'ok': {'front': 26, 'back': 48, 'both': 17}, 'front': {'sharpe': {'real': 0.616, 'fake_med': 0.657, 'beats_pct': 14}, 'cagr': {'real': 10.72, 'fake_med': 11.265, 'beats_pct': 13}, 'six_gain': {'real': -0.2, 'fake_med': -0.1, 'beats_pct': 33}}, 'back': {'sharpe': {'real': 0.325, 'fake_med': 0.319, 'beats_pct': 58}, 'cagr': {'real': 4.5, 'fake_med': 4.36, 'beats_pct': 56}, 'six_gain': {'real': 0.3, 'fake_med': 0.6, 'beats_pct': 37}}}
+=== 끝 코드=0
+=== src/lab/k1130_shadow13.py 2026-12-18 12:25:31 KST
+000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
+399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
+000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
+399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+rows 10 today {"kospi": {"d": "2026-12-18", "c": 5150.48, "dd": -43.5, "now": 0, "h63": 44, "h126": 22}, "kosdaq": {"d": "2026-12-18", "c": 746.92, "dd": -39.1, "now": 100, "h63": 47, "h126": 37}, "nikkei": {"d": "2026-12-18", "c": 60482.35, "dd": -16.4, "now": 0, "h63": 60, "h126": 38}, "shanghai": {"d": "2026-12-18", "c": 3619.74, "dd": -14.7, "now": 0, "h63": null, "h126": null}, "shenzhen": {"d": "2026-12-18", "c": 10722.55, "dd": -34.5, "now": 0, "h63": 68, "h126": 29}, "hsi": {"d": "2026-12-18", "c": 22006.64, "dd": -21.3, "now": 0, "h63": 50, "h126": 50}, "hscei": {"d": "2026-12-18", "c": 7514.94, "dd": -21.3, "now": 0, "h63": 53, "h126": 53}, "star50": {"d": "2026-12-18", "c": 1.42, "dd": -39.6, "now": 100, "h63": 53, "h126": 22}, "chinext": {"d": "2026-12-18", "c": 2.35, "dd": -46.5, "now": 0, "h63": 71, "h126": 28}, "hstech": {"d": "2026-12-18", "c": 3.47, "dd": -39.9, "now": 0, "h63": 67, "h126": 54}, "sox": {"d": "2026-12-17", "c": 10180.03, "dd": -30.4, "now": 0, "h63": 37, "h126": 15}, "sp500": {"d": "2026-12-17", "c": 7196.6, "dd": -8.0, "now": 0, "h63": null, "h126": null}, "nasdaq": {"d": "2026-12-17", "c": 27406.29, "dd": -12.2, "now": 0, "h63": null, "h126": null}}
+tally {'h63': {'hi': {'up': 0, 'n': 0}, 'lo': {'up': 0, 'n': 0}}, 'h126': {'hi': {'up': 0, 'n': 0}, 'lo': {'up': 0, 'n': 0}}} skip {}
+🇨🇳 국가대 그림자 2026-12-18 off ETF 거래량 1.62 배 · 사건 0 · 채점 {'h63': {'on': {'up': 0, 'rebreak': 0, 'n': 0}, 'off': {'up': 0, 'rebreak': 0, 'n': 0}}, 'h126': {'on': {'up': 0, 'rebreak': 0, 'n': 0}, 'off': {'up': 0, 'rebreak': 0, 'n': 0}}}
+👻 g1·g8 그림자 2026-12-18 VIX g1 None {'kospi': (0, True), 'kosdaq': (0, True), 'nikkei': (0, False), 'shanghai': (0, False), 'shenzhen': (0, True), 'star50': (0, True), 'chinext': (0, True), 'hsi': (0, False), 'hscei': (0, False), 'hstech': (0, False), 'sox': (0, True), 'sp500': (0, False), 'nasdaq': (0, False)}
 === 끝 코드=0
