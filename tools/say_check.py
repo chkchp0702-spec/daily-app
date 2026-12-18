@@ -197,6 +197,10 @@ def main():
         if kx.get("last") and kx.get("chg") is not None and ez_hm:
             prev = float(kx["last"]) / (1 + float(kx["chg"]) / 100)
             k_line = next((float(m["line"]) for m in S.get("markets") or [] if m.get("key") == "kospi" and m.get("line")), None)
+            # 🔧 12/18 14:44 에 쓴 「50일선 5,389까지 4.8%」는 그때 선(12/17 종가)으로 맞았는데, 15:57 새 선(5,360 · 4.1%)하고만 비교해 틀림으로 셈
+            #   → 선이 새로 바뀌기 전에 쓴 문장이면 그때의 선(바로 앞 기준일)으로 잰 거리도 맞는 것으로 봄
+            h_ = FH.get("kospi") or []
+            old_lines = [float(h_[-2]["m50"])] if len(h_) >= 2 and h_[-2].get("m50") and str(h_[-1].get("seen", "")) > str(ez.get("at", "")) else []
             for sn in LK.get("snaps") or []:
                 try:
                     hm, c = str(sn[0]), float(sn[3])
@@ -208,6 +212,8 @@ def main():
                 refs.append(lv)
                 if k_line:
                     dists.append(abs((k_line / lv - 1) * 100))
+                for ln_ in old_lines:
+                    dists.append(abs((ln_ / lv - 1) * 100))
                 kc_at = c
         for v in re.findall(r"\d{1,2},\d{3}(?:\.\d+)?", tx):
             fv = float(v.replace(",", ""))

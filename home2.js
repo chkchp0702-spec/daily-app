@@ -11,6 +11,11 @@
   try { var qm = /[?&]home2=(\d)/.exec(location.search); if (qm) localStorage.setItem(ON_K, qm[1]); } catch(x) {}
   function on(){ try { return localStorage.getItem(ON_K) !== "0"; } catch(x) { return true; } }   // 10/31 13:00 사용자 「이렇게 싹 바꿔서 적용」 → 모두 기본으로 켬 (예전 홈은 ?home2=0)
   window.home2On = on;
+  // 🔧 12/18 오늘 한 장 첫 줄의 뒤 절반만 쓸 때, 뒤 절반이 짧은 토막(「3% 급반등 날이 「덜 날」.」)이면 무슨 말인지 모름 → 바로 앞 마디(「나머지 절반도 현금(89%)」)를 붙여 한 문장으로 (오늘 · 쉬운 화면 같이 씀)
+  window.__oneTail = function(one){
+    var p = String(one || "").split(" ｜ "), t = p.pop(); if (!p.length || t.length >= 24) return t;
+    var pv = p.pop().split(/ — |(?:\. )/).pop().trim(); return pv ? pv.replace(/\.$/, "") + " — " + t : t;
+  };
   var RAWM = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/";
   function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function kst(){ return new Date(Date.now() + 9 * 3600e3); }
@@ -203,7 +208,7 @@
     } else if (yw && V.c === "up"){
       V = {ic: "👀", t: "오늘은 지켜보는 날", c: "", s: yw.name + " 조정(고점 " + sg(yw.dd) + ") · 오늘 강해도 추격 말고 계획대로 나눠서"};
     }
-    var one = d.brief && d.brief.one ? String(d.brief.one).split(" ｜ ").pop() : "";   // 🧭 11/10 앞 절반(하락장 판정)은 바로 위 「오늘의 결론」과 같은 말
+    var one = d.brief && d.brief.one ? __oneTail(d.brief.one) : "";   // 🧭 11/10 앞 절반(하락장 판정)은 바로 위 「오늘의 결론」과 같은 말
     var nums = [];
     if (ks) nums.push({l: "🇰🇷 코스피" + (kLive ? " 지금" : " " + md(d.kr.date)), v: kv});
     if (fut != null && kLive) nums.push({l: "🇺🇸 S&P 선물", v: fut}); else if (sp) nums.push({l: "🇺🇸 S&P500", v: sv});

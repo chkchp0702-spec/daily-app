@@ -62,6 +62,14 @@ jobs:
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
           bash scripts/push.sh "live $(TZ=Asia/Seoul date '+%F %H:%M')" archive/m archive/mb inbox/msr/_morning/ledger/ledger.json inbox/msr/_morning/manifest.json archive/x/say_check.json archive/x/live_*.json archive/x/focus_live.json archive/x/cup_live.json archive/x/pbbrief.json archive/x/proposal.json archive/x/wl_live.json archive/x/analog_cn.json "$(cat /tmp/cp.txt)"
+      # 🔧 12/18 앱 화면 올리기(pages)는 「push 때」 도는데, 자동 실행(github.token)의 push 는 GitHub 규칙상 다른 작업을 깨우지 못함
+      #   → 12/7 부터 방금 받은 자료가 사람·세션이 올릴 때까지(길면 1시간) 앱에 안 나옴: 12/18 16:01 첫 화면이 마감 뒤에도 15:06 의 「코스피 −0.6%」(실제 −0.06%)
+      #   → 자료를 올린 뒤 직접 켬. pages.yml 이 한 번 올리고 9분 쉬며 모으므로 횟수는 여전히 많아야 10분에 한 번.
+      - name: 앱 화면 올리기 켬
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" -f ref=main && echo "화면 올리기 켬"
       - name: 지킴이 살아 있나 (없으면 켬)
         if: always()
         env:

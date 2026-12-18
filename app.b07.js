@@ -1397,7 +1397,7 @@ __bk(71);
     function row(k, h){ R.push('<div class="ez-row" style="order:' + ROWORD[k][ph] + '">' + h + '</div>'); }
     if (o.act && !o.red) row("act", '<button type="button" class="ez-r ez-clamp" data-ezclamp="1"><small>그래서 오늘은</small>' + e(o.act) + '</button>');
     var KC_ = !!krCard(b, o);   // 🇰🇷 11/19 국장 칸이 있으면 수급 줄·「코스피 ○○ 마감」 뉴스 줄은 거기로
-    if (b.one && !(KC_ && /^코스피 [\d,.]+\([+−\-]?[\d.]+%\)[^.]*\.?$/.test(String(b.one).split(" ｜ ").pop().trim()))) row("news", '<button type="button" class="ez-r ez-clamp" data-ezclamp="1"><small>오늘 뉴스</small>' + e(String(b.one).split(" ｜ ").pop()) + '</button>');
+    if (b.one && !(KC_ && /^코스피 [\d,.]+\([+−\-]?[\d.]+%\)[^.]*\.?$/.test(__oneTail(b.one).trim()))) row("news", '<button type="button" class="ez-r ez-clamp" data-ezclamp="1"><small>오늘 뉴스</small>' + e(__oneTail(b.one)) + '</button>');
     if (!KC_) row("flow", '<div data-flow class="ez-flow"><span class="ez-r ez-ph">외국인·기관 수급 불러오는 중…</span></div>');
     var S = b._sc && (b._sc.rows || []).filter(function(x){ return x.k === "report"; })[0];
     if (S && S.n) row("hit", '<button type="button" class="ez-r" data-ezgo="score"><small>시황 예고 적중</small><b>' + S.rate + '%</b> · ' + S.n + '건 <i>›</i></button>');

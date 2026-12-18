@@ -1,6 +1,6 @@
 /* 📦 app.b05.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 5/9 (vvfix.js … ux1022.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(5,35,["vvfix.js", "clamp.js", "ticker.js", "ux1013.js", "story.js", "ux1014.js", "ux1014b.js", "ux1014c.js", "ux1015.js", "ux1015b.js", "ux1015c.js", "ux1019.js", "ux1019b.js", "port_design.js", "twin.js", "threeway.js", "tidy.js", "smooth.js", "calm.js", "ux1022.js"],[4, 54, 135, 197, 426, 494, 653, 801, 973, 1115, 1362, 1502, 1722, 1808, 2577, 2700, 2827, 2961, 3110, 3333]);
+__bs(5,35,["vvfix.js", "clamp.js", "ticker.js", "ux1013.js", "story.js", "ux1014.js", "ux1014b.js", "ux1014c.js", "ux1015.js", "ux1015b.js", "ux1015c.js", "ux1019.js", "ux1019b.js", "port_design.js", "twin.js", "threeway.js", "tidy.js", "smooth.js", "calm.js", "ux1022.js"],[4, 54, 135, 197, 426, 494, 653, 801, 973, 1115, 1362, 1502, 1722, 1808, 2577, 2700, 2827, 2961, 3110, 3337]);
 /* ======== vvfix.js ======== */
 /* 📱 11/02 사용자 「밑에 메뉴 화면이 왜 고정 안 되고 떠 있니」
    iOS 26 사파리·홈 화면 앱 버그: 글자 칸(검색·제안서 입력 등)에서 키보드를 열었다 닫으면 visualViewport.offsetTop 이 0으로 안 돌아와
@@ -3216,7 +3216,11 @@ __bk(52);
   //   → 뜻 있는 표시(🟢🔴🟡🟠⚪ · ✅❌ · ⚠️ · 국기)는 제목에서도 남기고, 괄호 안 하나뿐인 이모지 「(🔴)」는 꾸밈이어도 지우지 않음(앱 전체 같은 자리 3곳)
   var MEAN = /^(?:🟢|🔴|🟡|🟠|⚪|✅|❌|⚠️?|\p{Regional_Indicator})/u;
   function inParen(m, off, str){ return typeof str === "string" && str.charAt(off - 1) === "(" && str.charAt(off + m.length) === ")"; }
-  function noDecor(v){ return v.replace(DECOR, function(m, off, str){ return inParen(m.replace(/\s$/, ""), off, str) ? m : ""; }); }
+  // 🔧 12/18 자가 업그레이드: 문장 속에서 이모지가 「말」 노릇을 하는 자리 — 「해외·연금 ETF는 🌏 줄」「줄마다 💡 가」「📌 를 눌러」 — 를 지워 「ETF는 줄」처럼 끊기던 것
+  //   → 앞에 글이 있고 바로 뒤가 줄·칸·탭·단추나 조사(를·가·로…)면 남김 (앱 전체 공통)
+  var NOUN = /^\s?(?:(?:줄|칸|탭|단추|버튼|표시)(?![가-힣]{2})|(?:를|을|은|는|이|가|로|에|에서|도|라도)(?=[\s,.·)]|$)|눌러|누르)/;
+  function asWord(m, off, str){ return typeof str === "string" && /[가-힣]/.test(str.slice(Math.max(0, off - 12), off)) && NOUN.test(str.slice(off + m.length)); }
+  function noDecor(v){ return v.replace(DECOR, function(m, off, str){ var b = m.replace(/\s$/, ""); return inParen(b, off, str) || asWord(b, off, str) ? m : ""; }); }
   function thinTitles(root){
     [].forEach.call(root.querySelectorAll("h3, .hm-h b, .sec, summary"), function(h){
       if (h.dataset.emo) return; h.dataset.emo = "1";

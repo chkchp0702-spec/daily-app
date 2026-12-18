@@ -106,7 +106,11 @@
   //   → 뜻 있는 표시(🟢🔴🟡🟠⚪ · ✅❌ · ⚠️ · 국기)는 제목에서도 남기고, 괄호 안 하나뿐인 이모지 「(🔴)」는 꾸밈이어도 지우지 않음(앱 전체 같은 자리 3곳)
   var MEAN = /^(?:🟢|🔴|🟡|🟠|⚪|✅|❌|⚠️?|\p{Regional_Indicator})/u;
   function inParen(m, off, str){ return typeof str === "string" && str.charAt(off - 1) === "(" && str.charAt(off + m.length) === ")"; }
-  function noDecor(v){ return v.replace(DECOR, function(m, off, str){ return inParen(m.replace(/\s$/, ""), off, str) ? m : ""; }); }
+  // 🔧 12/18 자가 업그레이드: 문장 속에서 이모지가 「말」 노릇을 하는 자리 — 「해외·연금 ETF는 🌏 줄」「줄마다 💡 가」「📌 를 눌러」 — 를 지워 「ETF는 줄」처럼 끊기던 것
+  //   → 앞에 글이 있고 바로 뒤가 줄·칸·탭·단추나 조사(를·가·로…)면 남김 (앱 전체 공통)
+  var NOUN = /^\s?(?:(?:줄|칸|탭|단추|버튼|표시)(?![가-힣]{2})|(?:를|을|은|는|이|가|로|에|에서|도|라도)(?=[\s,.·)]|$)|눌러|누르)/;
+  function asWord(m, off, str){ return typeof str === "string" && /[가-힣]/.test(str.slice(Math.max(0, off - 12), off)) && NOUN.test(str.slice(off + m.length)); }
+  function noDecor(v){ return v.replace(DECOR, function(m, off, str){ var b = m.replace(/\s$/, ""); return inParen(b, off, str) || asWord(b, off, str) ? m : ""; }); }
   function thinTitles(root){
     [].forEach.call(root.querySelectorAll("h3, .hm-h b, .sec, summary"), function(h){
       if (h.dataset.emo) return; h.dataset.emo = "1";

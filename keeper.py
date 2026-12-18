@@ -50,6 +50,10 @@ JOBS += [(f"{h:02d}:{m:02d}", "mbpull.yml", False, "주말만", 25) for h in ran
 # 📐 12/2 딜러 감마(gex) — GitHub 예약이 12/1 13:07Z~21:33Z 5번 통째로 빠져 12/1 마감 값이 안 잡힘 → 지킴이가 직접 켬
 #   06:40(미국 마감 뒤 close) · 02:40(뉴욕 정오 무렵 장중) · 최근 120분 안에 돌았으면 건너뜀 · 주말은 gex.py 가 금요일 값으로 덮어씀
 JOBS += [("06:40", "gex.yml", False, None, 120), ("02:40", "gex.yml", False, None, 120)]
+# 🔧 12/18 앱 화면 올리기(pages) — 자동 실행의 push 는 pages 를 못 깨움. 장중·밤엔 live.yml 이 끝날 때 직접 켜고,
+#   live 가 안 도는 시간(아침 7~8시 · 저녁 18~21시 · 주말 낮)엔 지킴이가 30분마다 켬(최근 20분 안에 올렸으면 건너뜀)
+JOBS += [(f"{h:02d}:{m:02d}", "pages.yml", False, None, 20) for h in (7, 8, 18, 19, 20, 21) for m in (19, 49)]
+JOBS += [(f"{h:02d}:{m:02d}", "pages.yml", False, "주말만", 20) for h in range(9, 18) for m in (19, 49)]
 # 교대: [시작, 끝) KST 시
 SHIFTS = [(4, 10), (10, 16), (16, 22), (22, 28)]
 
