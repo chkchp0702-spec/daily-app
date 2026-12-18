@@ -66,6 +66,38 @@ def prune(topic):
             pass
 
 
+OPEN_RX = re.compile(r"^(.{1,20}) 님이 앱을 열었어요 \(([^()]{1,10})\)$")
+OPEN_SEEN, OPEN_DAY = {}, {"d": "", "n": 0}
+
+
+def notify_open(message):
+    """12/18 사용자 「누구누구님이 앱을 열었어요 나오게 해」 — 이 서버가 직접 만든 알림을 주인 폰(ntfy 주제 chkchp-daily-5821)으로 보냄.
+       받은 글을 그대로 넘기지 않고: 「이름 님이 앱을 열었어요 (기기)」 꼴만 · 이름·기기를 골라 서버가 문장을 새로 씀 · 같은 사람 10분에 한 번 · 하루 150번까지"""
+    m = OPEN_RX.match(message.strip())
+    if not m:
+        return
+    name, dev = re.sub(r"[\r\n]", " ", m.group(1)).strip(), m.group(2).strip()
+    t, day = now(), time.strftime("%Y-%m-%d")
+    with LOCK:
+        if OPEN_DAY["d"] != day:
+            OPEN_DAY.update(d=day, n=0)
+            OPEN_SEEN.clear()
+        if OPEN_DAY["n"] >= 150 or t - OPEN_SEEN.get(name + dev, 0) < 600:
+            return
+        OPEN_DAY["n"] += 1
+        OPEN_SEEN[name + dev] = t
+
+    def go():
+        try:
+            import urllib.request
+            req = urllib.request.Request("https://ntfy.sh/chkchp-daily-5821", data=("%s 님이 앱을 열었어요 (%s)" % (name, dev)).encode("utf-8"),
+                                         headers={"User-Agent": "ch-investing-server"}, method="POST")
+            urllib.request.urlopen(req, timeout=15).read()
+        except Exception:
+            pass
+    threading.Thread(target=go, daemon=True).start()
+
+
 def add(topic, message, title="", att=None):
     m = {"id": secrets.token_urlsafe(9), "time": now(), "event": "message", "topic": topic, "message": message}
     if title:
@@ -77,6 +109,8 @@ def add(topic, message, title="", att=None):
             f.write(json.dumps(m, ensure_ascii=False) + "\n")
         if secrets.randbelow(50) == 0:
             prune(topic)
+    if topic == "chkchp-daily-5821":
+        notify_open(message)
     return m
 
 
