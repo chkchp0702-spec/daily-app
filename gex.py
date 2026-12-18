@@ -111,6 +111,21 @@ def one(sym, now, r):
                 flip_dist=round((S / flip - 1) * 100, 2) if flip else None, **put_share(vol))
 
 
+def broken(row, rows):
+    """12/18: 미국 장 밖(한국 오전~저녁)에 다시 받으면 야후가 내재변동성이 거의 0 인 깨진 체인을 줄 때가 있음
+    (풋 감마가 0 근처, 콜+풋 합이 평소의 3~5%) → 부호가 가짜 「양(+)」이 되어 06:40 의 멀쩡한 마감 줄을 덮어썼음.
+    ① 콜·풋 중 작은 쪽이 큰 쪽의 10% 밑 ② 콜+풋 합이 같은 종목 앞선 10줄 중앙값의 35% 밑 → 버림(깨졌으면 까닭, 아니면 None)."""
+    c, p = row["call_gex"], row["put_gex"]
+    if min(c, p) < 0.1 * max(c, p):
+        return f"깨진 체인(콜 {c}·풋 {p})"
+    tot = sorted([x for x in rows if x.get("sym") == row["sym"] and x.get("ts", "") < row["ts"]], key=lambda x: x["ts"])[-10:]
+    if len(tot) >= 3:
+        m = float(np.median([x["call_gex"] + x["put_gex"] for x in tot]))
+        if c + p < 0.35 * m:
+            return f"깨진 체인(콜+풋 {c + p:.1f} — 평소 {m:.1f})"
+    return None
+
+
 def slot_of(now):
     """실제 실행 시각(UTC) → (slot, 미국 장 날짜). 뉴욕 = UTC−5 로 봄(서머타임 땐 1시간 어긋남 — 경계만 조금 흐려짐)."""
     ny = now - dt.timedelta(hours=5)
@@ -238,6 +253,9 @@ def main():
     for s in SYMS:
         try:
             row = dict(date=str(day), slot=slot, ts=kst.strftime("%Y-%m-%d %H:%M"), r=round(r, 4), vix=vix, **one(s, now, r))
+            bad = broken(row, hist["rows"])
+            if bad:
+                raise RuntimeError(bad + " — 앞서 받은 줄을 그대로 둠")
             hist["rows"] = [x for x in hist["rows"] if not (x["date"] == row["date"] and x["sym"] == s and x["slot"] == slot)] + [row]
             print(row, flush=True)
         except Exception as e:
