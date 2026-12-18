@@ -136,14 +136,17 @@ def now_prob(d, feats, tgt):
     return float(_pred(w, (last[feats].values - mu) / sd)[0]), str(last.index[0].date())
 
 
-def calib(P, y, p_now, k=300):
+# 🌊 12/18 14시 「0%」 막기(probe/volcal0_bt.py · run 50229895020 · 5시장×3목표 걸어가기): 비슷한 300일에 한 번도 없으면 0% 로 장담했음
+#   → 지난 걸어가기에서 0% 라고 한 491일 중 실제 5번(1.0%) 일어남. (맞은 날 + 10×raw)/310 으로 raw 를 아주 조금 섞음 —
+#   15칸 평균 실력 앞/뒤/최근3년 +0.05/+0.05/+0.04 · 로그손실도 세 기간 모두↓ · 가장 나빠진 칸 −0.06%p ✅ · raw 와 반반(mix)은 평균 +0.47/+0.33/+0.25 지만 일본 일주일 최근3년 −1.2 ❌
+def calib(P, y, p_now, k=300, m0=10):
     """보정: 걸어가기에서 지금과 가장 비슷한 확률이 나왔던 k일의 실제 비율 (로지스틱이 극단에서 부풀리는 것 막기)"""
     m = P.notna() & y.reindex(P.index).notna()
     if p_now is None or m.sum() < k * 3:
         return None, 0, None
     pp = P[m].values; yy = y.reindex(P.index)[m].values
     o = np.argsort(np.abs(pp - p_now))[:k]
-    return float(yy[o].mean()), int(k), (float(pp[o].min()), float(pp[o].max()))
+    return float((yy[o].sum() + m0 * p_now) / (k + m0)), int(k), (float(pp[o].min()), float(pp[o].max()))
 
 
 def conf(d, feats, lo=0.4, hi=0.6):
@@ -360,7 +363,7 @@ def run(H, MK, base_dates=None):
                 p_now, at = now_prob(dd, f_, tg)
                 pc, kn, rg = calib(P, dd[tg], p_now)
                 base_now = float(dd[tg].dropna().iloc[-2520:].mean())     # 최근 10년 평소 비율
-                R["t"][tg] = {"name": TG[tg], "p": _r(pc if pc is not None else p_now, 3), "raw": _r(p_now, 3), "k": kn,
+                R["t"][tg] = {"name": TG[tg], "p": _r(pc if pc is not None else p_now, 4), "raw": _r(p_now, 3), "k": kn,
                               "rng": [_r(rg[0], 3), _r(rg[1], 3)] if rg else None, "base": _r(base_now, 3), "at": at, "ok": bool(j and j["ok"]), "val": j,
                               "hl5": "hl5" in f_, "opt": OPT_LBL.get(opk.get(tg)), "cv": (CV_LBL.get(mk) + (" (전날 값)" if cvl1 else "")) if "cv" in f_ else None, "gap": ("gap" in f_) and int(round(float(np.exp(gap.iloc[-1])))) or None}
             except Exception as e:
