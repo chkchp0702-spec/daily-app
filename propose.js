@@ -2276,11 +2276,11 @@
      상담 자리에서 PB 폰을 고객에게 돌려 보여 주는 화면 — 큰 글씨 카드를 좌우로 넘김.
      고객이 직접 금액 칩·위험 정도(안전·보통·적극)를 누르면 모든 카드 숫자가 그 자리에서 바뀜(proposal.json 에 미리 계산해 둔 값 · 휴대폰 계산 없음).
      PB 전용 화면(확률·내 포트·채널)과 아래 탭은 덮어 가림 · 나가기는 ✕ 를 두 번 · 고객 이름은 화면에만(링크·서버에 안 실음). */
-  var PX = {k: null, i: 0};
+  var PX = {k: null, i: 0, cr: 0};
   function showOpen(){
     if (!DATA){ toast("기본폼을 아직 못 받았어요"); return; }
     if (!ST.sel.length){ toast("상품을 먼저 골라 주세요"); return; }
-    PX.k = ST.sel.indexOf(PX.k) >= 0 ? PX.k : ST.sel[0]; PX.i = 0;
+    PX.k = ST.sel.indexOf(PX.k) >= 0 ? PX.k : ST.sel[0]; PX.i = 0; PX.cr = 0;
     ST.sel.forEach(function(k){ if (!+ST.amt[k]) ST.amt[k] = 10000; });   // 금액이 비었으면 1억으로 시작(고객이 칩으로 바꿈)
     keep();
     var x = document.getElementById("ppx"); if (x) x.remove();
@@ -2293,35 +2293,95 @@
     try { var y = window.scrollY; draw(); window.scrollTo(0, y); } catch(z) {} }
   function won(v){ return man(Math.round(v / 10000) * 10000); }
   function signWon(v){ return (v > 0 ? "+" : v < 0 ? "−" : "") + man(Math.abs(v)); }
-  function slide(title, body, sub){ return '<section class="px-s"><div class="px-in">' + (title ? '<h2>' + title + '</h2>' : '') + (sub ? '<p class="px-sub">' + sub + '</p>' : '') + body + '</div></section>'; }
+  function slide(title, body, sub, bd){ return '<section class="px-s" data-bd="' + (bd || "strip") + '"><div class="px-in">' + (title ? '<h2>' + title + '</h2>' : '') + (sub ? '<p class="px-sub">' + sub + '</p>' : '') + body + '</div></section>'; }
   function barRow(lab, sub, val, frac, color, right){
     return '<div class="px-br"><div class="px-bl"><b>' + lab + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div><div class="px-bv"><b>' + val + '</b>' + (right ? '<small>' + right + '</small>' : '') + '</div>' +
       '<div class="px-bb"><i style="width:' + Math.max(2, Math.min(100, frac * 100)).toFixed(1) + '%;background:' + color + '"></i></div></div>';
   }
+  /* ───────── 🟦 내 돈 100칸 (12/18 A12/18-2 · 사용자 「네 추천대로 진행」) ─────────
+     고객 돈 = 네모 100칸. 카드를 넘겨도 같은 칸(DOM)이 그대로 남아 자리만 옮김: 한 덩어리 → 색깔별 → 2008년 두 판(이 안 · 코스피만) → 얇은 띠.
+     칸 판(#pxb)은 카드 묶음(px-rail) 밖에 있고, 금액을 바꿔 showDraw 가 다시 그려도 노드를 그대로 다시 끼움(깜빡임 없음).
+     숫자는 proposal.json alloc·stress 그대로 — 어느 자산 칸이 꺼졌는지·어떤 순서로 회복했는지는 자료가 없어 그리지 않음. 주식·연금·DC·IRP 만(채권·ELS 는 예전 화면). */
+  function eqAl(f){ return f.alloc.filter(function(a){ return a.pct > 0; }).sort(function(a, b){ return b.pct - a.pct; }); }
+  function cells100(al){   // 비중 → 칸 수 (합이 꼭 100 · 큰 나머지부터)
+    var t = al.reduce(function(s2, a){ return s2 + +a.pct; }, 0) || 1, raw = al.map(function(a){ return a.pct / t * 100; }), n = raw.map(Math.floor), left = 100 - n.reduce(function(a, b){ return a + b; }, 0);
+    raw.map(function(v, i){ return [v - n[i], i]; }).sort(function(a, b){ return b[0] - a[0] || a[1] - b[1]; }).slice(0, left).forEach(function(x){ n[x[1]]++; });
+    return n;
+  }
+  function crisesOf(S){ return ((S && S.stress) || []).filter(function(r){ return /2008|2020|2022/.test(r.name) && r["이 제안"]; }).sort(function(a, b){ return a["이 제안"].mdd - b["이 제안"].mdd; }); }
+  function recTxt(o){ return o.rec == null ? "아직 회복 전" : o.rec ? o.rec + "개월" : "바로"; }
+  function crHead(f, r, A){
+    var me = r["이 제안"], k1 = r["코스피만"], s1 = r["S&P500만"], safe = r1(100 - riskyOf(eqAl(f)));
+    return '<div class="px-big dn">' + signWon(A * me.mdd / 100) + '</div><p class="px-cap">' + e(r.name) + ' 때 잠깐 줄어든 돈 (' + sgn(me.mdd, 1) + ')</p>' +
+      '<div class="px-rc"><span>회복까지</span><b>이 안 ' + recTxt(me) + '</b>' + (k1 ? '<b>코스피만 ' + recTxt(k1) + '</b>' : '') + '</div>' +
+      '<p class="px-note">같은 때 ' + [k1 ? "코스피만 " + sgn(k1.mdd, 1) : "", s1 ? "S&P500만 " + sgn(s1.mdd, 1) : ""].filter(Boolean).join(" · ") + (k1 && me.mdd > k1.mdd && safe >= 50 ? ' · 덜 빠진 건 안전자산이 ' + pc(safe) + '로 많아서예요' : '') + '</p>';
+  }
+  function rgb(c){ var m = /^#([0-9a-f]{6})$/i.exec(c || ""); return m ? [0, 2, 4].map(function(i){ return parseInt(m[1].substr(i, 2), 16); }) : null; }
+  function pxCol(c){   // 어두운 화면에서 남색 칸이 묻히지 않게 밝힘
+    var v = rgb(c); if (!v) return c || "#2f6fdf";
+    var bg = (getComputedStyle(document.getElementById("ppx") || document.body).backgroundColor.match(/[\d.]+/g) || [255, 255, 255]).map(Number);
+    var L = function(q){ return q[0] * .3 + q[1] * .59 + q[2] * .11; };
+    if (L(bg) < 90 && L(v) < 95) v = v.map(function(q){ return Math.round(q + (255 - q) * .42); });
+    return "rgb(" + v.join(",") + ")";
+  }
+  function boardMake(){
+    var b = document.createElement("div"), h = "", i; b.id = "pxb"; b.className = "px-b"; b.setAttribute("role", "img");
+    for (i = 0; i < 200; i++) h += '<i class="' + (i < 100 ? "me" : "ks") + '"></i>';
+    b.innerHTML = h + '<span class="px-l"></span><span class="px-l"></span><em></em>';
+    return b;
+  }
+  function boardSet(b, f, A, mode){
+    var al = eqAl(f), ns = cells100(al), W = Math.min(520, (b.parentNode || document.body).clientWidth - 36), vh = window.innerHeight, C = b.children, L1 = C[200], L2 = C[201], cap = C[202];
+    var base = pxCol(f.color), cols = [], pos = [], kp = null, H = 0, off = 0, koff = 0, i, r = null;
+    al.forEach(function(a, g){ var c = a.k === "slot" ? "var(--sub)" : pxCol(a.color); for (var j = 0; j < ns[g]; j++) cols.push(c); });
+    if (mode === "crisis"){ var cr = crisesOf(f.sim); r = cr[Math.min(PX.cr, cr.length - 1)]; if (!r) mode = "strip"; }
+    var grid = function(x0, y0, c, n){ var q = []; for (i = 0; i < 100; i++) q.push([x0 + i % n * c, y0 + Math.floor(i / n) * c, c]); return q; };
+    L1.textContent = L2.textContent = "";
+    if (mode === "pile"){ var s1 = Math.max(130, Math.min(250, vh * .27)), c1 = s1 / 10; pos = grid(0, 0, c1, 10); H = s1; for (i = 0; i < 100; i++) cols[i] = base; }
+    else if (mode === "alloc"){
+      var rows = ns.reduce(function(q, n){ return q + Math.ceil(n / 20); }, 0), gp = ns.filter(Boolean).length - 1, c2 = Math.min(W / 20, Math.max(9, (vh * .27 - gp * 8) / rows)), y = 0;
+      ns.forEach(function(n){ if (!n) return; for (var j = 0; j < n; j++) pos.push([j % 20 * c2, y + Math.floor(j / 20) * c2, c2]); y += Math.ceil(n / 20) * c2 + 8; });
+      H = y - 8;
+    } else if (mode === "crisis"){
+      var me = r["이 제안"], k1 = r["코스피만"], s3 = Math.min((W - 20) / 2, Math.max(120, vh * .2)), c3 = s3 / 10, x2 = s3 + 20;
+      off = Math.round(Math.abs(me.mdd)); pos = grid(0, 24, c3, 10); for (i = 0; i < 100; i++) cols[i] = base;
+      L1.textContent = "이 안 · " + off + "칸 꺼짐"; L1.style.width = s3 + "px";
+      if (k1){ koff = Math.round(Math.abs(k1.mdd)); kp = grid(x2, 24, c3, 10); L2.textContent = "코스피만 · " + koff + "칸 꺼짐"; L2.style.left = x2 + "px"; L2.style.width = s3 + "px"; }
+      H = 24 + s3;
+    } else { var c4 = W / 50; pos = grid(0, 0, c4, 50); H = c4 * 2; }
+    b.dataset.m = mode; b.style.width = W + "px"; b.style.height = (H + 26).toFixed(1) + "px"; cap.textContent = "네모 한 칸 = " + man(A / 100);
+    for (i = 0; i < 100; i++){
+      var q = pos[i], t = C[i], z = C[100 + i], k = kp && kp[i];
+      t.style.transform = "translate(" + q[0].toFixed(2) + "px," + q[1].toFixed(2) + "px) scale(" + (q[2] / 24).toFixed(4) + ")"; t.style.setProperty("--c", cols[i]); t.classList.toggle("off", i >= 100 - off);
+      if (k) z.style.transform = "translate(" + k[0].toFixed(2) + "px," + k[1].toFixed(2) + "px) scale(" + (k[2] / 24).toFixed(4) + ")";
+      z.style.opacity = k ? "" : "0"; z.classList.toggle("off", !!k && i >= 100 - koff);
+    }
+    b.setAttribute("aria-label", "네모 100칸 = " + man(A) + (mode === "alloc" ? " · " + al.map(function(a, g){ return a.name + " " + ns[g] + "칸"; }).join(", ") : mode === "crisis" ? " · " + r.name + " 이 안 " + off + "칸 꺼짐" + (kp ? ", 코스피만 " + koff + "칸 꺼짐" : "") : ""));
+  }
   function slidesEq(f, A){
-    var S = f.sim, out = [], al = f.alloc.filter(function(a){ return a.pct > 0; }).sort(function(a, b){ return b.pct - a.pct; });
+    var S = f.sim, out = [], al = eqAl(f), ns = cells100(al), hole = slotOf(al);
+    // ② 어디에 얼마 — 🟦 12/18 A12/18-2 도넛·막대 대신 위의 100칸이 색깔별로 헤쳐 모임
+    out.push(slide("어디에 얼마 담나", al.map(function(a, i){ return '<div class="px-br"><div class="px-bl"><b><i class="px-dot" style="background:' + (a.k === "slot" ? "var(--sub)" : pxCol(a.color)) + '"></i>' + e(a.k === "slot" ? "함께 고를 종목" : a.name.replace(/^⭐ /, "⭐")) + '</b>' + (a.k === "slot" ? "" : '<small>' + e((a.inst || "").split(" · ")[0]) + '</small>') + '</div><div class="px-bv"><b>' + won(A * a.pct / 100) + '</b><small>' + pc(a.pct) + ' · ' + ns[i] + '칸</small></div></div>'; }).join("") +
+      '<p class="px-note">위험자산 ' + pc(riskyOf(al)) + ' · 안전자산 ' + pc(r1(100 - riskyOf(al))) + (al.some(function(a){ return +a.pct % 1; }) ? ' · 칸은 합이 100이 되게 반올림' : '') + '</p>' +
+      (S ? "" : '<p class="px-note">' + (hole ? "함께 고를 종목은" : "이 비중은") + " 과거 계산이 없어서 위기 때·1년 뒤 숫자는 보여 드리지 않아요</p>"), "", "alloc"));
+    if (!S || !S.bt) return out;
     var fromY = S.bt.from.slice(0, 4);
-    // ② 어디에 얼마
-    out.push(slide("어디에 얼마 담나", '<div class="px-dn"><div class="px-dw"><img alt="" src="' + svgUrl(donutSvg(al, 240, 40)) + '"><div class="px-dc"><small>제안 금액</small><b>' + man(A) + '</b></div></div></div>' +
-      al.map(function(a){ return barRow('<i class="px-dot" style="background:' + a.color + '"></i>' + e(a.name.replace(/^⭐ /, "⭐")), e((a.inst || "").split(" · ")[0]), won(A * a.pct / 100), a.pct / al[0].pct, a.color, pc(a.pct)); }).join("") +
-      '<p class="px-note">위험자산 ' + pc(riskyOf(al)) + ' · 안전자산 ' + pc(r1(100 - riskyOf(al))) + '</p>'));
     // ③ 실제로 담기는 회사 (ETF 속) — 없으면 나라·자산별
     if (S.look && S.look.top && S.look.top.length){
       var top = S.look.top.slice(0, 5);
       out.push(slide("이 돈이 실제로 들어가는 회사", top.map(function(r){ return barRow(e(r.n), e(r.sec), won(A * r.w / 100), r.w / top[0].w, "#2f6fdf", pc(r.w)); }).join("") +
         '<p class="px-note">ETF 속을 열어 보면 ' + S.look.n + '개 회사에 나눠 담김 · 구성표 ' + e(S.look.asof || "") + ' × 제안 비중</p>'));
-    } else if (S.region && S.region.length){
+    } else if (S.region && S.region.length && S.region.map(function(r){ return r1(r[1]); }).sort().join() !== al.map(function(a){ return r1(a.pct); }).sort().join()){   // 앞 카드와 숫자가 똑같으면 뺌
       out.push(slide("어느 쪽에 나눠 담나", S.region.map(function(r){ return barRow(e(r[0]), "", won(A * r[1] / 100), r[1] / S.region[0][1], "#2f6fdf", pc(r[1])); }).join("")));
     }
-    // ④ 위기 때는
-    var cr = (S.stress || []).filter(function(r){ return /2008|2020|2022/.test(r.name) && r["이 제안"]; });
+    // ④ 위기 때는 — 같은 크기 100칸 두 판(이 안 · 코스피만). 회복 개월은 둘 다 적음(이 안이 더 느린 때도 숨기지 않음)
+    var cr = crisesOf(S);
     if (cr.length){
-      var worst = cr.reduce(function(m, r){ return r["이 제안"].mdd < m ? r["이 제안"].mdd : m; }, 0);
-      out.push(slide("크게 빠졌던 때라면", '<div class="px-big dn">' + signWon(A * worst / 100) + '</div><p class="px-cap">가장 나빴던 때 잠깐 줄어든 돈 (' + man(A) + ' 기준)</p>' +
-        cr.map(function(r){ var me = r["이 제안"], k1 = r["코스피만"], s1 = r["S&P500만"];
-          return '<div class="px-cr"><b>' + e(r.name) + '</b><div class="px-crv"><span class="dn">' + signWon(A * me.mdd / 100) + '</span><small>' + sgn(me.mdd, 1) + (me.rec != null ? " · " + (me.rec ? me.rec + "개월 뒤 회복" : "바로 회복") : " · 아직 회복 전") + '</small></div>' +
-            '<small class="px-crc">같은 때 ' + [k1 ? "코스피만 " + sgn(k1.mdd, 1) : "", s1 ? "S&P500만 " + sgn(s1.mdd, 1) : ""].filter(Boolean).join(" · ") + '</small></div>'; }).join(""),
-        "같은 비중을 그때 들고 있었다면"));
+      var now = cr[Math.min(PX.cr, cr.length - 1)];
+      out.push(slide("그때 이 비중이었다면", '<div id="pxch">' + crHead(f, now, A) + '</div>' +
+        '<div class="px-crs">' + cr.map(function(r, i){ return '<button type="button" data-cr="' + i + '" aria-pressed="' + (r === now) + '"' + (r === now ? ' class="on"' : '') + '>' + e(r.name) + '<small>' + sgn(r["이 제안"].mdd, 1) + '</small></button>'; }).join("") + '</div>' +
+        (S.bt.mdd < Math.min.apply(null, cr.map(function(r){ return r["이 제안"].mdd; })) ? '<p class="px-note">' + fromY + '년부터 전체 기간에서 가장 크게 빠진 건 ' + sgn(S.bt.mdd, 1) + '</p>' : '') +
+        (f.must && f.must.length ? '<p class="px-note">추천 종목은 빼고 기본 포트 비율로 계산</p>' : ''), "", "crisis"));
     }
     // ⑤ 들고 있으면
     var Q = eqCalc(S, A), b = S.bt;
@@ -2370,14 +2430,14 @@
   function showDraw(first){
     var x = document.getElementById("ppx"); if (!x) return;
     var k = PX.k, f = formX(k), A = amtOf(k); if (!f){ showClose(); return; }
-    var S = f.sim || {}, kind = S.kind, f0 = form(k), o = opt(k), cur = tierOf(k);
-    var cover = '<section class="px-s"><div class="px-in px-cv" style="--fc:' + f.color + '"><p class="px-for">' + e(ST.cust ? ST.cust.trim() + " 고객님을 위한" : "고객님을 위한") + '</p><h1>' + e(f.icon) + ' ' + e(f.title) + '</h1>' +
+    var S = f.sim || {}, kind = S.kind || (EQ[k] ? "equity" : ""), f0 = form(k), o = opt(k), cur = tierOf(k);
+    var cover = '<section class="px-s" data-bd="pile"><div class="px-in px-cv" style="--fc:' + f.color + '"><p class="px-for">' + e(ST.cust ? ST.cust.trim() + " 고객님을 위한" : "고객님을 위한") + '</p><h1>' + e(f.icon) + ' ' + e(f.title) + '</h1>' +
       '<div class="px-amt">' + man(A) + '</div>' + (ST.prof ? '<div class="px-tg">' + PROF_IC[ST.prof] + ' ' + e(profName()) + ' 맞춤</div>' : '') +
       (function(){ var gl = gLine(f); return gl ? '<p class="px-goal">' + e(gl) + '</p>' : ''; })() +
       '<p class="px-hl">' + e(String(f.headline || "").replace(/ 제안임$/, "")) + '</p>' + (f.fit ? '<p class="px-fit">이런 분께 · ' + e(f.fit) + '</p>' : '') +
       '<p class="px-sw">옆으로 넘겨 보세요 →</p></div></section>';
     var body = kind === "equity" ? slidesEq(f, A) : kind === "bond" ? slidesBond(f, A) : kind === "els" ? slidesEls(f, A) : [];
-    var link = '<section class="px-s"><div class="px-in"><h2>이 안으로 정리하면</h2>' +
+    var link = '<section class="px-s" data-bd="strip"><div class="px-in"><h2>이 안으로 정리하면</h2>' +
       (function(){ var L = simLine(f, A); return L ? '<div class="px-big">' + e(L.big) + '</div><p class="px-cap">' + e(L.lab) + '</p><p class="px-note">' + e(L.sub) + '</p>' : ''; })() +
       '<div class="px-go"><button type="button" data-mk="png" class="main">📨 이 안 카톡으로 받기<small>한 장 그림으로 만들어 보내 드림</small></button>' +
       '<button type="button" id="pxlink">🔗 동료 PB에게 이 세팅 보내기<small>고른 상품·금액·투자성향·추천 종목만 · 고객 이름은 안 담김</small></button></div></div></section>';
@@ -2391,26 +2451,34 @@
     var chips = ST.sel.length > 1 ? '<div class="px-fs">' + ST.sel.map(function(q){ var g = form(q); return g ? '<button type="button" data-pf="' + q + '"' + (q === k ? ' class="on"' : '') + ' style="--fc:' + g.color + '">' + e(g.icon) + ' ' + e(g.short) + '</button>' : ''; }).join("") + '</div>' : '';
     var tiers = '';   // 11/05 위험 정도는 고객 투자성향으로 정해짐 (고르는 칸 없앰)
     var amts = '<div class="px-am">' + AMTS.map(function(a){ return '<button type="button" data-pa="' + a[0] + '"' + (+ST.amt[k] === a[0] ? ' class="on"' : '') + '>' + a[1] + '</button>'; }).join("") + '</div>';
+    var board = kind === "equity" ? document.getElementById("pxb") || boardMake() : null;   // 🟦 칸 노드는 다시 그려도 그대로 씀
+    x.classList.toggle("has-b", !!board);
     x.innerHTML = '<div class="px-top">' + chips + '<button type="button" class="px-x" id="pxx" aria-label="닫기">✕</button></div>' +
       '<div class="px-ctl">' + amts + tiers + '</div>' +
       '<div class="px-rail" id="pxr">' + slides.join("") + '</div>' +
       '<div class="px-ft"><div class="px-dots">' + slides.map(function(_, i){ return '<i' + (i === PX.i ? ' class="on"' : '') + '></i>'; }).join("") + '</div>' +
       '<p>' + (kind === "equity" ? "과거 계산 · 미래 보장 아님 · 배당·수수료·세금 전" : kind === "bond" ? "지금 금리 기준 계산 · 중도 매도 땐 값이 달라짐" : "과거 계산 · 미래 보장 아님 · 원금 손실 가능") + '</p></div>';
     var rail = document.getElementById("pxr");
+    var bdNow = function(){ if (board && board.isConnected) boardSet(board, f, A, (rail.children[PX.i] || {dataset: {}}).dataset.bd); };
+    if (board){ x.insertBefore(board, rail); bdNow(); }
+    PX.fit = bdNow;
     rail.scrollLeft = PX.i * rail.clientWidth;
     var dots = x.querySelectorAll(".px-dots i"), tm = null;
-    rail.addEventListener("scroll", function(){ clearTimeout(tm); tm = setTimeout(function(){ var i = Math.round(rail.scrollLeft / (rail.clientWidth || 1)); if (i !== PX.i){ PX.i = i; [].forEach.call(dots, function(d, j){ d.classList.toggle("on", j === i); }); } }, 60); }, {passive: true});
+    rail.addEventListener("scroll", function(){ clearTimeout(tm); tm = setTimeout(function(){ var i = Math.round(rail.scrollLeft / (rail.clientWidth || 1)); if (i !== PX.i){ PX.i = i; [].forEach.call(dots, function(d, j){ d.classList.toggle("on", j === i); }); bdNow(); } }, 60); }, {passive: true});
+    [].forEach.call(x.querySelectorAll("[data-cr]"), function(b){ b.onclick = function(){ PX.cr = +b.dataset.cr; var r = crisesOf(f.sim)[PX.cr], hd = document.getElementById("pxch"); if (!r) return; if (hd) hd.innerHTML = crHead(f, r, A);
+      [].forEach.call(x.querySelectorAll("[data-cr]"), function(q){ var on = q === b; q.classList.toggle("on", on); q.setAttribute("aria-pressed", on); }); bdNow(); }; });
     [].forEach.call(dots, function(d, j){ d.onclick = function(){ rail.scrollTo({left: j * rail.clientWidth, behavior: "smooth"}); }; });
     // 나가기는 두 번 (고객이 실수로 닫지 않게)
     var xb = document.getElementById("pxx"), armed = 0;
     xb.onclick = function(){ if (Date.now() - armed < 1800){ showClose(); return; } armed = Date.now(); xb.textContent = "한 번 더"; xb.classList.add("arm"); setTimeout(function(){ if (xb.isConnected){ xb.textContent = "✕"; xb.classList.remove("arm"); } }, 1800); };
-    [].forEach.call(x.querySelectorAll("[data-pf]"), function(b){ b.onclick = function(){ PX.k = b.dataset.pf; PX.i = 0; showDraw(); }; });
+    [].forEach.call(x.querySelectorAll("[data-pf]"), function(b){ b.onclick = function(){ PX.k = b.dataset.pf; PX.i = 0; PX.cr = 0; showDraw(); }; });
     [].forEach.call(x.querySelectorAll("[data-pa]"), function(b){ b.onclick = function(){ ST.amt[k] = +b.dataset.pa; keep(); resetBtns(); showDraw(); }; });
     [].forEach.call(x.querySelectorAll("[data-pt]"), function(b){ b.onclick = function(){ if (b.disabled) return; opt(k).tier = b.dataset.pt; keep(); resetBtns(); showDraw(); }; });
     [].forEach.call(x.querySelectorAll("[data-mk]"), function(b){ b.onclick = function(){ make(b.dataset.mk, b); }; });
     var lk = document.getElementById("pxlink"); if (lk) lk.onclick = function(){ shareSetting(lk); };
   }
   document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && document.getElementById("ppx")) showClose(); });
+  window.addEventListener("resize", function(){ if (document.getElementById("pxb") && PX.fit) PX.fit(); });
 
   /* 🔗 세팅 링크 — 고른 폼·금액·원화/환전·위험 정도·⭐ 추천 종목만 (고객 이름·제안자·소속은 안 담음) */
   function b64e(str){ return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
@@ -2564,6 +2632,13 @@
     ".px-dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.px-dc small{font-size:15px;color:var(--sub)}.px-dc b{font-size:26px;letter-spacing:-1px}" +
     ".px-br{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 0;border-bottom:1px solid var(--line)}.px-bl{min-width:0}.px-bl b{display:block;font-size:19px;line-height:1.3}.px-bl small,.px-bv small{display:block;font-size:14px;color:var(--sub);margin-top:2px}" +
     ".px-bv{text-align:right}.px-bv b{font-size:21px;white-space:nowrap}.px-s{word-break:keep-all}.px-bb{grid-column:1/-1;height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;margin-top:6px}.px-bb i{display:block;height:100%;border-radius:4px}" +
+    ".px-b{position:relative;flex:none;margin:6px auto 2px;transition:height .5s cubic-bezier(.3,.8,.3,1)}.px-b i{position:absolute;left:0;top:0;width:24px;height:24px;transform-origin:0 0;transition:transform .65s cubic-bezier(.3,.8,.3,1),opacity .4s}" +
+    ".px-b i:before{content:'';position:absolute;inset:1.5px;border-radius:5px;background:var(--c);box-shadow:inset 0 0 0 2px var(--c);transition:background-color .45s,box-shadow .45s,opacity .45s}.px-b i.ks{--c:#8b95a7}.px-b i.off:before{background:transparent;opacity:.45;transition-delay:.6s}" +
+    ".px-l{position:absolute;top:0;left:0;font-size:15px;font-weight:800;line-height:20px;white-space:nowrap}.px-b em{position:absolute;left:0;bottom:0;font-style:normal;font-size:14px;line-height:20px;color:var(--sub)}" +
+    "#ppx.has-b .px-cv{justify-content:flex-start;min-height:0;padding-top:8px}#ppx.has-b .px-sw{margin-top:16px}" +
+    ".px-rc{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:17px}.px-rc span{color:var(--sub);font-size:15px}" +
+    ".px-crs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.px-crs button{min-height:56px;border:1.5px solid var(--line);border-radius:14px;background:transparent;color:var(--text);font:inherit;font-size:14.5px;font-weight:700;padding:8px 4px}.px-crs small{display:block;font-size:14px;color:var(--sub);margin-top:2px}.px-crs button.on{border-color:var(--text);background:var(--panel2)}" +
+    "@media (prefers-reduced-motion:reduce){.px-b,.px-b i,.px-b i:before{transition:none!important}}" +
     ".px-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:1px}" +
     ".px-note{font-size:15px;color:var(--sub);line-height:1.5;margin:12px 0 0}.px-cap{font-size:16px;color:var(--sub);margin:4px 0 12px;line-height:1.45}" +
     ".px-big{font-size:46px;font-weight:900;letter-spacing:-1.8px;line-height:1.1;margin-top:8px}.px-big.dn,.px-s .dn b,.px-crv .dn{color:#4d8dff}.px-big.up,.px-s .up b{color:#ff6b57}" +
