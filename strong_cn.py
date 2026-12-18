@@ -22,6 +22,9 @@ from cn_growth import KST, prices
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "archive/x/strong_cn.json")
 JUMP = {"CN": 0.21, "HK": 0.35}
+# 야후 업종 분류가 실제 사업과 다른 종목 — 그 업종 셈에서 뺌 (첫 실행에서 본토 「의류·명품」이 1등으로 나왔는데 절반이 의류가 아니었음)
+#   301526 유리섬유 · 600415 도매시장 · 601233 화학섬유 원료 · 600295 석탄·합금 · 000158 소프트웨어 · 600655 부동산·유통
+WRONG = {"301526.SZ", "600415.SS", "601233.SS", "600295.SS", "000158.SZ", "600655.SS"}
 NAME = {
     # 본토
     "601899": "쯔진광업", "600489": "중금황금", "600988": "츠펑황금", "000975": "산금국제", "002155": "후난황금", "601069": "서부황금",
@@ -134,7 +137,7 @@ def main():
         M = json.load(fh)["markets"]
     S = {}
     for mk in ("CN", "HK"):
-        S[mk] = [dict(s, top=[x for x in s.get("top") or [] if not (mk == "HK" and x["s"].startswith("43"))]) for s in (M.get(mk) or {}).get("sectors") or []]
+        S[mk] = [dict(s, top=[x for x in s.get("top") or [] if x["s"] not in WRONG and not (mk == "HK" and x["s"].startswith("43"))]) for s in (M.get(mk) or {}).get("sectors") or []]
     syms = sorted({x["s"] for mk in S for s in S[mk] for x in s["top"]})
     P = prices(syms)
     print("strong_cn: 시세", len(P), "/", len(syms))
