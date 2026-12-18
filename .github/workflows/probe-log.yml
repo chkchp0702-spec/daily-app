@@ -1,0 +1,10 @@
+name: probe-log
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "== server log 5821"; curl -s "https://168-110-49-71.sslip.io/log/chkchp-daily-5821/json?poll=1&since=1h" | tail -5
+          echo "== ntfy 5821"; curl -s "https://ntfy.sh/chkchp-daily-5821/json?poll=1&since=1h" | tail -5
+          echo "== server log open"; curl -s "https://168-110-49-71.sslip.io/log/chkchp-ch-open/json?poll=1&since=1h" | wc -l
