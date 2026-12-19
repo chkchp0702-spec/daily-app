@@ -1,15 +1,15 @@
 {
- "at": "2026-12-13 07:40",
+ "at": "2026-12-20 07:40",
  "from": "1999-01-22",
- "to": "2026-12-11",
+ "to": "2026-12-18",
  "rules": "(바꾸려면 이 글과 bubble_bt.json rules 를 같이 고친다)\n  ─ 시계 계산 = 앱과 같음: 칸 점수 🔴1 · 🟠½ · 🟢0 → 단계 점수 = 칸 평균 · 단계마다 3시간 · 앞 단계가 ¾ 넘어야 다음 단계\n  ─ 손 칸(빅테크 FCF·회사채 발행·AI CDS·규제)은 과거 자료가 없어 기계 칸으로만 다시 만든 「대리 시계」:\n     💳 신용   ① 하이일드÷국채 = 뱅가드 하이일드(VWEHX) ÷ 중기국채(VFITX) — 앱의 HYG/IEF 와 같은 규칙(20일 −1.5%↓ 또는 60일 −3%↓ 🔴 · 20일 −0.5%↓ 🟠)\n               ② 하이일드 펀드 1년 고점 대비 −5%↓ 🔴 · −2%↓ 🟠 (앱의 회사채·CDS 칸 대신)\n     📈 금리   ③ 10년물 5% 위 5일 연속 🔴 · 4.75%↑ 🟠 (앱과 같음)   ④ 유가 브렌트(없으면 WTI) 100$ 🔴 · 90$ 🟠 (앱과 같음)\n     🧊 속살   ⑤ 동일가중 S&P(RSP · 2003년 전엔 NYSE 종합 ^NYA) 1년 고점 −15% 🔴 · −8% 🟠\n               ⑥ 방어 3종 − 기술 20일 +3%p 🟠 · 나스닥100 하루 −5%↓ + 방어주도 하락 + 신용 20일 하락이 최근 20일 안에 🔴 (앱과 같음)\n     🛟 완충   ⑦ 장단기 금리차(10년 − 3개월) 1년 안에 뒤집혔다가 지금 +0.5%p 넘게 다시 벌어짐 🔴 · 지금 뒤집힘 🟠 (경기침체 칸 대신)\n               ⑧ 3개월 금리가 6개월 새 1%p 넘게 내렸는데(급히 내림) S&P 가 200일선 아래 🔴 · 200일선 아래만 🟠 (반등 완충 칸 대신)\n  ─ 매매: 그날 종가로 시계 → 다음 날 비중 · 시계 ≥ T 면 주식 몫의 c% 를 현금 · 시계가 T − 1.5시간 아래로 내려오면 다시 다 삼\n          T ∈ {3, 4.5, 6, 7.5, 9} · c ∈ {50, 100} · 추가로 「T 넘고 + 지수가 200일선 아래일 때만」(확인형) 판\n          현금 연 2% · 비중 바꿀 때 0.1% · 가격지수(배당 제외) — 🐻 계기판 백테스트와 같은 조건\n  ─ 고르는 법: 2012년까지(앞)에서 고르고 2013년부터(뒤)에서 확인 — 앞·뒤 둘 다 보유를 이겨야 「검증됨」\n  ─ 시장: S&P500 · 나스닥 · 코스피(미국 버블 신호를 한국에 쓰면?)",
  "now": {
-  "h": 3.0,
+  "h": 1.0,
   "cells": {
-   "credit": 1.0,
+   "credit": 0.0,
    "hydd": 0.5,
    "rate": 0.5,
-   "oil": 0.0,
+   "oil": 0.5,
    "breadth": 0.0,
    "flow": 1.0,
    "curve": 0.0,
@@ -41,23 +41,23 @@
       "cash_pct": 23.9
      },
      "back": {
-      "cagr": 11.37,
+      "cagr": 11.5,
       "mdd": -26.4,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 1.7,
       "cash_pct": 10.6
      },
      "full": {
-      "cagr": 7.17,
+      "cagr": 7.23,
       "mdd": -43.2,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 1.9,
-      "cash_pct": 17.2
+      "cash_pct": 17.3
      },
      "edge_front": 1.84,
-     "edge_back": -0.61,
+     "edge_back": -0.73,
      "ok": false
     },
     {
@@ -75,21 +75,21 @@
      "back": {
       "cagr": 10.48,
       "mdd": -21.8,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 1.7,
       "cash_pct": 10.6
      },
      "full": {
-      "cagr": 7.35,
+      "cagr": 7.36,
       "mdd": -40.3,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 1.9,
-      "cash_pct": 17.2
+      "cash_pct": 17.3
      },
      "edge_front": 3.03,
-     "edge_back": -1.5,
+     "edge_back": -1.75,
      "ok": false
     },
     {
@@ -105,23 +105,23 @@
       "cash_pct": 6.6
      },
      "back": {
-      "cagr": 11.79,
+      "cagr": 12.03,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 1.0,
       "cash_pct": 1.4
      },
      "full": {
-      "cagr": 7.04,
+      "cagr": 7.16,
       "mdd": -48.5,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.8,
       "cash_pct": 4.0
      },
      "edge_front": 1.22,
-     "edge_back": -0.19,
+     "edge_back": -0.2,
      "ok": false
     },
     {
@@ -137,23 +137,23 @@
       "cash_pct": 6.6
      },
      "back": {
-      "cagr": 11.57,
+      "cagr": 11.81,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 1.0,
       "cash_pct": 1.4
      },
      "full": {
-      "cagr": 7.4,
+      "cagr": 7.52,
       "mdd": -47.0,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.8,
       "cash_pct": 4.0
      },
      "edge_front": 2.11,
-     "edge_back": -0.41,
+     "edge_back": -0.42,
      "ok": false
     },
     {
@@ -169,17 +169,49 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 12.0,
+      "cagr": 12.24,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 0.3,
       "cash_pct": 0.1
      },
      "full": {
-      "cagr": 6.5,
+      "cagr": 6.62,
       "mdd": -56.8,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
+      "hold_mdd": -56.8,
+      "sw_y": 0.1,
+      "cash_pct": 0.1
+     },
+     "edge_front": 0.0,
+     "edge_back": 0.01,
+     "ok": false
+    },
+    {
+     "T": 6,
+     "c": 100,
+     "confirm": false,
+     "front": {
+      "cagr": 1.1,
+      "mdd": -56.8,
+      "hold_cagr": 1.1,
+      "hold_mdd": -56.8,
+      "sw_y": 0.0,
+      "cash_pct": 0.0
+     },
+     "back": {
+      "cagr": 12.25,
+      "mdd": -33.9,
+      "hold_cagr": 12.23,
+      "hold_mdd": -33.9,
+      "sw_y": 0.3,
+      "cash_pct": 0.1
+     },
+     "full": {
+      "cagr": 6.63,
+      "mdd": -56.8,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.1,
       "cash_pct": 0.1
@@ -189,38 +221,6 @@
      "ok": false
     },
     {
-     "T": 6,
-     "c": 100,
-     "confirm": false,
-     "front": {
-      "cagr": 1.1,
-      "mdd": -56.8,
-      "hold_cagr": 1.1,
-      "hold_mdd": -56.8,
-      "sw_y": 0.0,
-      "cash_pct": 0.0
-     },
-     "back": {
-      "cagr": 12.01,
-      "mdd": -33.9,
-      "hold_cagr": 11.98,
-      "hold_mdd": -33.9,
-      "sw_y": 0.3,
-      "cash_pct": 0.1
-     },
-     "full": {
-      "cagr": 6.51,
-      "mdd": -56.8,
-      "hold_cagr": 6.5,
-      "hold_mdd": -56.8,
-      "sw_y": 0.1,
-      "cash_pct": 0.1
-     },
-     "edge_front": 0.0,
-     "edge_back": 0.03,
-     "ok": false
-    },
-    {
      "T": 7.5,
      "c": 50,
      "confirm": false,
@@ -233,17 +233,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 11.98,
+      "cagr": 12.23,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 6.5,
+      "cagr": 6.62,
       "mdd": -56.8,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -265,17 +265,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 11.98,
+      "cagr": 12.23,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 6.5,
+      "cagr": 6.62,
       "mdd": -56.8,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -297,17 +297,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 11.98,
+      "cagr": 12.23,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 6.5,
+      "cagr": 6.62,
       "mdd": -56.8,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -329,17 +329,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 11.98,
+      "cagr": 12.23,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 6.5,
+      "cagr": 6.62,
       "mdd": -56.8,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -361,23 +361,23 @@
       "cash_pct": 20.3
      },
      "back": {
-      "cagr": 11.3,
+      "cagr": 11.42,
       "mdd": -26.4,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 1.1,
-      "cash_pct": 8.6
+      "cash_pct": 8.7
      },
      "full": {
-      "cagr": 6.95,
+      "cagr": 7.01,
       "mdd": -44.1,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 1.5,
       "cash_pct": 14.5
      },
      "edge_front": 1.48,
-     "edge_back": -0.68,
+     "edge_back": -0.81,
      "ok": false
     },
     {
@@ -395,21 +395,21 @@
      "back": {
       "cagr": 10.34,
       "mdd": -19.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 1.1,
-      "cash_pct": 8.6
+      "cash_pct": 8.7
      },
      "full": {
       "cagr": 6.93,
       "mdd": -41.7,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 1.5,
       "cash_pct": 14.5
      },
      "edge_front": 2.34,
-     "edge_back": -1.64,
+     "edge_back": -1.89,
      "ok": false
     },
     {
@@ -425,23 +425,23 @@
       "cash_pct": 6.6
      },
      "back": {
-      "cagr": 11.83,
+      "cagr": 12.07,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 0.6,
       "cash_pct": 1.2
      },
      "full": {
-      "cagr": 7.06,
+      "cagr": 7.18,
       "mdd": -48.5,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.6,
       "cash_pct": 3.9
      },
      "edge_front": 1.22,
-     "edge_back": -0.15,
+     "edge_back": -0.16,
      "ok": false
     },
     {
@@ -457,23 +457,23 @@
       "cash_pct": 6.6
      },
      "back": {
-      "cagr": 11.65,
+      "cagr": 11.89,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 0.6,
       "cash_pct": 1.2
      },
      "full": {
-      "cagr": 7.44,
+      "cagr": 7.56,
       "mdd": -47.0,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.6,
       "cash_pct": 3.9
      },
      "edge_front": 2.11,
-     "edge_back": -0.33,
+     "edge_back": -0.34,
      "ok": false
     },
     {
@@ -489,17 +489,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 11.98,
+      "cagr": 12.23,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 6.5,
+      "cagr": 6.62,
       "mdd": -56.8,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -521,17 +521,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 11.98,
+      "cagr": 12.23,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 6.5,
+      "cagr": 6.62,
       "mdd": -56.8,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -553,17 +553,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 11.98,
+      "cagr": 12.23,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 6.5,
+      "cagr": 6.62,
       "mdd": -56.8,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -585,17 +585,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 11.98,
+      "cagr": 12.23,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 6.5,
+      "cagr": 6.62,
       "mdd": -56.8,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -617,17 +617,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 11.98,
+      "cagr": 12.23,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 6.5,
+      "cagr": 6.62,
       "mdd": -56.8,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -649,17 +649,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 11.98,
+      "cagr": 12.23,
       "mdd": -33.9,
-      "hold_cagr": 11.98,
+      "hold_cagr": 12.23,
       "hold_mdd": -33.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 6.5,
+      "cagr": 6.62,
       "mdd": -56.8,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -674,15 +674,15 @@
     "c": 100,
     "confirm": false,
     "edge_front": 3.03,
-    "edge_back": -1.5,
+    "edge_back": -1.75,
     "ok": false,
     "full": {
-     "cagr": 7.35,
+     "cagr": 7.36,
      "mdd": -40.3,
-     "hold_cagr": 6.5,
+     "hold_cagr": 6.62,
      "hold_mdd": -56.8,
      "sw_y": 1.9,
-     "cash_pct": 17.2
+     "cash_pct": 17.3
     }
    },
    "n_ok": 0,
@@ -692,14 +692,14 @@
      "T": 3,
      "c": 100,
      "edge_front": 4.78,
-     "edge_back": -5.42,
+     "edge_back": -5.68,
      "ok": false,
      "full": {
       "cagr": 5.99,
       "mdd": -15.9,
-      "hold_cagr": 6.5,
+      "hold_cagr": 6.62,
       "hold_mdd": -56.8,
-      "sw_y": 2.6,
+      "sw_y": 2.5,
       "cash_pct": 49.0
      }
     },
@@ -708,14 +708,14 @@
       "T": 3,
       "c": 50,
       "edge_front": 2.86,
-      "edge_back": -2.47,
+      "edge_back": -2.6,
       "ok": false,
       "full": {
-       "cagr": 6.63,
+       "cagr": 6.69,
        "mdd": -31.6,
-       "hold_cagr": 6.5,
+       "hold_cagr": 6.62,
        "hold_mdd": -56.8,
-       "sw_y": 2.6,
+       "sw_y": 2.5,
        "cash_pct": 49.0
       }
      },
@@ -723,14 +723,14 @@
       "T": 3,
       "c": 100,
       "edge_front": 4.78,
-      "edge_back": -5.42,
+      "edge_back": -5.68,
       "ok": false,
       "full": {
        "cagr": 5.99,
        "mdd": -15.9,
-       "hold_cagr": 6.5,
+       "hold_cagr": 6.62,
        "hold_mdd": -56.8,
-       "sw_y": 2.6,
+       "sw_y": 2.5,
        "cash_pct": 49.0
       }
      },
@@ -738,12 +738,12 @@
       "T": 4.5,
       "c": 50,
       "edge_front": 1.91,
-      "edge_back": -1.4,
+      "edge_back": -1.53,
       "ok": false,
       "full": {
-       "cagr": 6.83,
+       "cagr": 6.89,
        "mdd": -36.1,
-       "hold_cagr": 6.5,
+       "hold_cagr": 6.62,
        "hold_mdd": -56.8,
        "sw_y": 2.8,
        "cash_pct": 24.5
@@ -753,12 +753,12 @@
       "T": 4.5,
       "c": 100,
       "edge_front": 3.04,
-      "edge_back": -3.16,
+      "edge_back": -3.42,
       "ok": false,
       "full": {
        "cagr": 6.55,
        "mdd": -29.0,
-       "hold_cagr": 6.5,
+       "hold_cagr": 6.62,
        "hold_mdd": -56.8,
        "sw_y": 2.8,
        "cash_pct": 24.5
@@ -768,30 +768,30 @@
       "T": 6,
       "c": 50,
       "edge_front": 2.57,
-      "edge_back": -1.03,
+      "edge_back": -0.99,
       "ok": false,
       "full": {
-       "cagr": 7.34,
+       "cagr": 7.49,
        "mdd": -41.0,
-       "hold_cagr": 6.5,
+       "hold_cagr": 6.62,
        "hold_mdd": -56.8,
-       "sw_y": 1.5,
-       "cash_pct": 15.0
+       "sw_y": 1.4,
+       "cash_pct": 14.9
       }
      },
      {
       "T": 6,
       "c": 100,
       "edge_front": 4.55,
-      "edge_back": -2.31,
+      "edge_back": -2.23,
       "ok": false,
       "full": {
-       "cagr": 7.73,
+       "cagr": 7.9,
        "mdd": -35.2,
-       "hold_cagr": 6.5,
+       "hold_cagr": 6.62,
        "hold_mdd": -56.8,
-       "sw_y": 1.5,
-       "cash_pct": 15.0
+       "sw_y": 1.4,
+       "cash_pct": 14.9
       }
      },
      {
@@ -801,9 +801,9 @@
       "edge_back": -0.59,
       "ok": false,
       "full": {
-       "cagr": 6.72,
+       "cagr": 6.84,
        "mdd": -49.0,
-       "hold_cagr": 6.5,
+       "hold_cagr": 6.62,
        "hold_mdd": -56.8,
        "sw_y": 0.9,
        "cash_pct": 6.9
@@ -813,12 +813,12 @@
       "T": 7.5,
       "c": 100,
       "edge_front": 1.55,
-      "edge_back": -1.35,
+      "edge_back": -1.36,
       "ok": false,
       "full": {
-       "cagr": 6.66,
+       "cagr": 6.78,
        "mdd": -49.4,
-       "hold_cagr": 6.5,
+       "hold_cagr": 6.62,
        "hold_mdd": -56.8,
        "sw_y": 0.9,
        "cash_pct": 6.9
@@ -828,12 +828,12 @@
       "T": 9,
       "c": 50,
       "edge_front": -0.61,
-      "edge_back": -0.42,
+      "edge_back": -0.43,
       "ok": false,
       "full": {
-       "cagr": 5.97,
+       "cagr": 6.09,
        "mdd": -59.3,
-       "hold_cagr": 6.5,
+       "hold_cagr": 6.62,
        "hold_mdd": -56.8,
        "sw_y": 0.4,
        "cash_pct": 2.0
@@ -846,9 +846,9 @@
       "edge_back": -0.97,
       "ok": false,
       "full": {
-       "cagr": 5.37,
+       "cagr": 5.49,
        "mdd": -62.8,
-       "hold_cagr": 6.5,
+       "hold_cagr": 6.62,
        "hold_mdd": -56.8,
        "sw_y": 0.4,
        "cash_pct": 2.0
@@ -861,9 +861,9 @@
       "edge_back": 0.0,
       "ok": false,
       "full": {
-       "cagr": 6.5,
+       "cagr": 6.62,
        "mdd": -56.8,
-       "hold_cagr": 6.5,
+       "hold_cagr": 6.62,
        "hold_mdd": -56.8,
        "sw_y": 0.0,
        "cash_pct": 0.0
@@ -876,9 +876,9 @@
       "edge_back": 0.0,
       "ok": false,
       "full": {
-       "cagr": 6.5,
+       "cagr": 6.62,
        "mdd": -56.8,
-       "hold_cagr": 6.5,
+       "hold_cagr": 6.62,
        "hold_mdd": -56.8,
        "sw_y": 0.0,
        "cash_pct": 0.0
@@ -905,23 +905,23 @@
       "cash_pct": 23.9
      },
      "back": {
-      "cagr": 15.06,
+      "cagr": 15.31,
       "mdd": -29.3,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 1.7,
       "cash_pct": 10.6
      },
      "full": {
-      "cagr": 10.27,
+      "cagr": 10.39,
       "mdd": -63.5,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 1.9,
-      "cash_pct": 17.2
+      "cash_pct": 17.3
      },
      "edge_front": 3.6,
-     "edge_back": -0.61,
+     "edge_back": -0.78,
      "ok": false
     },
     {
@@ -937,23 +937,23 @@
       "cash_pct": 23.9
      },
      "back": {
-      "cagr": 14.08,
+      "cagr": 14.14,
       "mdd": -24.3,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 1.7,
       "cash_pct": 10.6
      },
      "full": {
-      "cagr": 11.12,
+      "cagr": 11.16,
       "mdd": -54.6,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 1.9,
-      "cash_pct": 17.2
+      "cash_pct": 17.3
      },
      "edge_front": 6.16,
-     "edge_back": -1.59,
+     "edge_back": -1.95,
      "ok": false
     },
     {
@@ -969,17 +969,17 @@
       "cash_pct": 6.6
      },
      "back": {
-      "cagr": 15.45,
+      "cagr": 15.87,
       "mdd": -37.6,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 1.0,
       "cash_pct": 1.4
      },
      "full": {
-      "cagr": 9.52,
+      "cagr": 9.72,
       "mdd": -75.6,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.8,
       "cash_pct": 4.0
@@ -1001,17 +1001,17 @@
       "cash_pct": 6.6
      },
      "back": {
-      "cagr": 15.19,
+      "cagr": 15.61,
       "mdd": -39.2,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 1.0,
       "cash_pct": 1.4
      },
      "full": {
-      "cagr": 10.12,
+      "cagr": 10.32,
       "mdd": -73.5,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.8,
       "cash_pct": 4.0
@@ -1033,17 +1033,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 15.69,
+      "cagr": 16.11,
       "mdd": -36.4,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.3,
       "cash_pct": 0.1
      },
      "full": {
-      "cagr": 8.67,
+      "cagr": 8.87,
       "mdd": -77.9,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.1,
       "cash_pct": 0.1
@@ -1065,17 +1065,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 15.71,
+      "cagr": 16.13,
       "mdd": -36.4,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.3,
       "cash_pct": 0.1
      },
      "full": {
-      "cagr": 8.68,
+      "cagr": 8.88,
       "mdd": -77.9,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.1,
       "cash_pct": 0.1
@@ -1097,17 +1097,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 15.67,
+      "cagr": 16.09,
       "mdd": -36.4,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.66,
+      "cagr": 8.86,
       "mdd": -77.9,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -1129,17 +1129,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 15.67,
+      "cagr": 16.09,
       "mdd": -36.4,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.66,
+      "cagr": 8.86,
       "mdd": -77.9,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -1161,17 +1161,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 15.67,
+      "cagr": 16.09,
       "mdd": -36.4,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.66,
+      "cagr": 8.86,
       "mdd": -77.9,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -1193,17 +1193,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 15.67,
+      "cagr": 16.09,
       "mdd": -36.4,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.66,
+      "cagr": 8.86,
       "mdd": -77.9,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -1225,23 +1225,23 @@
       "cash_pct": 19.2
      },
      "back": {
-      "cagr": 14.76,
+      "cagr": 15.0,
       "mdd": -29.3,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
-      "sw_y": 1.2,
+      "sw_y": 1.3,
       "cash_pct": 9.4
      },
      "full": {
-      "cagr": 9.57,
+      "cagr": 9.69,
       "mdd": -68.2,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
-      "sw_y": 1.5,
+      "sw_y": 1.6,
       "cash_pct": 14.3
      },
      "edge_front": 2.55,
-     "edge_back": -0.91,
+     "edge_back": -1.09,
      "ok": false
     },
     {
@@ -1257,23 +1257,23 @@
       "cash_pct": 19.2
      },
      "back": {
-      "cagr": 13.49,
+      "cagr": 13.56,
       "mdd": -24.3,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
-      "sw_y": 1.2,
+      "sw_y": 1.3,
       "cash_pct": 9.4
      },
      "full": {
-      "cagr": 9.81,
+      "cagr": 9.84,
       "mdd": -61.5,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
-      "sw_y": 1.5,
+      "sw_y": 1.6,
       "cash_pct": 14.3
      },
      "edge_front": 4.16,
-     "edge_back": -2.18,
+     "edge_back": -2.53,
      "ok": false
     },
     {
@@ -1289,17 +1289,17 @@
       "cash_pct": 6.5
      },
      "back": {
-      "cagr": 15.5,
+      "cagr": 15.92,
       "mdd": -37.6,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.6,
       "cash_pct": 1.2
      },
      "full": {
-      "cagr": 9.48,
+      "cagr": 9.69,
       "mdd": -75.6,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.6,
       "cash_pct": 3.8
@@ -1321,17 +1321,17 @@
       "cash_pct": 6.5
      },
      "back": {
-      "cagr": 15.29,
+      "cagr": 15.71,
       "mdd": -39.2,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.6,
       "cash_pct": 1.2
      },
      "full": {
-      "cagr": 10.05,
+      "cagr": 10.26,
       "mdd": -73.5,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.6,
       "cash_pct": 3.8
@@ -1353,17 +1353,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 15.67,
+      "cagr": 16.09,
       "mdd": -36.4,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.66,
+      "cagr": 8.86,
       "mdd": -77.9,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -1385,17 +1385,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 15.67,
+      "cagr": 16.09,
       "mdd": -36.4,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.66,
+      "cagr": 8.86,
       "mdd": -77.9,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -1417,17 +1417,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 15.67,
+      "cagr": 16.09,
       "mdd": -36.4,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.66,
+      "cagr": 8.86,
       "mdd": -77.9,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -1449,17 +1449,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 15.67,
+      "cagr": 16.09,
       "mdd": -36.4,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.66,
+      "cagr": 8.86,
       "mdd": -77.9,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -1481,17 +1481,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 15.67,
+      "cagr": 16.09,
       "mdd": -36.4,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.66,
+      "cagr": 8.86,
       "mdd": -77.9,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -1513,17 +1513,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 15.67,
+      "cagr": 16.09,
       "mdd": -36.4,
-      "hold_cagr": 15.67,
+      "hold_cagr": 16.09,
       "hold_mdd": -36.4,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.66,
+      "cagr": 8.86,
       "mdd": -77.9,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -1538,15 +1538,15 @@
     "c": 100,
     "confirm": false,
     "edge_front": 6.16,
-    "edge_back": -1.59,
+    "edge_back": -1.95,
     "ok": false,
     "full": {
-     "cagr": 11.12,
+     "cagr": 11.16,
      "mdd": -54.6,
-     "hold_cagr": 8.66,
+     "hold_cagr": 8.86,
      "hold_mdd": -77.9,
      "sw_y": 1.9,
-     "cash_pct": 17.2
+     "cash_pct": 17.3
     }
    },
    "n_ok": 0,
@@ -1556,15 +1556,15 @@
      "T": 6,
      "c": 100,
      "edge_front": 6.26,
-     "edge_back": -3.21,
+     "edge_back": -3.01,
      "ok": false,
      "full": {
-      "cagr": 10.38,
+      "cagr": 10.69,
       "mdd": -59.8,
-      "hold_cagr": 8.66,
+      "hold_cagr": 8.86,
       "hold_mdd": -77.9,
-      "sw_y": 1.5,
-      "cash_pct": 15.0
+      "sw_y": 1.4,
+      "cash_pct": 14.9
      }
     },
     "grid": [
@@ -1572,14 +1572,14 @@
       "T": 3,
       "c": 50,
       "edge_front": 3.15,
-      "edge_back": -3.57,
+      "edge_back": -3.79,
       "ok": false,
       "full": {
-       "cagr": 8.5,
+       "cagr": 8.6,
        "mdd": -48.8,
-       "hold_cagr": 8.66,
+       "hold_cagr": 8.86,
        "hold_mdd": -77.9,
-       "sw_y": 2.6,
+       "sw_y": 2.5,
        "cash_pct": 49.0
       }
      },
@@ -1587,14 +1587,14 @@
       "T": 3,
       "c": 100,
       "edge_front": 4.53,
-      "edge_back": -7.77,
+      "edge_back": -8.2,
       "ok": false,
       "full": {
-       "cagr": 7.03,
+       "cagr": 7.02,
        "mdd": -18.9,
-       "hold_cagr": 8.66,
+       "hold_cagr": 8.86,
        "hold_mdd": -77.9,
-       "sw_y": 2.6,
+       "sw_y": 2.5,
        "cash_pct": 49.0
       }
      },
@@ -1602,12 +1602,12 @@
       "T": 4.5,
       "c": 50,
       "edge_front": 2.46,
-      "edge_back": -1.51,
+      "edge_back": -1.73,
       "ok": false,
       "full": {
-       "cagr": 9.24,
+       "cagr": 9.34,
        "mdd": -65.7,
-       "hold_cagr": 8.66,
+       "hold_cagr": 8.86,
        "hold_mdd": -77.9,
        "sw_y": 2.8,
        "cash_pct": 24.5
@@ -1617,12 +1617,12 @@
       "T": 4.5,
       "c": 100,
       "edge_front": 3.55,
-      "edge_back": -3.51,
+      "edge_back": -3.95,
       "ok": false,
       "full": {
        "cagr": 8.84,
        "mdd": -56.8,
-       "hold_cagr": 8.66,
+       "hold_cagr": 8.86,
        "hold_mdd": -77.9,
        "sw_y": 2.8,
        "cash_pct": 24.5
@@ -1632,30 +1632,30 @@
       "T": 6,
       "c": 50,
       "edge_front": 3.62,
-      "edge_back": -1.45,
+      "edge_back": -1.35,
       "ok": false,
       "full": {
-       "cagr": 9.88,
+       "cagr": 10.13,
        "mdd": -68.7,
-       "hold_cagr": 8.66,
+       "hold_cagr": 8.86,
        "hold_mdd": -77.9,
-       "sw_y": 1.5,
-       "cash_pct": 15.0
+       "sw_y": 1.4,
+       "cash_pct": 14.9
       }
      },
      {
       "T": 6,
       "c": 100,
       "edge_front": 6.26,
-      "edge_back": -3.21,
+      "edge_back": -3.01,
       "ok": false,
       "full": {
-       "cagr": 10.38,
+       "cagr": 10.69,
        "mdd": -59.8,
-       "hold_cagr": 8.66,
+       "hold_cagr": 8.86,
        "hold_mdd": -77.9,
-       "sw_y": 1.5,
-       "cash_pct": 15.0
+       "sw_y": 1.4,
+       "cash_pct": 14.9
       }
      },
      {
@@ -1665,9 +1665,9 @@
       "edge_back": -1.02,
       "ok": false,
       "full": {
-       "cagr": 9.01,
+       "cagr": 9.21,
        "mdd": -75.8,
-       "hold_cagr": 8.66,
+       "hold_cagr": 8.86,
        "hold_mdd": -77.9,
        "sw_y": 0.9,
        "cash_pct": 6.9
@@ -1680,9 +1680,9 @@
       "edge_back": -2.22,
       "ok": false,
       "full": {
-       "cagr": 8.94,
+       "cagr": 9.14,
        "mdd": -74.4,
-       "hold_cagr": 8.66,
+       "hold_cagr": 8.86,
        "hold_mdd": -77.9,
        "sw_y": 0.9,
        "cash_pct": 6.9
@@ -1695,9 +1695,9 @@
       "edge_back": -0.65,
       "ok": false,
       "full": {
-       "cagr": 7.62,
+       "cagr": 7.83,
        "mdd": -81.3,
-       "hold_cagr": 8.66,
+       "hold_cagr": 8.86,
        "hold_mdd": -77.9,
        "sw_y": 0.4,
        "cash_pct": 2.0
@@ -1710,9 +1710,9 @@
       "edge_back": -1.41,
       "ok": false,
       "full": {
-       "cagr": 6.49,
+       "cagr": 6.69,
        "mdd": -84.3,
-       "hold_cagr": 8.66,
+       "hold_cagr": 8.86,
        "hold_mdd": -77.9,
        "sw_y": 0.4,
        "cash_pct": 2.0
@@ -1725,9 +1725,9 @@
       "edge_back": 0.0,
       "ok": false,
       "full": {
-       "cagr": 8.66,
+       "cagr": 8.86,
        "mdd": -77.9,
-       "hold_cagr": 8.66,
+       "hold_cagr": 8.86,
        "hold_mdd": -77.9,
        "sw_y": 0.0,
        "cash_pct": 0.0
@@ -1740,9 +1740,9 @@
       "edge_back": 0.0,
       "ok": false,
       "full": {
-       "cagr": 8.66,
+       "cagr": 8.86,
        "mdd": -77.9,
-       "hold_cagr": 8.66,
+       "hold_cagr": 8.86,
        "hold_mdd": -77.9,
        "sw_y": 0.0,
        "cash_pct": 0.0
@@ -1769,24 +1769,24 @@
       "cash_pct": 23.9
      },
      "back": {
-      "cagr": 7.21,
+      "cagr": 7.05,
       "mdd": -48.3,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
-      "sw_y": 1.7,
-      "cash_pct": 10.5
+      "sw_y": 1.8,
+      "cash_pct": 10.6
      },
      "full": {
-      "cagr": 9.31,
+      "cagr": 9.22,
       "mdd": -48.3,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
-      "sw_y": 1.9,
+      "sw_y": 2.0,
       "cash_pct": 17.3
      },
      "edge_front": 1.42,
-     "edge_back": 0.24,
-     "ok": true
+     "edge_back": -0.04,
+     "ok": false
     },
     {
      "T": 3,
@@ -1801,24 +1801,24 @@
       "cash_pct": 23.9
      },
      "back": {
-      "cagr": 7.26,
-      "mdd": -48.4,
-      "hold_cagr": 6.97,
+      "cagr": 6.81,
+      "mdd": -50.0,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
-      "sw_y": 1.7,
-      "cash_pct": 10.5
+      "sw_y": 1.8,
+      "cash_pct": 10.6
      },
      "full": {
-      "cagr": 9.57,
-      "mdd": -48.4,
-      "hold_cagr": 8.48,
+      "cagr": 9.34,
+      "mdd": -50.0,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
-      "sw_y": 1.9,
+      "sw_y": 2.0,
       "cash_pct": 17.3
      },
      "edge_front": 1.91,
-     "edge_back": 0.29,
-     "ok": true
+     "edge_back": -0.28,
+     "ok": false
     },
     {
      "T": 4.5,
@@ -1833,17 +1833,17 @@
       "cash_pct": 6.5
      },
      "back": {
-      "cagr": 6.84,
+      "cagr": 6.96,
       "mdd": -47.8,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 1.0,
       "cash_pct": 1.4
      },
      "full": {
-      "cagr": 8.86,
+      "cagr": 8.92,
       "mdd": -56.0,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.8,
       "cash_pct": 4.0
@@ -1865,17 +1865,17 @@
       "cash_pct": 6.5
      },
      "back": {
-      "cagr": 6.69,
+      "cagr": 6.81,
       "mdd": -47.1,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 1.0,
       "cash_pct": 1.4
      },
      "full": {
-      "cagr": 9.05,
+      "cagr": 9.11,
       "mdd": -56.5,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.8,
       "cash_pct": 4.0
@@ -1897,17 +1897,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 7.07,
+      "cagr": 7.19,
       "mdd": -47.8,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 0.3,
       "cash_pct": 0.1
      },
      "full": {
-      "cagr": 8.53,
+      "cagr": 8.6,
       "mdd": -55.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.1,
       "cash_pct": 0.1
@@ -1929,23 +1929,23 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 7.17,
+      "cagr": 7.3,
       "mdd": -47.1,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 0.3,
       "cash_pct": 0.1
      },
      "full": {
-      "cagr": 8.59,
+      "cagr": 8.65,
       "mdd": -55.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.1,
       "cash_pct": 0.1
      },
      "edge_front": 0.0,
-     "edge_back": 0.2,
+     "edge_back": 0.21,
      "ok": false
     },
     {
@@ -1961,17 +1961,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 6.97,
+      "cagr": 7.09,
       "mdd": -48.5,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.48,
+      "cagr": 8.54,
       "mdd": -55.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -1993,17 +1993,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 6.97,
+      "cagr": 7.09,
       "mdd": -48.5,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.48,
+      "cagr": 8.54,
       "mdd": -55.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -2025,17 +2025,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 6.97,
+      "cagr": 7.09,
       "mdd": -48.5,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.48,
+      "cagr": 8.54,
       "mdd": -55.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -2057,17 +2057,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 6.97,
+      "cagr": 7.09,
       "mdd": -48.5,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.48,
+      "cagr": 8.54,
       "mdd": -55.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -2089,23 +2089,23 @@
       "cash_pct": 17.1
      },
      "back": {
-      "cagr": 7.34,
+      "cagr": 7.18,
       "mdd": -48.3,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
-      "sw_y": 1.5,
+      "sw_y": 1.6,
       "cash_pct": 10.4
      },
      "full": {
-      "cagr": 9.68,
+      "cagr": 9.6,
       "mdd": -48.3,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 1.7,
-      "cash_pct": 13.7
+      "cash_pct": 13.8
      },
      "edge_front": 2.05,
-     "edge_back": 0.37,
+     "edge_back": 0.09,
      "ok": true
     },
     {
@@ -2121,24 +2121,24 @@
       "cash_pct": 17.1
      },
      "back": {
-      "cagr": 7.51,
-      "mdd": -48.4,
-      "hold_cagr": 6.97,
+      "cagr": 7.06,
+      "mdd": -50.0,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
-      "sw_y": 1.5,
+      "sw_y": 1.6,
       "cash_pct": 10.4
      },
      "full": {
-      "cagr": 10.4,
-      "mdd": -48.4,
-      "hold_cagr": 8.48,
+      "cagr": 10.17,
+      "mdd": -50.0,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 1.7,
-      "cash_pct": 13.7
+      "cash_pct": 13.8
      },
      "edge_front": 3.33,
-     "edge_back": 0.54,
-     "ok": true
+     "edge_back": -0.03,
+     "ok": false
     },
     {
      "T": 4.5,
@@ -2153,17 +2153,17 @@
       "cash_pct": 6.5
      },
      "back": {
-      "cagr": 6.84,
+      "cagr": 6.96,
       "mdd": -47.8,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 1.0,
       "cash_pct": 1.4
      },
      "full": {
-      "cagr": 8.86,
+      "cagr": 8.92,
       "mdd": -56.0,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.8,
       "cash_pct": 4.0
@@ -2185,17 +2185,17 @@
       "cash_pct": 6.5
      },
      "back": {
-      "cagr": 6.69,
+      "cagr": 6.81,
       "mdd": -47.1,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 1.0,
       "cash_pct": 1.4
      },
      "full": {
-      "cagr": 9.05,
+      "cagr": 9.11,
       "mdd": -56.5,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.8,
       "cash_pct": 4.0
@@ -2217,17 +2217,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 7.07,
+      "cagr": 7.19,
       "mdd": -47.8,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 0.3,
       "cash_pct": 0.1
      },
      "full": {
-      "cagr": 8.53,
+      "cagr": 8.6,
       "mdd": -55.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.1,
       "cash_pct": 0.1
@@ -2249,23 +2249,23 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 7.17,
+      "cagr": 7.3,
       "mdd": -47.1,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 0.3,
       "cash_pct": 0.1
      },
      "full": {
-      "cagr": 8.59,
+      "cagr": 8.65,
       "mdd": -55.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.1,
       "cash_pct": 0.1
      },
      "edge_front": 0.0,
-     "edge_back": 0.2,
+     "edge_back": 0.21,
      "ok": false
     },
     {
@@ -2281,17 +2281,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 6.97,
+      "cagr": 7.09,
       "mdd": -48.5,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.48,
+      "cagr": 8.54,
       "mdd": -55.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -2313,17 +2313,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 6.97,
+      "cagr": 7.09,
       "mdd": -48.5,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.48,
+      "cagr": 8.54,
       "mdd": -55.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -2345,17 +2345,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 6.97,
+      "cagr": 7.09,
       "mdd": -48.5,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.48,
+      "cagr": 8.54,
       "mdd": -55.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -2377,17 +2377,17 @@
       "cash_pct": 0.0
      },
      "back": {
-      "cagr": 6.97,
+      "cagr": 7.09,
       "mdd": -48.5,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 0.0,
       "cash_pct": 0.0
      },
      "full": {
-      "cagr": 8.48,
+      "cagr": 8.54,
       "mdd": -55.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.0,
       "cash_pct": 0.0
@@ -2402,18 +2402,18 @@
     "c": 100,
     "confirm": true,
     "edge_front": 3.33,
-    "edge_back": 0.54,
-    "ok": true,
+    "edge_back": -0.03,
+    "ok": false,
     "full": {
-     "cagr": 10.4,
-     "mdd": -48.4,
-     "hold_cagr": 8.48,
+     "cagr": 10.17,
+     "mdd": -50.0,
+     "hold_cagr": 8.54,
      "hold_mdd": -55.7,
      "sw_y": 1.7,
-     "cash_pct": 13.7
+     "cash_pct": 13.8
     }
    },
-   "n_ok": 4,
+   "n_ok": 1,
    "free": {
     "n_ok": 2,
     "pick": {
@@ -2423,9 +2423,9 @@
      "edge_back": -0.45,
      "ok": false,
      "full": {
-      "cagr": 10.18,
+      "cagr": 10.24,
       "mdd": -52.3,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.8,
       "cash_pct": 7.3
@@ -2436,12 +2436,12 @@
       "T": 3,
       "c": 50,
       "edge_front": 2.18,
-      "edge_back": -1.43,
+      "edge_back": -1.49,
       "ok": false,
       "full": {
-       "cagr": 8.92,
+       "cagr": 8.95,
        "mdd": -38.6,
-       "hold_cagr": 8.48,
+       "hold_cagr": 8.54,
        "hold_mdd": -55.7,
        "sw_y": 2.5,
        "cash_pct": 49.2
@@ -2451,12 +2451,12 @@
       "T": 3,
       "c": 100,
       "edge_front": 2.54,
-      "edge_back": -3.42,
+      "edge_back": -3.54,
       "ok": false,
       "full": {
-       "cagr": 8.16,
+       "cagr": 8.15,
        "mdd": -38.6,
-       "hold_cagr": 8.48,
+       "hold_cagr": 8.54,
        "hold_mdd": -55.7,
        "sw_y": 2.5,
        "cash_pct": 49.2
@@ -2466,60 +2466,60 @@
       "T": 4.5,
       "c": 50,
       "edge_front": 2.36,
-      "edge_back": 0.27,
+      "edge_back": 0.21,
       "ok": true,
       "full": {
-       "cagr": 9.79,
+       "cagr": 9.81,
        "mdd": -49.6,
-       "hold_cagr": 8.48,
+       "hold_cagr": 8.54,
        "hold_mdd": -55.7,
        "sw_y": 2.8,
-       "cash_pct": 24.4
+       "cash_pct": 24.5
       }
      },
      {
       "T": 4.5,
       "c": 100,
       "edge_front": 3.52,
-      "edge_back": 0.19,
+      "edge_back": 0.06,
       "ok": true,
       "full": {
        "cagr": 10.31,
        "mdd": -48.3,
-       "hold_cagr": 8.48,
+       "hold_cagr": 8.54,
        "hold_mdd": -55.7,
        "sw_y": 2.8,
-       "cash_pct": 24.4
+       "cash_pct": 24.5
       }
      },
      {
       "T": 6,
       "c": 50,
       "edge_front": 1.01,
-      "edge_back": -0.24,
+      "edge_back": -0.41,
       "ok": false,
       "full": {
-       "cagr": 8.86,
+       "cagr": 8.83,
        "mdd": -56.1,
-       "hold_cagr": 8.48,
+       "hold_cagr": 8.54,
        "hold_mdd": -55.7,
        "sw_y": 1.5,
-       "cash_pct": 15.0
+       "cash_pct": 14.9
       }
      },
      {
       "T": 6,
       "c": 100,
       "edge_front": 1.14,
-      "edge_back": -0.67,
+      "edge_back": -1.0,
       "ok": false,
       "full": {
-       "cagr": 8.7,
+       "cagr": 8.6,
        "mdd": -62.4,
-       "hold_cagr": 8.48,
+       "hold_cagr": 8.54,
        "hold_mdd": -55.7,
        "sw_y": 1.5,
-       "cash_pct": 15.0
+       "cash_pct": 14.9
       }
      },
      {
@@ -2529,9 +2529,9 @@
       "edge_back": -0.18,
       "ok": false,
       "full": {
-       "cagr": 9.48,
+       "cagr": 9.54,
        "mdd": -52.3,
-       "hold_cagr": 8.48,
+       "hold_cagr": 8.54,
        "hold_mdd": -55.7,
        "sw_y": 0.8,
        "cash_pct": 7.3
@@ -2544,9 +2544,9 @@
       "edge_back": -0.45,
       "ok": false,
       "full": {
-       "cagr": 10.18,
+       "cagr": 10.24,
        "mdd": -52.3,
-       "hold_cagr": 8.48,
+       "hold_cagr": 8.54,
        "hold_mdd": -55.7,
        "sw_y": 0.8,
        "cash_pct": 7.3
@@ -2556,12 +2556,12 @@
       "T": 9,
       "c": 50,
       "edge_front": -0.69,
-      "edge_back": -0.02,
+      "edge_back": -0.01,
       "ok": false,
       "full": {
-       "cagr": 8.13,
+       "cagr": 8.19,
        "mdd": -57.1,
-       "hold_cagr": 8.48,
+       "hold_cagr": 8.54,
        "hold_mdd": -55.7,
        "sw_y": 0.4,
        "cash_pct": 2.0
@@ -2574,9 +2574,9 @@
       "edge_back": -0.1,
       "ok": false,
       "full": {
-       "cagr": 7.71,
+       "cagr": 7.77,
        "mdd": -60.3,
-       "hold_cagr": 8.48,
+       "hold_cagr": 8.54,
        "hold_mdd": -55.7,
        "sw_y": 0.4,
        "cash_pct": 2.0
@@ -2589,9 +2589,9 @@
       "edge_back": 0.0,
       "ok": false,
       "full": {
-       "cagr": 8.48,
+       "cagr": 8.54,
        "mdd": -55.7,
-       "hold_cagr": 8.48,
+       "hold_cagr": 8.54,
        "hold_mdd": -55.7,
        "sw_y": 0.0,
        "cash_pct": 0.0
@@ -2604,9 +2604,9 @@
       "edge_back": 0.0,
       "ok": false,
       "full": {
-       "cagr": 8.48,
+       "cagr": 8.54,
        "mdd": -55.7,
-       "hold_cagr": 8.48,
+       "hold_cagr": 8.54,
        "hold_mdd": -55.7,
        "sw_y": 0.0,
        "cash_pct": 0.0
@@ -2625,20 +2625,20 @@
       "cash_pct": 35.9
      },
      "back": {
-      "cagr": 8.07,
+      "cagr": 8.06,
       "mdd": -33.7,
-      "hold_cagr": 6.97,
+      "hold_cagr": 7.09,
       "hold_mdd": -48.5,
       "sw_y": 0.7,
-      "cash_pct": 21.1
+      "cash_pct": 21.2
      },
      "full": {
-      "cagr": 8.88,
+      "cagr": 8.87,
       "mdd": -33.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 0.8,
-      "cash_pct": 28.5
+      "cash_pct": 28.6
      }
     },
     "best_plus": {
@@ -2650,7 +2650,7 @@
      "full": {
       "cagr": 10.18,
       "mdd": -28.7,
-      "hold_cagr": 8.48,
+      "hold_cagr": 8.54,
       "hold_mdd": -55.7,
       "sw_y": 1.1,
       "cash_pct": 30.1
@@ -2746,18 +2746,18 @@
    "max": 6.0,
    "max_d": "2026-10-16",
    "trough": {
-    "d": "2026-11-20",
-    "dd": -11.6
+    "d": "2026-12-15",
+    "dd": -11.8
    },
    "3": {
     "d": "2026-10-16",
     "dd": -2.0,
-    "then": -9.8
+    "then": -10.0
    },
    "6": {
     "d": "2026-10-16",
     "dd": -2.0,
-    "then": -9.8
+    "then": -10.0
    }
   }
  ],
@@ -4104,12 +4104,12 @@
   ],
   [
    "2026-12",
-   4.0
+   3.0
   ]
  ],
- "free_now": 5.0,
+ "free_now": 4.5,
  "free_dist": {
-  "4.5": 18.8,
+  "4.5": 18.9,
   "6": 10.6,
   "7.5": 5.1,
   "9": 1.1
