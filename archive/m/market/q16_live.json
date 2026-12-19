@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18 07:25",
+ "at": "2026-12-19 07:25",
  "rules": {
   "cust": {
    "th": 7.0,
@@ -582,6 +582,15 @@
   },
   {
    "src": "ins",
+   "code": "TRTX",
+   "name": "TRTX",
+   "mkt": "US",
+   "d": "2026-11-18",
+   "score": 18.1,
+   "note": "기회형 내부자 3명 · 306천 달러 (10일 안 공시)"
+  },
+  {
+   "src": "ins",
    "code": "HAWK",
    "name": "HAWK",
    "mkt": "US",
@@ -852,21 +861,21 @@
   },
   {
    "src": "ins",
-   "code": "TSM",
-   "name": "TSM",
-   "mkt": "US",
-   "d": "2026-11-10",
-   "score": 18.8,
-   "note": "기회형 내부자 3명 · 376천 달러 (10일 안 공시)"
-  },
-  {
-   "src": "ins",
    "code": "FUN",
    "name": "FUN",
    "mkt": "US",
    "d": "2026-11-10",
    "score": 30,
    "note": "기회형 내부자 3명 · 15,066천 달러 (10일 안 공시)"
+  },
+  {
+   "src": "ins",
+   "code": "TSM",
+   "name": "TSM",
+   "mkt": "US",
+   "d": "2026-11-10",
+   "score": 18.1,
+   "note": "기회형 내부자 3명 · 308천 달러 (10일 안 공시)"
   },
   {
    "src": "ins",
@@ -906,21 +915,21 @@
   },
   {
    "src": "ins",
-   "code": "LKQ",
-   "name": "LKQ",
-   "mkt": "US",
-   "d": "2026-11-06",
-   "score": 22.9,
-   "note": "기회형 내부자 3명 · 793천 달러 (10일 안 공시)"
-  },
-  {
-   "src": "ins",
    "code": "MTDR",
    "name": "MTDR",
    "mkt": "US",
    "d": "2026-11-06",
    "score": 16.8,
    "note": "기회형 내부자 3명 · 177천 달러 (10일 안 공시)"
+  },
+  {
+   "src": "ins",
+   "code": "LKQ",
+   "name": "LKQ",
+   "mkt": "US",
+   "d": "2026-11-06",
+   "score": 22.9,
+   "note": "기회형 내부자 3명 · 793천 달러 (10일 안 공시)"
   },
   {
    "src": "ins",
@@ -1076,6 +1085,8 @@
    "note": "기회형 내부자 3명 · 267천 달러 (10일 안 공시)"
   }
  ],
- "errors": [],
+ "errors": [
+  "openinsider: ReadTimeout(ReadTimeoutError(\"HTTPConnectionPool(host='openinsider.com', port=80): Read timed out. (read timeout=60)\"))"
+ ],
  "note": "🔌 고객사→납품사(Q16-2) · 🕵 내부자 기회형 매수(Q16-5) 매일 신호 — 킥에 들어갈지는 과거 검증 판정(market/q16_bt.json)대로"
 }
