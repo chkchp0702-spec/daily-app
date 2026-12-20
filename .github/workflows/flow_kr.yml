@@ -23,8 +23,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q yfinance pandas numpy   # 🔝 12/20 1년 고점 값(hi52)
+      - run: pip install -q yfinance pandas numpy   # 🔝 12/20 1년 고점 값(hi_kr.py)
       - name: 수급 모으기
-        run: python flow_kr.py
+        run: python -u flow_kr.py
+      - name: 1년 고점 값 붙이기
+        run: timeout 480 python -u hi_kr.py || echo "hi_kr 건너뜀"
       - name: 저장
         run: bash scripts/push.sh "flow_kr $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/flow_kr.json archive/x/sent.json

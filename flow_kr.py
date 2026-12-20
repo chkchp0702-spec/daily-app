@@ -140,44 +140,6 @@ def reversal_push(out):
     print("수급 반전 알림", n, "명")
 
 
-def hi52(S):
-    """🔝 12/20 「1년 고점 5% 안」 칸용 — 종목마다 야후 1년 종가(수정주가)로 「지금 ÷ 1년 최고 종가 − 1」(%) · 지수 20일 등락
-    실패해도 수급 자료는 그대로 저장(값만 빠짐 → 앱은 그 칸을 안 그림). 검증: market/lab/k1220_pickrank (센 업종 · 20일 + · 지수보다 셈 · 고점 5% 안)"""
-    try:
-        import yfinance as yf
-    except Exception as e:
-        print("hi52: yfinance 없음", e); return {}, {}
-    sym = {s["c"]: s["c"] + (".KQ" if s["m"] == "Q" else ".KS") for s in S}
-    hd, ix = {}, {}
-    tks = list(sym.values())
-    for i in range(0, len(tks), 50):
-        part = tks[i:i + 50]
-        try:
-            df = yf.download(part, period="1y", interval="1d", auto_adjust=True, progress=False, group_by="ticker", threads=True)
-        except Exception as e:
-            print("hi52 묶음 실패", part[:2], str(e)[:80]); continue
-        for t in part:
-            try:
-                col = df[t]["Close"].dropna()
-                if len(col) < 120:
-                    continue
-                v = (float(col.iloc[-1]) / float(col.max()) - 1) * 100
-                if -95 < v <= 0.0001:
-                    hd[t[:6]] = round(min(v, 0.0), 1)
-            except Exception:
-                pass
-    for k, t in (("P", "^KS11"), ("Q", "^KQ11")):
-        try:
-            c = yf.download(t, period="3mo", interval="1d", auto_adjust=False, progress=False, threads=False)["Close"].dropna()
-            c = c.iloc[:, 0] if hasattr(c, "columns") else c
-            if len(c) > 21:
-                ix[k] = round((float(c.iloc[-1]) / float(c.iloc[-21]) - 1) * 100, 1)
-        except Exception as e:
-            print("hi52 지수 실패", t, str(e)[:80])
-    print("hi52: 고점 값", len(hd), "/", len(S), "· 지수 20일", ix)
-    return hd, ix
-
-
 def main():
     SEC = sectors()
     uni = universe()
@@ -224,20 +186,10 @@ def main():
     S = [s for s in S if s["d"] == day]
     for s in S:
         s.pop("d")
-    try:
-        HD, IX = hi52(S)
-    except Exception as e:
-        print("hi52 실패", e); HD, IX = {}, {}
-    if len(HD) >= 150:   # 절반도 못 받으면 싣지 않음(빠진 종목이 「고점 근처 아님」으로 읽히지 않게)
-        for s in S:
-            if s["c"] in HD:
-                s["hd"] = HD[s["c"]]
     M, mkeys = market()
     out = {"v": 1, "at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "day": day, "n": len(S), "bad": bad,
            "note": "금액 = 순매수 수량 × 그날 종가(억원, 어림) · 시총 상위 300 · 사는 신호 아님(10/28 10년 검증)",
            "mkt": M, "stocks": S, "keys": {"stock": kseen, "mkt": mkeys}}
-    if len(HD) >= 150 and IX:
-        out["ix20"] = IX   # 코스피·코스닥 20일 등락(야후) — 🔝 칸 「지수보다 센 것」 조건용
     # 🏭 업종별 합계 (5일·20일)
     G = {}
     for s in S:
