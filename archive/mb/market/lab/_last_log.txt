@@ -1,49 +1,5 @@
-=== src/lab/k1220_pickrank.py 2026-12-20 04:18:09 KST
-받음 40 / 181 → 40
-받음 80 / 181 → 80
-받음 120 / 181 → 120
-받음 160 / 181 → 160
-받음 181 / 181 → 181
-us 끝
-받음 40 / 295 → 40
-받음 80 / 295 → 80
-받음 120 / 295 → 120
-받음 160 / 295 → 160
-받음 200 / 295 → 200
-받음 240 / 295 → 240
-받음 280 / 295 → 279
-받음 295 / 295 → 293
-kr 끝
-받음 40 / 100 → 39
-받음 80 / 100 → 79
-받음 100 / 100 → 97
-cn 끝
-us now {'n': 230, 'ex': 0.61, 'ex_med': -0.3, 'win': 49, 'raw': 1.09, 'up': 50, 'bad10': -12.4, 't': 0.41} None None
-us div {'n': 230, 'ex': 0.42, 'ex_med': -0.39, 'win': 48, 'raw': 0.9, 'up': 55, 'bad10': -12.8, 't': 0.39} {'n': 230, 'diff': -0.19, 'better': 36} False
-us cap {'n': 229, 'ex': -0.43, 'ex_med': -0.32, 'win': 48, 'raw': 0.1, 'up': 48, 'bad10': -11.1, 't': -0.39} {'n': 229, 'diff': -1.13, 'better': 21} False
-us divcap {'n': 229, 'ex': -0.48, 'ex_med': -0.5, 'win': 46, 'raw': 0.05, 'up': 52, 'bad10': -11.0, 't': -0.11} {'n': 229, 'diff': -1.18, 'better': 42} False
-us rest {'n': 187, 'ex': -0.16, 'ex_med': -0.27, 'win': 49, 'raw': 0.29, 'up': 52, 'bad10': -13.1, 't': 0.06} {'n': 187, 'diff': -0.75, 'better': 44} False
-us hi {'n': 186, 'ex': -0.47, 'ex_med': -0.43, 'win': 47, 'raw': 0.07, 'up': 55, 'bad10': -9.8, 't': 0.25} {'n': 186, 'diff': -0.82, 'better': 46} False
-us r60 {'n': 230, 'ex': 0.07, 'ex_med': 0.63, 'win': 52, 'raw': 0.55, 'up': 53, 'bad10': -11.7, 't': -2.26} {'n': 230, 'diff': -0.54, 'better': 48} False
-us smooth {'n': 230, 'ex': -0.55, 'ex_med': -0.45, 'win': 46, 'raw': -0.07, 'up': 52, 'bad10': -11.5, 't': -1.27} {'n': 230, 'diff': -1.16, 'better': 36} False
-us weak20 {'n': 230, 'ex': 0.62, 'ex_med': 0.47, 'win': 54, 'raw': 1.1, 'up': 54, 'bad10': -8.5, 't': 1.08} {'n': 230, 'diff': 0.01, 'better': 50} False
-us all {'n': 230, 'ex': -0.27, 'ex_med': -0.21, 'win': 47, 'raw': 0.21, 'up': 53, 'bad10': -7.4, 't': -0.87} {'n': 230, 'diff': -0.88, 'better': 48} False
-us grp {'n': 230, 'ex': -0.03, 'ex_med': -0.23, 'win': 49, 'raw': 0.44, 'up': 52, 'bad10': -6.5, 't': -1.09} {'n': 230, 'diff': -0.65, 'better': 49} False
-kr now {'n': 369, 'ex': -0.29, 'ex_med': -1.16, 'win': 43, 'raw': 0.21, 'up': 49, 'bad10': -10.8, 't': -1.08} None None
-kr div {'n': 369, 'ex': -0.23, 'ex_med': -1.08, 'win': 44, 'raw': 0.28, 'up': 49, 'bad10': -10.6, 't': -1.0} {'n': 369, 'diff': 0.06, 'better': 33} False
-kr cap {'n': 369, 'ex': 0.23, 'ex_med': -0.63, 'win': 47, 'raw': 0.64, 'up': 51, 'bad10': -9.0, 't': -0.25} {'n': 369, 'diff': 0.52, 'better': 29} False
-kr divcap {'n': 369, 'ex': 0.28, 'ex_med': -0.6, 'win': 47, 'raw': 0.72, 'up': 50, 'bad10': -8.7, 't': 0.52} {'n': 369, 'diff': 0.57, 'better': 45} False
-kr rest {'n': 323, 'ex': 0.51, 'ex_med': -0.79, 'win': 47, 'raw': 0.76, 'up': 51, 'bad10': -8.4, 't': 1.2} {'n': 323, 'diff': 0.58, 'better': 54} False
-kr hi {'n': 309, 'ex': 1.88, 'ex_med': 0.15, 'win': 50, 'raw': 2.06, 'up': 56, 'bad10': -8.4, 't': 0.98} {'n': 309, 'diff': 1.98, 'better': 52} True
-kr r60 {'n': 369, 'ex': -0.04, 'ex_med': -1.66, 'win': 42, 'raw': 0.45, 'up': 46, 'bad10': -11.2, 't': -1.56} {'n': 369, 'diff': 0.25, 'better': 44} False
-kr smooth {'n': 369, 'ex': 0.03, 'ex_med': -0.75, 'win': 44, 'raw': 0.58, 'up': 52, 'bad10': -8.8, 't': -0.83} {'n': 369, 'diff': 0.32, 'better': 40} False
-kr weak20 {'n': 369, 'ex': -0.13, 'ex_med': -0.23, 'win': 49, 'raw': 0.38, 'up': 53, 'bad10': -7.9, 't': 0.75} {'n': 369, 'diff': 0.15, 'better': 48} False
-kr all {'n': 369, 'ex': -0.11, 'ex_med': -0.1, 'win': 49, 'raw': 0.39, 'up': 53, 'bad10': -5.5, 't': -1.0} {'n': 369, 'diff': 0.18, 'better': 50} False
-kr grp {'n': 369, 'ex': 0.45, 'ex_med': 0.2, 'win': 53, 'raw': 0.95, 'up': 58, 'bad10': -3.9, 't': 0.52} {'n': 369, 'diff': 0.74, 'better': 55} True
-cn now {'n': 399, 'ex': -1.59, 'ex_med': -1.03, 'win': 43, 'raw': -0.08, 'up': 46, 'bad10': -12.6, 't': -1.52} {'n': 37, 'ex': -10.23, 'ex_med': -8.76, 'win': 22, 'raw': -7.58, 'up': 32, 'bad10': -26.4, 't': -2.85}
-cn norun {'n': 379, 'ex': -0.77, 'ex_med': -0.61, 'win': 46, 'raw': 0.88, 'up': 49, 'bad10': -11.2, 't': -2.5} {'n': 34, 'ex': -8.86, 'ex_med': -8.2, 'win': 29, 'raw': -5.94, 'up': 35, 'bad10': -25.2, 't': -2.58}
-cn a20 {'n': 368, 'ex': -1.59, 'ex_med': -0.84, 'win': 43, 'raw': -0.05, 'up': 46, 'bad10': -12.6, 't': -2.25} {'n': 35, 'ex': -9.1, 'ex_med': -9.88, 'win': 23, 'raw': -6.17, 'up': 40, 'bad10': -23.0, 't': -3.25}
-cn both {'n': 353, 'ex': -0.84, 'ex_med': -0.58, 'win': 46, 'raw': 0.97, 'up': 48, 'bad10': -11.5, 't': -2.18} {'n': 33, 'ex': -8.67, 'ex_med': -8.87, 'win': 27, 'raw': -5.76, 'up': 39, 'bad10': -26.0, 't': -2.66}
-cn early {'n': 319, 'ex': 0.13, 'ex_med': -0.6, 'win': 48, 'raw': 2.27, 'up': 51, 'bad10': -9.8, 't': 0.91} {'n': 29, 'ex': -5.11, 'ex_med': -5.98, 'win': 31, 'raw': -0.16, 'up': 45, 'bad10': -17.6, 't': -1.7}
-cn pool {'n': 700, 'ex': 0.0, 'ex_med': 0.0, 'win': 0, 'raw': 1.73, 'up': 57, 'bad10': 0.0, 't': None} {'n': 92, 'ex': 0.0, 'ex_med': 0.0, 'win': 0, 'raw': 2.3, 'up': 65, 'bad10': 0.0, 't': None}
+=== src/lab/k1211_shelter.py 2026-12-20 23:42:09 KST
+/tmp/tmp.31EeKYW9ss/r/src/lab/k1211_shelter.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  R = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "ok": False, "steps": []}
+{"at": "2026-12-20 23:42 UTC", "ok": true, "steps": [["clone", 0, "dating files:  97% (189/194)\nUpdating files:  98% (191/194)\nUpdating files:  99% (193/194)\nUpdating files: 100% (194/194)\nUpdating files: 100% (194/194), done.\n"], ["sparse", 0, ""]], "free_gb": 41.6, "sha": "111d756", "files": 1834, "mb": 103.1, "ver": "20261220d"}
 === 끝 코드=0
