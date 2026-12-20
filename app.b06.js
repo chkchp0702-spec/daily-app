@@ -3409,8 +3409,8 @@ __bk(65);
     return '<details class="ub-r ' + col + '"><summary>' +
       '<span class="ub-n">' + (FL[m.nat] || "") + ' <b>' + e(m.name) + '</b><small class="' + ddc + '">' + sg(m.dd, 0) + '</small></span>' +
       '<span class="ub-v"><b>' + (st == null ? "–" : st + "%") + '</b><i class="ub-bar"><i style="width:' + (st || 0) + '%"></i></i></span>' +
-      '<span class="ub-nx">' + (nx.ok ? "✓ " : "다시 늘리는 때 · ") + e(nx.t) + (nx.d != null ? ' <em>' + (nx.d > 0 ? "+" : "") + nx.d.toFixed(1).replace("-", "−") + '%</em>' : '') + '</span></summary>' +
-      '<div class="ub-x">' + (a.shape_name ? '<p class="ub-sh">🧱 지금 꼴: <b>' + e(a.shape_name) + '</b> — ' + e(a.rule || "") + '</p>' : '') + (body || "") + '</div></details>';
+      '<span class="ub-nx">' + (st > 0 && window.__edge && __edge(m) ? '<b class="ub-eg">🪢 선에 걸침 ' + __edge(m).d.toFixed(1) + '% 위</b> · ' : '') + (nx.ok ? "✓ " : "다시 늘리는 때 · ") + e(nx.t) + (nx.d != null ? ' <em>' + (nx.d > 0 ? "+" : "") + nx.d.toFixed(1).replace("-", "−") + '%</em>' : '') + '</span></summary>' +
+      '<div class="ub-x">' + (st > 0 && window.__edge && __edge(m) ? '<p class="ub-p ub-egt">🪢 ' + e(__edge(m).tip) + '</p>' : '') + (a.shape_name ? '<p class="ub-sh">🧱 지금 꼴: <b>' + e(a.shape_name) + '</b> — ' + e(a.rule || "") + '</p>' : '') + (body || "") + '</div></details>';
   }
   function unifiedHtml(B){
     methHtml(B);   // BODY 채우기(설명 글)

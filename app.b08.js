@@ -2180,6 +2180,23 @@ __bk(91);
   window.__sayNow = function(){ return S; };
   window.__bearNow = function(){ return BR; };   // 🗣 11/29 사용자 「왜 또 다른 얘기하냐 · 통일성!!!!」 — 닮은 장 카드도 오늘 표와 같은 bear.json 을 읽게
   window.__sayLoad = load;
+  /* 🪢 12/20 사용자 「미국 반도체가 하루 아침에 100이 되는 게 과연 맞나」→「ㅇㅇ」 — 규칙(종가 하루)은 그대로 두고, 지금 몫을 만든 선 위 1% 안에 걸친 시장엔 「선에 걸침」을 붙임
+     근거: 서버 실험 칸 k1220_thincross(12/20) — 하락장에서 선을 처음 넘은 날 중 1% 안으로 넘은 291번은 56%가 5일 안에 다시 선 아래(1~3% 41% · 3%↑ 24%) · 미국 반도체만 57번 중 61%
+     「살 때만 확인」은 수익이 못 이겨 규칙은 안 바꿈 · 표시만 · 자료 = bear.json(종가) */
+  var EDGE_LN = {a50: [["50일선", "m50"]], a200: [["200일선", "m200"]], half5020: [["50일선", "m50"], ["200일선", "m200"]], half200: [["200일선", "m200"]]};
+  function edgeOf(m){
+    try {
+      if (!m || !m.close || !m.analog) return null;
+      var a = m.analog, st = a.stock != null ? a.stock : (m.cash != null ? 100 - m.cash : null);
+      if (!(st > 0)) return null;
+      var L = EDGE_LN[a.k] || [];
+      for (var i = 0; i < L.length; i++){ var lv = +m[L[i][1]]; if (!(lv > 0)) continue; var d = (m.close / lv - 1) * 100;
+        if (d >= 0 && d < 1) return {n: L[i][0], d: d, lv: lv, st: st, tip: L[i][0] + "보다 " + d.toFixed(1) + "% 위에 걸친 " + st + "% — 종가가 " + d.toFixed(1) + "%만 내려도 몫이 줄어요 · 과거 하락장에서 이렇게 1% 안으로 넘은 날은 10번 중 6번꼴로 5일 안에 선 아래로 돌아갔어요 · 규칙은 그대로"}; }
+    } catch(x) {}
+    return null;
+  }
+  function edgeKey(k){ if (!BR) return null; var A = (BR.markets || []).concat(BR.more || []); for (var i = 0; i < A.length; i++) if (A[i].key === k) return edgeOf(A[i]); return null; }
+  window.__edge = function(m){ return typeof m === "string" ? edgeKey(m) : edgeOf(m); };
 
   /* ── 모델 하나 — 화면과 고객 한 장이 같이 씀 ── */
   function dtxt(d){ return d > 0.05 ? "+" + d.toFixed(1) + "% 남음" : Math.abs(d).toFixed(1) + "% 위"; }   // 말 사전: 거리는 늘 한 방향
@@ -2560,13 +2577,13 @@ __bk(91);
       var line = '<button type="button" class="ezg-r' + (r.big ? " big" : "") + (open ? " open" : "") + '" data-ezgx="' + e(r.key) + '" aria-expanded="' + open + '">' +
         '<span class="ezg-n"><b>' + e(r.name) + '</b>' + (r.lv != null ? '<small>' + LVI[r.lv] + ' ' + ["아직 아님", "바닥 근처", "가능성 높아짐", "다지는 중"][r.lv] + '</small>' : '') + '</span>' +
         '<span class="ezg-c ' + (Math.abs(r.chg || 0) < 0.05 ? "" : cl(r.chg)) + '">' + (r.chg == null ? "–" : sg(r.chg)) + (r.day ? '<i>' + e(r.day) + '</i>' : '') + '</span>' +
-        '<span class="ezg-sh"><b>' + shv + '</b><u><i style="width:' + Math.max(0, Math.min(100, r.share || 0)) + '%"></i></u></span>' +
+        '<span class="ezg-sh"><b>' + shv + '</b><u><i style="width:' + Math.max(0, Math.min(100, r.share || 0)) + '%"></i></u>' + (r.share > 0 && edgeKey(r.key) ? '<small class="ezg-eg" title="선에 걸침">선 걸침</small>' : '') + '</span>' +
         '<span class="ezg-lv">' + lvd + '</span>' +
         '<span class="ezg-p">' + (r.up6 == null ? "–" : '<b>' + Math.round(r.up6) + '%</b><small>이익 확률</small>') + '</span></button>';   /* 🩹 12/7 사용자 「맨 뒤 퍼센트 헷갈려」 — 줄마다 뜻을 붙임 */
       var more = "";
       if (sub){
         more = '<div class="ezg-x">' + (r.when ? '<span class="ez-wh"><em>🔓 ' + (r.share != null && r.share >= 100 ? "줄이는 때" : "다시 사는 때") + '</em> ' + e(r.when) + (r.avg ? ' <small>(' + e(r.avg) + ')</small>' : '') + '</span>' : '') +
-          (r.far ? '<span class="ez-far">' + e(r.far) + (r.us ? ' · S&P500·나스닥100 한 묶음 규칙' : '') + '</span>' : '') + (r.big && !open ? duelOne(r) : '');
+          (r.far ? '<span class="ez-far">' + e(r.far) + (r.us ? ' · S&P500·나스닥100 한 묶음 규칙' : '') + '</span>' : '') + (r.share > 0 && edgeKey(r.key) ? '<span class="ez-far ezg-egt">🪢 ' + e(edgeKey(r.key).tip) + '</span>' : '') + (r.big && !open ? duelOne(r) : '');
         if (open) more += (r.up6 != null ? '<span class="ez-far">🎲 같은 바닥 판정이던 날 100만원 넣고 6개월' + (r.r6 != null ? ' — 평균 <b>' + won(r.r6) + '</b>' : '') + (r.m6 != null ? ' · 도중에 ' + won(r.m6) + '까지 견딤' : '') + ' · 10번 중 ' + Math.round(r.up6 / 10) + '번 이익' + (r.broke != null ? ' · ' + Math.round(r.broke / 10) + '번은 저점을 또 깸' : '') + (r.n6 ? ' <small>(' + r.n6 + '번' + (r.yrs ? ' · 서로 다른 해 ' + r.yrs + '번' : '') + (r.pool ? ' · 13곳 합침' : '') + ')</small>' : (r.pool ? ' <small>(13곳 합침)</small>' : '')) + '</span>' : '') + duelHtml(r) +
           '<span class="ezg-go" data-saygo="rule" role="button">판정 자세히 ›</span>';
         more += '</div>';
@@ -2638,7 +2655,7 @@ __bk(91);
     var go = nx ? '<p class="sp-go"><span class="sp-up">↑ 다음</span>' + e(nx.cond) + ' → <b>주식 ' + nx.share + '%</b>' + (nx.dprev != null ? ' <small>어제 +' + nx.dprev.toFixed(1) + '% → 오늘 ' + e(dTxt(nx.dist)) + '</small>' : '') + (r.fut != null && r.key === "us" ? ' <small>밤사이 선물 ' + sg(r.fut) + '</small>' : '') + '</p>' : '';
     var dw = dn ? '<p class="sp-go dnl"><span class="sp-dn">↓ 반대로</span>' + e(dn.cond) + '</p>' : r.dead ? '<p class="sp-go dnl">🕳 ' + e(r.dead) + '</p>' : '';
     var od = r.odds ? '<p class="sp-od">같은 꼴 장에서 2년 뒤 이익 본 비율 <b>규칙대로 ' + r.odds.rule_up + '%</b> · 그냥 들고 가면 ' + r.odds.hold_up + '%' + (r.odds.n && r.odds.n < 12 ? ' <small>(사례 ' + r.odds.n + '번뿐)</small>' : '') + '</p>' : '';
-    return '<button type="button" class="say-r" data-saygo="rule" data-j="1"><span class="say-rn"><b>' + e(r.name) + '</b><strong>' + e(r.share_txt) + '</strong></span>' +
+    return '<button type="button" class="say-r" data-saygo="rule" data-j="1"><span class="say-rn"><b>' + e(r.name) + '</b><strong>' + e(r.share_txt) + (r.share > 0 && edgeKey(r.key) ? ' <small class="say-eg">선에 걸침</small>' : '') + '</strong></span>' + (r.share > 0 && edgeKey(r.key) ? '<p class="sp-go say-egt">🪢 ' + e(edgeKey(r.key).tip) + '</p>' : '') +
       (S.length < 2 ? '<p class="sp-go">' + e(r.cond || "") + '</p>' : '<span class="sp" style="grid-template-columns:' + S.map(function(){ return "auto"; }).join(" minmax(10px,1fr) ") + '">' + cells + '</span>') + go + dw + od + '</button>';
   }
   function listHtml(){
@@ -2793,6 +2810,7 @@ __bk(91);
     ".ezg-r>span:not(.ezg-n){text-align:right}.ezg-h{min-height:0;padding:2px 0 5px;border-top:0;cursor:default;font-size:11px;color:var(--sub);font-weight:700}.ezg-h span{white-space:nowrap}.ezg-h span[data-ezgs]{cursor:pointer}" +
     ".ezg-n{min-width:0}.ezg-n b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ezg-n small{display:block;font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
     ".ezg-r.big .ezg-n b{font-size:15px}.ezg-c{font-size:13.5px;font-weight:800;white-space:nowrap}.ezg-c.up{color:var(--up)}.ezg-c.dn{color:var(--down)}.ezg-c i{display:block;font-style:normal;font-size:10px;font-weight:500;color:var(--sub)}" +
+    ".ub-eg{color:#b45309;font-weight:800}.ezg-eg{display:block;margin-top:2px;font-size:10px;font-weight:800;line-height:1.2;letter-spacing:-.3px;white-space:nowrap;color:#b45309}.say-eg{font-size:11px;font-weight:800;color:#b45309;margin-left:4px;white-space:nowrap}.ezg-egt,.say-egt{color:#b45309!important;word-break:keep-all}" +
     ".ezg-sh b{display:block;font-size:13.5px;font-weight:900}.ezg-sh u{display:block;height:4px;border-radius:9px;background:var(--panel2);margin-top:3px;overflow:hidden}.ezg-sh u i{display:block;height:4px;background:var(--acc);border-radius:9px}" +
     ".ezg-lv{display:flex;gap:2px;justify-content:flex-end}.ezg-lv i{display:block;width:9px;height:9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}.ezg-lv i.past{background:var(--sub);border-color:var(--sub);opacity:.45}.ezg-lv i.now{border-color:transparent}.ezg-lv i.l0{background:var(--sub)}.ezg-lv i.l1{background:#f08c2e}.ezg-lv i.l2{background:#e3b400}.ezg-lv i.l3{background:#22a05a}.ezg-na{font-style:normal;color:var(--sub)}" +
     ".ezg-p{font-size:14px;font-weight:900;white-space:nowrap;text-align:center}.ezg-p>b{display:block;font-weight:900}.ezg-p>small{display:block;font-size:10.5px;font-weight:700;line-height:1.2;white-space:nowrap;color:var(--sub)}.ezg-x{padding:0 0 8px;margin-top:-3px}.ezg-x .ez-wh{font-size:12.5px}.ezg-go{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:800;color:var(--acc);cursor:pointer;padding:4px 0}" +
