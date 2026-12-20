@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … shelter.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1358, 1547, 1696, 1876, 2033, 2208, 2323, 2371, 2590, 2647, 2691]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1369, 1558, 1707, 1887, 2044, 2219, 2334, 2382, 2601, 2658, 2702]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -915,6 +915,17 @@ __bk(95);
       var krow = function(s){ var mk = s.m === "Q" ? "코스닥" : "코스피";
           return sx("k" + s.c, ln(s.n, s.c + " · " + mk, '외·기 5일 <b class="up">' + eok(s.f5 + s.i5) + '</b>', sg(s.r20), cl(s.r20)),
             '<div class="pb-fr"><p class="pb-f2">20일 등락 · ' + e(krSecOf(s.c, s.sec)) + ' · 5일 ' + sg(s.r5) + '</p><p class="pb-fc"><span class="up">외국인 5일 ' + eok(s.f5) + '</span><span class="up">기관 5일 ' + eok(s.i5) + '</span></p></div>'); };
+      /* 🔝 12/20 사용자 「네 추천대로」 — 센 업종에서 1년 고점 5% 안(20일 + · 지수보다 셈 · 20일 많이 오른 순 3) · 검증 k1220_pickrank 통과 · funnel_log.py picks_hi 와 같은 기준 · 고점 값(hd)이 없으면 칸을 안 그림 */
+      try { var IX2 = FL.ix20 || {}, hiA = FL.stocks.filter(function(s){ return s.hd != null && s.hd >= -5 && topK.indexOf(krSecOf(s.c, s.sec)) >= 0 && s.r20 > 0 && (IX2[s.m] == null || s.r20 > IX2[s.m]); }).sort(function(a, b){ return b.r20 - a.r20; });
+        if (FL.stocks.some(function(s){ return s.hd != null; })){
+          var hg = hiA.filter(onM).slice(0, 3), hr = hiA.filter(function(s){ return !onM(s); }).slice(0, 3), sh2 = FLG && FLG.hi;
+          var hrow = function(s){ var mk = s.m === "Q" ? "코스닥" : "코스피";
+            return sx("h" + s.c, ln(s.n, s.c + " · " + mk, s.hd > -0.05 ? '1년 <b class="up">최고가</b>' : '고점까지 <b>' + Math.abs(s.hd).toFixed(1) + '%</b>', sg(s.r20), cl(s.r20)),
+              '<div class="pb-fr"><p class="pb-f2">20일 등락 · ' + e(krSecOf(s.c, s.sec)) + ' · 5일 ' + sg(s.r5) + '</p><p class="pb-fc"><span>1년 고점보다 ' + sg(s.hd) + '</span>' + (s.f5 != null ? '<span class="' + cl(s.f5) + '">외국인 5일 ' + eok(s.f5) + '</span>' : '') + (s.i5 != null ? '<span class="' + cl(s.i5) + '">기관 5일 ' + eok(s.i5) + '</span>' : '') + '</p></div>'); };
+          if (hk){ B.kr += grpH("🔝 센 업종에서 1년 고점 근처 종목", "고점 5% 안 · 20일 오른 순 · 과거 검증 통과(지수보다 +1.9%p · 이긴 비율 50%) · " + (sh2 && sh2.n >= 10 ? "그림자 채점 20거래일 뒤 지수보다 " + sg(sh2.ex) + "p(" + sh2.win + "/" + sh2.n + ")" : "그림자 채점 쌓는 중"));
+            B.kr += hg.length ? '<div class="pb-sxl">' + hg.map(hrow).join("") + '</div>' : '<p class="pb-fz">오늘은 조건에 맞는 종목이 없어요 <small>억지로 고르지 않아요</small></p>'; }
+          if (hr.length) B.kr += grpH("😴 쉬는 " + (hP ? "코스닥" : hQ ? "코스피" : "한국 시장") + "에서 1년 고점 근처", "지금 규칙은 주식 0% · 참고만") + '<div class="pb-sxl">' + hr.map(hrow).join("") + '</div>';
+          NB.kr += hg.length + hr.length; } } catch(z) {}
       if (hk) B.kr += grpH("🧲 센 업종에서 외국인·기관이 함께 산 종목", "참고만(수급 따라 사기는 10년 검증 불합격) · " + (sk && sk.n >= 10 ? "그림자 채점 20거래일 뒤 지수보다 " + sg(sk.ex) + "p(" + sk.win + "/" + sk.n + ")" : "그림자 채점 쌓는 중"));
       if (hk) B.kr += mg.length ? '<div class="pb-sxl">' + mg.map(krow).join("") + '</div>'
         : '<p class="pb-fz">오늘은 조건에 맞는 종목이 없어요 <small>센 업종 6곳 · 외국인·기관 5일 모두 순매수 · 20일 오름</small></p>';
@@ -980,9 +991,9 @@ __bk(95);
             (x.x ? '<p class="x"><span></span><span class="pb-fpx">같은 기간 지수보다 <b class="' + cl(x.x.ex) + '">' + sg(x.x.ex) + 'p</b> · ' + x.x.n + '번 중 ' + Math.round(x.x.win) + '%가 지수를 이김</span></p>' : ''); }).join("") +
           '<small>' + (pr.some(function(x){ return x.x && x.x.ex > 0; }) ? '→ 시장이 빠져 손실이 많았지만, 지수보다 덜 빠진 시장이 있어요(위 「지수보다」 줄). 이익 비율이 낮은 시장은 지수(ETF) 먼저' : '→ 이익 비율이 낮은 시장은 지수(ETF) 먼저, 종목은 작게') + ' · 지수 대비는 최근 40거래일 안 신호만(표본 작음)</small></div>'); } catch(z) {}
     /* 🎯 12/20 사용자 「저 종목 선정 진짜 잘 해야 한다」 — 고르는 순서 검증(서버 실험 k1220_pickrank · 2005~ · 20거래일 뒤 지수 대비 · 지수 200일선 아래였던 장) 결과를 한 줄로 · 규칙은 그대로 */
-    h += fold("x7", "🎯 고르는 순서 검증", "12/20 · 미국 지금 순서 유지 · 중국 값 조건 불합격", '<div class="pb-fp"><small>같은 후보에서 순서만 10가지로 바꿔 2005년부터 비교 · 지수가 200일선 아래였던 장 · 20거래일 뒤 지수 대비</small>' +
+    h += fold("x7", "🎯 고르는 순서 검증", "12/20 · 미국 유지 · 한국 고점 근처 합격 · 중국 불합격", '<div class="pb-fp"><small>같은 후보에서 순서만 10가지로 바꿔 2005년부터 비교 · 지수가 200일선 아래였던 장 · 20거래일 뒤 지수 대비</small>' +
       '<small>🇺🇸 지금 순서(20일 많이 오른 순)가 가장 나았어요: 지수보다 +0.6%p(230번) · 그래도 지수를 이긴 건 49% — 우연 수준. 업종당 1개·달린 것 빼기는 더 나빴어요</small>' +
-      '<small>🇰🇷 값으로만 보면 「1년 고점 5% 안」이 가장 나았어요: 지수보다 +1.9%p(309번 · 이긴 비율 50%) · 수급 순서는 과거 자료가 없어 못 견줌 · 아직 앱에 안 넣음</small>' +
+      '<small>🇰🇷 값으로만 보면 「1년 고점 5% 안」이 가장 나았어요: 지수보다 +1.9%p(309번 · 이긴 비율 50%) · 수급 순서는 과거 자료가 없어 못 견줌 · 🇰🇷 탭 「🔝 1년 고점 근처」 칸으로 넣었어요</small>' +
       '<small>🇨🇳 「고점 −40%↓ + 50일선 위」 값 조건은 목록 평균보다 −1.6%p(399번 중 43%만 나음) · 최근 2년 −10%p — 매출 조건은 과거 자료가 없어 못 봄</small>' +
       '<small>종목 목록이 오늘 기준이라 없어진 회사가 빠져 있어요 · 과거 빈도일 뿐 · 매수 추천 아님</small></div>');
     h += '<p class="pb-note">ⓘ 종목은 모두 사실만 적은 것 — 검증된 사는 신호가 아니에요 · 지수(ETF)가 먼저, 종목은 작게</p>';

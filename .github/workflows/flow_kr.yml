@@ -23,6 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install -q yfinance pandas numpy   # 🔝 12/20 1년 고점 값(hi52)
       - name: 수급 모으기
         run: python flow_kr.py
       - name: 저장

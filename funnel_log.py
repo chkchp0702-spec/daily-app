@@ -45,6 +45,21 @@ def picks(flow, sec, shares):
         return []
 
 
+def picks_hi(flow, sec, shares):
+    """🔝 12/20 앱 ③ 「센 업종에서 1년 고점 근처」와 같은 기준: 한국 20일 센 업종 6곳(5일 +) 안 · 담는 시장 · 20일 + · 지수 20일보다 셈 · 1년 고점 5% 안 · 20일 많이 오른 순 3개"""
+    try:
+        from subsec import kr_sec_list, kr_sec_of
+        top = [x["name"] for x in sorted([x for x in kr_sec_list(flow, sec["compass"]["KR"]["sectors"]) if (x.get("r5") or 0) > 0], key=lambda x: -x["r20"])[:6]]
+        on = {"P": (shares.get("kospi") or 0) > 0, "Q": (shares.get("kosdaq") or 0) > 0}
+        ix = flow.get("ix20") or {}
+        c = [s for s in flow["stocks"] if s.get("hd") is not None and s["hd"] >= -5 and kr_sec_of(s["c"], s.get("sec")) in top and on.get(s.get("m"))
+             and (s.get("r20") or 0) > 0 and (ix.get(s["m"]) is None or s["r20"] > ix[s["m"]]) and s.get("px")]
+        c.sort(key=lambda s: -s["r20"])
+        return [{"c": s["c"], "n": s["n"], "m": s["m"], "px": s["px"], "sec": kr_sec_of(s["c"], s["sec"]), "hd": s["hd"]} for s in c[:3]]
+    except Exception:
+        return []
+
+
 def us_r20(sec, whale):
     """미국 종목 20일 등락 한 장: 업종·테마 대표 종목(sectors.json members) + 큰손 점수 목록"""
     m = {}
@@ -107,6 +122,9 @@ def main():
     if pk:
         ent["picks"] = pk
         ent["kr"] = {k: px[k]["c"] for k in ("kospi", "kosdaq") if k in px}
+    ph = picks_hi(flow, sec, sh) if flow and sec else []
+    if ph:
+        ent["picks_hi"] = ph
     whale = rd("archive/x/whale_pick.json")
     pu = picks_us(sec, whale, sh) if sec else []
     if pu:
@@ -114,6 +132,8 @@ def main():
     old = log["days"].get(day)
     if old and old.get("picks_us"):
         ent["picks_us"] = old["picks_us"]
+    if old and old.get("picks_hi"):
+        ent["picks_hi"] = old["picks_hi"]
     if old and old.get("picks"):   # 그날 처음 고른 종목을 그대로 둠(장중에 바뀌지 않게)
         ent["picks"], ent["kr"] = old["picks"], old.get("kr", {})
     log["days"][day] = ent
@@ -154,6 +174,24 @@ def main():
             stock["n"] += 1
             stock["win"] += 1 if x > 0 else 0
             stock["ex"].append(round(x, 2))
+    # 🔝 1년 고점 근처 그림자(12/20~): 같은 자(20번째 뒤 기록 날 값 · 그 종목 시장 지수 대비)
+    hi = {"n": 0, "win": 0, "ex": []}
+    for i, d0 in enumerate(ds):
+        e0 = log["days"][d0]
+        if not e0.get("picks_hi") or i + 20 >= len(ds):
+            continue
+        e1 = log["days"][ds[i + 20]]
+        for s in e0["picks_hi"]:
+            p1 = (e1.get("pxs") or {}).get(s["c"])
+            ik = "kosdaq" if s["m"] == "Q" else "kospi"
+            try:
+                x = (p1 / s["px"] - 1) * 100 - (e1["px"][ik]["c"] / e0["px"][ik]["c"] - 1) * 100
+            except Exception:
+                continue
+            hi["n"] += 1
+            hi["win"] += 1 if x > 0 else 0
+            hi["ex"].append(round(x, 2))
+    log["hi"] = {"n": hi["n"], "win": hi["win"], "ex": round(sum(hi["ex"]) / len(hi["ex"]), 2) if hi["ex"] else None}
     # 🇺🇸 미국 종목 그림자: 20번째 뒤 기록 날의 「그 종목 20일 등락 − S&P500 20일 등락」(값 자료 없이 등락 자료만으로)
     r20m = us_r20(sec, whale)
     needu = {x["t"] for d0 in ds[-21:] for x in (log["days"][d0].get("picks_us") or [])}
@@ -177,7 +215,7 @@ def main():
             us["ex"].append(round(d, 2))
     log["us"] = {"n": us["n"], "win": us["win"], "ex": round(sum(us["ex"]) / len(us["ex"]), 2) if us["ex"] else None}
     # 오늘 기록에 채점용 값(지난 20기록의 고른 종목들 오늘 값)을 붙여 둠
-    need = {s["c"] for d0 in ds[-21:] for s in (log["days"][d0].get("picks") or [])}
+    need = {s["c"] for d0 in ds[-21:] for s in (log["days"][d0].get("picks") or []) + (log["days"][d0].get("picks_hi") or [])}
     ent["pxs"] = {c: last_px[c] for c in need if c in last_px}
     log["at"] = say.get("at") or day
     log["first"] = ds[0]
