@@ -1,0 +1,3296 @@
+{
+ "at": "2026-12-20 10:54",
+ "why": "하락장에서 선을 아슬하게(1% 안) 처음 넘은 날 vs 넉넉히 넘은 날 · 살 때만 확인 두기",
+ "modes": {
+  "now": "지금(종가 하루)",
+  "in1": "살 때만 선 +1% 위",
+  "in2": "살 때만 선 +2% 위",
+  "in2d": "살 때만 2일 연속",
+  "in3d": "살 때만 3일 연속"
+ },
+ "markets": {
+  "kospi": {
+   "name": "코스피",
+   "line": 50,
+   "first": "1996-12-11",
+   "last": "2026-12-18",
+   "events": {
+    "all": {
+     "n": 33,
+     "fail5": 45,
+     "fail10": 52,
+     "r20_med": 4.2,
+     "r20_up": 67,
+     "r60_med": 2.1,
+     "r60_up": 58,
+     "worst60_med": -4.8,
+     "newlow60": 33,
+     "trade_med": -0.2,
+     "trade_avg": 4.8,
+     "trade_win": 45,
+     "hold_med": 8
+    },
+    "thin(<1%)": {
+     "n": 18,
+     "fail5": 44,
+     "fail10": 50,
+     "r20_med": 3.6,
+     "r20_up": 61,
+     "r60_med": 1.7,
+     "r60_up": 61,
+     "worst60_med": -3.5,
+     "newlow60": 39,
+     "trade_med": -0.2,
+     "trade_avg": 4.9,
+     "trade_win": 44,
+     "hold_med": 13
+    },
+    "mid(1~3%)": {
+     "n": 14,
+     "fail5": 50,
+     "fail10": 57,
+     "r20_med": 5.1,
+     "r20_up": 71,
+     "r60_med": 0.5,
+     "r60_up": 50,
+     "worst60_med": -10.4,
+     "newlow60": 29,
+     "trade_med": -1.4,
+     "trade_avg": 1.5,
+     "trade_win": 43,
+     "hold_med": 6
+    },
+    "wide(3%↑)": {
+     "n": 1,
+     "fail5": 0,
+     "fail10": 0,
+     "r20_med": 26.9,
+     "r20_up": 100,
+     "r60_med": 91.0,
+     "r60_up": 100,
+     "worst60_med": 5.5,
+     "newlow60": 0,
+     "trade_med": 48.4,
+     "trade_avg": 48.4,
+     "trade_win": 100,
+     "hold_med": 81
+    },
+    "선이 내려와 닿음": {
+     "n": 7,
+     "fail5": 29,
+     "fail10": 43,
+     "r20_med": -1.9,
+     "r20_up": 43,
+     "r60_med": -3.2,
+     "r60_up": 29,
+     "worst60_med": -10.4,
+     "newlow60": 57,
+     "trade_med": -0.2,
+     "trade_avg": 11.0,
+     "trade_win": 43,
+     "hold_med": 19
+    },
+    "값이 올라 넘음": {
+     "n": 26,
+     "fail5": 50,
+     "fail10": 54,
+     "r20_med": 4.7,
+     "r20_up": 73,
+     "r60_med": 3.7,
+     "r60_up": 65,
+     "worst60_med": -4.3,
+     "newlow60": 27,
+     "trade_med": -0.3,
+     "trade_avg": 3.1,
+     "trade_win": 46,
+     "hold_med": 6
+    },
+    "급등 뒤 걸침": {
+     "n": 3,
+     "fail5": 33,
+     "fail10": 33,
+     "r20_med": 6.6,
+     "r20_up": 100,
+     "r60_med": -1.6,
+     "r60_up": 33,
+     "worst60_med": -2.6,
+     "newlow60": 0,
+     "trade_med": 4.9,
+     "trade_avg": 5.4,
+     "trade_win": 100,
+     "hold_med": 44
+    },
+    "장중 밀렸다 회복": {
+     "n": 0
+    },
+    "thin+선이 내려옴": {
+     "n": 7,
+     "fail5": 29,
+     "fail10": 43,
+     "r20_med": -1.9,
+     "r20_up": 43,
+     "r60_med": -3.2,
+     "r60_up": 29,
+     "worst60_med": -10.4,
+     "newlow60": 57,
+     "trade_med": -0.2,
+     "trade_avg": 11.0,
+     "trade_win": 43,
+     "hold_med": 19
+    },
+    "깊은 급락 뒤·thin": {
+     "n": 6,
+     "fail5": 33,
+     "fail10": 33,
+     "r20_med": 6.0,
+     "r20_up": 83,
+     "r60_med": 8.9,
+     "r60_up": 100,
+     "worst60_med": -1.2,
+     "newlow60": 17,
+     "trade_med": 0.5,
+     "trade_avg": 11.2,
+     "trade_win": 50,
+     "hold_med": 33
+    },
+    "깊은 급락 뒤·1%↑": {
+     "n": 13,
+     "fail5": 46,
+     "fail10": 54,
+     "r20_med": 5.5,
+     "r20_up": 77,
+     "r60_med": 2.6,
+     "r60_up": 54,
+     "worst60_med": -9.8,
+     "newlow60": 23,
+     "trade_med": -0.9,
+     "trade_avg": 5.1,
+     "trade_win": 46,
+     "hold_med": 8
+    }
+   },
+   "sim": {
+    "now": {
+     "all": {
+      "cagr": 17.65,
+      "mdd": -35.3,
+      "days": 3191,
+      "sw_yr": 12.7
+     },
+     "pre": {
+      "cagr": 22.81,
+      "mdd": -35.3,
+      "days": 2087,
+      "sw_yr": 11.4
+     },
+     "post": {
+      "cagr": 8.48,
+      "mdd": -16.4,
+      "days": 1104,
+      "sw_yr": 15.3
+     }
+    },
+    "in1": {
+     "all": {
+      "cagr": 16.43,
+      "mdd": -30.8,
+      "days": 3191,
+      "sw_yr": 9.5
+     },
+     "pre": {
+      "cagr": 21.28,
+      "mdd": -30.8,
+      "days": 2087,
+      "sw_yr": 9.7
+     },
+     "post": {
+      "cagr": 7.78,
+      "mdd": -13.9,
+      "days": 1104,
+      "sw_yr": 9.1
+     }
+    },
+    "in2": {
+     "all": {
+      "cagr": 15.98,
+      "mdd": -25.4,
+      "days": 3191,
+      "sw_yr": 7.4
+     },
+     "pre": {
+      "cagr": 21.56,
+      "mdd": -25.4,
+      "days": 2087,
+      "sw_yr": 7.7
+     },
+     "post": {
+      "cagr": 6.13,
+      "mdd": -13.2,
+      "days": 1104,
+      "sw_yr": 6.8
+     }
+    },
+    "in2d": {
+     "all": {
+      "cagr": 15.59,
+      "mdd": -31.0,
+      "days": 3191,
+      "sw_yr": 9.8
+     },
+     "pre": {
+      "cagr": 19.54,
+      "mdd": -31.0,
+      "days": 2087,
+      "sw_yr": 9.2
+     },
+     "post": {
+      "cagr": 8.47,
+      "mdd": -12.6,
+      "days": 1104,
+      "sw_yr": 11.0
+     }
+    },
+    "in3d": {
+     "all": {
+      "cagr": 16.54,
+      "mdd": -26.8,
+      "days": 3191,
+      "sw_yr": 8.5
+     },
+     "pre": {
+      "cagr": 21.64,
+      "mdd": -26.8,
+      "days": 2087,
+      "sw_yr": 7.7
+     },
+     "post": {
+      "cagr": 7.48,
+      "mdd": -13.2,
+      "days": 1104,
+      "sw_yr": 10.0
+     }
+    }
+   }
+  },
+  "kosdaq": {
+   "name": "코스닥",
+   "line": 50,
+   "first": "2000-10-16",
+   "last": "2026-12-18",
+   "events": {
+    "all": {
+     "n": 35,
+     "fail5": 43,
+     "fail10": 46,
+     "r20_med": 2.2,
+     "r20_up": 69,
+     "r60_med": -0.2,
+     "r60_up": 49,
+     "worst60_med": -4.7,
+     "newlow60": 37,
+     "trade_med": -0.1,
+     "trade_avg": 1.3,
+     "trade_win": 46,
+     "hold_med": 19
+    },
+    "thin(<1%)": {
+     "n": 24,
+     "fail5": 46,
+     "fail10": 46,
+     "r20_med": 2.8,
+     "r20_up": 75,
+     "r60_med": 2.4,
+     "r60_up": 54,
+     "worst60_med": -2.1,
+     "newlow60": 29,
+     "trade_med": 0.0,
+     "trade_avg": 1.5,
+     "trade_win": 50,
+     "hold_med": 18
+    },
+    "mid(1~3%)": {
+     "n": 11,
+     "fail5": 36,
+     "fail10": 45,
+     "r20_med": 0.1,
+     "r20_up": 55,
+     "r60_med": -5.7,
+     "r60_up": 36,
+     "worst60_med": -10.8,
+     "newlow60": 55,
+     "trade_med": -1.0,
+     "trade_avg": 0.8,
+     "trade_win": 36,
+     "hold_med": 19
+    },
+    "wide(3%↑)": {
+     "n": 0
+    },
+    "선이 내려와 닿음": {
+     "n": 12,
+     "fail5": 58,
+     "fail10": 58,
+     "r20_med": 0.7,
+     "r20_up": 58,
+     "r60_med": -0.5,
+     "r60_up": 42,
+     "worst60_med": -6.8,
+     "newlow60": 42,
+     "trade_med": -1.1,
+     "trade_avg": 0.1,
+     "trade_win": 33,
+     "hold_med": 3
+    },
+    "값이 올라 넘음": {
+     "n": 23,
+     "fail5": 35,
+     "fail10": 39,
+     "r20_med": 2.9,
+     "r20_up": 74,
+     "r60_med": 0.9,
+     "r60_up": 52,
+     "worst60_med": -3.8,
+     "newlow60": 35,
+     "trade_med": 0.1,
+     "trade_avg": 1.8,
+     "trade_win": 52,
+     "hold_med": 27
+    },
+    "급등 뒤 걸침": {
+     "n": 0
+    },
+    "장중 밀렸다 회복": {
+     "n": 0
+    },
+    "thin+선이 내려옴": {
+     "n": 11,
+     "fail5": 64,
+     "fail10": 64,
+     "r20_med": 1.2,
+     "r20_up": 55,
+     "r60_med": -0.2,
+     "r60_up": 45,
+     "worst60_med": -5.7,
+     "newlow60": 36,
+     "trade_med": -1.1,
+     "trade_avg": 0.2,
+     "trade_win": 36,
+     "hold_med": 3
+    },
+    "깊은 급락 뒤·thin": {
+     "n": 11,
+     "fail5": 55,
+     "fail10": 55,
+     "r20_med": 2.2,
+     "r20_up": 73,
+     "r60_med": 3.7,
+     "r60_up": 55,
+     "worst60_med": -2.2,
+     "newlow60": 27,
+     "trade_med": 0.1,
+     "trade_avg": 2.7,
+     "trade_win": 64,
+     "hold_med": 4
+    },
+    "깊은 급락 뒤·1%↑": {
+     "n": 6,
+     "fail5": 50,
+     "fail10": 50,
+     "r20_med": -1.7,
+     "r20_up": 33,
+     "r60_med": 0.5,
+     "r60_up": 50,
+     "worst60_med": -8.7,
+     "newlow60": 33,
+     "trade_med": -1.6,
+     "trade_avg": 2.0,
+     "trade_win": 33,
+     "hold_med": 11
+    }
+   },
+   "sim": {
+    "now": {
+     "all": {
+      "cagr": 10.21,
+      "mdd": -25.2,
+      "days": 3659,
+      "sw_yr": 12.9
+     },
+     "pre": {
+      "cagr": 20.2,
+      "mdd": -19.3,
+      "days": 1841,
+      "sw_yr": 9.6
+     },
+     "post": {
+      "cagr": 0.94,
+      "mdd": -25.2,
+      "days": 1818,
+      "sw_yr": 16.2
+     }
+    },
+    "in1": {
+     "all": {
+      "cagr": 8.64,
+      "mdd": -35.5,
+      "days": 3659,
+      "sw_yr": 9.4
+     },
+     "pre": {
+      "cagr": 18.75,
+      "mdd": -21.1,
+      "days": 1841,
+      "sw_yr": 6.8
+     },
+     "post": {
+      "cagr": -0.73,
+      "mdd": -30.1,
+      "days": 1818,
+      "sw_yr": 12.1
+     }
+    },
+    "in2": {
+     "all": {
+      "cagr": 9.65,
+      "mdd": -26.0,
+      "days": 3659,
+      "sw_yr": 6.5
+     },
+     "pre": {
+      "cagr": 18.49,
+      "mdd": -17.0,
+      "days": 1841,
+      "sw_yr": 5.2
+     },
+     "post": {
+      "cagr": 1.37,
+      "mdd": -26.0,
+      "days": 1818,
+      "sw_yr": 7.9
+     }
+    },
+    "in2d": {
+     "all": {
+      "cagr": 9.65,
+      "mdd": -28.0,
+      "days": 3659,
+      "sw_yr": 10.0
+     },
+     "pre": {
+      "cagr": 19.65,
+      "mdd": -19.4,
+      "days": 1841,
+      "sw_yr": 7.1
+     },
+     "post": {
+      "cagr": 0.37,
+      "mdd": -23.8,
+      "days": 1818,
+      "sw_yr": 12.9
+     }
+    },
+    "in3d": {
+     "all": {
+      "cagr": 7.93,
+      "mdd": -36.9,
+      "days": 3659,
+      "sw_yr": 9.2
+     },
+     "pre": {
+      "cagr": 18.59,
+      "mdd": -20.3,
+      "days": 1841,
+      "sw_yr": 6.3
+     },
+     "post": {
+      "cagr": -1.88,
+      "mdd": -31.9,
+      "days": 1818,
+      "sw_yr": 12.1
+     }
+    }
+   }
+  },
+  "nikkei": {
+   "name": "닛케이225",
+   "line": 50,
+   "first": "1965-01-05",
+   "last": "2026-12-18",
+   "events": {
+    "all": {
+     "n": 68,
+     "fail5": 54,
+     "fail10": 59,
+     "r20_med": 0.4,
+     "r20_up": 56,
+     "r60_med": 1.3,
+     "r60_up": 57,
+     "worst60_med": -5.2,
+     "newlow60": 26,
+     "trade_med": -0.8,
+     "trade_avg": 1.1,
+     "trade_win": 43,
+     "hold_med": 5
+    },
+    "thin(<1%)": {
+     "n": 49,
+     "fail5": 69,
+     "fail10": 69,
+     "r20_med": 0.0,
+     "r20_up": 53,
+     "r60_med": 1.7,
+     "r60_up": 55,
+     "worst60_med": -5.6,
+     "newlow60": 29,
+     "trade_med": -0.9,
+     "trade_avg": 0.9,
+     "trade_win": 39,
+     "hold_med": 3
+    },
+    "mid(1~3%)": {
+     "n": 17,
+     "fail5": 18,
+     "fail10": 35,
+     "r20_med": 0.7,
+     "r20_up": 59,
+     "r60_med": 0.9,
+     "r60_up": 59,
+     "worst60_med": -6.5,
+     "newlow60": 24,
+     "trade_med": -0.7,
+     "trade_avg": 0.8,
+     "trade_win": 47,
+     "hold_med": 28
+    },
+    "wide(3%↑)": {
+     "n": 2,
+     "fail5": 0,
+     "fail10": 0,
+     "r20_med": 7.5,
+     "r20_up": 100,
+     "r60_med": 13.7,
+     "r60_up": 100,
+     "worst60_med": 0.3,
+     "newlow60": 0,
+     "trade_med": 10.8,
+     "trade_avg": 10.8,
+     "trade_win": 100,
+     "hold_med": 68
+    },
+    "선이 내려와 닿음": {
+     "n": 18,
+     "fail5": 56,
+     "fail10": 56,
+     "r20_med": -1.8,
+     "r20_up": 39,
+     "r60_med": -0.9,
+     "r60_up": 44,
+     "worst60_med": -6.4,
+     "newlow60": 28,
+     "trade_med": -1.1,
+     "trade_avg": -1.1,
+     "trade_win": 17,
+     "hold_med": 5
+    },
+    "값이 올라 넘음": {
+     "n": 50,
+     "fail5": 54,
+     "fail10": 60,
+     "r20_med": 1.6,
+     "r20_up": 62,
+     "r60_med": 1.7,
+     "r60_up": 62,
+     "worst60_med": -4.3,
+     "newlow60": 26,
+     "trade_med": 0.2,
+     "trade_avg": 2.0,
+     "trade_win": 52,
+     "hold_med": 4
+    },
+    "급등 뒤 걸침": {
+     "n": 4,
+     "fail5": 0,
+     "fail10": 0,
+     "r20_med": 7.1,
+     "r20_up": 100,
+     "r60_med": 5.3,
+     "r60_up": 100,
+     "worst60_med": -1.1,
+     "newlow60": 0,
+     "trade_med": 0.5,
+     "trade_avg": 3.9,
+     "trade_win": 50,
+     "hold_med": 29
+    },
+    "장중 밀렸다 회복": {
+     "n": 0
+    },
+    "thin+선이 내려옴": {
+     "n": 18,
+     "fail5": 56,
+     "fail10": 56,
+     "r20_med": -1.8,
+     "r20_up": 39,
+     "r60_med": -0.9,
+     "r60_up": 44,
+     "worst60_med": -6.4,
+     "newlow60": 28,
+     "trade_med": -1.1,
+     "trade_avg": -1.1,
+     "trade_win": 17,
+     "hold_med": 5
+    },
+    "깊은 급락 뒤·thin": {
+     "n": 18,
+     "fail5": 83,
+     "fail10": 83,
+     "r20_med": -1.6,
+     "r20_up": 44,
+     "r60_med": -2.2,
+     "r60_up": 44,
+     "worst60_med": -6.6,
+     "newlow60": 33,
+     "trade_med": -1.3,
+     "trade_avg": -1.7,
+     "trade_win": 33,
+     "hold_med": 3
+    },
+    "깊은 급락 뒤·1%↑": {
+     "n": 6,
+     "fail5": 33,
+     "fail10": 33,
+     "r20_med": 7.6,
+     "r20_up": 67,
+     "r60_med": -0.4,
+     "r60_up": 50,
+     "worst60_med": -4.1,
+     "newlow60": 17,
+     "trade_med": 1.2,
+     "trade_avg": 4.5,
+     "trade_win": 67,
+     "hold_med": 40
+    }
+   },
+   "sim": {
+    "now": {
+     "all": {
+      "cagr": 5.84,
+      "mdd": -39.2,
+      "days": 5674,
+      "sw_yr": 16.6
+     },
+     "pre": {
+      "cagr": 8.7,
+      "mdd": -29.9,
+      "days": 4220,
+      "sw_yr": 14.5
+     },
+     "post": {
+      "cagr": -2.04,
+      "mdd": -39.2,
+      "days": 1454,
+      "sw_yr": 22.5
+     }
+    },
+    "in1": {
+     "all": {
+      "cagr": 5.25,
+      "mdd": -37.1,
+      "days": 5674,
+      "sw_yr": 11.2
+     },
+     "pre": {
+      "cagr": 7.88,
+      "mdd": -35.5,
+      "days": 4220,
+      "sw_yr": 9.8
+     },
+     "post": {
+      "cagr": -2.02,
+      "mdd": -37.1,
+      "days": 1454,
+      "sw_yr": 15.3
+     }
+    },
+    "in2": {
+     "all": {
+      "cagr": 5.29,
+      "mdd": -43.9,
+      "days": 5674,
+      "sw_yr": 7.9
+     },
+     "pre": {
+      "cagr": 8.4,
+      "mdd": -29.4,
+      "days": 4220,
+      "sw_yr": 6.7
+     },
+     "post": {
+      "cagr": -3.24,
+      "mdd": -43.9,
+      "days": 1454,
+      "sw_yr": 11.4
+     }
+    },
+    "in2d": {
+     "all": {
+      "cagr": 4.48,
+      "mdd": -42.3,
+      "days": 5674,
+      "sw_yr": 12.5
+     },
+     "pre": {
+      "cagr": 7.48,
+      "mdd": -34.1,
+      "days": 4220,
+      "sw_yr": 10.6
+     },
+     "post": {
+      "cagr": -3.78,
+      "mdd": -42.0,
+      "days": 1454,
+      "sw_yr": 17.9
+     }
+    },
+    "in3d": {
+     "all": {
+      "cagr": 4.93,
+      "mdd": -40.3,
+      "days": 5674,
+      "sw_yr": 9.8
+     },
+     "pre": {
+      "cagr": 7.64,
+      "mdd": -32.8,
+      "days": 4220,
+      "sw_yr": 8.6
+     },
+     "post": {
+      "cagr": -2.56,
+      "mdd": -40.3,
+      "days": 1454,
+      "sw_yr": 13.3
+     }
+    }
+   }
+  },
+  "shenzhen": {
+   "name": "심천성분",
+   "line": 50,
+   "first": "1997-08-22",
+   "last": "2026-12-18",
+   "events": {
+    "all": {
+     "n": 47,
+     "fail5": 40,
+     "fail10": 49,
+     "r20_med": 1.7,
+     "r20_up": 60,
+     "r60_med": 1.6,
+     "r60_up": 51,
+     "worst60_med": -4.8,
+     "newlow60": 30,
+     "trade_med": -0.7,
+     "trade_avg": 1.6,
+     "trade_win": 40,
+     "hold_med": 13
+    },
+    "thin(<1%)": {
+     "n": 27,
+     "fail5": 63,
+     "fail10": 67,
+     "r20_med": 1.6,
+     "r20_up": 59,
+     "r60_med": 3.0,
+     "r60_up": 56,
+     "worst60_med": -4.8,
+     "newlow60": 37,
+     "trade_med": -0.4,
+     "trade_avg": 2.4,
+     "trade_win": 44,
+     "hold_med": 3
+    },
+    "mid(1~3%)": {
+     "n": 15,
+     "fail5": 13,
+     "fail10": 33,
+     "r20_med": 2.5,
+     "r20_up": 53,
+     "r60_med": -3.1,
+     "r60_up": 40,
+     "worst60_med": -4.6,
+     "newlow60": 20,
+     "trade_med": -1.8,
+     "trade_avg": 0.9,
+     "trade_win": 27,
+     "hold_med": 17
+    },
+    "wide(3%↑)": {
+     "n": 5,
+     "fail5": 0,
+     "fail10": 0,
+     "r20_med": 1.7,
+     "r20_up": 80,
+     "r60_med": 2.9,
+     "r60_up": 60,
+     "worst60_med": -5.3,
+     "newlow60": 20,
+     "trade_med": 0.4,
+     "trade_avg": -0.8,
+     "trade_win": 60,
+     "hold_med": 43
+    },
+    "선이 내려와 닿음": {
+     "n": 11,
+     "fail5": 55,
+     "fail10": 64,
+     "r20_med": 2.4,
+     "r20_up": 82,
+     "r60_med": 4.7,
+     "r60_up": 64,
+     "worst60_med": -3.4,
+     "newlow60": 27,
+     "trade_med": -0.1,
+     "trade_avg": 3.6,
+     "trade_win": 45,
+     "hold_med": 2
+    },
+    "값이 올라 넘음": {
+     "n": 36,
+     "fail5": 36,
+     "fail10": 44,
+     "r20_med": 0.9,
+     "r20_up": 53,
+     "r60_med": -1.2,
+     "r60_up": 47,
+     "worst60_med": -5.4,
+     "newlow60": 31,
+     "trade_med": -0.8,
+     "trade_avg": 0.9,
+     "trade_win": 39,
+     "hold_med": 14
+    },
+    "급등 뒤 걸침": {
+     "n": 1,
+     "fail5": 0,
+     "fail10": 0,
+     "r20_med": 1.7,
+     "r20_up": 100,
+     "r60_med": -1.5,
+     "r60_up": 0,
+     "worst60_med": -3.9,
+     "newlow60": 0,
+     "trade_med": -2.1,
+     "trade_avg": -2.1,
+     "trade_win": 0,
+     "hold_med": 22
+    },
+    "장중 밀렸다 회복": {
+     "n": 0
+    },
+    "thin+선이 내려옴": {
+     "n": 11,
+     "fail5": 55,
+     "fail10": 64,
+     "r20_med": 2.4,
+     "r20_up": 82,
+     "r60_med": 4.7,
+     "r60_up": 64,
+     "worst60_med": -3.4,
+     "newlow60": 27,
+     "trade_med": -0.1,
+     "trade_avg": 3.6,
+     "trade_win": 45,
+     "hold_med": 2
+    },
+    "깊은 급락 뒤·thin": {
+     "n": 10,
+     "fail5": 80,
+     "fail10": 90,
+     "r20_med": 3.0,
+     "r20_up": 80,
+     "r60_med": 4.0,
+     "r60_up": 60,
+     "worst60_med": -4.6,
+     "newlow60": 30,
+     "trade_med": -0.2,
+     "trade_avg": -0.5,
+     "trade_win": 40,
+     "hold_med": 2
+    },
+    "깊은 급락 뒤·1%↑": {
+     "n": 10,
+     "fail5": 10,
+     "fail10": 20,
+     "r20_med": 4.3,
+     "r20_up": 70,
+     "r60_med": 5.5,
+     "r60_up": 70,
+     "worst60_med": -2.7,
+     "newlow60": 20,
+     "trade_med": -2.0,
+     "trade_avg": 1.5,
+     "trade_win": 30,
+     "hold_med": 34
+    }
+   },
+   "sim": {
+    "now": {
+     "all": {
+      "cagr": 6.75,
+      "mdd": -41.6,
+      "days": 4563,
+      "sw_yr": 14.4
+     },
+     "pre": {
+      "cagr": 13.71,
+      "mdd": -41.6,
+      "days": 1976,
+      "sw_yr": 11.4
+     },
+     "post": {
+      "cagr": 1.72,
+      "mdd": -39.0,
+      "days": 2587,
+      "sw_yr": 16.7
+     }
+    },
+    "in1": {
+     "all": {
+      "cagr": 7.98,
+      "mdd": -42.3,
+      "days": 4563,
+      "sw_yr": 8.8
+     },
+     "pre": {
+      "cagr": 14.31,
+      "mdd": -42.3,
+      "days": 1976,
+      "sw_yr": 7.8
+     },
+     "post": {
+      "cagr": 3.39,
+      "mdd": -29.9,
+      "days": 2587,
+      "sw_yr": 9.6
+     }
+    },
+    "in2": {
+     "all": {
+      "cagr": 8.95,
+      "mdd": -30.2,
+      "days": 4563,
+      "sw_yr": 6.0
+     },
+     "pre": {
+      "cagr": 13.02,
+      "mdd": -30.2,
+      "days": 1976,
+      "sw_yr": 6.8
+     },
+     "post": {
+      "cagr": 5.94,
+      "mdd": -22.5,
+      "days": 2587,
+      "sw_yr": 5.5
+     }
+    },
+    "in2d": {
+     "all": {
+      "cagr": 5.46,
+      "mdd": -44.6,
+      "days": 4563,
+      "sw_yr": 11.4
+     },
+     "pre": {
+      "cagr": 11.23,
+      "mdd": -44.6,
+      "days": 1976,
+      "sw_yr": 9.6
+     },
+     "post": {
+      "cagr": 1.25,
+      "mdd": -38.2,
+      "days": 2587,
+      "sw_yr": 12.8
+     }
+    },
+    "in3d": {
+     "all": {
+      "cagr": 6.01,
+      "mdd": -30.9,
+      "days": 4563,
+      "sw_yr": 9.0
+     },
+     "pre": {
+      "cagr": 11.66,
+      "mdd": -30.9,
+      "days": 1976,
+      "sw_yr": 7.7
+     },
+     "post": {
+      "cagr": 1.89,
+      "mdd": -30.9,
+      "days": 2587,
+      "sw_yr": 10.0
+     }
+    }
+   }
+  },
+  "hsi": {
+   "name": "항셍",
+   "line": 50,
+   "first": "1986-12-31",
+   "last": "2026-12-18",
+   "events": {
+    "all": {
+     "n": 54,
+     "fail5": 46,
+     "fail10": 59,
+     "r20_med": 0.7,
+     "r20_up": 54,
+     "r60_med": 2.1,
+     "r60_up": 54,
+     "worst60_med": -5.5,
+     "newlow60": 26,
+     "trade_med": -1.1,
+     "trade_avg": 0.9,
+     "trade_win": 41,
+     "hold_med": 7
+    },
+    "thin(<1%)": {
+     "n": 33,
+     "fail5": 64,
+     "fail10": 76,
+     "r20_med": -0.7,
+     "r20_up": 45,
+     "r60_med": 1.4,
+     "r60_up": 55,
+     "worst60_med": -6.7,
+     "newlow60": 33,
+     "trade_med": -1.2,
+     "trade_avg": 1.0,
+     "trade_win": 39,
+     "hold_med": 2
+    },
+    "mid(1~3%)": {
+     "n": 19,
+     "fail5": 21,
+     "fail10": 32,
+     "r20_med": 1.4,
+     "r20_up": 68,
+     "r60_med": 4.0,
+     "r60_up": 58,
+     "worst60_med": -4.3,
+     "newlow60": 16,
+     "trade_med": -0.1,
+     "trade_avg": 1.5,
+     "trade_win": 47,
+     "hold_med": 16
+    },
+    "wide(3%↑)": {
+     "n": 2,
+     "fail5": 0,
+     "fail10": 50,
+     "r20_med": 1.4,
+     "r20_up": 50,
+     "r60_med": -12.1,
+     "r60_up": 0,
+     "worst60_med": -14.4,
+     "newlow60": 0,
+     "trade_med": -5.3,
+     "trade_avg": -5.3,
+     "trade_win": 0,
+     "hold_med": 16
+    },
+    "선이 내려와 닿음": {
+     "n": 11,
+     "fail5": 73,
+     "fail10": 82,
+     "r20_med": -2.3,
+     "r20_up": 18,
+     "r60_med": 0.5,
+     "r60_up": 55,
+     "worst60_med": -7.0,
+     "newlow60": 27,
+     "trade_med": -1.2,
+     "trade_avg": -0.6,
+     "trade_win": 45,
+     "hold_med": 1
+    },
+    "값이 올라 넘음": {
+     "n": 43,
+     "fail5": 40,
+     "fail10": 53,
+     "r20_med": 1.7,
+     "r20_up": 63,
+     "r60_med": 3.2,
+     "r60_up": 53,
+     "worst60_med": -5.4,
+     "newlow60": 26,
+     "trade_med": -1.1,
+     "trade_avg": 1.3,
+     "trade_win": 40,
+     "hold_med": 10
+    },
+    "급등 뒤 걸침": {
+     "n": 1,
+     "fail5": 0,
+     "fail10": 0,
+     "r20_med": 1.7,
+     "r20_up": 100,
+     "r60_med": 4.1,
+     "r60_up": 100,
+     "worst60_med": -1.8,
+     "newlow60": 0,
+     "trade_med": 4.6,
+     "trade_avg": 4.6,
+     "trade_win": 100,
+     "hold_med": 53
+    },
+    "장중 밀렸다 회복": {
+     "n": 0
+    },
+    "thin+선이 내려옴": {
+     "n": 11,
+     "fail5": 73,
+     "fail10": 82,
+     "r20_med": -2.3,
+     "r20_up": 18,
+     "r60_med": 0.5,
+     "r60_up": 55,
+     "worst60_med": -7.0,
+     "newlow60": 27,
+     "trade_med": -1.2,
+     "trade_avg": -0.6,
+     "trade_win": 45,
+     "hold_med": 1
+    },
+    "깊은 급락 뒤·thin": {
+     "n": 15,
+     "fail5": 53,
+     "fail10": 60,
+     "r20_med": -1.6,
+     "r20_up": 47,
+     "r60_med": 3.4,
+     "r60_up": 53,
+     "worst60_med": -5.0,
+     "newlow60": 40,
+     "trade_med": -1.4,
+     "trade_avg": -0.1,
+     "trade_win": 33,
+     "hold_med": 5
+    },
+    "깊은 급락 뒤·1%↑": {
+     "n": 11,
+     "fail5": 27,
+     "fail10": 45,
+     "r20_med": 0.8,
+     "r20_up": 55,
+     "r60_med": -1.8,
+     "r60_up": 45,
+     "worst60_med": -5.4,
+     "newlow60": 9,
+     "trade_med": -1.8,
+     "trade_avg": 0.3,
+     "trade_win": 36,
+     "hold_med": 12
+    }
+   },
+   "sim": {
+    "now": {
+     "all": {
+      "cagr": 8.16,
+      "mdd": -27.5,
+      "days": 4990,
+      "sw_yr": 14.9
+     },
+     "pre": {
+      "cagr": 13.39,
+      "mdd": -21.1,
+      "days": 3113,
+      "sw_yr": 13.3
+     },
+     "post": {
+      "cagr": 0.02,
+      "mdd": -27.0,
+      "days": 1877,
+      "sw_yr": 17.7
+     }
+    },
+    "in1": {
+     "all": {
+      "cagr": 6.92,
+      "mdd": -29.3,
+      "days": 4990,
+      "sw_yr": 11.1
+     },
+     "pre": {
+      "cagr": 12.18,
+      "mdd": -21.7,
+      "days": 3113,
+      "sw_yr": 9.7
+     },
+     "post": {
+      "cagr": -1.27,
+      "mdd": -25.9,
+      "days": 1877,
+      "sw_yr": 13.4
+     }
+    },
+    "in2": {
+     "all": {
+      "cagr": 6.53,
+      "mdd": -24.8,
+      "days": 4990,
+      "sw_yr": 8.5
+     },
+     "pre": {
+      "cagr": 10.77,
+      "mdd": -18.4,
+      "days": 3113,
+      "sw_yr": 8.1
+     },
+     "post": {
+      "cagr": -0.14,
+      "mdd": -24.8,
+      "days": 1877,
+      "sw_yr": 9.3
+     }
+    },
+    "in2d": {
+     "all": {
+      "cagr": 7.82,
+      "mdd": -25.3,
+      "days": 4990,
+      "sw_yr": 11.5
+     },
+     "pre": {
+      "cagr": 12.67,
+      "mdd": -21.5,
+      "days": 3113,
+      "sw_yr": 10.0
+     },
+     "post": {
+      "cagr": 0.23,
+      "mdd": -24.6,
+      "days": 1877,
+      "sw_yr": 14.0
+     }
+    },
+    "in3d": {
+     "all": {
+      "cagr": 6.36,
+      "mdd": -36.7,
+      "days": 4990,
+      "sw_yr": 10.5
+     },
+     "pre": {
+      "cagr": 11.13,
+      "mdd": -19.4,
+      "days": 3113,
+      "sw_yr": 9.4
+     },
+     "post": {
+      "cagr": -1.09,
+      "mdd": -29.8,
+      "days": 1877,
+      "sw_yr": 12.2
+     }
+    }
+   }
+  },
+  "hscei": {
+   "name": "항셍 H주",
+   "line": 50,
+   "first": "1993-07-15",
+   "last": "2026-12-18",
+   "events": {
+    "all": {
+     "n": 62,
+     "fail5": 48,
+     "fail10": 61,
+     "r20_med": 0.5,
+     "r20_up": 55,
+     "r60_med": 2.1,
+     "r60_up": 60,
+     "worst60_med": -6.1,
+     "newlow60": 23,
+     "trade_med": -1.8,
+     "trade_avg": 0.5,
+     "trade_win": 27,
+     "hold_med": 6
+    },
+    "thin(<1%)": {
+     "n": 31,
+     "fail5": 52,
+     "fail10": 68,
+     "r20_med": 0.1,
+     "r20_up": 52,
+     "r60_med": 7.5,
+     "r60_up": 65,
+     "worst60_med": -4.9,
+     "newlow60": 16,
+     "trade_med": -1.8,
+     "trade_avg": 0.0,
+     "trade_win": 26,
+     "hold_med": 4
+    },
+    "mid(1~3%)": {
+     "n": 22,
+     "fail5": 50,
+     "fail10": 59,
+     "r20_med": 1.1,
+     "r20_up": 59,
+     "r60_med": -2.4,
+     "r60_up": 50,
+     "worst60_med": -10.0,
+     "newlow60": 36,
+     "trade_med": -2.2,
+     "trade_avg": -1.4,
+     "trade_win": 23,
+     "hold_med": 6
+    },
+    "wide(3%↑)": {
+     "n": 9,
+     "fail5": 33,
+     "fail10": 44,
+     "r20_med": 5.5,
+     "r20_up": 56,
+     "r60_med": 6.6,
+     "r60_up": 67,
+     "worst60_med": -5.9,
+     "newlow60": 11,
+     "trade_med": -3.5,
+     "trade_avg": 6.6,
+     "trade_win": 44,
+     "hold_med": 11
+    },
+    "선이 내려와 닿음": {
+     "n": 9,
+     "fail5": 67,
+     "fail10": 89,
+     "r20_med": 0.5,
+     "r20_up": 56,
+     "r60_med": 0.2,
+     "r60_up": 56,
+     "worst60_med": -6.1,
+     "newlow60": 11,
+     "trade_med": -1.6,
+     "trade_avg": -1.5,
+     "trade_win": 11,
+     "hold_med": 2
+    },
+    "값이 올라 넘음": {
+     "n": 53,
+     "fail5": 45,
+     "fail10": 57,
+     "r20_med": 0.4,
+     "r20_up": 55,
+     "r60_med": 2.3,
+     "r60_up": 60,
+     "worst60_med": -6.0,
+     "newlow60": 25,
+     "trade_med": -1.8,
+     "trade_avg": 0.8,
+     "trade_win": 30,
+     "hold_med": 7
+    },
+    "급등 뒤 걸침": {
+     "n": 6,
+     "fail5": 50,
+     "fail10": 67,
+     "r20_med": -6.3,
+     "r20_up": 33,
+     "r60_med": 16.3,
+     "r60_up": 67,
+     "worst60_med": -8.4,
+     "newlow60": 0,
+     "trade_med": -2.2,
+     "trade_avg": -1.0,
+     "trade_win": 50,
+     "hold_med": 5
+    },
+    "장중 밀렸다 회복": {
+     "n": 0
+    },
+    "thin+선이 내려옴": {
+     "n": 9,
+     "fail5": 67,
+     "fail10": 89,
+     "r20_med": 0.5,
+     "r20_up": 56,
+     "r60_med": 0.2,
+     "r60_up": 56,
+     "worst60_med": -6.1,
+     "newlow60": 11,
+     "trade_med": -1.6,
+     "trade_avg": -1.5,
+     "trade_win": 11,
+     "hold_med": 2
+    },
+    "깊은 급락 뒤·thin": {
+     "n": 17,
+     "fail5": 53,
+     "fail10": 71,
+     "r20_med": -3.8,
+     "r20_up": 41,
+     "r60_med": 7.5,
+     "r60_up": 59,
+     "worst60_med": -6.1,
+     "newlow60": 18,
+     "trade_med": -1.8,
+     "trade_avg": -1.1,
+     "trade_win": 24,
+     "hold_med": 2
+    },
+    "깊은 급락 뒤·1%↑": {
+     "n": 25,
+     "fail5": 40,
+     "fail10": 44,
+     "r20_med": 2.1,
+     "r20_up": 64,
+     "r60_med": 1.9,
+     "r60_up": 52,
+     "worst60_med": -8.0,
+     "newlow60": 24,
+     "trade_med": -2.4,
+     "trade_avg": 1.6,
+     "trade_win": 28,
+     "hold_med": 18
+    }
+   },
+   "sim": {
+    "now": {
+     "all": {
+      "cagr": 5.03,
+      "mdd": -46.6,
+      "days": 5809,
+      "sw_yr": 14.5
+     },
+     "pre": {
+      "cagr": 12.18,
+      "mdd": -46.3,
+      "days": 3123,
+      "sw_yr": 12.7
+     },
+     "post": {
+      "cagr": -2.71,
+      "mdd": -46.6,
+      "days": 2686,
+      "sw_yr": 16.5
+     }
+    },
+    "in1": {
+     "all": {
+      "cagr": 4.73,
+      "mdd": -46.6,
+      "days": 5809,
+      "sw_yr": 11.1
+     },
+     "pre": {
+      "cagr": 10.83,
+      "mdd": -46.6,
+      "days": 3123,
+      "sw_yr": 10.2
+     },
+     "post": {
+      "cagr": -1.94,
+      "mdd": -44.3,
+      "days": 2686,
+      "sw_yr": 12.2
+     }
+    },
+    "in2": {
+     "all": {
+      "cagr": 4.73,
+      "mdd": -44.6,
+      "days": 5809,
+      "sw_yr": 8.5
+     },
+     "pre": {
+      "cagr": 10.43,
+      "mdd": -44.6,
+      "days": 3123,
+      "sw_yr": 8.9
+     },
+     "post": {
+      "cagr": -1.52,
+      "mdd": -41.4,
+      "days": 2686,
+      "sw_yr": 8.2
+     }
+    },
+    "in2d": {
+     "all": {
+      "cagr": 2.82,
+      "mdd": -53.0,
+      "days": 5809,
+      "sw_yr": 11.5
+     },
+     "pre": {
+      "cagr": 8.95,
+      "mdd": -49.3,
+      "days": 3123,
+      "sw_yr": 10.7
+     },
+     "post": {
+      "cagr": -3.87,
+      "mdd": -51.5,
+      "days": 2686,
+      "sw_yr": 12.6
+     }
+    },
+    "in3d": {
+     "all": {
+      "cagr": 3.84,
+      "mdd": -54.5,
+      "days": 5809,
+      "sw_yr": 9.7
+     },
+     "pre": {
+      "cagr": 8.89,
+      "mdd": -54.5,
+      "days": 3123,
+      "sw_yr": 8.7
+     },
+     "post": {
+      "cagr": -1.73,
+      "mdd": -43.5,
+      "days": 2686,
+      "sw_yr": 10.9
+     }
+    }
+   }
+  },
+  "sox": {
+   "name": "미국 반도체",
+   "line": 50,
+   "first": "1994-05-04",
+   "last": "2026-12-18",
+   "events": {
+    "all": {
+     "n": 57,
+     "fail5": 61,
+     "fail10": 68,
+     "r20_med": 1.5,
+     "r20_up": 56,
+     "r60_med": 1.6,
+     "r60_up": 53,
+     "worst60_med": -8.8,
+     "newlow60": 26,
+     "trade_med": -1.2,
+     "trade_avg": 0.6,
+     "trade_win": 35,
+     "hold_med": 3
+    },
+    "thin(<1%)": {
+     "n": 33,
+     "fail5": 58,
+     "fail10": 61,
+     "r20_med": 3.2,
+     "r20_up": 64,
+     "r60_med": 1.6,
+     "r60_up": 52,
+     "worst60_med": -6.2,
+     "newlow60": 30,
+     "trade_med": -0.7,
+     "trade_avg": 1.3,
+     "trade_win": 42,
+     "hold_med": 4
+    },
+    "mid(1~3%)": {
+     "n": 17,
+     "fail5": 76,
+     "fail10": 82,
+     "r20_med": 1.5,
+     "r20_up": 53,
+     "r60_med": 4.8,
+     "r60_up": 65,
+     "worst60_med": -8.0,
+     "newlow60": 18,
+     "trade_med": -3.0,
+     "trade_avg": 2.0,
+     "trade_win": 29,
+     "hold_med": 2
+    },
+    "wide(3%↑)": {
+     "n": 7,
+     "fail5": 43,
+     "fail10": 71,
+     "r20_med": -5.2,
+     "r20_up": 29,
+     "r60_med": -4.1,
+     "r60_up": 29,
+     "worst60_med": -20.4,
+     "newlow60": 29,
+     "trade_med": -5.3,
+     "trade_avg": -6.0,
+     "trade_win": 14,
+     "hold_med": 6
+    },
+    "선이 내려와 닿음": {
+     "n": 3,
+     "fail5": 100,
+     "fail10": 100,
+     "r20_med": 0.5,
+     "r20_up": 67,
+     "r60_med": 9.0,
+     "r60_up": 67,
+     "worst60_med": -3.8,
+     "newlow60": 33,
+     "trade_med": -0.0,
+     "trade_avg": 1.1,
+     "trade_win": 33,
+     "hold_med": 1
+    },
+    "값이 올라 넘음": {
+     "n": 54,
+     "fail5": 59,
+     "fail10": 67,
+     "r20_med": 1.6,
+     "r20_up": 56,
+     "r60_med": 1.2,
+     "r60_up": 52,
+     "worst60_med": -8.9,
+     "newlow60": 26,
+     "trade_med": -1.4,
+     "trade_avg": 0.6,
+     "trade_win": 35,
+     "hold_med": 4
+    },
+    "급등 뒤 걸침": {
+     "n": 5,
+     "fail5": 80,
+     "fail10": 100,
+     "r20_med": -1.8,
+     "r20_up": 40,
+     "r60_med": -7.4,
+     "r60_up": 20,
+     "worst60_med": -21.3,
+     "newlow60": 40,
+     "trade_med": -0.7,
+     "trade_avg": -0.9,
+     "trade_win": 40,
+     "hold_med": 1
+    },
+    "장중 밀렸다 회복": {
+     "n": 3,
+     "fail5": 100,
+     "fail10": 100,
+     "r20_med": 5.4,
+     "r20_up": 100,
+     "r60_med": 7.3,
+     "r60_up": 67,
+     "worst60_med": -9.3,
+     "newlow60": 0,
+     "trade_med": -0.7,
+     "trade_avg": -1.3,
+     "trade_win": 33,
+     "hold_med": 1
+    },
+    "thin+선이 내려옴": {
+     "n": 3,
+     "fail5": 100,
+     "fail10": 100,
+     "r20_med": 0.5,
+     "r20_up": 67,
+     "r60_med": 9.0,
+     "r60_up": 67,
+     "worst60_med": -3.8,
+     "newlow60": 33,
+     "trade_med": -0.0,
+     "trade_avg": 1.1,
+     "trade_win": 33,
+     "hold_med": 1
+    },
+    "깊은 급락 뒤·thin": {
+     "n": 16,
+     "fail5": 69,
+     "fail10": 75,
+     "r20_med": 4.6,
+     "r20_up": 62,
+     "r60_med": -7.4,
+     "r60_up": 44,
+     "worst60_med": -8.8,
+     "newlow60": 38,
+     "trade_med": -0.7,
+     "trade_avg": 1.0,
+     "trade_win": 38,
+     "hold_med": 2
+    },
+    "깊은 급락 뒤·1%↑": {
+     "n": 16,
+     "fail5": 69,
+     "fail10": 88,
+     "r20_med": -1.2,
+     "r20_up": 50,
+     "r60_med": 3.7,
+     "r60_up": 62,
+     "worst60_med": -10.7,
+     "newlow60": 19,
+     "trade_med": -4.1,
+     "trade_avg": -0.8,
+     "trade_win": 25,
+     "hold_med": 3
+    }
+   },
+   "sim": {
+    "now": {
+     "all": {
+      "cagr": 1.55,
+      "mdd": -77.8,
+      "days": 4630,
+      "sw_yr": 16.4
+     },
+     "pre": {
+      "cagr": -4.2,
+      "mdd": -77.8,
+      "days": 2770,
+      "sw_yr": 17.9
+     },
+     "post": {
+      "cagr": 10.75,
+      "mdd": -38.5,
+      "days": 1860,
+      "sw_yr": 14.2
+     }
+    },
+    "in1": {
+     "all": {
+      "cagr": 0.73,
+      "mdd": -76.0,
+      "days": 4630,
+      "sw_yr": 13.0
+     },
+     "pre": {
+      "cagr": -5.22,
+      "mdd": -76.0,
+      "days": 2770,
+      "sw_yr": 14.5
+     },
+     "post": {
+      "cagr": 10.3,
+      "mdd": -34.9,
+      "days": 1860,
+      "sw_yr": 10.8
+     }
+    },
+    "in2": {
+     "all": {
+      "cagr": 1.35,
+      "mdd": -70.6,
+      "days": 4630,
+      "sw_yr": 10.8
+     },
+     "pre": {
+      "cagr": -3.78,
+      "mdd": -70.6,
+      "days": 2770,
+      "sw_yr": 11.9
+     },
+     "post": {
+      "cagr": 9.5,
+      "mdd": -33.3,
+      "days": 1860,
+      "sw_yr": 9.1
+     }
+    },
+    "in2d": {
+     "all": {
+      "cagr": 0.11,
+      "mdd": -78.3,
+      "days": 4630,
+      "sw_yr": 12.3
+     },
+     "pre": {
+      "cagr": -6.32,
+      "mdd": -78.3,
+      "days": 2770,
+      "sw_yr": 13.6
+     },
+     "post": {
+      "cagr": 10.52,
+      "mdd": -37.6,
+      "days": 1860,
+      "sw_yr": 10.3
+     }
+    },
+    "in3d": {
+     "all": {
+      "cagr": 0.73,
+      "mdd": -72.7,
+      "days": 4630,
+      "sw_yr": 10.3
+     },
+     "pre": {
+      "cagr": -4.66,
+      "mdd": -72.7,
+      "days": 2770,
+      "sw_yr": 11.3
+     },
+     "post": {
+      "cagr": 9.33,
+      "mdd": -36.2,
+      "days": 1860,
+      "sw_yr": 8.8
+     }
+    }
+   },
+   "list_thin": [
+    {
+     "d": "1996-04-10",
+     "mar": 0.58,
+     "byline": false,
+     "fail5": true,
+     "r20": 11.2,
+     "r60": -7.4,
+     "trade": -1.9
+    },
+    {
+     "d": "1999-04-01",
+     "mar": 0.99,
+     "byline": false,
+     "fail5": false,
+     "r20": -4.4,
+     "r60": 18.6,
+     "trade": -5.0
+    },
+    {
+     "d": "2000-08-17",
+     "mar": 0.6,
+     "byline": false,
+     "fail5": false,
+     "r20": -12.3,
+     "r60": -43.8,
+     "trade": -3.8
+    },
+    {
+     "d": "2001-03-06",
+     "mar": 0.21,
+     "byline": false,
+     "fail5": true,
+     "r20": -24.1,
+     "r60": -7.4,
+     "trade": -0.7
+    },
+    {
+     "d": "2001-03-23",
+     "mar": 0.13,
+     "byline": false,
+     "fail5": true,
+     "r20": -1.8,
+     "r60": -8.5,
+     "trade": 0.4
+    },
+    {
+     "d": "2001-04-12",
+     "mar": 0.32,
+     "byline": false,
+     "fail5": true,
+     "r20": 3.2,
+     "r60": -9.3,
+     "trade": -0.7
+    },
+    {
+     "d": "2001-07-02",
+     "mar": 0.72,
+     "byline": false,
+     "fail5": true,
+     "r20": -4.7,
+     "r60": -44.2,
+     "trade": -11.6
+    },
+    {
+     "d": "2001-08-24",
+     "mar": 0.75,
+     "byline": false,
+     "fail5": true,
+     "r20": -37.2,
+     "r60": -10.5,
+     "trade": -6.2
+    },
+    {
+     "d": "2002-08-21",
+     "mar": 0.35,
+     "byline": false,
+     "fail5": true,
+     "r20": -30.2,
+     "r60": -11.8,
+     "trade": -6.1
+    },
+    {
+     "d": "2003-02-28",
+     "mar": 0.91,
+     "byline": false,
+     "fail5": true,
+     "r20": 4.2,
+     "r60": 22.7,
+     "trade": -0.9
+    },
+    {
+     "d": "2004-05-25",
+     "mar": 0.13,
+     "byline": false,
+     "fail5": true,
+     "r20": -0.9,
+     "r60": -18.8,
+     "trade": -3.3
+    },
+    {
+     "d": "2005-02-04",
+     "mar": 0.31,
+     "byline": false,
+     "fail5": false,
+     "r20": 5.6,
+     "r60": -7.9,
+     "trade": -0.3
+    },
+    {
+     "d": "2005-05-13",
+     "mar": 0.31,
+     "byline": false,
+     "fail5": false,
+     "r20": 5.4,
+     "r60": 15.5,
+     "trade": 13.2
+    },
+    {
+     "d": "2006-08-15",
+     "mar": 0.21,
+     "byline": false,
+     "fail5": false,
+     "r20": 8.7,
+     "r60": 9.5,
+     "trade": 0.6
+    },
+    {
+     "d": "2007-02-07",
+     "mar": 0.06,
+     "byline": false,
+     "fail5": true,
+     "r20": 0.1,
+     "r60": 7.3,
+     "trade": -1.6
+    },
+    {
+     "d": "2008-03-25",
+     "mar": 0.06,
+     "byline": true,
+     "fail5": true,
+     "r20": 5.1,
+     "r60": 9.0,
+     "trade": -1.6
+    },
+    {
+     "d": "2009-03-11",
+     "mar": 0.44,
+     "byline": false,
+     "fail5": false,
+     "r20": 15.6,
+     "r60": 28.9,
+     "trade": 12.2
+    },
+    {
+     "d": "2012-01-05",
+     "mar": 0.7,
+     "byline": false,
+     "fail5": false,
+     "r20": 14.4,
+     "r60": 17.2,
+     "trade": 12.6
+    },
+    {
+     "d": "2012-06-29",
+     "mar": 0.77,
+     "byline": false,
+     "fail5": true,
+     "r20": -1.3,
+     "r60": -1.6,
+     "trade": -3.7
+    },
+    {
+     "d": "2012-11-29",
+     "mar": 0.14,
+     "byline": true,
+     "fail5": true,
+     "r20": 0.5,
+     "r60": 13.8,
+     "trade": -0.0
+    },
+    {
+     "d": "2015-10-05",
+     "mar": 0.73,
+     "byline": false,
+     "fail5": false,
+     "r20": 7.9,
+     "r60": 8.6,
+     "trade": 7.0
+    },
+    {
+     "d": "2016-02-25",
+     "mar": 0.77,
+     "byline": false,
+     "fail5": false,
+     "r20": 7.3,
+     "r60": 7.1,
+     "trade": 3.9
+    },
+    {
+     "d": "2016-05-20",
+     "mar": 0.51,
+     "byline": false,
+     "fail5": false,
+     "r20": 4.8,
+     "r60": 18.0,
+     "trade": -0.8
+    },
+    {
+     "d": "2019-01-09",
+     "mar": 0.44,
+     "byline": false,
+     "fail5": false,
+     "r20": 9.6,
+     "r60": 24.2,
+     "trade": 19.9
+    },
+    {
+     "d": "2019-06-26",
+     "mar": 0.06,
+     "byline": false,
+     "fail5": false,
+     "r20": 11.0,
+     "r60": 8.9,
+     "trade": -1.2
+    },
+    {
+     "d": "2022-03-22",
+     "mar": 0.16,
+     "byline": true,
+     "fail5": true,
+     "r20": -8.8,
+     "r60": -25.5,
+     "trade": 4.9
+    },
+    {
+     "d": "2022-07-19",
+     "mar": 0.47,
+     "byline": false,
+     "fail5": true,
+     "r20": 8.7,
+     "r60": -21.6,
+     "trade": 1.1
+    },
+    {
+     "d": "2022-11-07",
+     "mar": 0.37,
+     "byline": false,
+     "fail5": true,
+     "r20": 9.1,
+     "r60": 25.8,
+     "trade": 6.6
+    },
+    {
+     "d": "2023-05-15",
+     "mar": 0.26,
+     "byline": false,
+     "fail5": false,
+     "r20": 20.7,
+     "r60": 17.8,
+     "trade": 17.8
+    },
+    {
+     "d": "2024-09-19",
+     "mar": 0.51,
+     "byline": false,
+     "fail5": true,
+     "r20": 2.7,
+     "r60": 1.6,
+     "trade": 0.3
+    },
+    {
+     "d": "2024-12-04",
+     "mar": 0.07,
+     "byline": false,
+     "fail5": true,
+     "r20": 0.8,
+     "r60": -8.2,
+     "trade": 0.5
+    },
+    {
+     "d": "2026-08-17",
+     "mar": 0.26,
+     "byline": false,
+     "fail5": true,
+     "r20": -11.5,
+     "r60": -20.8,
+     "trade": -2.3
+    },
+    {
+     "d": "2026-09-18",
+     "mar": 0.85,
+     "byline": false,
+     "fail5": false,
+     "r20": -6.6,
+     "r60": -25.5,
+     "trade": -7.1
+    }
+   ]
+  },
+  "nasdaq": {
+   "name": "나스닥",
+   "line": 50,
+   "first": "1971-02-05",
+   "last": "2026-12-18",
+   "events": {
+    "all": {
+     "n": 43,
+     "fail5": 44,
+     "fail10": 49,
+     "r20_med": 2.9,
+     "r20_up": 60,
+     "r60_med": 3.6,
+     "r60_up": 60,
+     "worst60_med": -4.3,
+     "newlow60": 28,
+     "trade_med": 0.1,
+     "trade_avg": 4.2,
+     "trade_win": 51,
+     "hold_med": 11
+    },
+    "thin(<1%)": {
+     "n": 26,
+     "fail5": 38,
+     "fail10": 42,
+     "r20_med": 3.1,
+     "r20_up": 62,
+     "r60_med": 2.9,
+     "r60_up": 58,
+     "worst60_med": -4.6,
+     "newlow60": 31,
+     "trade_med": 0.8,
+     "trade_avg": 3.3,
+     "trade_win": 62,
+     "hold_med": 14
+    },
+    "mid(1~3%)": {
+     "n": 15,
+     "fail5": 53,
+     "fail10": 60,
+     "r20_med": 5.2,
+     "r20_up": 60,
+     "r60_med": 8.7,
+     "r60_up": 67,
+     "worst60_med": -3.9,
+     "newlow60": 27,
+     "trade_med": -2.1,
+     "trade_avg": 5.4,
+     "trade_win": 33,
+     "hold_med": 4
+    },
+    "wide(3%↑)": {
+     "n": 2,
+     "fail5": 50,
+     "fail10": 50,
+     "r20_med": 0.0,
+     "r20_up": 50,
+     "r60_med": 5.6,
+     "r60_up": 50,
+     "worst60_med": -6.9,
+     "newlow60": 0,
+     "trade_med": 6.4,
+     "trade_avg": 6.4,
+     "trade_win": 50,
+     "hold_med": 51
+    },
+    "선이 내려와 닿음": {
+     "n": 9,
+     "fail5": 44,
+     "fail10": 44,
+     "r20_med": 3.6,
+     "r20_up": 89,
+     "r60_med": 8.8,
+     "r60_up": 67,
+     "worst60_med": -2.5,
+     "newlow60": 0,
+     "trade_med": 1.2,
+     "trade_avg": 6.5,
+     "trade_win": 89,
+     "hold_med": 21
+    },
+    "값이 올라 넘음": {
+     "n": 34,
+     "fail5": 44,
+     "fail10": 50,
+     "r20_med": 1.7,
+     "r20_up": 53,
+     "r60_med": 3.3,
+     "r60_up": 59,
+     "worst60_med": -5.9,
+     "newlow60": 35,
+     "trade_med": -1.4,
+     "trade_avg": 3.6,
+     "trade_win": 41,
+     "hold_med": 8
+    },
+    "급등 뒤 걸침": {
+     "n": 2,
+     "fail5": 100,
+     "fail10": 100,
+     "r20_med": 2.5,
+     "r20_up": 100,
+     "r60_med": -0.1,
+     "r60_up": 50,
+     "worst60_med": -7.2,
+     "newlow60": 0,
+     "trade_med": -1.5,
+     "trade_avg": -1.5,
+     "trade_win": 50,
+     "hold_med": 2
+    },
+    "장중 밀렸다 회복": {
+     "n": 0
+    },
+    "thin+선이 내려옴": {
+     "n": 9,
+     "fail5": 44,
+     "fail10": 44,
+     "r20_med": 3.6,
+     "r20_up": 89,
+     "r60_med": 8.8,
+     "r60_up": 67,
+     "worst60_med": -2.5,
+     "newlow60": 0,
+     "trade_med": 1.2,
+     "trade_avg": 6.5,
+     "trade_win": 89,
+     "hold_med": 21
+    },
+    "깊은 급락 뒤·thin": {
+     "n": 12,
+     "fail5": 42,
+     "fail10": 50,
+     "r20_med": 0.6,
+     "r20_up": 50,
+     "r60_med": 1.7,
+     "r60_up": 58,
+     "worst60_med": -5.6,
+     "newlow60": 33,
+     "trade_med": -0.6,
+     "trade_avg": 0.2,
+     "trade_win": 50,
+     "hold_med": 8
+    },
+    "깊은 급락 뒤·1%↑": {
+     "n": 10,
+     "fail5": 70,
+     "fail10": 80,
+     "r20_med": -3.3,
+     "r20_up": 40,
+     "r60_med": 2.7,
+     "r60_up": 50,
+     "worst60_med": -8.4,
+     "newlow60": 30,
+     "trade_med": -3.5,
+     "trade_avg": -0.5,
+     "trade_win": 30,
+     "hold_med": 3
+    }
+   },
+   "sim": {
+    "now": {
+     "all": {
+      "cagr": 15.1,
+      "mdd": -34.1,
+      "days": 4246,
+      "sw_yr": 11.3
+     },
+     "pre": {
+      "cagr": 14.93,
+      "mdd": -34.1,
+      "days": 3446,
+      "sw_yr": 11.1
+     },
+     "post": {
+      "cagr": 15.82,
+      "mdd": -21.3,
+      "days": 800,
+      "sw_yr": 12.3
+     }
+    },
+    "in1": {
+     "all": {
+      "cagr": 14.02,
+      "mdd": -34.7,
+      "days": 4246,
+      "sw_yr": 8.2
+     },
+     "pre": {
+      "cagr": 13.96,
+      "mdd": -34.7,
+      "days": 3446,
+      "sw_yr": 7.9
+     },
+     "post": {
+      "cagr": 14.25,
+      "mdd": -25.3,
+      "days": 800,
+      "sw_yr": 9.8
+     }
+    },
+    "in2": {
+     "all": {
+      "cagr": 13.68,
+      "mdd": -33.5,
+      "days": 4246,
+      "sw_yr": 6.5
+     },
+     "pre": {
+      "cagr": 13.4,
+      "mdd": -33.5,
+      "days": 3446,
+      "sw_yr": 6.1
+     },
+     "post": {
+      "cagr": 14.93,
+      "mdd": -22.9,
+      "days": 800,
+      "sw_yr": 7.9
+     }
+    },
+    "in2d": {
+     "all": {
+      "cagr": 15.39,
+      "mdd": -30.2,
+      "days": 4246,
+      "sw_yr": 8.4
+     },
+     "pre": {
+      "cagr": 15.52,
+      "mdd": -30.2,
+      "days": 3446,
+      "sw_yr": 8.3
+     },
+     "post": {
+      "cagr": 14.82,
+      "mdd": -24.6,
+      "days": 800,
+      "sw_yr": 8.5
+     }
+    },
+    "in3d": {
+     "all": {
+      "cagr": 14.63,
+      "mdd": -30.5,
+      "days": 4246,
+      "sw_yr": 7.3
+     },
+     "pre": {
+      "cagr": 14.55,
+      "mdd": -30.5,
+      "days": 3446,
+      "sw_yr": 7.2
+     },
+     "post": {
+      "cagr": 14.95,
+      "mdd": -22.0,
+      "days": 800,
+      "sw_yr": 7.9
+     }
+    }
+   }
+  },
+  "sp500": {
+   "name": "S&P500",
+   "line": 50,
+   "first": "1928-01-16",
+   "last": "2026-12-18",
+   "events": {
+    "all": {
+     "n": 77,
+     "fail5": 48,
+     "fail10": 60,
+     "r20_med": 0.3,
+     "r20_up": 55,
+     "r60_med": -0.4,
+     "r60_up": 48,
+     "worst60_med": -4.8,
+     "newlow60": 31,
+     "trade_med": -1.2,
+     "trade_avg": 1.0,
+     "trade_win": 29,
+     "hold_med": 6
+    },
+    "thin(<1%)": {
+     "n": 50,
+     "fail5": 52,
+     "fail10": 62,
+     "r20_med": 0.7,
+     "r20_up": 58,
+     "r60_med": -0.6,
+     "r60_up": 46,
+     "worst60_med": -4.9,
+     "newlow60": 34,
+     "trade_med": -0.9,
+     "trade_avg": 1.5,
+     "trade_win": 34,
+     "hold_med": 4
+    },
+    "mid(1~3%)": {
+     "n": 21,
+     "fail5": 48,
+     "fail10": 62,
+     "r20_med": -0.1,
+     "r20_up": 48,
+     "r60_med": 3.3,
+     "r60_up": 57,
+     "worst60_med": -4.8,
+     "newlow60": 24,
+     "trade_med": -2.0,
+     "trade_avg": 1.3,
+     "trade_win": 19,
+     "hold_med": 6
+    },
+    "wide(3%↑)": {
+     "n": 6,
+     "fail5": 17,
+     "fail10": 33,
+     "r20_med": -0.8,
+     "r20_up": 50,
+     "r60_med": -5.9,
+     "r60_up": 33,
+     "worst60_med": -13.5,
+     "newlow60": 33,
+     "trade_med": -2.7,
+     "trade_avg": -3.0,
+     "trade_win": 17,
+     "hold_med": 16
+    },
+    "선이 내려와 닿음": {
+     "n": 13,
+     "fail5": 69,
+     "fail10": 69,
+     "r20_med": 0.4,
+     "r20_up": 54,
+     "r60_med": -3.9,
+     "r60_up": 23,
+     "worst60_med": -7.9,
+     "newlow60": 62,
+     "trade_med": -0.5,
+     "trade_avg": -0.7,
+     "trade_win": 38,
+     "hold_med": 4
+    },
+    "값이 올라 넘음": {
+     "n": 64,
+     "fail5": 44,
+     "fail10": 58,
+     "r20_med": 0.2,
+     "r20_up": 55,
+     "r60_med": 2.3,
+     "r60_up": 53,
+     "worst60_med": -4.7,
+     "newlow60": 25,
+     "trade_med": -1.5,
+     "trade_avg": 1.4,
+     "trade_win": 27,
+     "hold_med": 7
+    },
+    "급등 뒤 걸침": {
+     "n": 3,
+     "fail5": 33,
+     "fail10": 33,
+     "r20_med": 5.3,
+     "r20_up": 67,
+     "r60_med": -1.5,
+     "r60_up": 33,
+     "worst60_med": -8.6,
+     "newlow60": 33,
+     "trade_med": -2.4,
+     "trade_avg": -3.2,
+     "trade_win": 0,
+     "hold_med": 19
+    },
+    "장중 밀렸다 회복": {
+     "n": 0
+    },
+    "thin+선이 내려옴": {
+     "n": 13,
+     "fail5": 69,
+     "fail10": 69,
+     "r20_med": 0.4,
+     "r20_up": 54,
+     "r60_med": -3.9,
+     "r60_up": 23,
+     "worst60_med": -7.9,
+     "newlow60": 62,
+     "trade_med": -0.5,
+     "trade_avg": -0.7,
+     "trade_win": 38,
+     "hold_med": 4
+    },
+    "깊은 급락 뒤·thin": {
+     "n": 13,
+     "fail5": 77,
+     "fail10": 77,
+     "r20_med": -0.1,
+     "r20_up": 46,
+     "r60_med": -1.5,
+     "r60_up": 38,
+     "worst60_med": -15.0,
+     "newlow60": 38,
+     "trade_med": -0.8,
+     "trade_avg": 3.7,
+     "trade_win": 46,
+     "hold_med": 1
+    },
+    "깊은 급락 뒤·1%↑": {
+     "n": 16,
+     "fail5": 38,
+     "fail10": 56,
+     "r20_med": -1.6,
+     "r20_up": 44,
+     "r60_med": -4.9,
+     "r60_up": 44,
+     "worst60_med": -13.1,
+     "newlow60": 31,
+     "trade_med": -2.3,
+     "trade_avg": 1.4,
+     "trade_win": 12,
+     "hold_med": 8
+    }
+   },
+   "sim": {
+    "now": {
+     "all": {
+      "cagr": 4.54,
+      "mdd": -57.5,
+      "days": 6325,
+      "sw_yr": 14.9
+     },
+     "pre": {
+      "cagr": 4.67,
+      "mdd": -57.5,
+      "days": 5889,
+      "sw_yr": 14.8
+     },
+     "post": {
+      "cagr": 2.74,
+      "mdd": -21.5,
+      "days": 436,
+      "sw_yr": 16.2
+     }
+    },
+    "in1": {
+     "all": {
+      "cagr": 4.14,
+      "mdd": -56.6,
+      "days": 6325,
+      "sw_yr": 10.1
+     },
+     "pre": {
+      "cagr": 4.18,
+      "mdd": -56.6,
+      "days": 5889,
+      "sw_yr": 10.1
+     },
+     "post": {
+      "cagr": 3.56,
+      "mdd": -21.2,
+      "days": 436,
+      "sw_yr": 10.4
+     }
+    },
+    "in2": {
+     "all": {
+      "cagr": 4.69,
+      "mdd": -47.3,
+      "days": 6325,
+      "sw_yr": 7.5
+     },
+     "pre": {
+      "cagr": 4.51,
+      "mdd": -47.3,
+      "days": 5889,
+      "sw_yr": 7.5
+     },
+     "post": {
+      "cagr": 7.16,
+      "mdd": -14.5,
+      "days": 436,
+      "sw_yr": 6.9
+     }
+    },
+    "in2d": {
+     "all": {
+      "cagr": 4.71,
+      "mdd": -56.3,
+      "days": 6325,
+      "sw_yr": 10.9
+     },
+     "pre": {
+      "cagr": 4.96,
+      "mdd": -56.3,
+      "days": 5889,
+      "sw_yr": 10.9
+     },
+     "post": {
+      "cagr": 1.35,
+      "mdd": -23.1,
+      "days": 436,
+      "sw_yr": 11.6
+     }
+    },
+    "in3d": {
+     "all": {
+      "cagr": 4.77,
+      "mdd": -55.7,
+      "days": 6325,
+      "sw_yr": 9.5
+     },
+     "pre": {
+      "cagr": 4.67,
+      "mdd": -55.7,
+      "days": 5889,
+      "sw_yr": 9.6
+     },
+     "post": {
+      "cagr": 6.09,
+      "mdd": -16.4,
+      "days": 436,
+      "sw_yr": 8.1
+     }
+    }
+   }
+  }
+ },
+ "skip": {
+  "star50": "자료 0일",
+  "chinext": "자료 0일",
+  "hstech": "자료 0일"
+ },
+ "pool": {
+  "all": {
+   "all": {
+    "n": 476,
+    "fail5": 49,
+    "fail10": 57,
+    "r20_med": 1.1,
+    "r20_up": 58,
+    "r60_med": 1.7,
+    "r60_up": 54,
+    "worst60_med": -5.5,
+    "newlow60": 28,
+    "trade_med": -0.9,
+    "trade_avg": 1.5,
+    "trade_win": 38,
+    "hold_med": 6
+   },
+   "thin(<1%)": {
+    "n": 291,
+    "fail5": 56,
+    "fail10": 62,
+    "r20_med": 1.1,
+    "r20_up": 58,
+    "r60_med": 1.7,
+    "r60_up": 55,
+    "worst60_med": -4.9,
+    "newlow60": 31,
+    "trade_med": -0.7,
+    "trade_avg": 1.6,
+    "trade_win": 41,
+    "hold_med": 4
+   },
+   "mid(1~3%)": {
+    "n": 151,
+    "fail5": 41,
+    "fail10": 52,
+    "r20_med": 1.3,
+    "r20_up": 58,
+    "r60_med": 1.9,
+    "r60_up": 54,
+    "worst60_med": -6.8,
+    "newlow60": 26,
+    "trade_med": -1.6,
+    "trade_avg": 1.3,
+    "trade_win": 33,
+    "hold_med": 7
+   },
+   "wide(3%↑)": {
+    "n": 34,
+    "fail5": 24,
+    "fail10": 38,
+    "r20_med": 0.8,
+    "r20_up": 56,
+    "r60_med": -0.9,
+    "r60_up": 50,
+    "worst60_med": -6.8,
+    "newlow60": 18,
+    "trade_med": -3.1,
+    "trade_avg": 2.0,
+    "trade_win": 38,
+    "hold_med": 22
+   },
+   "선이 내려와 닿음": {
+    "n": 93,
+    "fail5": 59,
+    "fail10": 65,
+    "r20_med": 0.4,
+    "r20_up": 54,
+    "r60_med": -0.5,
+    "r60_up": 47,
+    "worst60_med": -5.0,
+    "newlow60": 32,
+    "trade_med": -0.7,
+    "trade_avg": 1.4,
+    "trade_win": 38,
+    "hold_med": 3
+   },
+   "값이 올라 넘음": {
+    "n": 383,
+    "fail5": 46,
+    "fail10": 55,
+    "r20_med": 1.4,
+    "r20_up": 59,
+    "r60_med": 2.2,
+    "r60_up": 56,
+    "worst60_med": -5.5,
+    "newlow60": 27,
+    "trade_med": -0.9,
+    "trade_avg": 1.6,
+    "trade_win": 38,
+    "hold_med": 7
+   },
+   "급등 뒤 걸침": {
+    "n": 25,
+    "fail5": 44,
+    "fail10": 52,
+    "r20_med": 1.7,
+    "r20_up": 68,
+    "r60_med": 3.5,
+    "r60_up": 52,
+    "worst60_med": -6.1,
+    "newlow60": 12,
+    "trade_med": -0.7,
+    "trade_avg": 0.4,
+    "trade_win": 48,
+    "hold_med": 8
+   },
+   "장중 밀렸다 회복": {
+    "n": 3,
+    "fail5": 100,
+    "fail10": 100,
+    "r20_med": 5.4,
+    "r20_up": 100,
+    "r60_med": 7.3,
+    "r60_up": 67,
+    "worst60_med": -9.3,
+    "newlow60": 0,
+    "trade_med": -0.7,
+    "trade_avg": -1.3,
+    "trade_win": 33,
+    "hold_med": 1
+   },
+   "thin+선이 내려옴": {
+    "n": 92,
+    "fail5": 60,
+    "fail10": 65,
+    "r20_med": 0.4,
+    "r20_up": 53,
+    "r60_med": -0.4,
+    "r60_up": 48,
+    "worst60_med": -5.0,
+    "newlow60": 32,
+    "trade_med": -0.7,
+    "trade_avg": 1.4,
+    "trade_win": 38,
+    "hold_med": 3
+   },
+   "깊은 급락 뒤·thin": {
+    "n": 118,
+    "fail5": 63,
+    "fail10": 69,
+    "r20_med": 1.0,
+    "r20_up": 55,
+    "r60_med": 1.5,
+    "r60_up": 53,
+    "worst60_med": -6.0,
+    "newlow60": 31,
+    "trade_med": -0.8,
+    "trade_avg": 0.9,
+    "trade_win": 40,
+    "hold_med": 3
+   },
+   "깊은 급락 뒤·1%↑": {
+    "n": 113,
+    "fail5": 43,
+    "fail10": 54,
+    "r20_med": 1.4,
+    "r20_up": 57,
+    "r60_med": 2.6,
+    "r60_up": 53,
+    "worst60_med": -7.7,
+    "newlow60": 23,
+    "trade_med": -2.4,
+    "trade_avg": 1.5,
+    "trade_win": 31,
+    "hold_med": 7
+   }
+  },
+  "pre2010": {
+   "all": {
+    "n": 305,
+    "fail5": 48,
+    "fail10": 56,
+    "r20_med": 1.0,
+    "r20_up": 56,
+    "r60_med": 0.9,
+    "r60_up": 52,
+    "worst60_med": -5.9,
+    "newlow60": 29,
+    "trade_med": -1.1,
+    "trade_avg": 1.9,
+    "trade_win": 37,
+    "hold_med": 6
+   },
+   "thin(<1%)": {
+    "n": 174,
+    "fail5": 55,
+    "fail10": 60,
+    "r20_med": 1.0,
+    "r20_up": 56,
+    "r60_med": 0.2,
+    "r60_up": 51,
+    "worst60_med": -5.4,
+    "newlow60": 34,
+    "trade_med": -0.9,
+    "trade_avg": 1.9,
+    "trade_win": 39,
+    "hold_med": 4
+   },
+   "mid(1~3%)": {
+    "n": 101,
+    "fail5": 43,
+    "fail10": 53,
+    "r20_med": 1.5,
+    "r20_up": 56,
+    "r60_med": 2.8,
+    "r60_up": 56,
+    "worst60_med": -6.7,
+    "newlow60": 23,
+    "trade_med": -1.9,
+    "trade_avg": 1.8,
+    "trade_win": 34,
+    "hold_med": 7
+   },
+   "wide(3%↑)": {
+    "n": 30,
+    "fail5": 27,
+    "fail10": 40,
+    "r20_med": 0.8,
+    "r20_up": 57,
+    "r60_med": -1.9,
+    "r60_up": 47,
+    "worst60_med": -6.9,
+    "newlow60": 20,
+    "trade_med": -3.1,
+    "trade_avg": 2.0,
+    "trade_win": 37,
+    "hold_med": 20
+   },
+   "선이 내려와 닿음": {
+    "n": 54,
+    "fail5": 59,
+    "fail10": 59,
+    "r20_med": 1.3,
+    "r20_up": 57,
+    "r60_med": -0.6,
+    "r60_up": 48,
+    "worst60_med": -4.6,
+    "newlow60": 31,
+    "trade_med": -1.0,
+    "trade_avg": 2.3,
+    "trade_win": 39,
+    "hold_med": 3
+   },
+   "값이 올라 넘음": {
+    "n": 251,
+    "fail5": 46,
+    "fail10": 55,
+    "r20_med": 1.0,
+    "r20_up": 56,
+    "r60_med": 1.3,
+    "r60_up": 53,
+    "worst60_med": -6.1,
+    "newlow60": 29,
+    "trade_med": -1.4,
+    "trade_avg": 1.8,
+    "trade_win": 36,
+    "hold_med": 7
+   },
+   "급등 뒤 걸침": {
+    "n": 21,
+    "fail5": 52,
+    "fail10": 62,
+    "r20_med": 1.7,
+    "r20_up": 67,
+    "r60_med": -1.5,
+    "r60_up": 43,
+    "worst60_med": -8.6,
+    "newlow60": 14,
+    "trade_med": 0.1,
+    "trade_avg": 0.5,
+    "trade_win": 52,
+    "hold_med": 3
+   },
+   "장중 밀렸다 회복": {
+    "n": 3,
+    "fail5": 100,
+    "fail10": 100,
+    "r20_med": 5.4,
+    "r20_up": 100,
+    "r60_med": 7.3,
+    "r60_up": 67,
+    "worst60_med": -9.3,
+    "newlow60": 0,
+    "trade_med": -0.7,
+    "trade_avg": -1.3,
+    "trade_win": 33,
+    "hold_med": 1
+   },
+   "thin+선이 내려옴": {
+    "n": 54,
+    "fail5": 59,
+    "fail10": 59,
+    "r20_med": 1.3,
+    "r20_up": 57,
+    "r60_med": -0.6,
+    "r60_up": 48,
+    "worst60_med": -4.6,
+    "newlow60": 31,
+    "trade_med": -1.0,
+    "trade_avg": 2.3,
+    "trade_win": 39,
+    "hold_med": 3
+   },
+   "깊은 급락 뒤·thin": {
+    "n": 86,
+    "fail5": 64,
+    "fail10": 66,
+    "r20_med": 0.6,
+    "r20_up": 51,
+    "r60_med": -1.2,
+    "r60_up": 47,
+    "worst60_med": -8.4,
+    "newlow60": 35,
+    "trade_med": -0.8,
+    "trade_avg": 1.2,
+    "trade_win": 40,
+    "hold_med": 2
+   },
+   "깊은 급락 뒤·1%↑": {
+    "n": 92,
+    "fail5": 46,
+    "fail10": 58,
+    "r20_med": 1.4,
+    "r20_up": 58,
+    "r60_med": 3.7,
+    "r60_up": 55,
+    "worst60_med": -6.8,
+    "newlow60": 21,
+    "trade_med": -2.5,
+    "trade_avg": 1.9,
+    "trade_win": 33,
+    "hold_med": 6
+   }
+  },
+  "post2010": {
+   "all": {
+    "n": 171,
+    "fail5": 50,
+    "fail10": 60,
+    "r20_med": 1.3,
+    "r20_up": 61,
+    "r60_med": 2.3,
+    "r60_up": 57,
+    "worst60_med": -4.9,
+    "newlow60": 27,
+    "trade_med": -0.4,
+    "trade_avg": 0.9,
+    "trade_win": 41,
+    "hold_med": 6
+   },
+   "thin(<1%)": {
+    "n": 117,
+    "fail5": 56,
+    "fail10": 65,
+    "r20_med": 1.3,
+    "r20_up": 61,
+    "r60_med": 3.7,
+    "r60_up": 60,
+    "worst60_med": -4.6,
+    "newlow60": 25,
+    "trade_med": -0.1,
+    "trade_avg": 1.1,
+    "trade_win": 44,
+    "hold_med": 4
+   },
+   "mid(1~3%)": {
+    "n": 50,
+    "fail5": 38,
+    "fail10": 50,
+    "r20_med": 0.8,
+    "r20_up": 62,
+    "r60_med": 0.2,
+    "r60_up": 50,
+    "worst60_med": -7.6,
+    "newlow60": 34,
+    "trade_med": -1.0,
+    "trade_avg": 0.3,
+    "trade_win": 32,
+    "hold_med": 10
+   },
+   "wide(3%↑)": {
+    "n": 4,
+    "fail5": 0,
+    "fail10": 25,
+    "r20_med": -0.1,
+    "r20_up": 50,
+    "r60_med": 1.5,
+    "r60_up": 75,
+    "worst60_med": -6.5,
+    "newlow60": 0,
+    "trade_med": -2.3,
+    "trade_avg": 1.8,
+    "trade_win": 50,
+    "hold_med": 35
+   },
+   "선이 내려와 닿음": {
+    "n": 39,
+    "fail5": 59,
+    "fail10": 72,
+    "r20_med": -0.1,
+    "r20_up": 49,
+    "r60_med": -0.5,
+    "r60_up": 46,
+    "worst60_med": -5.7,
+    "newlow60": 33,
+    "trade_med": -0.3,
+    "trade_avg": 0.2,
+    "trade_win": 36,
+    "hold_med": 3
+   },
+   "값이 올라 넘음": {
+    "n": 132,
+    "fail5": 47,
+    "fail10": 56,
+    "r20_med": 2.2,
+    "r20_up": 64,
+    "r60_med": 3.3,
+    "r60_up": 61,
+    "worst60_med": -4.7,
+    "newlow60": 25,
+    "trade_med": -0.7,
+    "trade_avg": 1.1,
+    "trade_win": 42,
+    "hold_med": 6
+   },
+   "급등 뒤 걸침": {
+    "n": 4,
+    "fail5": 0,
+    "fail10": 0,
+    "r20_med": 2.2,
+    "r20_up": 75,
+    "r60_med": 10.2,
+    "r60_up": 100,
+    "worst60_med": -2.8,
+    "newlow60": 0,
+    "trade_med": -1.4,
+    "trade_avg": 0.4,
+    "trade_win": 25,
+    "hold_med": 18
+   },
+   "장중 밀렸다 회복": {
+    "n": 0
+   },
+   "thin+선이 내려옴": {
+    "n": 38,
+    "fail5": 61,
+    "fail10": 74,
+    "r20_med": -0.5,
+    "r20_up": 47,
+    "r60_med": -0.3,
+    "r60_up": 47,
+    "worst60_med": -5.7,
+    "newlow60": 32,
+    "trade_med": -0.2,
+    "trade_avg": 0.2,
+    "trade_win": 37,
+    "hold_med": 2
+   },
+   "깊은 급락 뒤·thin": {
+    "n": 32,
+    "fail5": 59,
+    "fail10": 75,
+    "r20_med": 3.1,
+    "r20_up": 66,
+    "r60_med": 7.3,
+    "r60_up": 72,
+    "worst60_med": -4.1,
+    "newlow60": 22,
+    "trade_med": -1.0,
+    "trade_avg": 0.3,
+    "trade_win": 41,
+    "hold_med": 4
+   },
+   "깊은 급락 뒤·1%↑": {
+    "n": 21,
+    "fail5": 33,
+    "fail10": 38,
+    "r20_med": 1.3,
+    "r20_up": 52,
+    "r60_med": -3.3,
+    "r60_up": 43,
+    "worst60_med": -8.8,
+    "newlow60": 33,
+    "trade_med": -2.3,
+    "trade_avg": -0.2,
+    "trade_win": 24,
+    "hold_med": 18
+   }
+  }
+ },
+ "sim_summary": {
+  "now": {
+   "all": {
+    "n": 9,
+    "cagr_avg": 8.31,
+    "mdd_avg": -42.8,
+    "sw_yr_avg": 14.3,
+    "beat_now_cagr": 0,
+    "beat_now_mdd": 0
+   },
+   "pre": {
+    "n": 9,
+    "cagr_avg": 11.82,
+    "mdd_avg": -40.3,
+    "sw_yr_avg": 13.0,
+    "beat_now_cagr": 0,
+    "beat_now_mdd": 0
+   },
+   "post": {
+    "n": 9,
+    "cagr_avg": 3.97,
+    "mdd_avg": -30.5,
+    "sw_yr_avg": 16.4,
+    "beat_now_cagr": 0,
+    "beat_now_mdd": 0
+   }
+  },
+  "in1": {
+   "all": {
+    "n": 9,
+    "cagr_avg": 7.65,
+    "mdd_avg": -43.2,
+    "sw_yr_avg": 10.3,
+    "beat_now_cagr": 1,
+    "beat_now_mdd": 4
+   },
+   "pre": {
+    "n": 9,
+    "cagr_avg": 10.91,
+    "mdd_avg": -40.6,
+    "sw_yr_avg": 9.6,
+    "beat_now_cagr": 1,
+    "beat_now_mdd": 3
+   },
+   "post": {
+    "n": 9,
+    "cagr_avg": 3.7,
+    "mdd_avg": -29.2,
+    "sw_yr_avg": 11.4,
+    "beat_now_cagr": 4,
+    "beat_now_mdd": 7
+   }
+  },
+  "in2": {
+   "all": {
+    "n": 9,
+    "cagr_avg": 7.87,
+    "mdd_avg": -38.5,
+    "sw_yr_avg": 7.7,
+    "beat_now_cagr": 2,
+    "beat_now_mdd": 7
+   },
+   "pre": {
+    "n": 9,
+    "cagr_avg": 10.76,
+    "mdd_avg": -35.2,
+    "sw_yr_avg": 7.7,
+    "beat_now_cagr": 1,
+    "beat_now_mdd": 9
+   },
+   "post": {
+    "n": 9,
+    "cagr_avg": 4.46,
+    "mdd_avg": -26.9,
+    "sw_yr_avg": 8.1,
+    "beat_now_cagr": 4,
+    "beat_now_mdd": 6
+   }
+  },
+  "in2d": {
+   "all": {
+    "n": 9,
+    "cagr_avg": 7.34,
+    "mdd_avg": -43.2,
+    "sw_yr_avg": 10.9,
+    "beat_now_cagr": 2,
+    "beat_now_mdd": 4
+   },
+   "pre": {
+    "n": 9,
+    "cagr_avg": 10.41,
+    "mdd_avg": -40.5,
+    "sw_yr_avg": 10.0,
+    "beat_now_cagr": 2,
+    "beat_now_mdd": 3
+   },
+   "post": {
+    "n": 9,
+    "cagr_avg": 3.26,
+    "mdd_avg": -30.9,
+    "sw_yr_avg": 12.4,
+    "beat_now_cagr": 1,
+    "beat_now_mdd": 5
+   }
+  },
+  "in3d": {
+   "all": {
+    "n": 9,
+    "cagr_avg": 7.3,
+    "mdd_avg": -42.8,
+    "sw_yr_avg": 9.3,
+    "beat_now_cagr": 1,
+    "beat_now_mdd": 5
+   },
+   "pre": {
+    "n": 9,
+    "cagr_avg": 10.46,
+    "mdd_avg": -38.2,
+    "sw_yr_avg": 8.5,
+    "beat_now_cagr": 0,
+    "beat_now_mdd": 6
+   },
+   "post": {
+    "n": 9,
+    "cagr_avg": 3.61,
+    "mdd_avg": -29.4,
+    "sw_yr_avg": 10.4,
+    "beat_now_cagr": 3,
+    "beat_now_mdd": 5
+   }
+  }
+ },
+ "note": "사건 = 최근 120일 안 −20% 아래였던 장에서 10일 넘게 선 아래 있다가 처음 종가로 넘은 날 · fail5/10 = 5·10일 안에 다시 선 아래 종가 · trade = 규칙대로 사서 선 아래로 내려가 판 한 번의 손익(비용 0.2%) · newlow60 = 60일 안에 앞 120일 저점을 깸 · 과거 빈도일 뿐 앞날 보장 아님 · 규칙은 안 바꿈"
+}
