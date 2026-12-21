@@ -254,13 +254,24 @@ def main():
     qa_ = jread(os.path.join(MSR, "market", "qa.json"), {}) or {}
     ref_d = S.get("asof") or ""
     if ref_d:
-        rm, rd = int(ref_d[5:7]), int(ref_d[8:10])
+        # 🔧 12/21: 기준일 바로 앞 「거래일(평일)」보다 옛 근거만 묵음 — 월요일에 금요일 종가 근거를 묵음으로 잡던 주말 가짜 경보 · 달·해 넘김도 날짜로 비교
+        ref = dt.date(int(ref_d[:4]), int(ref_d[5:7]), int(ref_d[8:10]))
+        prev = ref - dt.timedelta(days=1)
+        while prev.weekday() >= 5:
+            prev -= dt.timedelta(days=1)
+
+        def _d(a, b):
+            y = ref.year - (1 if a > ref.month else 0)
+            try:
+                return dt.date(y, a, b)
+            except ValueError:
+                return None
         for it in qa_.get("items") or []:
             src = str(it.get("src") or "")
-            ds = [(int(a), int(b)) for a, b in re.findall(r"(1[0-2])/(\d{1,2})", src)]
+            ds = [x for x in (_d(int(a), int(b)) for a, b in re.findall(r"(?<![\d/])(1[0-2]|[1-9])/(\d{1,2})(?![\d/])", src)) if x]
             if str(it.get("at") or "")[:10] >= ref_d:   # 그 뒤에 다시 쓴 답(근거 줄만 옛것)은 봐줌
                 continue
-            if ds and max(ds) < (rm, rd - 1 if rd > 2 else rd):
+            if ds and max(ds) < prev:
                 add("근거 묵음", "고객 질문 답 「" + str(it.get("q"))[:24] + "」", src, f"근거 날짜가 판정 기준일({ref_d})보다 이틀 넘게 앞 — 지난 종가로 다시 쓰기")
     out = {"at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "ok": not probs, "n": len(probs), "problems": probs[:40], "checked": len(T), "src": ats,
            "say": {"at": S.get("at"), "word": S.get("word"), "markets": [{k: m.get(k) for k in ("key", "share_txt", "line", "dist")} for m in S.get("markets") or []]},

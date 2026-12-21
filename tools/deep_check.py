@@ -181,11 +181,22 @@ LIST_JS = """(sel)=>{[].forEach.call(document.querySelectorAll('[data-au]'),func
 EXPAND = re.compile(r"보기 ▾|더 보기|펼치기|전체 보기|열기|▾|▸|추가|고치기|편집|✏️")   # 펼침·입력 칸 열기(그 칸으로 옮겨 감)는 정상
 
 
+def settle(pg, most=9000):
+    """🔧 12/21: 화면이 늦게 채워지는 동안(🏠 ⭐ 내 종목·고객 질문 답 칸이 3~4.5초에 위에 2,000px 넘게 붙음) 누르면
+    누른 단추 위가 늘어 「튐」으로 잡히던 가짜 경보(「🇺🇸 나스닥100 … 다시」 825→2782 · 「」 39→306) — 페이지 높이가 1.2초 그대로일 때까지 기다림(최대 9초)"""
+    last, same, t = -1, 0, 0
+    while t < most:
+        h = pg.evaluate("document.body.scrollHeight")
+        same = same + 1 if h == last else 0
+        if same >= 4: return
+        last = h; pg.wait_for_timeout(300); t += 300
+
+
 def sweep(pg, url, tab, cap=45):
     """버튼마다 눌러 JS 오류·튐을 모은다. 다른 화면으로 가는 버튼은 돌아와서 계속."""
     errs, jumps, dead, n = [], [], [], 0
     pg.on("pageerror", lambda e: errs.append(str(e)[:120]))
-    pg.goto(url, wait_until="domcontentloaded", timeout=45000); pg.wait_for_timeout(3000)
+    pg.goto(url, wait_until="domcontentloaded", timeout=45000); pg.wait_for_timeout(3000); settle(pg)
     n = pg.evaluate(LIST_JS, SEL)
     for i in range(min(n, cap)):
         try:
@@ -202,7 +213,7 @@ def sweep(pg, url, tab, cap=45):
             h1 = pg.evaluate("location.hash + '|' + history.length"); peek = pg.evaluate("!!document.getElementById('peek')")
             top1 = pg.evaluate("((document.getElementById('main')||{}).innerText||'').slice(0,80)")
             if h1 != h0 or peek or info[3] or top1 != top0:   # 다른 화면으로 감(종목 화면 열기 등) — 튐 아님, 돌아와서 계속
-                pg.goto(url, wait_until="domcontentloaded", timeout=45000); pg.wait_for_timeout(2200); pg.evaluate(LIST_JS, SEL); continue
+                pg.goto(url, wait_until="domcontentloaded", timeout=45000); pg.wait_for_timeout(2200); settle(pg); pg.evaluate(LIST_JS, SEL); continue
             aft = pg.evaluate(f"""(()=>{{var e=document.querySelector('[data-au="{i}"]'); if(!e||!e.isConnected||!e.getClientRects().length||(e.checkVisibility&&!e.checkVisibility())) return [null, document.body.innerHTML.length]; return [Math.round(e.getBoundingClientRect().top), document.body.innerHTML.length]}})()""")
             if aft[0] is not None and abs(aft[0] - info[0]) > 150 and not EXPAND.search(info[1]):
                 jumps.append(f"「{info[1]}」 {info[0]}→{aft[0]}px")
