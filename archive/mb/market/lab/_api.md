@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1203_alike2.json
 - market/lab/k1203_fairdoom.json
 - market/lab/k1203_moneyfirst.json
 - market/lab/k1203_sentdir.json
@@ -190,6 +189,7 @@
 - market/lab/k1218_semihalf.json
 - market/lab/k1220_pickrank.json
 - market/lab/k1220_thincross.json
+- market/lab/k1221_volstate.json
 - market/lab/kr_flow_hist.json
 - market/lab/nt_shadow.json
 - market/lab/pick_shadow.json
