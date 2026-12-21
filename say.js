@@ -228,8 +228,12 @@
         if (sh >= 100){ when = n0(L) + " 아래로 내려가면 줄여요"; far = d < 0 ? "지금 " + Math.abs(d).toFixed(1) + "% 위" : "지금 선보다 " + d.toFixed(1) + "% 아래 · 종가로 확인되면 줄여요"; }
         else { when = n0(L) + " 위로 올라오면 " + (k === "half5020" && L === m.m50 ? "더 사요" : "다시 다 사요"); far = d > 0.05 ? d.toFixed(1) + "% 더 올라야 해요" : "선을 넘었어요 · 종가로 확인되면 늘려요"; }
       }
+      var EZ = m0._ease && L > 0 && c > 0 ? {L: L, up: L * 1.01, dn: (1 - L / c) * 100} : null;   // 🪜 12/22 선을 막 넘어 절반만 담은 시장(early.js __ease) — 다음 = 선보다 1% 위 또는 3일 연속 선 위
+      if (EZ){ L = EZ.up; d = (L / c - 1) * 100; when = n0(EZ.up) + "(선보다 1% 위)이나 3일 연속 선 위 마감이면 나머지 절반"; far = "선 위 " + m0._ease.run + "일째 · 나머지 절반까지 " + Math.max(0, d).toFixed(1) + "% 더"; }
       var xi = ix[ALL.indexOf(m0)] || {}, d0 = null;
       if (sh < 100 && d != null && xi.chg != null && !xi.day) d0 = (L / (c / (1 + xi.chg / 100)) - 1) * 100;   // 오늘 움직이기 전 거리(선은 하루에 거의 안 움직여 그대로 둠)
+      if (EZ) return {key: m0.key, name: m0.name, flag: FLG[m0.nat] || "", share: sh, lab: "절반만 주식", when: when, far: far,
+        dist: d, d0: d0, line: L, nxt: 100, ddn: EZ.dn, dnto: 0, hold: "선 위 3일이면"};
       return {key: m0.key, name: m0.name, flag: FLG[m0.nat] || "", share: sh, lab: sh <= 0 ? "전부 현금" : sh >= 100 ? "전부 주식" : sh === 50 ? "절반만 주식" : "주식 " + sh + "%", when: when, far: far,
         dist: sh >= 100 ? null : d, d0: d0, line: L, nxt: sh >= 100 ? null : (k === "half5020" && L === m.m50 ? Math.min(100, sh + 50) : 100),
         ddn: sh >= 100 && d != null ? -d : null, dnto: sh >= 100 && (k === "a50" || k === "a200") ? 0 : null, hold: ""};
