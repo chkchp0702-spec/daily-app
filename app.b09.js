@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … shelter.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1369, 1558, 1707, 1887, 2044, 2219, 2334, 2382, 2601, 2658, 2702]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1387, 1576, 1725, 1905, 2062, 2237, 2350, 2465, 2513, 2732, 2789, 2833]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -814,6 +814,24 @@ __bk(95);
     var b = S.filter(function(y){ return KRB[y.c]; }); if (b.length >= 3) L.push({name: "2차전지", r20: w(b, "r20"), r5: w(b, "r5"), adj: 1});
     return L;
   }
+  /* 🚥 12/21 A12/21-1 종목리포트 첫 줄(ux1221.js)이 ② 업종을 깔때기와 같은 자·같은 순서로 쓰게 — 새 계산 없음
+     한국: flow_kr 시총 상위 300 종목의 업종(2차전지 나눔 반영) · 20일 등락 순위 · 「센 업종 3」 = 아래 funnelHtml 의 strong(5일 + · 20일 센 순) 앞 3
+     미국: sectors.json 11개 섹터(members.us) 20일 순위 · 「센 업종」 = funnelHtml 의 us(50일선 위 섹터 2 + 테마 2) · 반도체 테마(SMH) 종목이면 sox 표시 */
+  window.__fnSecOf = function(code, us){
+    return load().then(function(){ try {
+      if (!us){ var c6 = String(code || "").slice(0, 6), s = FL && FL.stocks ? FL.stocks.filter(function(x){ return x.c === c6; })[0] : null; if (!s || !SEC) return null;
+        var nm = krSecOf(s.c, s.sec), all = krSecs().slice().sort(function(a, b){ return b.r20 - a.r20; }), i = all.map(function(x){ return x.name; }).indexOf(nm); if (i < 0) return null;
+        var top3 = all.filter(function(x){ return x.r5 > 0; }).slice(0, 3).map(function(x){ return x.name; });
+        return {f: "🇰🇷", name: nm, rank: i + 1, n: all.length, r20: all[i].r20, hot: top3.indexOf(nm) >= 0, day: FL.day || ""}; }
+      var R = (SEC && SEC.rows) || [], rk = SEC && SEC.sectors_rank || [], t = String(code || "").toUpperCase(), has = function(x){ return ((x.members && x.members.us) || []).some(function(m){ return String(m.t).toUpperCase() === t; }); };
+      var secs = R.filter(function(x){ return rk.indexOf(x.sym) >= 0 && x.r20 != null; }).sort(function(a, b){ return b.r20 - a.r20; }), me = secs.filter(has)[0];
+      var hotU = R.filter(function(x){ return rk.indexOf(x.sym) >= 0 && x.above50 && x.r20 != null; }).sort(function(a, b){ return b.r20 - a.r20; }).slice(0, 2)
+        .concat(R.filter(function(x){ return x.kind === "테마" && x.above50 && x.r20 != null && x.rs20 != null; }).sort(function(a, b){ return b.rs20 - a.rs20; }).slice(0, 2));
+      var th = hotU.filter(function(x){ return x.kind === "테마" && has(x); })[0], semi = R.some(function(x){ return x.sym === "SMH" && has(x); });
+      if (!me && !th && !semi) return null;
+      return {f: "🇺🇸", name: me ? (me.name || me.sym) : "", rank: me ? secs.indexOf(me) + 1 : null, n: secs.length, r20: me ? me.r20 : null, hot: !!me && hotU.indexOf(me) >= 0, theme: th ? th.name : "", semi: semi, day: SEC.asof || ""};
+    } catch(x) { return null; } });
+  };
   function funnelHtml(O){
     /* 😴 12/18 사용자 「쉬는 장이라고 쎈 업종이랑 쎈 종목들은 넣자」 — 쉬는 시장(주식 0%)도 ② 센 업종 ③ 센 종목을 보여 줌. 주식 몫·① 배분·고객 글은 그대로(담는 시장만) · 쉬는 곳엔 늘 「😴 쉬는 시장」 표시 */
     var H = O.held, RST = "😴 쉬는 시장(주식 0%) · 참고만";
@@ -2216,6 +2234,119 @@ __bk(100);
 })();
 ;
 __bk(101);
+/* ======== ux1221.js ======== */
+/* 🚥 12/21 A12/21-1 「종목리포트 첫 줄 = 홈 깔때기의 결론 한 문장」 (사용자 12/21 「ㅇㅇ 네 뜻대로 진행」)
+   종목리포트 맨 위 「지금은 관망·주목·진입 후보」 줄(plus3.js verdictCard .vd — 국면·52주·목표가 점수)을 **바꿔 끼움**(줄 추가 없음).
+   홈 🔻 새 돈이면과 같은 순서·같은 말: ① 그 종목 시장의 규칙 주식 몫(say.js __ezE.grid 그대로) → ② 업종 20일 순위(pb1207.js __fnSecOf · 깔때기와 같은 자)
+   → ③ 종목 신호(pick.js 👀 ☕ 컵·🪃 바닥 반등 후보 그대로). 시장 문이 닫혀 있으면 결론부터 「규칙상 지금 새로 안 삼」.
+   13곳 규칙 밖 시장(유럽·대만 등)·ETF 는 「규칙 없음」/ 손대지 않음. 새 판정·새 계산 없음.
+   줄을 누르면 🏠 오늘 🔻 새 돈이면으로(누른 횟수 = 「종목리포트 · 🚥 …」 로 집계 → 효과는 이 횟수로 잼).
+   끄기: index.html 📦list 에서 이 줄 빼고 python3 tools/bundle.py (pb1207.js 의 __fnSecOf 는 남아도 무해) */
+(function(){
+  var D = document, CUR = null;
+  var NM = {kospi: "코스피", kosdaq: "코스닥", sp500: "미국", nikkei: "닛케이", hsi: "항셍", shanghai: "상해", shenzhen: "심천", star50: "과창판", chinext: "창업판"};
+  function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function n0(v){ return v >= 1000 ? Math.round(v).toLocaleString("en-US") : (Math.round(v * 10) / 10).toLocaleString("en-US"); }
+  function md(s){ var m = /\d{4}-(\d\d)-(\d\d)/.exec(String(s || "")); return m ? (+m[1]) + "/" + (+m[2]) : ""; }
+  function keyOf(c){
+    c = String(c || "").toUpperCase();
+    if (/\.KS$/.test(c)) return "kospi"; if (/\.KQ$/.test(c)) return "kosdaq"; if (/\.T$/.test(c)) return "nikkei"; if (/\.HK$/.test(c)) return "hsi";
+    if (/\.SS$/.test(c)) return /^688/.test(c) ? "star50" : "shanghai"; if (/\.SZ$/.test(c)) return /^30[01]/.test(c) ? "chinext" : "shenzhen";
+    return /^[A-Z][A-Z0-9\-]{0,6}$/.test(c) ? "sp500" : null;   // 점 꼬리가 다른 시장(.L·.DE·.TW 등)은 규칙 밖
+  }
+  function nk(c){ c = String(c || "").toUpperCase(); var m = /^(\d{6})(\.K[SQ])?$/.exec(c); return m ? m[1] : c; }
+  function isEtf(sym){ try { return (window.OPIDX || []).some(function(x){ return x.sym === sym && x.etf; }); } catch(x) { return false; } }
+  function grid(){
+    try { if (window.__ezE && __ezE.grid && __ezE.grid.length) return Promise.resolve(__ezE.grid); } catch(x) {}
+    return (window.__sayModel ? __sayModel() : Promise.resolve(null)).then(function(M){ return M && M.easy && M.easy.grid || null; }).catch(function(){ return null; });
+  }
+  function secOf(sym, k){
+    if (!window.__fnSecOf || (k !== "kospi" && k !== "kosdaq" && k !== "sp500")) return Promise.resolve(null);
+    return __fnSecOf(k === "sp500" ? sym : nk(sym), k === "sp500").catch(function(){ return null; });
+  }
+  function sigOf(sym){
+    var p = window.__pickLoad ? Promise.resolve(__pickLoad()).catch(function(){ return null; }) : Promise.resolve(null);
+    return p.then(function(){
+      var c = nk(sym), C = window.__pickCups ? __pickCups() : null, B = window.__pickBottom ? __pickBottom() : null;
+      var cu = C && C.list ? C.list.filter(function(x){ return nk(x.code) === c; })[0] : null;
+      if (cu) return cu.fail ? {t: "❌ 컵 돌파 실패(" + (cu.failTxt || "기준가 아래") + ")", pos: false} : {t: "☕ 컵 " + (cu.ath ? "사상최고가 " : "") + "돌파 " + md(cu.brkday), pos: true};
+      var bt = B && B.c ? B.c.filter(function(x){ return nk(x.code) === c; })[0] : null;
+      if (bt) return {t: "🪃 바닥 반등 후보", pos: true};
+      return {t: "종목 신호 없음", pos: false};
+    });
+  }
+
+  function build(sym){
+    var k = keyOf(sym);
+    return Promise.all([grid(), secOf(sym, k), sigOf(sym)]).then(function(r){
+      var G = r[0] || [], sec = r[1], sig = r[2] || {t: "", pos: false};
+      var g = k ? G.filter(function(x){ return x.key === k; })[0] : null, sh = g ? g.share : null, nm = NM[k] || "";
+      var ic, h, s = "";
+      if (!g || sh == null){ ic = "⚪"; h = "규칙 없음 — 앱 규칙(13곳 지수) 밖 시장"; s = "시장 판정이 없어 아래 업종·종목 사실만 참고"; }
+      else if (sh <= 0){
+        ic = "🔴"; h = "규칙상 지금 새로 안 삼";
+        s = nm + " 주식 0%" + (g.line && g.dist != null ? (g.dist <= 0.05 ? " · 다시 사는 선 " + n0(g.line) + "을 넘음 — 종가로 확인되면 " + (g.nxt != null ? g.nxt : 100) + "%" : " · 다시 사는 선 " + n0(g.line) + "까지 " + g.dist.toFixed(1) + "% 남음") : "");
+      } else if (sh < 100){
+        ic = "🟡"; h = nm + " 주식 " + sh + "% 담는 중";
+        s = g.line && g.dist != null ? "다 담는 선 " + n0(g.line) + "까지 " + Math.max(0, g.dist).toFixed(1) + "%" : "규칙대로 일부만 담아요";
+      } else {
+        ic = "🟢"; h = nm + " 주식 100% 담는 중";
+        s = g.ddn != null && g.line ? "줄이는 선 " + n0(g.line) + "까지 " + g.ddn.toFixed(1) + "%" : "규칙대로 다 담아요";
+      }
+      if (k === "sp500" && sec && sec.semi){ var sx = G.filter(function(x){ return x.key === "sox"; })[0]; if (sx && sx.share != null && sx.share !== sh) s += " · 미 반도체 지수는 주식 " + sx.share + "%"; }
+      var t = [];
+      if (sec && sec.name && sec.rank) t.push("업종 " + sec.name + " 20일 " + sec.rank + "/" + sec.n + "위" + (sec.hot ? " 🔥센 업종" : ""));
+      if (sec && sec.theme) t.push("🔥테마 " + sec.theme);
+      if (sig.t) t.push(sig.t + (sig.pos && sh === 0 ? " — 시장이 열리면 볼 것" : ""));
+      return {ic: ic, h: h, s: s, t: t.join(" · ")};
+    });
+  }
+
+  function paint(sym, el, M){
+    if (CUR !== sym || !el.isConnected) return;
+    var ic = el.querySelector(".vd-i"), body = ic && ic.nextElementSibling; if (!ic || !body) return;
+    ic.textContent = M.ic;
+    var b = D.createElement("button"); b.type = "button"; b.className = "fn21"; b.setAttribute("data-fn21", "1");
+    b.innerHTML = '<b>🚥 ' + e(M.h) + '</b>' + (M.s ? '<small>' + e(M.s) + '</small>' : '') + (M.t ? '<small class="fn21-t">' + e(M.t) + ' <i aria-hidden="true">›</i></small>' : '') +
+      '<small class="fn21-n">🔻 새 돈이면과 같은 순서(시장 → 업종 → 종목) · 매수 추천 아님</small>';
+    body.replaceWith(b); el.setAttribute("data-fn21", sym);
+  }
+  function watch(sym){
+    var t0 = Date.now(), M = null, busy = false;
+    build(sym).then(function(m){ M = m; }).catch(function(){ M = false; });
+    (function f(){
+      if (CUR !== sym || M === false) return;
+      var el = D.querySelector("#opsig .vd");
+      if (el && M && el.getAttribute("data-fn21") !== sym){ paint(sym, el, M); return; }
+      if (Date.now() - t0 < 20000) setTimeout(f, 250);
+    })();
+  }
+  var OLD = window.sigBadges;
+  if (typeof OLD === "function") window.sigBadges = function(sym){
+    var p = OLD.apply(this, arguments);
+    try { if (sym && !isEtf(sym)){ CUR = sym; watch(sym); } else CUR = null; } catch(x) {}
+    return p;
+  };
+  D.addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest("[data-fn21]"); if (!b || b.tagName !== "BUTTON") return;
+    ev.stopPropagation();
+    try { go("home"); } catch(x) { return; }
+    var t0 = Date.now();
+    (function f(){
+      var o = D.querySelector('[data-pbopen="f"]');
+      if (o){ if (!o.classList.contains("on")) o.click(); setTimeout(function(){ var x = D.querySelector('[data-pbopen="f"]'); if (x) x.scrollIntoView({behavior: "smooth", block: "start"}); }, 250); return; }
+      if (Date.now() - t0 < 6000) setTimeout(f, 200);
+    })();
+  });
+  var css = D.createElement("style");
+  css.textContent = ".vd[data-fn21]{flex-wrap:wrap;align-items:flex-start}.vd[data-fn21]>.vd-i{font-size:22px;margin-top:2px}.vd[data-fn21]>.fn21{flex:1 1 calc(100% - 44px)}.vd[data-fn21]>:last-child:not(.fn21){margin-left:34px}" +
+    ".fn21{display:block;flex:1 1 0;min-width:0;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}" +
+    ".fn21 b{display:block;font-size:15px;line-height:1.35;word-break:keep-all}.fn21 small{display:block;color:var(--sub);font-size:12.5px;line-height:1.45;word-break:keep-all}" +
+    ".fn21 .fn21-t{color:var(--text,inherit);opacity:.9;margin-top:2px}.fn21 .fn21-t i{font-style:normal;color:var(--acc,#7c9cff);font-weight:800}.fn21 .fn21-n{font-size:11px;opacity:.75;margin-top:2px}";
+  D.head.appendChild(css);
+})();
+;
+__bk(102);
 /* ======== split.js ======== */
 /* CH Investing — 🧩 오늘 화면 나누기 (12/02 사용자 「오늘 칸을 좀 심플하게 · 옆에 한 장은 별거 없으니 어디 합치고 · 시장/종목 카테고리를 만들어 오늘의 기능을 분산」 → 「네 뜻대로 진행」)
    아래 탭: 🏠 오늘 · 🌐 시장 · 🔍 종목 · 📝 제안서(+고객에게 한 장·포트 진단) · 🛍️ 상품   (nav2.js GROUPS)
@@ -2330,7 +2461,7 @@ __bk(101);
   };
 })();
 ;
-__bk(102);
+__bk(103);
 /* ======== stab.js ======== */
 /* 🛡 11/18 안정도 (사용자 「어플 안정도를 좀 높여 포괄적으로」) — 묶음 맨 끝에서 읽힘
    ① 화면 그리기 보호: go()(탭 열기)가 그리다 오류를 내면 전엔 화면이 반쯤 그려진 채 멈추거나 비었음
@@ -2378,7 +2509,7 @@ __bk(102);
   }, 3000);
 })();
 ;
-__bk(103);
+__bk(104);
 /* ======== tm.js ======== */
 /* CH Investing — 📼 타임머신 · 🛡 지킨 돈·놓친 돈 저울 · 🎯 확률 성적표 (12/11 냉정 분석 10차 A2·A4·A5 — 사용자 「A 1,2,4,5 진행」)
    새 판정·새 예측 없음 — 이미 쌓인 기록만 다시 보여 줌:
@@ -2597,7 +2728,7 @@ __bk(103);
   }
 })();
 ;
-__bk(104);
+__bk(105);
 /* ======== selfcheck.js ======== */
 /* CH Investing — 🩺 실기기 자가 진단 (12/11 냉정 분석 10차 C12 — 사용자 「C 12 진행」)
    지금까지 화면 확인은 전부 PC 크롬 390px 흉내였고, 깨진 화면은 사용자가 먼저 발견했음(11/30 「이게 뭐냐 쫌」 · 12/7 「지키기·코스피가 두 줄로 꺾임」).
@@ -2654,7 +2785,7 @@ __bk(104);
   window.__selfcheck = {scan: scan, run: function(){ DONE = {}; run(); return window.__scLast; }};
 })();
 ;
-__bk(105);
+__bk(106);
 /* ======== harvest.js ======== */
 /* CH Investing — 🍂 30일 가을걷이 (12/11 냉정 분석 10차 C14 — 사용자 「C 14 진행」)
    30일 동안 앱 전체에서 2번 이하로 펼쳐진 카드는 그 화면 맨 아래 「🍂 덜 쓰는 카드」 줄 뒤로 접어 둠 — 지우지 않음 · 한 번 누르면 다 보임(그 화면은 계속 다 보임).
@@ -2698,7 +2829,7 @@ __bk(105);
   window.__harvest = {run: run, stats: stats, set: function(u){ U = u; run(); }};
 })();
 ;
-__bk(106);
+__bk(107);
 /* ======== shelter.js ======== */
 /* 🛟 12/11 대피소 안내 띠 (사용자 「같은 어플이 두 개가 된거네」 → 「ㅇㅇ」)
    오라클 서버의 비상용 사본(https://168-110-49-71.sslip.io/market/lab/app/)에서 열었을 때만 맨 위에 띠 한 줄.
@@ -2722,5 +2853,5 @@ __bk(106);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add); else add();
 })();
 ;
-__bk(107);
+__bk(108);
 __be(9);

@@ -358,6 +358,24 @@
     var b = S.filter(function(y){ return KRB[y.c]; }); if (b.length >= 3) L.push({name: "2차전지", r20: w(b, "r20"), r5: w(b, "r5"), adj: 1});
     return L;
   }
+  /* 🚥 12/21 A12/21-1 종목리포트 첫 줄(ux1221.js)이 ② 업종을 깔때기와 같은 자·같은 순서로 쓰게 — 새 계산 없음
+     한국: flow_kr 시총 상위 300 종목의 업종(2차전지 나눔 반영) · 20일 등락 순위 · 「센 업종 3」 = 아래 funnelHtml 의 strong(5일 + · 20일 센 순) 앞 3
+     미국: sectors.json 11개 섹터(members.us) 20일 순위 · 「센 업종」 = funnelHtml 의 us(50일선 위 섹터 2 + 테마 2) · 반도체 테마(SMH) 종목이면 sox 표시 */
+  window.__fnSecOf = function(code, us){
+    return load().then(function(){ try {
+      if (!us){ var c6 = String(code || "").slice(0, 6), s = FL && FL.stocks ? FL.stocks.filter(function(x){ return x.c === c6; })[0] : null; if (!s || !SEC) return null;
+        var nm = krSecOf(s.c, s.sec), all = krSecs().slice().sort(function(a, b){ return b.r20 - a.r20; }), i = all.map(function(x){ return x.name; }).indexOf(nm); if (i < 0) return null;
+        var top3 = all.filter(function(x){ return x.r5 > 0; }).slice(0, 3).map(function(x){ return x.name; });
+        return {f: "🇰🇷", name: nm, rank: i + 1, n: all.length, r20: all[i].r20, hot: top3.indexOf(nm) >= 0, day: FL.day || ""}; }
+      var R = (SEC && SEC.rows) || [], rk = SEC && SEC.sectors_rank || [], t = String(code || "").toUpperCase(), has = function(x){ return ((x.members && x.members.us) || []).some(function(m){ return String(m.t).toUpperCase() === t; }); };
+      var secs = R.filter(function(x){ return rk.indexOf(x.sym) >= 0 && x.r20 != null; }).sort(function(a, b){ return b.r20 - a.r20; }), me = secs.filter(has)[0];
+      var hotU = R.filter(function(x){ return rk.indexOf(x.sym) >= 0 && x.above50 && x.r20 != null; }).sort(function(a, b){ return b.r20 - a.r20; }).slice(0, 2)
+        .concat(R.filter(function(x){ return x.kind === "테마" && x.above50 && x.r20 != null && x.rs20 != null; }).sort(function(a, b){ return b.rs20 - a.rs20; }).slice(0, 2));
+      var th = hotU.filter(function(x){ return x.kind === "테마" && has(x); })[0], semi = R.some(function(x){ return x.sym === "SMH" && has(x); });
+      if (!me && !th && !semi) return null;
+      return {f: "🇺🇸", name: me ? (me.name || me.sym) : "", rank: me ? secs.indexOf(me) + 1 : null, n: secs.length, r20: me ? me.r20 : null, hot: !!me && hotU.indexOf(me) >= 0, theme: th ? th.name : "", semi: semi, day: SEC.asof || ""};
+    } catch(x) { return null; } });
+  };
   function funnelHtml(O){
     /* 😴 12/18 사용자 「쉬는 장이라고 쎈 업종이랑 쎈 종목들은 넣자」 — 쉬는 시장(주식 0%)도 ② 센 업종 ③ 센 종목을 보여 줌. 주식 몫·① 배분·고객 글은 그대로(담는 시장만) · 쉬는 곳엔 늘 「😴 쉬는 시장」 표시 */
     var H = O.held, RST = "😴 쉬는 시장(주식 0%) · 참고만";
