@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/9 (pick.js … shelter.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1387, 1576, 1725, 1905, 2062, 2237, 2350, 2465, 2513, 2732, 2789, 2833]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js"],[4, 186, 243, 456, 1387, 1576, 1725, 1905, 2062, 2237, 2350, 2435, 2550, 2598, 2817, 2874, 2918]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -2347,6 +2347,91 @@ __bk(101);
 })();
 ;
 __bk(102);
+/* ======== ux1221b.js ======== */
+/* 🔒 12/21 A12/21-2 「잠금 화면 = 오늘의 주문서」 (사용자 12/21 「진행해」)
+   ⚙️ 보기 설정 맨 아래 「🔒 잠금 화면」 → 아래에서 올라오는 창: 오늘 그림 미리보기(다 보이게 / 가린 판) · 주소 복사 · 아이폰 단축어 자동화 3단계 안내.
+   그림은 서버(GitHub Actions lock.yml · lockshot.py)가 평일 KST 08:20 · 16:15 에 만듦 → archive/lock/{full.jpg, quiet.jpg, band.png, lock.json}
+   앱은 그림을 만들지 않음 — 미리보기·안내만. 새 판정 없음 · 매수·매도 권유 아님.
+   끄기: index.html 📦list 에서 이 줄 빼고 python3 tools/bundle.py (그림 만들기는 .github/workflows/lock.yml schedule 지우기) */
+(function(){
+  var D = document, RAW = "https://raw.githubusercontent.com/chkchp0702-spec/daily-app/main/archive/lock/";
+  var KIND = {full: {f: "full.jpg", t: "다 보이게"}, quiet: {f: "quiet.jpg", t: "가린 판 · 고객 앞"}, band: {f: "band.png", t: "띠만 · 내 사진 위에"}};
+  var cur = "full", META = null;
+  function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function md(s){ var m = /\d{4}-(\d\d)-(\d\d)(?: (\d\d:\d\d))?/.exec(String(s || "")); return m ? (+m[1]) + "/" + (+m[2]) + (m[3] ? " " + m[3] : "") : ""; }
+  function bust(){ return Math.floor(Date.now() / 300000); }
+  function meta(){
+    return fetch("archive/lock/lock.json?" + bust()).then(function(r){ if (!r.ok) throw 0; return r.json(); }).catch(function(){ return null; });
+  }
+  function steps(){
+    var band = cur === "band";
+    return '<ol class="lk-st">' +
+      '<li><b>단축어</b> 앱 › 아래 <b>자동화</b> › ＋ › <b>특정 시간</b> → <b>08:30</b> · 반복 <b>매주 월~금</b> → <b>즉시 실행</b> 고르고 다음</li>' +
+      (band
+        ? '<li><b>새로운 빈 단축어</b> → 동작 <b>사진 찾기</b>(앨범 = 미리 만든 「잠금 배경」 · 개수 제한 1) → <b>URL</b>(위 주소 붙여넣기) → <b>URL의 콘텐츠 가져오기</b> → <b>이미지 오버레이</b>(아래 = 사진 · 위치 가운데 · 편집기 표시 끔)</li>' +
+          '<li>동작 <b>배경화면 설정</b> → <b>잠금 화면</b>만 · <b>미리보기 표시</b> 끔. 사진은 세로 화면 크기(1179×2556 근처)일 때 띠 크기가 맞아요</li>'
+        : '<li><b>새로운 빈 단축어</b> → 동작 <b>URL</b> 추가 → 위 주소 붙여넣기 → 동작 <b>URL의 콘텐츠 가져오기</b> 추가</li>' +
+          '<li>동작 <b>배경화면 설정</b> 추가 → <b>잠금 화면</b>만 고르고 <b>미리보기 표시</b> 끄기 → 완료</li>') +
+      '<li>같은 자동화를 <b>16:25</b> 로 하나 더(한국 장 마감 판정). 끄고 싶으면 자동화만 끄면 돼요</li></ol>';
+  }
+  function render(sh){
+    var K = KIND[cur], url = RAW + K.f, b = sh.querySelector(".lk-root"); if (!b) return;
+    var m = META, info = m ? ("그림 만든 때 " + md(m.at) + " · " + (m.asof ? md(m.asof) + " 종가 판정" : "판정 날짜 없음") + (m.stale ? " · ⚠️ 자료가 묵어서 「앱 열어 확인」 그림" : "")) : "그림 정보를 아직 못 받았어요(처음엔 평일 08:20·16:15 에 생겨요)";
+    b.innerHTML =
+      '<p class="lk-lead">폰을 켜면 앱을 안 열어도 <b>오늘의 주문서</b>가 잠금 화면 가운데에 보여요. 그림은 평일 <b>08:20 · 16:15</b> 에 새로 만들어지고, 아이폰 <b>단축어 자동화</b>가 받아서 배경화면으로 바꿔요.</p>' +
+      '<div class="lk-seg" role="tablist">' + Object.keys(KIND).map(function(k){ return '<button type="button" data-lk="' + k + '" class="' + (k === cur ? "on" : "") + '">' + e(KIND[k].t) + '</button>'; }).join("") + '</div>' +
+      '<div class="lk-pv' + (cur === "band" ? " band" : "") + '"><img alt="잠금 화면 그림 미리보기 — ' + e(K.t) + '" src="archive/lock/' + K.f + '?' + bust() + '" onerror="this.parentNode.classList.add(\'none\')"><span>아직 그림이 없어요</span></div>' +
+      '<p class="lk-i">' + e(info) + '</p>' +
+      (m && m[cur === "quiet" ? "quiet" : "full"] ? '<p class="lk-i">그림 글: ' + e(m[cur === "quiet" ? "quiet" : "full"].join(" / ")) + '</p>' : "") +
+      '<div class="lk-u"><code>' + e(url) + '</code><button type="button" class="lk-cp">📋 주소 복사</button></div>' +
+      steps() +
+      '<p class="lk-n">· 그림 안 「만듦」 시각이 오래됐으면 앱에서 확인하세요(자료를 못 받은 날은 「⚠️ 어제 판정 · 앱 열어 확인」으로 바뀜)<br>· 고객 앞에서 폰을 자주 켜면 <b>가린 판</b>(바뀐 곳 수만)을 쓰세요<br>· 배경화면 설정 동작은 iOS 16 이상 · 참고용, 매수·매도 권유 아님</p>';
+  }
+  function open(){
+    try { if (window.navPush) navPush({t: "go", key: window.cur, id: window.curDate}); } catch(x) {}
+    if (window.closeSheet) closeSheet();
+    var old = D.getElementById("uiset"); if (old) old.remove();
+    var sh = D.createElement("div"); sh.id = "sheet";
+    sh.innerHTML = '<div class="sh-top"><button aria-label="닫기" class="sh-x" onclick="goBack()">✕</button><b>🔒 잠금 화면에 오늘의 주문서</b></div><div class="sh-body"><div class="lk-root no-clp"></div></div>';
+    D.body.appendChild(sh); D.body.classList.add("sheet-open"); try { updBack(); } catch(x) {}
+    render(sh);
+    meta().then(function(m){ META = m; if (sh.isConnected) render(sh); });
+    sh.addEventListener("click", function(ev){
+      var s = ev.target.closest("[data-lk]"); if (s){ cur = s.getAttribute("data-lk"); render(sh); return; }
+      var c = ev.target.closest(".lk-cp"); if (!c) return;
+      var u = RAW + KIND[cur].f, done = function(){ c.textContent = "✓ 복사됨"; setTimeout(function(){ c.textContent = "📋 주소 복사"; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function(){ window.prompt("주소를 길게 눌러 복사하세요", u); });
+      else window.prompt("주소를 길게 눌러 복사하세요", u);
+    });
+  }
+  window.__lockOpen = open;
+  /* ⚙️ 보기 설정 창(up10.js #uiset)이 생길 때마다 아래 단추 줄에 하나 붙임 */
+  function deco(){
+    var g = D.querySelector("#uiset .us-go"); if (!g || g.querySelector(".lk-btn")) return;
+    var b = D.createElement("button"); b.type = "button"; b.className = "lk-btn"; b.textContent = "🔒 잠금 화면";
+    b.onclick = function(ev){ ev.stopPropagation(); open(); };
+    g.insertBefore(b, g.firstChild);
+  }
+  new MutationObserver(function(ms){ for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length){ deco(); return; } }).observe(D.body || D.documentElement, {childList: true});
+  var st = D.createElement("style");
+  st.textContent =
+    ".lk-root{padding:4px 2px 24px;font-size:14px;line-height:1.55;color:var(--text)}" +
+    ".lk-lead{margin:0 0 12px}" +
+    ".lk-seg{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.lk-seg button{flex:1 1 auto;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:7px 10px;font-size:13px;cursor:pointer}" +
+    ".lk-seg button.on{background:var(--text);color:var(--bg,#0b0f17);font-weight:700}" +
+    ".lk-pv{position:relative;width:62%;max-width:240px;margin:4px auto 8px;aspect-ratio:1179/2556;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#06080d}" +
+    ".lk-pv.band{background:linear-gradient(160deg,#7a8fa6,#c9b59a 55%,#6d7f6a)}" +
+    ".lk-pv img{width:100%;height:100%;object-fit:cover;display:block}.lk-pv span{display:none}" +
+    ".lk-pv.none img{display:none}.lk-pv.none span{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;color:#9aa3b6;font-size:13px}" +
+    ".lk-i{margin:2px 0;font-size:12.5px;color:var(--sub,#9aa3b6);text-align:center}" +
+    ".lk-u{display:flex;gap:6px;align-items:center;margin:12px 0 4px}.lk-u code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}" +
+    ".lk-u button,.lk-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 10px;font-size:13px;white-space:nowrap;cursor:pointer}" +
+    ".lk-st{margin:12px 0 8px;padding-left:20px}.lk-st li{margin:0 0 8px}" +
+    ".lk-n{margin:8px 0 0;font-size:12.5px;color:var(--sub,#9aa3b6)}";
+  (D.head || D.documentElement).appendChild(st);
+})();
+;
+__bk(103);
 /* ======== split.js ======== */
 /* CH Investing — 🧩 오늘 화면 나누기 (12/02 사용자 「오늘 칸을 좀 심플하게 · 옆에 한 장은 별거 없으니 어디 합치고 · 시장/종목 카테고리를 만들어 오늘의 기능을 분산」 → 「네 뜻대로 진행」)
    아래 탭: 🏠 오늘 · 🌐 시장 · 🔍 종목 · 📝 제안서(+고객에게 한 장·포트 진단) · 🛍️ 상품   (nav2.js GROUPS)
@@ -2461,7 +2546,7 @@ __bk(102);
   };
 })();
 ;
-__bk(103);
+__bk(104);
 /* ======== stab.js ======== */
 /* 🛡 11/18 안정도 (사용자 「어플 안정도를 좀 높여 포괄적으로」) — 묶음 맨 끝에서 읽힘
    ① 화면 그리기 보호: go()(탭 열기)가 그리다 오류를 내면 전엔 화면이 반쯤 그려진 채 멈추거나 비었음
@@ -2509,7 +2594,7 @@ __bk(103);
   }, 3000);
 })();
 ;
-__bk(104);
+__bk(105);
 /* ======== tm.js ======== */
 /* CH Investing — 📼 타임머신 · 🛡 지킨 돈·놓친 돈 저울 · 🎯 확률 성적표 (12/11 냉정 분석 10차 A2·A4·A5 — 사용자 「A 1,2,4,5 진행」)
    새 판정·새 예측 없음 — 이미 쌓인 기록만 다시 보여 줌:
@@ -2728,7 +2813,7 @@ __bk(104);
   }
 })();
 ;
-__bk(105);
+__bk(106);
 /* ======== selfcheck.js ======== */
 /* CH Investing — 🩺 실기기 자가 진단 (12/11 냉정 분석 10차 C12 — 사용자 「C 12 진행」)
    지금까지 화면 확인은 전부 PC 크롬 390px 흉내였고, 깨진 화면은 사용자가 먼저 발견했음(11/30 「이게 뭐냐 쫌」 · 12/7 「지키기·코스피가 두 줄로 꺾임」).
@@ -2785,7 +2870,7 @@ __bk(105);
   window.__selfcheck = {scan: scan, run: function(){ DONE = {}; run(); return window.__scLast; }};
 })();
 ;
-__bk(106);
+__bk(107);
 /* ======== harvest.js ======== */
 /* CH Investing — 🍂 30일 가을걷이 (12/11 냉정 분석 10차 C14 — 사용자 「C 14 진행」)
    30일 동안 앱 전체에서 2번 이하로 펼쳐진 카드는 그 화면 맨 아래 「🍂 덜 쓰는 카드」 줄 뒤로 접어 둠 — 지우지 않음 · 한 번 누르면 다 보임(그 화면은 계속 다 보임).
@@ -2829,7 +2914,7 @@ __bk(106);
   window.__harvest = {run: run, stats: stats, set: function(u){ U = u; run(); }};
 })();
 ;
-__bk(107);
+__bk(108);
 /* ======== shelter.js ======== */
 /* 🛟 12/11 대피소 안내 띠 (사용자 「같은 어플이 두 개가 된거네」 → 「ㅇㅇ」)
    오라클 서버의 비상용 사본(https://168-110-49-71.sslip.io/market/lab/app/)에서 열었을 때만 맨 위에 띠 한 줄.
@@ -2853,5 +2938,5 @@ __bk(107);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add); else add();
 })();
 ;
-__bk(108);
+__bk(109);
 __be(9);
