@@ -1,4 +1,4 @@
-/* 📦 app.b07.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 7/9 (design.js … ux1112e.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
+/* 📦 app.b07.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 7/10 (design.js … ux1112e.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
 __bs(7,67,["design.js", "wow.js", "ux1105.js", "ux1105b.js", "bond_outlook.js", "ux1105c.js", "ux1109.js", "ux1109b.js", "ux1110.js", "ux1110b.js", "ux1112.js", "ux1111.js", "ux1112b.js", "ux1112c.js", "ux1112d.js", "ux1112e.js"],[4, 164, 491, 654, 1098, 1179, 1767, 1966, 2032, 2123, 2300, 2425, 2533, 2710, 2820, 2924]);
 /* ======== design.js ======== */

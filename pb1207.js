@@ -39,13 +39,13 @@
   function usFresh(d){ var g = dGap(today(), d); return g <= 1 || (kst().getUTCDay() === 1 && g <= 3); }   // pb_today.py us_fresh 와 같음
 
   /* ───────────── 자료 ───────────── */
-  var MV = [], SEC = null, FL = null, FLG = null, BC = null, WLV = null, CNG = null, WH = null, SJ = null, SC = null, OPN = (function(){ try { var o = JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; if (o.f && o.l) o.f = false; var td = today(); if (o.d !== td){ ["f", "l", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "q"].forEach(function(k){ delete o[k]; }); o.d = td; } return o; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
+  var MV = [], SEC = null, FL = null, FLG = null, BC = null, WLV = null, CNG = null, WH = null, SJ = null, SC = null, TRD = null, OPN = (function(){ try { var o = JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; if (o.f && o.l) o.f = false; var td = today(); if (o.d !== td){ ["f", "l", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "q"].forEach(function(k){ delete o[k]; }); o.d = td; } return o; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
   function load(force){
     if (BUSY || (!force && Date.now() - T0 < 120000 && PB)) return Promise.resolve();
     BUSY = true;
-    return Promise.all([gj("archive/x/pb_today.json", 300000), gj(RM + "qa.json", 300000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us.json", 300000), gj("archive/x/live_ix.json", 300000), gj(RM + "say.json", 120000), gj(RM + "sectors.json", 900000), gj("archive/x/flow_kr.json", 600000), gj("archive/x/funnel_log.json", 900000), gj("archive/x/wl_live.json", 120000), gj("archive/x/cn_growth.json", 900000), gj("archive/x/whale_pick.json", 900000), gj("inbox/msr/market/catch.json", 300000), gj("archive/x/strong_jp.json", 900000), gj("archive/x/strong_cn.json", 900000)])
+    return Promise.all([gj("archive/x/pb_today.json", 300000), gj(RM + "qa.json", 300000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us.json", 300000), gj("archive/x/live_ix.json", 300000), gj(RM + "say.json", 120000), gj(RM + "sectors.json", 900000), gj("archive/x/flow_kr.json", 600000), gj("archive/x/funnel_log.json", 900000), gj("archive/x/wl_live.json", 120000), gj("archive/x/cn_growth.json", 900000), gj("archive/x/whale_pick.json", 900000), gj("inbox/msr/market/catch.json", 300000), gj("archive/x/strong_jp.json", 900000), gj("archive/x/strong_cn.json", 900000), gj("archive/x/trend.json", 900000)])
       .then(function(r){
-        SEC = (r[6] && r[6].compass) ? r[6] : SEC; FL = (r[7] && r[7].secs) ? r[7] : FL; WLV = (r[9] && r[9].q) ? r[9] : WLV; CNG = (r[10] && r[10].rows) ? r[10] : CNG; WH = (r[11] && r[11].rank) ? r[11] : WH; BC = (r[12] && r[12].at) ? r[12] : BC; SJ = (r[13] && r[13].day) ? r[13] : SJ; SC = (r[14] && r[14].at) ? r[14] : SC; FLG = (r[8] && r[8].n) ? {n: r[8].n, first: r[8].first, score: r[8].score, stock: r[8].stock, us: r[8].us} : FLG;
+        SEC = (r[6] && r[6].compass) ? r[6] : SEC; FL = (r[7] && r[7].secs) ? r[7] : FL; WLV = (r[9] && r[9].q) ? r[9] : WLV; CNG = (r[10] && r[10].rows) ? r[10] : CNG; WH = (r[11] && r[11].rank) ? r[11] : WH; BC = (r[12] && r[12].at) ? r[12] : BC; SJ = (r[13] && r[13].day) ? r[13] : SJ; SC = (r[14] && r[14].at) ? r[14] : SC; TRD = (r[15] && r[15].mk) ? r[15] : TRD; FLG = (r[8] && r[8].n) ? {n: r[8].n, first: r[8].first, score: r[8].score, stock: r[8].stock, us: r[8].us, hi: r[8].hi} : FLG;
         PB = r[0] || PB; QA = (r[1] && r[1].items) ? r[1] : QA; K = r[2] || K; U = r[3] || U; X = r[4] || X; SY = (r[5] && r[5].markets) ? r[5] : SY; T0 = Date.now();
         if (!QA) return gj("archive/mb/market/qa.json", 600000).then(function(q){ if (q && q.items) QA = q; });
       }).then(function(){ BUSY = false; }, function(){ BUSY = false; });
@@ -376,6 +376,53 @@
       return {f: "🇺🇸", name: me ? (me.name || me.sym) : "", rank: me ? secs.indexOf(me) + 1 : null, n: secs.length, r20: me ? me.r20 : null, hot: !!me && hotU.indexOf(me) >= 0, theme: th ? th.name : "", semi: semi, day: SEC.asof || ""};
     } catch(x) { return null; } });
   };
+  /* 📈 12/22 사용자 「추세 추종 매매의 관점에서 각 시장의 가장 강한 업종과 가장 강한 종목들의 선정이 아주 중요 · 시황·두뇌와 합심」
+     archive/x/trend.json (trend_pick.py ← 나침반 추세 칸) — 20일 등락만 보면 「한 달만 튄 반등」과 「석 달·여섯 달째 오르는 추세」가 섞여서, 업종마다 1·3·6개월을 그 나라 지수와 견줘 상태를 가름
+     T 추세(1·3·6개월 모두 셈) · N 새 추세(1·3개월) · B 반등(한 달만) · P 눌림(석 달 오름 · 한 달 쉼) · W 약함 — 서버 실험 k1222_trend 와 같은 정의 · 🧠 두뇌는 catch.json lead 에 나라마다 한 줄 */
+  var TST = {T: ["📈 추세", "t-ok"], N: ["🌱 새 추세", "t-ok"], B: ["🪃 한 달 반등", "t-mid"], P: ["⏸ 눌림", "t-mid"], W: ["추세 약함", "bad"]};
+  var TMK = [["KR", "🇰🇷", "한국", "kr", /^(kospi|kosdaq)$/], ["US", "🇺🇸", "미국", "us", /^(sp500|nasdaq)$/], ["JP", "🇯🇵", "일본", "jp", /^nikkei$/], ["CN", "🇨🇳", "중국 본토", "cn", /^(shanghai|shenzhen|star50|chinext)$/], ["HK", "🇭🇰", "홍콩", "cn", /^(hsi|hscei|hstech)$/]];
+  function trM(k){ var m = TRD && TRD.mk && TRD.mk[k]; return m && m.day && dGap(today(), m.day) <= 5 ? m : null; }
+  function trOf(k, name){ var m = trM(k), A = (m && m.all) || []; for (var i = 0; i < A.length; i++) if (A[i].n === name) return A[i]; return null; }
+  function trTag(a){ if (!a) return null; var t = TST[a.st] || TST.W, x = a.e || [];
+    return [t[1], t[0] + (a.st === "T" ? " — 1·3·6개월 모두 지수보다 셈" : a.st === "N" ? " — 1·3개월 지수보다 셈(여섯 달은 아직)" : a.st === "B" ? (a.m && a.m[1] <= 0 ? " — 석 달은 아직 " + sg(a.m[1], 0) : " — 석 달은 지수보다 " + sg(x[1], 0) + "p") : a.st === "P" ? " — 석 달은 세지만 이번 달은 쉼" : (a.m ? " — 한 달 " + sg(a.m[0], 0) + " · 석 달 " + sg(a.m[1], 0) : " — 석 달 지수보다 " + sg(x[1], 0) + "p"))]; }
+  function trCode(s){ return String(s || "").replace(/\.(KS|KQ|T|HK|SS|SZ)$/, ""); }
+  function trBrain(k){ try { var L = BC && BC.lead && BC.lead[k]; if (!L || !L.t) return ""; if (BC.at && (Date.now() + 9 * 3600e3 - new Date(String(BC.at).replace(" ", "T") + ":00Z").getTime()) > 26 * 3600e3) return "";
+      return '<p class="pb-tb">🧠 두뇌 · ' + e(L.t) + (L.w ? '<small>' + e(L.w) + '</small>' : '') + '</p>'; } catch(z) { return ""; } }
+  /* ② 맨 위 — 나라마다 추세 주도 업종 한 줄(누르면 근거·추세 종목·한 달만 튄 곳) */
+  function trendSecHtml(H, sx, ln){
+    var rows = [], day = "", heat = false;
+    TMK.forEach(function(M){ var m = trM(M[0]); if (!m) return; day = day > m.day ? day : m.day; if (m.src === "heat") heat = true;
+      var on = H.some(function(g){ return M[4].test(g.key); }), L = m.lead || [], t = L[0], rest = on ? "" : " · 😴 쉼";
+      var lst = function(A, i){ return A.map(function(o){ return e(o.name) + " " + sg(o.m[i], 0); }).join(" · "); };
+      var tail = (L.length > 1 || (m.more || []).length ? '<p class="pb-f2">그다음 · ' + e(L.slice(1).map(function(o){ return o.name; }).concat(m.more || []).slice(0, 5).join(" · ")) + '</p>' : '') +
+        ((m.bounce || []).length ? '<p class="pb-f2">🪃 한 달만 튄 곳(석 달은 지수보다 약함) · ' + (m.bounce || []).map(function(o){ return e(o.name) + ' 한 달 ' + sg(o.m[0], 0) + '·석 달 ' + sg(o.m[1], 0); }).join(" · ") + '</p>' : '') +
+        ((m.pull || []).length ? '<p class="pb-f2">⏸ 눌림(석 달 오름 · 이번 달 쉼) · ' + lst(m.pull, 1) + '</p>' : '') +
+        '<p class="pb-f2">업종 ' + ((m.all || []).length) + '곳 중 추세 ' + ((m.cnt.T || 0) + (m.cnt.N || 0)) + ' · 반등 ' + (m.cnt.B || 0) + ' · 눌림 ' + (m.cnt.P || 0) + ' · 약함 ' + (m.cnt.W || 0) + ' · ' + e(m.ix || "지수") + ' 1·3·6개월 ' + sg(m.bx[0], 0) + ' · ' + sg(m.bx[1], 0) + ' · ' + sg(m.bx[2], 0) + '</p>' + trBrain(M[0]);
+      if (!t){ rows.push(sx("T" + M[0], ln(M[1] + " " + M[2], "", '추세 업종 없음' + rest, "–", ""), '<div class="pb-fr"><p class="pb-f2">1·3개월 모두 오르면서 지수보다 센 업종이 지금은 없어요 — 억지로 고르지 않아요</p>' + tail + '</div>')); return; }
+      var chips = (t.a50 != null ? '<span class="' + (t.a50 >= 50 ? "up" : "") + '">50일선 위 ' + t.a50 + '%</span>' : '') + (t.al != null ? '<span>정배열 ' + t.al + '%</span>' : '') + (t.nh != null ? '<span>1년 고점 근처 ' + t.nh + '%</span>' : '');
+      rows.push(sx("T" + M[0], ln(t.name, M[1] + " " + M[2], (TST[t.st] || TST.W)[0] + rest, sg(t.m[1], 0), cl(t.m[1])),
+        '<div class="pb-fr"><p class="pb-f2">1·3·6개월 ' + sg(t.m[0], 0) + ' · ' + sg(t.m[1], 0) + ' · ' + sg(t.m[2], 0) + ' · 지수보다 ' + sg(t.e[0], 0) + 'p · ' + sg(t.e[1], 0) + 'p · ' + sg(t.e[2], 0) + 'p</p>' +
+        (chips ? '<p class="pb-fc">' + chips + '</p>' : '') +
+        (t.solo ? '<p class="pb-fv bad">⚠️ 한 종목이 끈 업종 — ' + e(t.solo.n) + ' 한 달 ' + sg(t.solo.r1, 0) + '(시총 가중 ' + sg(t.solo.cw, 0) + ' · 큰 종목 가운데값 ' + sg(t.m[0], 0) + ')</p>' : '') +
+        ((t.lead || []).length ? '<p class="pb-fk"><em>추세 종목(석 달)</em>' + t.lead.map(function(x){ return '<span>' + e(x.n) + ' <i class="' + cl(Math.round(x.r3)) + '">' + sg(x.r3, 0) + '</i></span>'; }).join("") + '</p>' : '') + tail + '</div>')); });
+    if (!rows.length) return "";
+    return '<p class="pb-fg">📈 추세 주도 업종 — 나라마다 한 곳 <small>한 달만이 아니라 석 달·여섯 달도 그 나라 지수보다 센 곳 · 오른쪽 = 석 달 등락 · ' + md(day) + ' 종가' + (heat ? ' · 시총 가중 어림(큰 종목 가운데값·추세 종목은 다음 시세 계산 뒤)' : ' · 업종 큰 30종목 가운데값') + '</small></p><div class="pb-sxl">' + rows.join("") + '</div>' + TRV;
+  }
+  /* ③ 나라 탭 맨 위 — 추세 주도 종목(정배열 · 1년 고점 10% 안 · 석 달 지수보다 셈 · 석 달 오른 순) */
+  function trendStkHtml(c, H, NB, sx, ln, grpH){
+    var h = "";
+    TMK.forEach(function(M){ if (M[3] !== c) return; var m = trM(M[0]); if (!m) return;
+      var on = H.some(function(g){ return M[4].test(g.key); }), S = (m.stk || []).slice(0, 5), two = c === "cn" ? " · " + M[2] : "";
+      if (!S.length){ h += '<p class="pb-fz">📈 추세 주도 종목' + two + ' · ' + (m.src === "heat" ? '다음 시세 계산(하루 두 번) 뒤부터 나와요' : '오늘 없음 <small>추세 업종에 정배열 + 1년 고점 근처인 큰 종목이 없어요 · 억지로 고르지 않아요</small>') + '</p>'; }
+      else { h += grpH("📈 추세 주도 종목" + two, "추세 업종의 큰 종목 중 정배열(값 &gt; 50일선 &gt; 200일선) · 1년 고점 10% 안 · 석 달 " + e(m.ix || "지수") + "(" + sg(m.bx[1], 0) + ")보다 셈 · 오른쪽 = 석 달" + (on ? "" : " · 😴 쉬는 시장 · 참고만")) +
+          '<div class="pb-sxl">' + S.map(function(x){ var cd = trCode(x.s);
+            return sx("t" + x.s, ln(x.n + (x.lock ? " 🔒" : ""), cd + " · " + x.sec, x.hd > -0.05 ? '1년 <b class="up">최고가</b>' : '고점까지 <b>' + Math.abs(x.hd).toFixed(1) + '%</b>', sg(x.r3, 0), cl(x.r3)),
+              '<div class="pb-fr' + (x.lock ? " lk" : "") + '"><p class="pb-f2">석 달 등락 · ' + e(x.sec) + '(' + (TST[x.st] || TST.W)[0] + ' 업종) · ' + md(m.day) + ' 종가</p><p class="pb-fc"><span class="' + cl(x.r1) + '">한 달 ' + sg(x.r1, 0) + '</span><span class="' + cl(x.r6) + '">여섯 달 ' + sg(x.r6, 0) + '</span><span>50일선 위 ' + sg(x.ext, 0) + '</span>' +
+              (x.ext >= 20 ? '<span class="dn">⚠️ 50일선에서 멀리 달아남</span>' : '') + (x.lock ? '<span class="lk">🔒 개인 매매 불가</span>' : '') + '</p><p class="pb-f2">' + (x.ext >= 20 ? '쫓아 사기보다 눌릴 때를 기다리는 자리 · ' : '') + '🛑 추세 추종의 파는 선 = 50일선 아래 종가</p></div>'); }).join("") + '</div>'; NB[c] += S.length; }
+      if ((m.lone || []).length) h += '<p class="pb-fz">🧍 업종은 추세가 아니어도 혼자 추세인 큰 종목 · ' + m.lone.map(function(x){ return e(x.n) + ' <small>' + e(trCode(x.s)) + '</small> 석 달 ' + sg(x.r3, 0); }).join(" · ") + '</p>'; });
+    return h;
+  }
+  var TRV = "";   /* 검증 한 줄 — 서버 실험 k1222_trend 결과가 나오면 채움 */
   function funnelHtml(O){
     /* 😴 12/18 사용자 「쉬는 장이라고 쎈 업종이랑 쎈 종목들은 넣자」 — 쉬는 시장(주식 0%)도 ② 센 업종 ③ 센 종목을 보여 줌. 주식 몫·① 배분·고객 글은 그대로(담는 시장만) · 쉬는 곳엔 늘 「😴 쉬는 시장」 표시 */
     var H = O.held, RST = "😴 쉬는 시장(주식 0%) · 참고만";
@@ -400,6 +447,7 @@
     function card(x){
       return '<div class="pb-fr"><p class="pb-f1"><span>' + x.f + ' <b>' + e(x.n) + '</b>' + (x.sym ? ' <small class="tk">' + e(x.sym) + '</small>' : '') + '</span><strong class="' + cl(x.r20) + '">' + sg(x.r20) + '</strong></p>' +
         '<p class="pb-f2">20일 등락 · ' + e(x.sub) + '</p>' +
+        (x.tr ? '<p class="pb-fv ' + x.tr[0] + '">' + e(x.tr[1]) + '</p>' : '') +
         (x.tag ? '<p class="pb-fv ' + x.tag[0] + '">' + e(x.tag[1]) + (x.pace ? ' · ' + e(x.pace) : '') + '</p>' : (x.pace ? '<p class="pb-fv">' + e(x.pace) + '</p>' : '')) +
         (x.fl ? '<p class="pb-fc3">' + x.fl.map(function(c){ return '<span class="' + (c.v > 0 ? "up" : c.v < 0 ? "dn" : "") + '"><small>' + c.t + '</small>' + eok(c.v) + '</span>'; }).join("") + '</p>' : '') +
         (x.st && x.st.length ? '<p class="pb-fk"><em>' + (x.stt || "대표") + '</em>' + x.st.map(function(s){ return '<span class="' + (s.on ? "" : "off") + '">' + e(s.n) + (s.r != null ? ' <i class="' + cl(Math.round(s.r)) + '">' + sg(s.r, 0) + '</i>' : '') + '</span>'; }).join("") + '</p>' : '') + '</div>';
@@ -412,20 +460,21 @@
       strong.slice(0, 3).forEach(function(x){
         var f = fsec[x.name], st = (fst[x.name] || []).map(function(s){ return {n: s.n, r: s.r20, on: s.m === "Q" ? hQ : hP, mc: s.mc || 0}; }).sort(function(a, b){ return (b.on - a.on) || ((b.r == null ? -1e9 : b.r) - (a.r == null ? -1e9 : a.r)); }).slice(0, 3);   // 🔋 12/17 ② 대표 = 담는 시장 먼저, 그 안에서 20일 등락 센 순(전엔 시총 순이라 −7% 종목이 맨 앞)
         if (st.some(function(s){ return !s.on; })) dim = true;
-        kr.push({f: "🇰🇷", n: x.name, r20: x.r20, sub: "5일 " + sg(x.r5) + (x.adj ? " · 2차전지 나눠 다시 셈(시총 상위 300)" : ""), tag: flowTag(f), pace: x.r5 >= 3 && x.r5 >= x.r20 * 0.4 ? "🔥 이번 주 더 세짐" : x.r5 < 1 ? "이번 주는 쉬어감" : "",
+        kr.push({f: "🇰🇷", n: x.name, tr: trTag(trOf("KR", x.name)), r20: x.r20, sub: "5일 " + sg(x.r5) + (x.adj ? " · 2차전지 나눠 다시 셈(시총 상위 300)" : ""), tag: flowTag(f), pace: x.r5 >= 3 && x.r5 >= x.r20 * 0.4 ? "🔥 이번 주 더 세짐" : x.r5 < 1 ? "이번 주는 쉬어감" : "",
           fl: f ? [{t: "외국인 5일", v: f.f5}, {t: "기관 5일", v: f.i5}, {t: "기관 20일", v: f.i20}] : null, st: st}); });
       ((SEC.compass.KR.strong) || []).slice(0, 2).forEach(function(x){ var ld = (x.lead || []).map(function(l){ var q = /\.KQ$/.test(l.s || ""), on = q ? hQ : hP; if (!on) dim = true; return {n: l.n, r: l.r5, on: on}; }).sort(function(a, b){ return b.on - a.on; }).slice(0, 3); sub.push({n: x.name, r5: x.r5, st: ld}); });
       all.slice().sort(function(a, b){ return a.r20 - b.r20; }).slice(0, 2).forEach(function(x){ var f = fsec[x.name]; avoid.push("🇰🇷 " + x.name + " " + sg(x.r20) + (f && f.f5 < 0 && f.i5 < 0 ? "(외국인·기관 둘 다 팖)" : "")); }); } } catch(z) {}
     try { if (SEC){ var rk = SEC.sectors_rank || [], R = SEC.rows || [];
       function urow(x, th){ var mb = ((x.members && x.members.us) || []).slice().sort(function(a, b){ return (b.r20 == null ? -1e9 : b.r20) - (a.r20 == null ? -1e9 : a.r20); }).slice(0, 3).map(function(m){ return {n: m.t, r: m.r20, on: true}; });
-        return {f: th ? "🇺🇸 테마" : "🇺🇸", n: (x.name || x.sym), sym: x.sym, r20: x.r20, sub: "50일선 위" + (x.rs20 != null ? " · S&P500보다 " + sg(x.rs20) + "p" : ""), pace: x.rank_chg >= 5 ? "순위 " + x.rank_chg + "칸 ▲" : "", st: mb}; }
+        return {f: th ? "🇺🇸 테마" : "🇺🇸", n: (x.name || x.sym), sym: x.sym, r20: x.r20, sub: "50일선 위" + (x.rs20 != null ? " · S&P500보다 " + sg(x.rs20) + "p" : ""), tr: x.r60 == null ? null : x.r60 > 0 && x.rs60 > 0 ? ["t-ok", "📈 석 달도 " + sg(x.r60, 0) + " · S&P500보다 " + sg(x.rs60, 0) + "p" + (x.above200 ? " · 200일선 위" : "")] : ["t-mid", "🪃 한 달 반등 — 석 달은 " + sg(x.r60, 0) + (x.rs60 != null ? "(S&P500보다 " + sg(x.rs60, 0) + "p)" : "")], pace: x.rank_chg >= 5 ? "순위 " + x.rank_chg + "칸 ▲" : "", st: mb}; }
       R.filter(function(x){ return rk.indexOf(x.sym) >= 0 && x.above50 && x.r20 != null; }).sort(function(a, b){ return b.r20 - a.r20; }).slice(0, 2).forEach(function(x){ us.push(urow(x)); });
       R.filter(function(x){ return x.kind === "테마" && x.above50 && x.r20 != null && x.rs20 != null; }).sort(function(a, b){ return b.rs20 - a.rs20; }).slice(0, 2).forEach(function(x){ us.push(urow(x, 1)); });
       var wk = R.filter(function(x){ return rk.indexOf(x.sym) >= 0 && x.r20 != null; }).sort(function(a, b){ return a.r20 - b.r20; })[0]; if (wk) avoid.push("🇺🇸 " + (wk.name || wk.sym) + " " + sg(wk.r20)); } } catch(z) {}
-    h += '<p class="pb-fs"><i>2</i><b>업종</b><small>그 시장에서 최근 20일 가장 센 곳 · 쉬는 시장도 같이 · 순서는 사실(검증된 규칙 아님)' + (fday ? ' · 수급 = 순매수(' + md(fday) + '까지 · 시총 상위 300)' : '') + '</small></p>';
-    try { if (SJ && dGap(today(), SJ.day) <= 5) (SJ.sectors || []).forEach(function(x){ jp.push({f: "🇯🇵", n: x.n, r20: x.r20, sub: "5일 " + sg(x.r5) + " · 닛케이보다 " + sg(x.r20 - SJ.ix20) + "p · " + md(SJ.day) + " 종가", pace: x.r5 >= 3 && x.r5 >= x.r20 * 0.4 ? "🔥 이번 주 더 세짐" : x.r5 < 1 ? "이번 주는 쉬어감" : "", stt: "대표(5일)", st: (x.st || []).map(function(s){ return {n: s.n, r: s.r5, on: true}; })}); }); } catch(z) {}
+    h += '<p class="pb-fs"><i>2</i><b>업종</b><small>📈 추세(석 달·여섯 달) 먼저 · 그 아래 최근 20일 가장 센 곳 · 쉬는 시장도 같이 · 순서는 사실(검증된 규칙 아님)' + (fday ? ' · 수급 = 순매수(' + md(fday) + '까지 · 시총 상위 300)' : '') + '</small></p>';
+    try { h += trendSecHtml(H, sx, ln); } catch(z) {}
+    try { if (SJ && dGap(today(), SJ.day) <= 5) (SJ.sectors || []).forEach(function(x){ jp.push({f: "🇯🇵", n: x.n, tr: trTag(trOf("JP", x.n)), r20: x.r20, sub: "5일 " + sg(x.r5) + " · 닛케이보다 " + sg(x.r20 - SJ.ix20) + "p · " + md(SJ.day) + " 종가", pace: x.r5 >= 3 && x.r5 >= x.r20 * 0.4 ? "🔥 이번 주 더 세짐" : x.r5 < 1 ? "이번 주는 쉬어감" : "", stt: "대표(5일)", st: (x.st || []).map(function(s){ return {n: s.n, r: s.r5, on: true}; })}); }); } catch(z) {}
     /* 🇨🇳🇭🇰 12/18 중국 본토·홍콩 센 업종 — strong_cn.py 가 걸러서 다시 셈(업종마다 시총 상위 10종목의 가운데값 · 이상한 값·이름 뺌) */
-    function cnRow(o, f){ return !o || dGap(today(), o.day) > 5 ? [] : (o.sectors || []).map(function(x){ return {f: f, n: x.n, r20: x.r20, sub: "5일 " + sg(x.r5) + " · 큰 종목 " + x.k + "개 중 " + x.up + "개 오름 · " + md(o.day) + " 종가", pace: x.r5 >= 3 && x.r5 >= x.r20 * 0.4 ? "🔥 이번 주 더 세짐" : x.r5 < 1 ? "이번 주는 쉬어감" : "", st: (x.st || []).map(function(s){ return {n: s.n, r: s.r20, on: true}; })}; }); }
+    function cnRow(o, f){ return !o || dGap(today(), o.day) > 5 ? [] : (o.sectors || []).map(function(x){ return {f: f, n: x.n, tr: trTag(trOf(f === "🇨🇳" ? "CN" : "HK", x.n)), r20: x.r20, sub: "5일 " + sg(x.r5) + " · 큰 종목 " + x.k + "개 중 " + x.up + "개 오름 · " + md(o.day) + " 종가", pace: x.r5 >= 3 && x.r5 >= x.r20 * 0.4 ? "🔥 이번 주 더 세짐" : x.r5 < 1 ? "이번 주는 쉬어감" : "", st: (x.st || []).map(function(s){ return {n: s.n, r: s.r20, on: true}; })}; }); }
     try { if (SC){ cnS = cnRow(SC.CN, "🇨🇳"); hkS = cnRow(SC.HK, "🇭🇰"); } } catch(z) {}
     if (kr.length || us.length || jp.length || cnS.length || hkS.length){
       if (kr.length) h += '<p class="pb-fg">🇰🇷 한국 — 센 업종 3' + (hk ? '' : ' <small>' + RST + '</small>') + '</p><div class="pb-fx">' + kr.map(card).join("") + '</div>';
@@ -540,6 +589,8 @@
     try { var BT = window.__pickBottom ? __pickBottom() : null;
       if (BT && BT.state === "pass") CO3.forEach(function(c){ var bc = (BT.c || []).filter(function(x){ return x.share != null && x.share > 0 && cOf(x.key) === c; }).slice(0, 2); if (!bc.length) return;
         B[c] += grpH("🪃 크게 빠졌다 바닥에서 거래 터진 종목", "검증 통과 시장") + '<div class="pb-fl">' + bc.map(function(x){ return '<p class="pb-st"><span><b>' + e(String(x.name || "").replace(/,?\s+(Inc\.?|Corp\.?|S\.A\.|Common Stock).*$/i, "")) + '</b><small class="tk">' + e(String(x.code).replace(/\.(KS|KQ|T|HK|SS|SZ)$/, "")) + ' · ' + e(MK1[x.key] || "") + '</small></span><em>고점보다 ' + sg(x.dd) + (x.spike_day ? ' · ' + md(x.spike_day) + ' 거래 ' + (+x.spike_x).toFixed(1) + '배' : '') + '</em></p>'; }).join("") + '</div>'; NB[c] += bc.length; }); } catch(z) {}
+    // 📈 12/22 추세 주도 종목 — 나라 탭 맨 위
+    try { CO3.forEach(function(c){ B[c] = trendStkHtml(c, H, NB, sx, ln, grpH) + B[c]; }); } catch(z) {}
     // 쉬는 나라 — 다시 사는 선까지
     CO3.forEach(function(c){ if (heldC[c]) return; var gs = grid().filter(function(g){ return CT3[c].k.test(g.key) && g.key !== "nasdaq"; });
       B[c] = '<p class="pb-f0">' + CT3[c].f + ' ' + CT3[c].n + ' — 지금 규칙상 쉬는 시장이에요<small>' + (gs.length ? e(gs.map(function(g){ return (MK1[g.key] || g.name) + (g.dist == null ? "" : g.dist <= 0.05 ? " 선 넘음 · 종가 확인 중" : " 다시 사는 선까지 " + g.dist.toFixed(1) + "%"); }).join(" · ")) + ' · ' : '') + (NB[c] ? '주식 몫은 0% 그대로 · 아래는 참고만' : '센 종목 자료를 받는 중이에요') + '</small></p>' + B[c]; });
@@ -881,7 +932,7 @@
     ".pb-f0{margin:0;padding:10px 11px;border-radius:12px;background:var(--panel2);font-size:14px;font-weight:800;line-height:1.45;word-break:keep-all}.pb-f0 small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--sub)}" +
     ".pb-fp{margin-top:8px;padding:9px 11px;border-radius:12px;border:1px solid var(--line)}.pb-fp>b{font-size:13px;font-weight:900}.pb-fp>small{display:block;font-size:11.5px;color:var(--sub);line-height:1.45;word-break:keep-all}.pb-fp p{display:grid;grid-template-columns:4.8em minmax(0,1fr) auto auto;gap:6px;align-items:center;margin:5px 0 0;font-size:12.5px}.pb-fp p span small{font-size:11px;color:var(--sub)}.pb-fpb{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}.pb-fpb i{display:block;height:100%;border-radius:99px;background:var(--text);opacity:.55}.pb-fp strong{font-weight:900;white-space:nowrap;text-align:right}.pb-fp em{font-style:normal;font-weight:700;white-space:nowrap;text-align:right;font-size:12px}" +
     ".pb-mr{display:grid;gap:6px}.pb-mr>div{background:var(--panel2);border-radius:12px;padding:8px 11px;min-width:0}.pb-mr>div.c{background:none;border:1px dashed var(--line)}.pb-mr p{margin:0}.pb-m1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;line-height:1.35}.pb-m1 span{min-width:0}.pb-m1 u{display:inline-block;width:9px;height:9px;border-radius:99px;margin-right:6px;text-decoration:none}.pb-m1 b{font-weight:900}.pb-m1 small{font-size:11.5px;color:var(--sub);font-weight:600}.pb-m1 strong{flex:0 0 auto;font-size:17px;font-weight:900;white-space:nowrap}.pb-m2{font-size:12px;color:var(--sub);line-height:1.45;word-break:keep-all;margin-top:1px!important}.pb-m2 i{font-style:normal;font-size:11px;opacity:.8}.pb-m2 em{font-style:normal;font-size:11px}" +
-    ".pb-fg{margin:10px 0 5px!important;font-size:13.5px;font-weight:900;line-height:1.4;word-break:keep-all}.pb-fg small{font-size:11.5px;font-weight:500;color:var(--sub)}.pb-fv{margin-top:5px!important;font-size:12.5px;font-weight:800;line-height:1.4}.pb-fv.bad{color:#c2410c}" +
+    ".pb-fg{margin:10px 0 5px!important;font-size:13.5px;font-weight:900;line-height:1.4;word-break:keep-all}.pb-fg small{font-size:11.5px;font-weight:500;color:var(--sub)}.pb-fv{margin-top:5px!important;font-size:12.5px;font-weight:800;line-height:1.4}.pb-fv.t-ok{color:#2b8a3e}.pb-fv.t-mid{color:#b7791f}.pb-tb{margin:7px 0 0!important;padding:7px 9px;border-radius:9px;background:rgba(124,58,237,.08);font-size:12.5px;font-weight:800;line-height:1.45;word-break:keep-all}.pb-tb small{display:block;font-size:11.5px;font-weight:500;color:var(--sub);margin-top:2px}.pb-fv.bad{color:#c2410c}" +
     ".pb-fsb{margin-top:7px;padding:9px 11px;border-radius:12px;border:1px solid var(--line)}.pb-fsb>b{font-size:13px;font-weight:900}.pb-fsb p{margin:6px 0 0;font-size:13px;line-height:1.4}.pb-fsb p>span:first-child{display:flex;justify-content:space-between;gap:8px;font-weight:800}.pb-fsb strong.up{color:var(--up,#e03131)}.pb-fsb strong.dn{color:var(--down,#1971c2)}.pb-fsb .pb-fk{margin-top:2px!important}" +
     ".pb-fav{margin:8px 0 0!important;padding:8px 11px;border-radius:12px;background:rgba(25,113,194,.07);font-size:12.5px;line-height:1.5;word-break:keep-all}.pb-fav b{font-weight:900}" +
     ".pb-fp p.x{margin-top:1px;grid-template-columns:4.8em minmax(0,1fr)!important}.pb-fpx{font-size:11.5px;color:var(--sub);line-height:1.4}.pb-fpx b.up{color:var(--up,#e03131)}.pb-fpx b.dn{color:var(--down,#1971c2)}" +

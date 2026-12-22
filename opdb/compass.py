@@ -376,6 +376,92 @@ def sensitivity(mkt, sec_ret):
             "rate_chg1": _r(rt.dropna().iloc[-1] * 100, 1) if len(rt.dropna()) else None, "items": items}
 
 
+# 📈 12/22 사용자 「추세 추종 매매의 관점에서 각 시장의 가장 강한 업종과 가장 강한 종목들의 선정이 아주 중요」
+#   20일 등락만 보면 「한 달만 튄 반등」과 「석 달·여섯 달째 오르는 추세」가 섞임 → 업종마다 1·3·6개월 지수 대비 + 50일선 위 비율 + 정배열 비율 + 1년 고점 근처 비율로 상태를 가르고,
+#   그 업종 큰 종목 중 추세가 살아 있는 종목(값 > 50일선 > 200일선 · 1년 고점 10% 안 · 석 달 지수보다 셈)을 뽑는다. 사실 계산만(돈·AI 안 씀) · 검증은 서버 실험 k1222_trend.
+#   상태: T 추세(1·3·6개월 모두 지수보다 셈) · N 새 추세(1·3개월 셈) · B 반등(한 달만 셈) · P 눌림(3·6개월 세지만 한 달 쉼) · W 약함  — k1222_trend.py 와 같은 정의
+TREND_TOP = 30
+
+
+def trend_block(df, sec, sectors, idx, mkt):
+    import numpy as np
+    if len(df) < 130:
+        return None
+    last = df.iloc[-1]
+
+    def nr(n):
+        return (last / df.iloc[-1 - n] - 1)
+    r1, r3, r6 = nr(21), nr(63), nr(126)
+    w50 = df.iloc[-50:]; ma50 = w50.mean().where(w50.notna().sum() >= 40)
+    w200 = df.iloc[-200:]; ma200 = w200.mean().where(w200.notna().sum() >= 150)
+    hd = last / df.iloc[-252:].max() - 1
+    stale = df.iloc[-10:].nunique() <= 1                      # 열흘째 값이 그대로 = 거래 멈춤
+    bx = None
+    try:                                                       # 견줄 지수 = 그 시장 대표 지수 1년 일봉
+        oh = (idx or [{}])[0].get("ohlc") or []
+        day = df.index[-1].strftime("%Y-%m-%d")
+        cl = [r[4] for r in oh if r[0] <= day]
+        if len(cl) > 127:
+            bx = [cl[-1] / cl[-1 - n] - 1 for n in (21, 63, 126)]
+    except Exception:
+        bx = None
+    if bx is None:
+        return None
+    ok = lambda v: v == v and -0.95 < v < 20
+    out = []
+    for x in sectors:
+        items = sorted([it for it in sec[x["k"]] if it["s"] in df.columns and it["cap"] > 0 and not bool(stale.get(it["s"], False))], key=lambda it: -it["cap"])[:TREND_TOP]
+        use = [it for it in items if ok(r1.get(it["s"], float("nan"))) and ok(r3.get(it["s"], float("nan"))) and ok(r6.get(it["s"], float("nan")))]
+        if len(use) < 5:
+            continue
+        ss = [it["s"] for it in use]
+        m1, m3, m6 = float(r1[ss].median()), float(r3[ss].median()), float(r6[ss].median())
+        e1, e3, e6 = m1 - bx[0], m3 - bx[1], m6 - bx[2]
+        a50 = [bool(last[s] > ma50[s]) for s in ss if ma50[s] == ma50[s]]
+        al = [bool(last[s] > ma50[s] > ma200[s]) for s in ss if ma50[s] == ma50[s] and ma200[s] == ma200[s]]
+        nh = [bool(hd[s] >= -0.10) for s in ss if hd[s] == hd[s]]
+        if e1 > 0 and e3 > 0 and m1 > 0 and m3 > 0:
+            st = "T" if e6 > 0 else "N"
+        elif e1 > 0 and m1 > 0:
+            st = "B"
+        elif e3 > 0 and e6 > 0 and m3 > 0:
+            st = "P"
+        else:
+            st = "W"
+        L = []
+        for it in use:
+            s = it["s"]
+            if not (ma50[s] == ma50[s] and ma200[s] == ma200[s] and hd[s] == hd[s]):
+                continue
+            if last[s] > ma50[s] > ma200[s] and hd[s] >= -0.10 and r3[s] > bx[1] and r1[s] > 0:
+                o = {"s": s, "n": it["n"], "r1": _r(float(r1[s]) * 100, 1), "r3": _r(float(r3[s]) * 100, 1), "r6": _r(float(r6[s]) * 100, 1),
+                     "hd": _r(float(hd[s]) * 100, 1), "ext": _r(float(last[s] / ma50[s] - 1) * 100, 1)}
+                if mkt == "CN" and s[:3] in ("688", "689", "300", "301", "302"):
+                    o["lock"] = 1                               # 과창판·창업판 — 한국 개인이 못 삼
+                L.append(o)
+        L.sort(key=lambda o: -o["r3"])
+        cw = (x.get("heat") or {}).get("1M")
+        o = {"k": x["k"], "name": x["name"], "icon": x.get("icon"), "n": len(use), "st": st,
+             "m": [_r(m1 * 100, 1), _r(m3 * 100, 1), _r(m6 * 100, 1)], "e": [_r(e1 * 100, 1), _r(e3 * 100, 1), _r(e6 * 100, 1)],
+             "a50": round(100 * sum(a50) / len(a50)) if a50 else None, "al": round(100 * sum(al) / len(al)) if al else None,
+             "nh": round(100 * sum(nh) / len(nh)) if nh else None, "nl": len(L), "lead": L[:4]}
+        if cw is not None and cw - m1 * 100 >= 15:              # 시총 가중 한 달 등락이 큰 종목 가운데값보다 15%p 넘게 높음 = 한두 종목이 끈 업종
+            top = max(use, key=lambda it: it["cap"] * float(r1[it["s"]]))
+            o["solo"] = {"cw": cw, "n": top["n"], "r1": _r(float(r1[top["s"]]) * 100, 0)}
+        out.append(o)
+    if len(out) < 6:
+        return None
+    for i, key in enumerate(("e1", "e3", "e6")):
+        for rk, o in enumerate(sorted(out, key=lambda o: -o["e"][i])):
+            o["bl"] = o.get("bl", 0) + rk
+    for o in out:
+        o["bl"] = round(o["bl"] / 3, 1)
+    out.sort(key=lambda o: ("TNPBW".index(o["st"]) if o["st"] in "TN" else 9, o["bl"]))
+    cnt = {k: sum(1 for o in out if o["st"] == k) for k in "TNBPW"}
+    return {"day": df.index[-1].strftime("%Y-%m-%d"), "ix": (idx or [{}])[0].get("name"), "bx": [_r(v * 100, 1) for v in bx], "cnt": cnt, "top": TREND_TOP, "secs": out}
+
+
+
 def build(daily, hl, mkt_of, dest, hlh=None):
     """daily: {심볼: pandas Series(최근 ~70일 종가)}, hl: {심볼: 1(52주 신고가)/-1(신저가)/0}"""
     import pandas as pd
@@ -596,6 +682,12 @@ def build(daily, hl, mkt_of, dest, hlh=None):
             "leaders": [stock(x) for x in leaders], "laggards": [stock(x) for x in laggards],
             "top_cap": [stock(x) for x in top_cap],
         }
+        try:                                                   # 📈 12/22 추세 추종 — 업종 상태·추세 주도 종목
+            tb_ = trend_block(df, sec, sectors, idx, mkt)
+            if tb_:
+                mk["trend"] = tb_
+        except Exception as _e:
+            print("추세 칸 실패", mkt, _e, flush=True)
         try:
             ip_, lp_ = _pcards(large)
             if ip_:
