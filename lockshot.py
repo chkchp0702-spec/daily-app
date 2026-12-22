@@ -37,9 +37,60 @@ def md(d):
         return str(d or "")
 
 
+def ease_keys():
+    """🪜 12/22 앱 early.js __ease 와 같은 규칙 — 두 칸(0↔100%) 규칙이 선을 막 넘었으면 절반(50%) 먼저.
+    종가가 3일 연속 선 위이거나 선보다 1% 넘게 위면 100%. 미국 포트는 제외."""
+    B = load("archive/mb/market/bear.json") or {}
+    out = set()
+    for m in (B.get("markets") or []) + (B.get("more") or []):
+        a = m.get("analog") or {}
+        k = a.get("k")
+        if k not in ("a50", "a200") or m.get("key") in ("sp500", "nasdaq") or m.get("cash") is None or 100 - m["cash"] < 100:
+            continue
+        lk = "m50" if k == "a50" else "m200"
+        lv, c = m.get(lk) or 0, m.get("close") or 0
+        if not (lv > 0 and c > lv):
+            continue
+        gap, run = (c / lv - 1) * 100, 1
+        try:
+            L = [x for x in (m.get("meet") or {}).get("lines", []) if x.get("k") == lk][0]
+            h = L.get("hist") or []
+            if h and abs(h[-1][0] / c - 1) < 0.005:
+                run = 0
+                for px, ln in reversed(h):
+                    if px > ln:
+                        run += 1
+                    else:
+                        break
+                run = max(run, 1)
+        except Exception:
+            pass
+        if run < 3 and gap < 1.0:
+            out.add(m["key"])
+    return out
+
+
 def model(now):
     S = load("archive/mb/market/say.json") or {}
     P = load("archive/x/pb_today.json") or {}
+    try:
+        EZ = ease_keys()
+    except Exception:
+        EZ = set()
+    if EZ:
+        sh = S.get("shares") or {}
+        for k in EZ:
+            if sh.get(k) == 100:
+                sh[k] = 50
+        LG = P.get("shares_log") or {}
+        if LG:
+            last = sorted(LG)[-1]
+            for k in EZ:
+                if (LG[last] or {}).get(k) == 100:
+                    LG[last][k] = 50
+        for c in ((P.get("orders") or {}).get("chg") or []) + ((P.get("orders") or {}).get("last") or []):
+            if c.get("k") in EZ and c.get("to") == 100:
+                c["to"] = 50
     cur = {k: v for k, v in (S.get("shares") or {}).items() if v is not None}
     asof = S.get("asof") or (P.get("orders") or {}).get("asof") or ""
     LOG = P.get("shares_log") or {}

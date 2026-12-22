@@ -51,6 +51,7 @@
     if (a.asof && b.asof && a.asof !== b.asof){ var mm = /\d{4}-(\d\d)-(\d\d)/.exec(b.asof); out.push({k: "or", t: "새 종가 판정" + (mm ? " " + (+mm[1]) + "/" + (+mm[2]) : "")}); }
     Object.keys(b.m).forEach(function(k){
       var x = a.m[k], y = b.m[k]; if (!x) return;
+      if (x.sh === 100 && y.sh === 50 && window.__ease && window.__ease.keys && window.__ease.keys[k]) return;   // 🪜 12/22 「절반 먼저」로 화면 숫자만 바뀐 것 — 시장이 바뀐 게 아님
       if (x.sh != null && y.sh != null && x.sh !== y.sh){ out.push({k: "or", t: y.n + " 몫 " + x.sh + "→" + y.sh + "%", w: 3}); return; }
       if (y.sh != null && y.sh >= 100) return;
       if (x.d == null || y.d == null) return;

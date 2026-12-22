@@ -495,10 +495,12 @@
    맨 바깥 겹: say·bear·analog_pick·analog·home·qa·state 를 받는 순간 같은 50% 로 맞춤 → 주문서·새 돈이면·13곳 표 모두 같은 숫자. */
 (function(){
   var F = window.fetch; if (!F || F.__ease) return;
-  var RX = /(^|\/)(?:market\/(say|bear|analog_pick|analog|home|qa)|brain\/(state))\.json(\?|#|$)/, NEED_RUN = 3, NEED_GAP = 1.0, HALF = 50;
+  // 12/22 2차 「위아래가 또 다른말 · 시황리포트까지 다 통일」 → 앱이 받는 모든 .json(say·bear·닮은 장·홈·고객 답·두뇌·pb_today 주문서·시황 리포트 data.json …)에 같은 50% 적용
+  var RX = /(^|\/)(?:market\/(say|bear)\.json|[^\/?#]+\.json)(\?|#|$)/, SKIP = /_bt|_log\.json|bear_log|errors|manifest|inbox_status|live_|flow_kr|wl_live|gex|prob\.json|products|brl_live/, NEED_RUN = 3, NEED_GAP = 1.0, HALF = 50;
   var NM = {"코스피": "kospi", "닛케이225": "nikkei", "닛케이": "nikkei", "심천성분": "shenzhen", "심천": "shenzhen", "항셍 H주": "hscei", "H주": "hscei", "항셍": "hsi", "과창판50": "star50", "과창판": "star50", "창업판": "chinext", "미국 반도체": "sox", "미 반도체": "sox", "SOX": "sox"};
   var TX = /(미국 반도체|미 반도체|항셍 H주|닛케이225|심천성분|과창판50|코스피|닛케이|심천|H주|항셍|과창판|창업판|SOX)( ?)주식 100%( · 현금 0%)?/g;
   var P = null, T = 0;
+  function RM(){ try { if (window.__RM) return window.__RM; } catch(e) {} return "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/"; }   // 안쪽 겹(🚚 서버 → D15 사본)이 받아 줌
   function cm(x){ return x >= 1000 ? Math.round(x).toLocaleString("en-US") : (Math.round(x * 10) / 10).toLocaleString("en-US"); }
   function judge(m){   // 두 칸 규칙 · 지금 100% · 선 위 며칠째·몇 % 위인지
     var a = m && m.analog, k = a && a.k; if (!k || (k !== "a50" && k !== "a200") || m.key === "sp500" || m.key === "nasdaq") return null;
@@ -529,6 +531,8 @@
   function walk(o, E, d){
     if (!o || typeof o !== "object" || d > 8) return;
     if (o.key && E[o.key] && o.stock === 100){ o.stock = HALF; if (o.cash != null) o.cash = 100 - HALF; if (typeof o.next === "string") o.next = nxt(E[o.key]); }
+    var kk = o.k || o.key; if (kk && E[kk] && o.to === 100 && o.from !== HALF){ o.to = HALF; o._ease = 1; }   // 주문 기록(pb_today orders.chg·last) 0→100 → 0→50
+    if (o.kospi != null && o.kosdaq != null && !o.key) Object.keys(E).forEach(function(k){ if (o[k] === 100) o[k] = HALF; });   // 13곳 몫 묶음(shares · shares_log 최근)
     for (var p in o){ if (!Object.prototype.hasOwnProperty.call(o, p) || /_raw$|^_ease/.test(p)) continue;
       var v = o[p]; if (typeof v === "string"){ var t = txt(v, E); if (t !== v) o[p] = t; } else if (v && typeof v === "object") walk(v, E, d + 1); }
   }
@@ -546,18 +550,27 @@
   var ef = function(input, init){
     var u = typeof input === "string" ? input : (input && input.url) || "", m = RX.exec(u);
     var meth = (init && init.method) || (input && input.method) || "GET";
-    if (!m || /_log|_bt/.test(u) || String(meth).toUpperCase() !== "GET") return F.apply(this, arguments);
-    var kind = m[2] || m[3], base = u.replace(/(?:market|brain)\/[a-z_]+\.json[^#]*$/, "") + "market/";
+    if (!m || SKIP.test(u) || String(meth).toUpperCase() !== "GET") return F.apply(this, arguments);
+    var kind = m[2] || "other", base = /market\/(say|bear)\.json/.test(u) ? u.replace(/market\/[a-z_]+\.json[^#]*$/, "") + "market/" : RM();
     return Promise.all([F.apply(this, arguments), getE(base)]).then(function(a){
       var r = a[0], E = a[1]; if (!r || !r.ok || !E || !Object.keys(E).length) return r;
       return r.clone().json().then(function(D){
-        try { if (kind === "bear") easeBear(D); else if (kind === "say") easeSay(D, E); else walk(D, E, 0); } catch(e){ return r; }
+        try {
+          if (kind === "bear") easeBear(D); else if (kind === "say") easeSay(D, E);
+          else {
+            var SL = D && D.shares_log, keep = null;
+            if (SL && typeof SL === "object"){ var ds = Object.keys(SL).sort(), last = ds[ds.length - 1]; keep = {}; ds.forEach(function(d){ if (d !== last){ keep[d] = SL[d]; delete SL[d]; } }); }
+            walk(D, E, 0);
+            if (keep) for (var d0 in keep) SL[d0] = keep[d0];
+          }
+        } catch(e){ return r; }
         return new Response(JSON.stringify(D), {status: 200, statusText: "OK", headers: {"Content-Type": "application/json; charset=utf-8"}});
       }).catch(function(){ return r; });
     });
   };
   ef.__ease = 1; ef.__real = F.__real; ef.__fresh = F.__fresh; ef.__mir = F.__mir; ef.__to = F.__to; ef.__one = F.__one; window.fetch = ef;
-  window.__ease = {judge: judge, run: NEED_RUN, gap: NEED_GAP};
+  window.__ease = {judge: judge, run: NEED_RUN, gap: NEED_GAP, keys: {}};
+  getE(RM()).then(function(E){ try { for (var k in E) window.__ease.keys[k] = E[k]; } catch(e) {} });
 })();
 
 /* 🛟 12/17 사용자 「어플 또 다운….. 제발 안정화 좀 해줄래?」 (🧾 주문서 아래가 안 그려진 채 멈춘 화면)
