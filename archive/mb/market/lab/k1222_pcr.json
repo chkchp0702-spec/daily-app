@@ -1,0 +1,1217 @@
+{
+ "at": "2026-12-22 21:27",
+ "skip": {},
+ "caution": "PCR 자료 2006-11~ · 한국 옵션 2010~ → 앞 구간은 2007~2014 만 실제로 신호가 있음",
+ "t_fetch": 18,
+ "data": {
+  "pcr": [
+   "2006-11-01",
+   "2026-12-21",
+   5066
+  ],
+  "kr": [
+   "2010-01-04",
+   "2026-12-22",
+   4178
+  ]
+ },
+ "P1": {
+  "h63": {
+   "front": {
+    "n": 950,
+    "years": 9,
+    "auc": 0.341,
+    "q": [
+     84,
+     66,
+     44,
+     45,
+     46
+    ],
+    "diff": -38,
+    "base": 57
+   },
+   "back": {
+    "n": 1423,
+    "years": 12,
+    "auc": 0.617,
+    "q": [
+     38,
+     46,
+     49,
+     50,
+     70
+    ],
+    "diff": 32,
+    "base": 51
+   },
+   "pass": false
+  },
+  "h126": {
+   "front": {
+    "n": 950,
+    "years": 9,
+    "auc": 0.303,
+    "q": [
+     91,
+     73,
+     49,
+     46,
+     46
+    ],
+    "diff": -45,
+    "base": 61
+   },
+   "back": {
+    "n": 1369,
+    "years": 12,
+    "auc": 0.555,
+    "q": [
+     48,
+     49,
+     49,
+     55,
+     61
+    ],
+    "diff": 13,
+    "base": 52
+   },
+   "pass": false
+  },
+  "alike30_h63": {
+   "front": {
+    "n": 484,
+    "years": 5,
+    "auc": 0.246,
+    "q": [
+     98,
+     74,
+     47,
+     51,
+     35
+    ],
+    "diff": -63,
+    "base": 61
+   },
+   "back": {
+    "n": 507,
+    "years": 11,
+    "auc": 0.661,
+    "q": [
+     36,
+     62,
+     52,
+     65,
+     78
+    ],
+    "diff": 42,
+    "base": 59
+   },
+   "pass": false
+  },
+  "alike30_h126": {
+   "front": {
+    "n": 484,
+    "years": 5,
+    "auc": 0.237,
+    "q": [
+     98,
+     85,
+     59,
+     64,
+     39
+    ],
+    "diff": -59,
+    "base": 69
+   },
+   "back": {
+    "n": 487,
+    "years": 11,
+    "auc": 0.62,
+    "q": [
+     37,
+     56,
+     52,
+     60,
+     68
+    ],
+    "diff": 31,
+    "base": 54
+   },
+   "pass": false
+  },
+  "offsets_h63": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ "P2": {
+  "h63": {
+   "front": {
+    "n": 946,
+    "years": 8,
+    "auc": 0.413,
+    "q": [
+     79,
+     49,
+     52,
+     47,
+     56
+    ],
+    "diff": -23,
+    "base": 57
+   },
+   "back": {
+    "n": 1423,
+    "years": 12,
+    "auc": 0.527,
+    "q": [
+     48,
+     54,
+     45,
+     49,
+     58
+    ],
+    "diff": 10,
+    "base": 51
+   },
+   "pass": false
+  },
+  "h126": {
+   "front": {
+    "n": 946,
+    "years": 8,
+    "auc": 0.373,
+    "q": [
+     87,
+     57,
+     57,
+     50,
+     53
+    ],
+    "diff": -34,
+    "base": 61
+   },
+   "back": {
+    "n": 1369,
+    "years": 12,
+    "auc": 0.444,
+    "q": [
+     58,
+     55,
+     56,
+     50,
+     43
+    ],
+    "diff": -15,
+    "base": 52
+   },
+   "pass": false
+  },
+  "alike30_h63": {
+   "front": {
+    "n": 484,
+    "years": 5,
+    "auc": 0.291,
+    "q": [
+     89,
+     74,
+     52,
+     49,
+     40
+    ],
+    "diff": -49,
+    "base": 61
+   },
+   "back": {
+    "n": 507,
+    "years": 11,
+    "auc": 0.539,
+    "q": [
+     55,
+     59,
+     55,
+     59,
+     66
+    ],
+    "diff": 11,
+    "base": 59
+   },
+   "pass": false
+  },
+  "alike30_h126": {
+   "front": {
+    "n": 484,
+    "years": 5,
+    "auc": 0.26,
+    "q": [
+     97,
+     80,
+     66,
+     58,
+     44
+    ],
+    "diff": -53,
+    "base": 69
+   },
+   "back": {
+    "n": 487,
+    "years": 11,
+    "auc": 0.463,
+    "q": [
+     56,
+     63,
+     46,
+     57,
+     50
+    ],
+    "diff": -6,
+    "base": 54
+   },
+   "pass": false
+  },
+  "offsets_h63": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ "pick": "P2",
+ "robust": {
+  "dd16": {
+   "front": {
+    "n": 1255,
+    "years": 8,
+    "auc": 0.436,
+    "q": [
+     75,
+     56,
+     54,
+     55,
+     55
+    ],
+    "diff": -20,
+    "base": 59
+   },
+   "back": {
+    "n": 1941,
+    "years": 12,
+    "auc": 0.53,
+    "q": [
+     44,
+     54,
+     47,
+     46,
+     55
+    ],
+    "diff": 11,
+    "base": 49
+   },
+   "pass": false
+  },
+  "dd24": {
+   "front": {
+    "n": 701,
+    "years": 8,
+    "auc": 0.351,
+    "q": [
+     87,
+     58,
+     56,
+     46,
+     52
+    ],
+    "diff": -35,
+    "base": 60
+   },
+   "back": {
+    "n": 1004,
+    "years": 12,
+    "auc": 0.541,
+    "q": [
+     51,
+     53,
+     48,
+     58,
+     59
+    ],
+    "diff": 8,
+    "base": 54
+   },
+   "pass": false
+  },
+  "win8": {
+   "front": {
+    "n": 946,
+    "years": 8,
+    "auc": 0.416,
+    "q": [
+     76,
+     54,
+     46,
+     53,
+     55
+    ],
+    "diff": -21,
+    "base": 57
+   },
+   "back": {
+    "n": 1423,
+    "years": 12,
+    "auc": 0.529,
+    "q": [
+     51,
+     46,
+     49,
+     52,
+     56
+    ],
+    "diff": 5,
+    "base": 51
+   },
+   "pass": false
+  },
+  "win12": {
+   "front": {
+    "n": 946,
+    "years": 8,
+    "auc": 0.408,
+    "q": [
+     81,
+     48,
+     50,
+     52,
+     52
+    ],
+    "diff": -29,
+    "base": 57
+   },
+   "back": {
+    "n": 1423,
+    "years": 12,
+    "auc": 0.526,
+    "q": [
+     49,
+     55,
+     41,
+     50,
+     58
+    ],
+    "diff": 9,
+    "base": 51
+   },
+   "pass": false
+  },
+  "lag2": {
+   "front": {
+    "n": 946,
+    "years": 8,
+    "auc": 0.41,
+    "q": [
+     81,
+     49,
+     51,
+     50,
+     53
+    ],
+    "diff": -28,
+    "base": 57
+   },
+   "back": {
+    "n": 1423,
+    "years": 12,
+    "auc": 0.527,
+    "q": [
+     48,
+     54,
+     43,
+     51,
+     58
+    ],
+    "diff": 10,
+    "base": 51
+   },
+   "pass": false
+  }
+ },
+ "fake": {
+  "n": 100,
+  "pass_rate": 0.08,
+  "front_beats_pct": 17,
+  "back_beats_pct": 64
+ },
+ "K1": {
+  "h63": {
+   "front": {
+    "n": 5,
+    "years": 1
+   },
+   "back": {
+    "n": 155,
+    "years": 9,
+    "auc": 0.418,
+    "q": [
+     74,
+     65,
+     45,
+     35,
+     61
+    ],
+    "diff": -13,
+    "base": 56
+   },
+   "pass": false
+  },
+  "h126": {
+   "front": {
+    "n": 5,
+    "years": 1
+   },
+   "back": {
+    "n": 132,
+    "years": 8,
+    "auc": 0.608,
+    "q": [
+     44,
+     81,
+     69,
+     73,
+     78
+    ],
+    "diff": 34,
+    "base": 69
+   },
+   "pass": false
+  },
+  "alike30_h63": {
+   "front": {
+    "n": 0,
+    "years": 0
+   },
+   "back": {
+    "n": 31,
+    "years": 5
+   },
+   "pass": false
+  },
+  "dd16_h63": {
+   "front": {
+    "n": 29,
+    "years": 4
+   },
+   "back": {
+    "n": 259,
+    "years": 10,
+    "auc": 0.478,
+    "q": [
+     63,
+     50,
+     57,
+     42,
+     58
+    ],
+    "diff": -5,
+    "base": 54
+   },
+   "pass": false
+  }
+ },
+ "t_score": 25,
+ "methods": {
+  "Tq_100": {
+   "front": {
+    "sharpe_wins": [
+     7,
+     11
+    ],
+    "cagr": [
+     11.74,
+     11.36
+    ],
+    "mdd": [
+     -42.1,
+     -41.3
+    ],
+    "sharpe": [
+     0.681,
+     0.668
+    ],
+    "six_wins": [
+     6,
+     10
+    ],
+    "dip_diff": -0.2,
+    "six_gain": 0.1,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   },
+   "back": {
+    "sharpe_wins": [
+     7,
+     13
+    ],
+    "cagr": [
+     4.92,
+     4.16
+    ],
+    "mdd": [
+     -43.4,
+     -37.3
+    ],
+    "sharpe": [
+     0.341,
+     0.306
+    ],
+    "six_wins": [
+     7,
+     13
+    ],
+    "dip_diff": -4.0,
+    "six_gain": 0.4,
+    "checks": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "ok": false
+   }
+  },
+  "Tq_50": {
+   "front": {
+    "sharpe_wins": [
+     7,
+     11
+    ],
+    "cagr": [
+     11.57,
+     11.36
+    ],
+    "mdd": [
+     -41.6,
+     -41.3
+    ],
+    "sharpe": [
+     0.677,
+     0.668
+    ],
+    "six_wins": [
+     4,
+     10
+    ],
+    "dip_diff": -0.0,
+    "six_gain": 0.0,
+    "checks": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "ok": false
+   },
+   "back": {
+    "sharpe_wins": [
+     7,
+     13
+    ],
+    "cagr": [
+     4.76,
+     4.16
+    ],
+    "mdd": [
+     -38.7,
+     -37.3
+    ],
+    "sharpe": [
+     0.34,
+     0.306
+    ],
+    "six_wins": [
+     7,
+     13
+    ],
+    "dip_diff": -1.5,
+    "six_gain": 0.3,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   }
+  },
+  "grad": {
+   "front": {
+    "sharpe_wins": [
+     6,
+     11
+    ],
+    "cagr": [
+     12.16,
+     11.36
+    ],
+    "mdd": [
+     -41.1,
+     -41.3
+    ],
+    "sharpe": [
+     0.695,
+     0.668
+    ],
+    "six_wins": [
+     9,
+     10
+    ],
+    "dip_diff": -0.1,
+    "six_gain": 0.4,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   },
+   "back": {
+    "sharpe_wins": [
+     7,
+     13
+    ],
+    "cagr": [
+     5.08,
+     4.16
+    ],
+    "mdd": [
+     -41.7,
+     -37.3
+    ],
+    "sharpe": [
+     0.35,
+     0.306
+    ],
+    "six_wins": [
+     8,
+     13
+    ],
+    "dip_diff": -3.1,
+    "six_gain": 1.7,
+    "checks": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "ok": false
+   }
+  },
+  "always": {
+   "front": {
+    "sharpe_wins": [
+     1,
+     11
+    ],
+    "cagr": [
+     9.24,
+     11.36
+    ],
+    "mdd": [
+     -64.2,
+     -41.3
+    ],
+    "sharpe": [
+     0.479,
+     0.668
+    ],
+    "six_wins": [
+     3,
+     10
+    ],
+    "dip_diff": -10.4,
+    "six_gain": -1.3,
+    "checks": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "ok": false
+   },
+   "back": {
+    "sharpe_wins": [
+     7,
+     13
+    ],
+    "cagr": [
+     4.38,
+     4.16
+    ],
+    "mdd": [
+     -46.4,
+     -37.3
+    ],
+    "sharpe": [
+     0.33,
+     0.306
+    ],
+    "six_wins": [
+     9,
+     13
+    ],
+    "dip_diff": -5.4,
+    "six_gain": 2.7,
+    "checks": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "ok": false
+   }
+  }
+ },
+ "share_pick": "grad",
+ "share_knobs": {
+  "dd16": {
+   "front": {
+    "sharpe_wins": [
+     6,
+     11
+    ],
+    "cagr": [
+     12.52,
+     11.36
+    ],
+    "mdd": [
+     -42.6,
+     -41.3
+    ],
+    "sharpe": [
+     0.703,
+     0.668
+    ],
+    "six_wins": [
+     7,
+     10
+    ],
+    "dip_diff": -0.2,
+    "six_gain": 0.4,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   },
+   "back": {
+    "sharpe_wins": [
+     7,
+     13
+    ],
+    "cagr": [
+     4.81,
+     4.16
+    ],
+    "mdd": [
+     -43.4,
+     -37.3
+    ],
+    "sharpe": [
+     0.33,
+     0.306
+    ],
+    "six_wins": [
+     7,
+     13
+    ],
+    "dip_diff": -3.1,
+    "six_gain": 1.9,
+    "checks": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "ok": false
+   }
+  },
+  "dd24": {
+   "front": {
+    "sharpe_wins": [
+     6,
+     11
+    ],
+    "cagr": [
+     11.8,
+     11.36
+    ],
+    "mdd": [
+     -41.0,
+     -41.3
+    ],
+    "sharpe": [
+     0.681,
+     0.668
+    ],
+    "six_wins": [
+     9,
+     10
+    ],
+    "dip_diff": -0.1,
+    "six_gain": 0.4,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   },
+   "back": {
+    "sharpe_wins": [
+     7,
+     13
+    ],
+    "cagr": [
+     5.16,
+     4.16
+    ],
+    "mdd": [
+     -40.2,
+     -37.3
+    ],
+    "sharpe": [
+     0.349,
+     0.306
+    ],
+    "six_wins": [
+     7,
+     13
+    ],
+    "dip_diff": -2.9,
+    "six_gain": 1.3,
+    "checks": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "ok": false
+   }
+  },
+  "win8": {
+   "front": {
+    "sharpe_wins": [
+     6,
+     11
+    ],
+    "cagr": [
+     12.17,
+     11.36
+    ],
+    "mdd": [
+     -41.1,
+     -41.3
+    ],
+    "sharpe": [
+     0.695,
+     0.668
+    ],
+    "six_wins": [
+     8,
+     10
+    ],
+    "dip_diff": -0.1,
+    "six_gain": 0.4,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   },
+   "back": {
+    "sharpe_wins": [
+     7,
+     13
+    ],
+    "cagr": [
+     5.29,
+     4.16
+    ],
+    "mdd": [
+     -41.7,
+     -37.3
+    ],
+    "sharpe": [
+     0.358,
+     0.306
+    ],
+    "six_wins": [
+     7,
+     13
+    ],
+    "dip_diff": -3.3,
+    "six_gain": 1.5,
+    "checks": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "ok": false
+   }
+  },
+  "win12": {
+   "front": {
+    "sharpe_wins": [
+     7,
+     11
+    ],
+    "cagr": [
+     12.21,
+     11.36
+    ],
+    "mdd": [
+     -41.1,
+     -41.3
+    ],
+    "sharpe": [
+     0.698,
+     0.668
+    ],
+    "six_wins": [
+     10,
+     10
+    ],
+    "dip_diff": -0.0,
+    "six_gain": 0.5,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   },
+   "back": {
+    "sharpe_wins": [
+     7,
+     13
+    ],
+    "cagr": [
+     5.39,
+     4.16
+    ],
+    "mdd": [
+     -41.1,
+     -37.3
+    ],
+    "sharpe": [
+     0.361,
+     0.306
+    ],
+    "six_wins": [
+     8,
+     13
+    ],
+    "dip_diff": -3.1,
+    "six_gain": 1.8,
+    "checks": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "ok": false
+   }
+  }
+ },
+ "share_alike30": {
+  "front": {
+   "six_wins": [
+    8,
+    10
+   ],
+   "six_gain": 0.4,
+   "dip_diff": -0.1
+  },
+  "back": {
+   "six_wins": [
+    7,
+    10
+   ],
+   "six_gain": 1.5,
+   "dip_diff": -4.3
+  }
+ },
+ "share_fake": {
+  "n": 30,
+  "front_pass": 29,
+  "back_pass": 8
+ },
+ "verdict": {
+  "score_pick": "P2",
+  "score_main": false,
+  "score_robust": {
+   "dd16": false,
+   "dd24": false,
+   "win8": false,
+   "win12": false,
+   "lag2": false
+  },
+  "score_fake_rate": 0.08,
+  "score_pass": false,
+  "share_pick": "grad",
+  "share_front": true,
+  "share_back": false,
+  "share_robust": {
+   "dd16": false,
+   "dd24": false,
+   "win8": false,
+   "win12": false
+  },
+  "share_fake_back_rate": 0.27,
+  "share_pass": false,
+  "mark_score": "❌",
+  "mark_share": "❌"
+ },
+ "today": {
+  "kospi": {
+   "last": "2026-12-22",
+   "dd": -43.2,
+   "score": 0.553,
+   "pct": 65,
+   "now": 0.0,
+   "m": 60.0,
+   "k1": -0.19
+  },
+  "kosdaq": {
+   "last": "2026-12-22",
+   "dd": -39.3,
+   "score": 0.553,
+   "pct": 65,
+   "now": 100.0,
+   "m": 100.0,
+   "k1": -0.19
+  },
+  "nikkei": {
+   "last": "2026-12-22",
+   "dd": -15.7,
+   "score": 0.553,
+   "pct": 65,
+   "now": 0.0,
+   "m": 0.0
+  },
+  "shanghai": {
+   "last": "2026-12-21",
+   "dd": -14.6,
+   "score": 0.553,
+   "pct": 65,
+   "now": 0.0,
+   "m": 0.0
+  },
+  "shenzhen": {
+   "last": "2026-12-22",
+   "dd": -35.1,
+   "score": 0.553,
+   "pct": 65,
+   "now": 0.0,
+   "m": 60.0
+  },
+  "hsi": {
+   "last": "2026-12-22",
+   "dd": -20.5,
+   "score": 0.553,
+   "pct": 65,
+   "now": 0.0,
+   "m": 60.0
+  },
+  "hscei": {
+   "last": "2026-12-22",
+   "dd": -20.6,
+   "score": 0.553,
+   "pct": 65,
+   "now": 0.0,
+   "m": 70.0
+  },
+  "star50": {
+   "last": "2026-12-22",
+   "dd": -42.3,
+   "score": 0.553,
+   "pct": 65,
+   "now": 0.0,
+   "m": 60.0
+  },
+  "chinext": {
+   "last": "2026-12-22",
+   "dd": -47.7,
+   "score": 0.553,
+   "pct": 65,
+   "now": 0.0,
+   "m": 70.0
+  },
+  "hstech": {
+   "last": "2026-12-22",
+   "dd": -39.5,
+   "score": 0.553,
+   "pct": 65,
+   "now": 0.0,
+   "m": 60.0
+  },
+  "sox": {
+   "last": "2026-12-21",
+   "dd": -30.8,
+   "score": 0.553,
+   "pct": 65,
+   "now": 100.0,
+   "m": 100.0
+  },
+  "sp500": {
+   "last": "2026-12-21",
+   "dd": -6.0,
+   "score": 0.553,
+   "pct": 65,
+   "now": 0.0,
+   "m": 0.0
+  },
+  "nasdaq": {
+   "last": "2026-12-21",
+   "dd": -10.7,
+   "score": 0.553,
+   "pct": 65,
+   "now": 0.0,
+   "m": 0.0
+  }
+ },
+ "pcr_last": [
+  "2026-12-21",
+  0.76,
+  0.897
+ ],
+ "shadow": {
+  "graded63": 0,
+  "hi55": [
+   0,
+   0
+  ],
+  "lo45": [
+   0,
+   0
+  ],
+  "days": 4
+ },
+ "t_total": 35
+}

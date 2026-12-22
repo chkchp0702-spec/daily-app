@@ -1,97 +1,85 @@
-=== src/lab/k1221_epsfix.py 2026-12-22 03:06:09 KST
-$BK: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-21)
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
-$WBA: possibly delisted; no timezone found
+=== src/lab/k1222_pcr.py 2026-12-22 12:27:09 KST
+000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
 
-2 Failed downloads:
-['BK']: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-21)
-['WBA']: possibly delisted; no timezone found
-바구니 끝 79
-/tmp/tmp.GJV8iMfgze/r/src/lab/k1221_epsfix.py:259: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
-  dd = pd.concat({'up': up, 'usd': btc_raw, 'fx': krw.reindex(btc_raw.index, method='ffill')}, axis=1).dropna()
-ACC 앞 21.53 -17.0 | 뒤 32.1 -25.2 1.57 | h2 23.97 -25.2 최악 -19.9 배율 93.0
-ACC_K4 앞 22.31 -15.8 | 뒤 28.91 -24.4 1.44 | h2 21.82 -24.4 최악 -20.0 배율 93.0
-ACC_c25 앞 18.65 -17.4 | 뒤 28.68 -27.1 1.43 | h2 20.8 -27.1 최악 -21.7 배율 93.0
-ACC_s0 앞 13.96 -18.5 | 뒤 25.45 -24.3 1.29 | h2 20.46 -24.3 최악 -20.0 배율 93.0
-ACC_NONV 앞 21.53 -17.0 | 뒤 29.56 -25.2 1.48 | h2 20.01 -25.2 최악 -19.9 배율 93.0
-P_ACC 앞 19.99 -14.8 | 뒤 29.07 -18.8 1.67 | h2 22.41 -18.8 최악 -11.5 배율 78.7
-Q_YOY_K20_N3 앞 20.18 -18.3 | 뒤 37.61 -34.4 1.49 | h2 27.08 -34.4 최악 -27.5 배율 93.0
-Q_YOY_K20_N5 앞 21.19 -17.4 | 뒤 34.73 -31.7 1.46 | h2 26.06 -31.7 최악 -24.7 배율 93.0
-Q_YOY_K55_N3 앞 29.07 -23.5 | 뒤 42.76 -32.7 1.62 | h2 31.69 -32.7 최악 -19.7 배율 93.0
-Q_YOY_K55_N5 앞 26.02 -21.4 | 뒤 42.03 -29.0 1.67 | h2 31.12 -29.0 최악 -23.6 배율 93.0
-Q_YOYF_K20_N3 앞 18.95 -17.9 | 뒤 31.06 -34.6 1.32 | h2 23.27 -34.6 최악 -27.7 배율 93.0
-Q_YOYF_K20_N5 앞 20.52 -18.2 | 뒤 32.54 -30.5 1.44 | h2 25.37 -30.5 최악 -24.3 배율 93.0
-Q_YOYF_K55_N3 앞 24.14 -19.0 | 뒤 38.65 -32.7 1.54 | h2 31.26 -32.7 최악 -23.6 배율 93.0
-Q_YOYF_K55_N5 앞 22.97 -18.0 | 뒤 35.88 -31.5 1.51 | h2 29.84 -31.5 최악 -27.1 배율 93.0
-Q_DP_K20_N3 앞 22.23 -19.1 | 뒤 32.82 -26.7 1.45 | h2 25.15 -26.7 최악 -19.9 배율 93.0
-Q_DP_K20_N5 앞 21.65 -17.7 | 뒤 32.82 -28.1 1.48 | h2 25.86 -28.1 최악 -21.5 배율 93.0
-Q_DP_K55_N3 앞 26.61 -23.2 | 뒤 37.3 -26.0 1.55 | h2 33.55 -26.0 최악 -21.9 배율 93.0
-Q_DP_K55_N5 앞 27.72 -20.8 | 뒤 36.92 -23.3 1.63 | h2 33.58 -23.3 최악 -19.3 배율 93.0
-Q_YOYT_K20_N3 앞 20.18 -18.3 | 뒤 37.56 -34.4 1.49 | h2 27.08 -34.4 최악 -27.5 배율 93.0
-Q_YOYT_K20_N5 앞 21.07 -17.4 | 뒤 34.72 -31.7 1.46 | h2 26.06 -31.7 최악 -24.7 배율 93.0
-Q_YOYT_K55_N3 앞 29.18 -23.5 | 뒤 42.84 -32.7 1.62 | h2 31.69 -32.7 최악 -19.7 배율 93.0
-Q_YOYT_K55_N5 앞 25.9 -21.4 | 뒤 42.17 -29.0 1.67 | h2 31.19 -29.0 최악 -23.6 배율 93.0
-Q_EW_K55 앞 25.73 -14.8 | 뒤 34.42 -23.3 1.7 | h2 26.97 -23.3 최악 -18.3 배율 93.0
-Q_EW_K20 앞 21.9 -15.1 | 뒤 32.0 -26.1 1.54 | h2 24.58 -26.1 최악 -20.5 배율 93.0
-Q_YOY_K55_N3_S2 앞 22.99 -48.8 | 뒤 42.72 -32.7 1.62 | h2 31.69 -32.7 최악 -19.7 배율 93.0
-Q_YOYF_K55_N3_S2 앞 18.79 -39.4 | 뒤 38.65 -32.7 1.54 | h2 31.26 -32.7 최악 -23.6 배율 93.0
-Q_DP_K55_N3_S2 앞 20.93 -43.3 | 뒤 37.3 -26.0 1.55 | h2 33.55 -26.0 최악 -21.9 배율 93.0
-Q_YOYF_K44_N3 앞 23.8 -19.0 | 뒤 34.94 -32.7 1.45 | h2 25.45 -32.7 최악 -24.2 배율 93.0
-Q_YOYF_K55_N4 앞 25.4 -17.6 | 뒤 37.82 -31.4 1.56 | h2 31.59 -31.4 최악 -27.1 배율 93.0
-Q_YOYF_K55_N2 앞 25.93 -18.2 | 뒤 38.67 -35.4 1.47 | h2 30.48 -35.4 최악 -22.2 배율 93.0
-Q_YOYF_K55_N3_lag6 앞 26.67 -18.3 | 뒤 39.38 -31.5 1.58 | h2 34.31 -31.5 최악 -23.5 배율 93.0
-Q_YOYF_K55_N3|K4 앞 25.63 -18.8 | 뒤 35.24 -31.1 1.43 | h2 29.48 -31.1 최악 -22.5 배율 93.0
-Q_YOYF_K55_N3|c25 앞 20.91 -20.1 | 뒤 34.8 -33.0 1.41 | h2 27.64 -33.0 최악 -25.4 배율 93.0
-Q_YOYF_K55_N3|s0 앞 17.03 -23.2 | 뒤 31.07 -31.0 1.29 | h2 26.73 -31.0 최악 -25.8 배율 93.0
-Q_YOYF_K55_N3|NONV 앞 24.14 -19.0 | 뒤 36.47 -31.6 1.49 | h2 27.83 -31.6 최악 -23.6 배율 93.0
-P_Q_YOYF_K55_N3 앞 22.32 -17.0 | 뒤 34.84 -26.5 1.64 | h2 28.45 -26.5 최악 -15.8 배율 78.7
-Q_DP_K44_N3 앞 26.7 -23.2 | 뒤 34.24 -27.1 1.46 | h2 27.57 -27.1 최악 -19.8 배율 93.0
-Q_DP_K55_N4 앞 26.81 -22.2 | 뒤 38.07 -24.6 1.61 | h2 35.58 -24.6 최악 -21.0 배율 93.0
-Q_DP_K55_N2 앞 28.85 -24.8 | 뒤 34.97 -27.0 1.37 | h2 32.28 -27.0 최악 -21.2 배율 93.0
-Q_DP_K55_N3_lag6 앞 27.11 -23.2 | 뒤 42.07 -25.0 1.69 | h2 38.75 -25.0 최악 -20.9 배율 93.0
-Q_DP_K55_N3|K4 앞 28.01 -22.7 | 뒤 34.88 -25.3 1.47 | h2 33.11 -25.3 최악 -21.8 배율 93.0
-Q_DP_K55_N3|c25 앞 23.35 -24.1 | 뒤 33.43 -28.1 1.42 | h2 29.82 -28.1 최악 -23.9 배율 93.0
-Q_DP_K55_N3|s0 앞 18.7 -27.5 | 뒤 30.73 -26.6 1.32 | h2 30.24 -26.6 최악 -24.6 배율 93.0
-Q_DP_K55_N3|NONV 앞 26.61 -23.2 | 뒤 35.16 -26.0 1.49 | h2 30.08 -26.0 최악 -21.9 배율 93.0
-P_Q_DP_K55_N3 앞 24.63 -21.1 | 뒤 33.2 -21.7 1.61 | h2 29.91 -20.1 최악 -15.7 배율 78.7
-Q_RND00 앞 25.7 -17.9 | 뒤 32.14 -23.2 1.53 | h2 21.37 -23.2 최악 -16.6 배율 93.0
-Q_RND01 앞 22.68 -17.7 | 뒤 28.08 -29.8 1.4 | h2 22.09 -29.8 최악 -23.8 배율 93.0
-Q_RND02 앞 25.08 -17.5 | 뒤 32.73 -28.5 1.54 | h2 21.99 -28.5 최악 -19.2 배율 93.0
-Q_RND03 앞 22.76 -21.5 | 뒤 38.31 -31.8 1.7 | h2 32.99 -31.8 최악 -23.9 배율 93.0
-Q_RND04 앞 21.33 -17.3 | 뒤 38.02 -24.5 1.77 | h2 28.55 -24.5 최악 -18.4 배율 93.0
-Q_RND05 앞 26.38 -16.2 | 뒤 35.07 -27.3 1.6 | h2 28.01 -27.3 최악 -20.2 배율 93.0
-Q_RND06 앞 24.13 -16.4 | 뒤 32.05 -26.2 1.54 | h2 23.29 -26.2 최악 -19.4 배율 93.0
-Q_RND07 앞 26.51 -17.8 | 뒤 31.34 -30.2 1.49 | h2 25.93 -30.2 최악 -24.7 배율 93.0
-Q_RND08 앞 24.96 -18.5 | 뒤 35.57 -22.6 1.67 | h2 26.0 -22.6 최악 -18.0 배율 93.0
-Q_RND09 앞 22.11 -17.0 | 뒤 31.12 -34.5 1.44 | h2 24.96 -34.5 최악 -20.8 배율 93.0
-Q_RND10 앞 21.99 -15.6 | 뒤 37.92 -21.4 1.79 | h2 29.97 -21.4 최악 -14.2 배율 93.0
-Q_RND11 앞 29.73 -15.0 | 뒤 33.53 -20.0 1.58 | h2 25.58 -20.0 최악 -14.4 배율 93.0
-Q_RND12 앞 22.54 -19.8 | 뒤 33.43 -22.6 1.57 | h2 25.59 -22.6 최악 -17.3 배율 93.0
-Q_RND13 앞 23.51 -17.3 | 뒤 31.32 -24.9 1.5 | h2 23.86 -24.9 최악 -19.4 배율 93.0
-Q_RND14 앞 21.2 -20.0 | 뒤 32.04 -23.5 1.48 | h2 24.85 -23.5 최악 -19.0 배율 93.0
-Q_RND15 앞 26.99 -15.0 | 뒤 32.32 -23.1 1.56 | h2 27.4 -23.1 최악 -13.5 배율 93.0
-Q_RND16 앞 20.49 -17.5 | 뒤 34.19 -26.5 1.58 | h2 27.71 -26.5 최악 -21.9 배율 93.0
-Q_RND17 앞 24.23 -17.6 | 뒤 33.23 -22.6 1.57 | h2 29.45 -22.6 최악 -11.3 배율 93.0
-Q_RND18 앞 21.79 -13.3 | 뒤 33.27 -23.0 1.56 | h2 24.89 -23.0 최악 -18.3 배율 93.0
-Q_RND19 앞 22.1 -20.2 | 뒤 34.08 -27.5 1.54 | h2 25.62 -27.5 최악 -22.4 배율 93.0
-Q_RND20 앞 18.88 -18.4 | 뒤 33.61 -22.5 1.59 | h2 27.1 -22.5 최악 -15.8 배율 93.0
-Q_RND21 앞 22.05 -18.5 | 뒤 36.8 -25.1 1.67 | h2 29.55 -25.1 최악 -15.6 배율 93.0
-Q_RND22 앞 23.92 -14.9 | 뒤 38.81 -19.5 1.78 | h2 30.38 -19.5 최악 -12.7 배율 93.0
-Q_RND23 앞 21.68 -15.8 | 뒤 31.71 -18.5 1.56 | h2 22.43 -18.5 최악 -10.6 배율 93.0
-Q_RND24 앞 22.45 -18.2 | 뒤 37.4 -19.5 1.76 | h2 29.21 -19.5 최악 -15.5 배율 93.0
-Q_RND25 앞 25.47 -22.6 | 뒤 33.22 -27.4 1.54 | h2 26.31 -27.4 최악 -22.7 배율 93.0
-Q_RND26 앞 24.7 -16.5 | 뒤 35.01 -29.6 1.64 | h2 27.42 -29.6 최악 -23.3 배율 93.0
-Q_RND27 앞 23.61 -16.6 | 뒤 29.38 -29.5 1.42 | h2 21.44 -29.5 최악 -24.7 배율 93.0
-Q_RND28 앞 26.77 -16.2 | 뒤 34.22 -22.9 1.6 | h2 24.45 -22.9 최악 -17.6 배율 93.0
-Q_RND29 앞 20.71 -16.9 | 뒤 30.7 -24.8 1.47 | h2 23.37 -24.8 최악 -21.4 배율 93.0
-Q_RND30 앞 27.0 -15.7 | 뒤 30.1 -22.5 1.44 | h2 24.27 -22.5 최악 -18.1 배율 93.0
-Q_RND31 앞 24.74 -17.3 | 뒤 27.02 -31.0 1.31 | h2 19.75 -31.0 최악 -21.8 배율 93.0
-Q_RND32 앞 23.08 -17.8 | 뒤 35.02 -30.2 1.6 | h2 26.26 -30.2 최악 -23.4 배율 93.0
-Q_RND33 앞 24.49 -17.6 | 뒤 32.43 -29.5 1.54 | h2 24.73 -29.5 최악 -25.2 배율 93.0
-Q_RND34 앞 18.54 -18.5 | 뒤 35.69 -25.5 1.62 | h2 23.7 -25.5 최악 -21.8 배율 93.0
-Q_RND35 앞 25.09 -15.0 | 뒤 34.14 -25.2 1.6 | h2 27.64 -25.2 최악 -8.7 배율 93.0
-Q_RND36 앞 24.31 -16.8 | 뒤 27.74 -29.5 1.33 | h2 14.62 -29.5 최악 -21.9 배율 93.0
-Q_RND37 앞 23.54 -16.6 | 뒤 30.27 -25.2 1.49 | h2 20.47 -25.2 최악 -16.8 배율 93.0
-Q_RND38 앞 23.95 -18.3 | 뒤 30.2 -23.9 1.49 | h2 21.56 -23.9 최악 -17.8 배율 93.0
-Q_RND39 앞 27.57 -19.8 | 뒤 29.44 -24.5 1.42 | h2 18.99 -24.5 최악 -16.9 배율 93.0
+1 Failed download:
+['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
+399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
+skip {} t 35
+verdict {"score_pick": "P2", "score_main": false, "score_robust": {"dd16": false, "dd24": false, "win8": false, "win12": false, "lag2": false}, "score_fake_rate": 0.08, "score_pass": false, "share_pick": "grad", "share_front": true, "share_back": false, "share_robust": {"dd16": false, "dd24": false, "win8": false, "win12": false}, "share_fake_back_rate": 0.27, "share_pass": false, "mark_score": "❌", "mark_share": "❌"}
+P1 {'front': {'n': 950, 'years': 9, 'auc': 0.341, 'q': [84, 66, 44, 45, 46], 'diff': -38, 'base': 57}, 'back': {'n': 1423, 'years': 12, 'auc': 0.617, 'q': [38, 46, 49, 50, 70], 'diff': 32, 'base': 51}}
+P2 {'front': {'n': 946, 'years': 8, 'auc': 0.413, 'q': [79, 49, 52, 47, 56], 'diff': -23, 'base': 57}, 'back': {'n': 1423, 'years': 12, 'auc': 0.527, 'q': [48, 54, 45, 49, 58], 'diff': 10, 'base': 51}}
+K1 {'front': {'n': 5, 'years': 1}, 'back': {'n': 155, 'years': 9, 'auc': 0.418, 'q': [74, 65, 45, 35, 61], 'diff': -13, 'base': 56}}
+=== 끝 코드=0
+=== src/lab/k1130_shadow13.py 2026-12-22 12:27:45 KST
+000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
+399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
+$^HSTECH: possibly delisted; no timezone found
+
+1 Failed download:
+['^HSTECH']: possibly delisted; no timezone found
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
+000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
+399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
+
+1 Failed download:
+['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
+$^HSTECH: No data found, symbol may be delisted
+
+1 Failed download:
+['^HSTECH']: No data found, symbol may be delisted
+rows 12 today {"kospi": {"d": "2026-12-22", "c": 5173.41, "dd": -43.2, "now": 0, "h63": 37, "h126": 18}, "kosdaq": {"d": "2026-12-22", "c": 744.27, "dd": -39.3, "now": 100, "h63": 42, "h126": 35}, "nikkei": {"d": "2026-12-22", "c": 61013.6, "dd": -15.7, "now": 0, "h63": 48, "h126": 29}, "shanghai": {"d": "2026-12-21", "c": 3624.26, "dd": -14.6, "now": 0, "h63": null, "h126": null}, "shenzhen": {"d": "2026-12-22", "c": 10621.37, "dd": -35.1, "now": 0, "h63": 62, "h126": 26}, "hsi": {"d": "2026-12-22", "c": 22230.68, "dd": -20.5, "now": 0, "h63": 41, "h126": 44}, "hscei": {"d": "2026-12-22", "c": 7581.03, "dd": -20.6, "now": 0, "h63": 42, "h126": 45}, "star50": {"d": "2026-12-22", "c": 1.35, "dd": -42.3, "now": 0, "h63": 46, "h126": 24}, "chinext": {"d": "2026-12-22", "c": 2.3, "dd": -47.7, "now": 0, "h63": 59, "h126": 36}, "hstech": {"d": "2026-12-22", "c": 3.49, "dd": -39.5, "now": 0, "h63": 56, "h126": 54}, "sox": {"d": "2026-12-21", "c": 10125.62, "dd": -30.8, "now": 100, "h63": 33, "h126": 11}, "sp500": {"d": "2026-12-21", "c": 7349.16, "dd": -6.0, "now": 0, "h63": null, "h126": null}, "nasdaq": {"d": "2026-12-21", "c": 27897.92, "dd": -10.7, "now": 0, "h63": null, "h126": null}}
+tally {'h63': {'hi': {'up': 0, 'n': 0}, 'lo': {'up': 0, 'n': 0}}, 'h126': {'hi': {'up': 0, 'n': 0}, 'lo': {'up': 0, 'n': 0}}} skip {}
+🇨🇳 국가대 그림자 2026-12-22 off ETF 거래량 nan 배 · 사건 0 · 채점 {'h63': {'on': {'up': 0, 'rebreak': 0, 'n': 0}, 'off': {'up': 0, 'rebreak': 0, 'n': 0}}, 'h126': {'on': {'up': 0, 'rebreak': 0, 'n': 0}, 'off': {'up': 0, 'rebreak': 0, 'n': 0}}}
+👻 g1·g8 그림자 2026-12-22 VIX g1 None {'kospi': (0, True), 'kosdaq': (0, True), 'nikkei': (0, False), 'shanghai': (0, False), 'shenzhen': (0, True), 'star50': (0, True), 'chinext': (0, True), 'hsi': (0, False), 'hscei': (0, False), 'hstech': (0, False), 'sox': (0, True), 'sp500': (0, False), 'nasdaq': (0, False)}
 === 끝 코드=0
