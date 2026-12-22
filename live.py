@@ -194,7 +194,7 @@ def main():
             if ind in iavg:
                 o["ir"], o["in"] = iavg[ind]
             if tof.get(x["c"]):
-                o["t"] = sorted(tof[x["c"]], key=lambda t: t[1])[:6]   # 작은(구체적인) 테마 먼저
+                o["t"] = sorted(tof[x["c"]], key=lambda t: t[1])[:10]   # 작은(구체적인) 테마 먼저 · 10개까지
             grp[x["c"]] = o
     except Exception as e:
         print("같은 이유 묶음 실패", e)
