@@ -207,7 +207,18 @@ def main():
                     nt = NOW.strftime("%Y-%m-%d %H:%M")
                 else:
                     nt = w0.get("nt")
-                why.append({"c": c, "s": m["s"], "n": m["n"], "r": m["r"], "p": m.get("p"), "news": nw, "nt": nt, "day": NOW.strftime("%Y-%m-%d")})
+                w = {"c": c, "s": m["s"], "n": m["n"], "r": m["r"], "p": m.get("p"), "news": nw, "nt": nt, "day": NOW.strftime("%Y-%m-%d")}
+                try:   # 🫂 12/22 A12/22-2 같은 이유 묶음 — 업종·테마(live.py grp) + 그 시장 지수 등락(코스피/코스닥)
+                    gg = (LK.get("grp") or {}).get(c)
+                    if gg:
+                        w["g"] = gg
+                    ixc = {i.get("name"): i.get("chg") for i in (LK.get("index") or [])}
+                    mk = ixc.get("코스닥" if m["s"].endswith(".KQ") else "코스피")
+                    if mk is not None:
+                        w["mk"] = mk
+                except Exception:
+                    pass
+                why.append(w)
     except Exception as e:
         print("왜 움직였나 실패", e)
     fx = None

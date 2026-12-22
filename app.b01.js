@@ -2693,15 +2693,67 @@ __bk(7);
   }
 
   /* ── #8 ⚡ 왜 움직였나 ── */
+  /* 🫂 12/22 A12/22-2 「같은 이유 묶음」 — 같은 업종·테마가 같은 방향으로 3곳 이상 움직이면 한 덩어리(같은 이유 「후보」)
+     · 업종 = live.py grp.i(sec.json) · 테마 = grp.t(themes.csv) · 없으면 flow_kr sec · 시황 기사(「코스피 장 초반 하락 출발」 등)는 이유로 안 씀
+     · 묶음 밖 = 「혼자 움직임」 — 뉴스가 없거나 시황 기사뿐이면 시장 · 업종 · 이 종목만 세 조각. 끄기: __WHYGRP = false */
+  var GEN = /(코스피|코스닥|증시|지수)[^…]{0,16}(출발|마감|하락|상승|약세|강세|급락|급등|하회|상회|개장|낙폭|반등)|장중시황|마감시황|\[[^\]]*시황[^\]]*\]|데이터랩|특징주 모음|오늘의 (상한가|급등주)/;
+  var HOT = /규제|법안|법 |'.{1,8}법'|제재|수출|관세|실적|수주|계약|공시|승인|허가|임상|인수|합병|목표가|가이던스|리콜|소송|증자|분할|상장|정책/;
+  function labsOf(w, D){
+    var g = w.g || {}, L = [];
+    if (g.i) L.push({k: g.i, kind: "업종", a: g.ir, n: g["in"]});
+    (g.t || []).forEach(function(t){ L.push({k: t[0], kind: "테마", a: t[2], n: t[1]}); });
+    if (!g.i){ var f = flowOf(D, w.c); if (f && f.sec) L.push({k: f.sec, kind: "업종"}); }
+    return L;
+  }
+  function whyGroups(W, D){
+    var left = W.slice(), out = [];
+    for (var guard = 0; guard < 5; guard++){
+      var cnt = {};
+      left.forEach(function(w){ var sd = w.r > 0 ? "+" : "-", seen = {};
+        labsOf(w, D).forEach(function(l){ var key = sd + l.k; if (seen[key]) return; seen[key] = 1; (cnt[key] = cnt[key] || {l: l, m: []}).m.push(w); }); });
+      var best = null;
+      for (var k in cnt){ var c = cnt[k]; if (c.m.length < 3) continue;
+        if (!best || c.m.length > best.m.length || (c.m.length === best.m.length && c.l.kind === "업종" && best.l.kind !== "업종")) best = c; }
+      if (!best) break;
+      out.push(best); left = left.filter(function(w){ return best.m.indexOf(w) < 0; });
+    }
+    return {g: out, solo: left};
+  }
+  function goodNews(w){ return (w.news || []).filter(function(n){ return n && n.t && !GEN.test(n.t); }); }
+  function whyRow(D, w, inG){
+    var f = flowOf(D, w.c), nw = goodNews(w)[0], gen = !nw && (w.news || []).length, g = w.g || {}, why;
+    if (nw) why = e(nw.t);
+    else if (inG) why = '<span class="mut">' + (gen ? "시황 기사만 — 묶음 기사 위 참고" : "관련 뉴스 없음 — 묶음 기사 위 참고") + '</span>';
+    else {
+      var base = g.ir != null ? g.ir : w.mk, parts = [];
+      if (w.mk != null) parts.push((/\.KQ$/.test(w.s) ? "코스닥 " : "코스피 ") + sg(w.mk));
+      if (g.ir != null) parts.push("업종 " + sg(g.ir));
+      if (base != null) parts.push('<b class="' + cl(w.r - base) + '">이 종목만 ' + sg(w.r - base) + '</b>');
+      why = (gen ? "시황 기사만 — " : "관련 뉴스 없음 — ") + (parts.length ? parts.join(" · ") + " → 공시·수급 확인" : (f && f.f5 != null ? '외국인 5일 ' + won(f.f5) + ' · 기관 ' + won(f.i5) : '업종·수급 영향일 수 있어요'));
+    }
+    return '<button type="button" class="mn-r" data-mnop="' + e(w.s) + '"><span class="mn-n"><b>' + e(w.n) + '</b><small>' + e(w.c) + '</small></span><span class="mn-p"><b class="' + cl(w.r) + '">' + sg(w.r) + '</b><small>' + px(w.p, true) + '</small></span><p class="mn-why">' + why + '</p></button>';
+  }
+  function grpHtml(D, G){
+    var m = G.m, avg = m.reduce(function(s, w){ return s + w.r; }, 0) / m.length, l = G.l, seen = {}, arts = [];
+    m.forEach(function(w){ goodNews(w).forEach(function(n){ if (seen[n.t]) { seen[n.t].c++; return; } seen[n.t] = {t: n.t, c: 1, h: HOT.test(n.t) ? 1 : 0}; arts.push(seen[n.t]); }); });
+    arts.sort(function(a, b){ return (b.h - a.h) || (b.c - a.c); });
+    var whole = l.a != null ? ' · ' + l.kind + ' 전체 ' + sg(l.a) + (l.n ? ' (' + l.n + '곳)' : '') : '';
+    var art = arts.length ? '📰 ' + arts.slice(0, arts[0].h ? 1 : 2).map(function(a){ return '「' + e(a.t) + '」'; }).join(" · ") : '📰 묶음 안 기사 없음 — ' + l.kind + ' 전체 흐름일 수 있어요';
+    return '<details class="mn-grp"><summary><span class="mn-gh">🫂 <b>' + e(l.k) + '</b> ' + m.length + '곳 평균 <b class="' + cl(avg) + '">' + sg(avg) + '</b></span>' +
+      '<span class="mn-gs">같은 이유 후보 · ' + e(m.map(function(w){ return w.n; }).join("·")) + whole + '</span><span class="mn-ga">' + art + '</span><span class="mn-go">종목 ' + m.length + '개 펼치기 ▾</span></summary>' +
+      m.map(function(w){ return whyRow(D, w, true); }).join("") + '</details>';
+  }
   function whyHtml(D){
     var W = (D.wl.why || []).filter(function(w){ return w.day === kd(0); });
     if (!W.length) return "";
-    var lim = EZ() ? 3 : 5;
-    return '<section class="card mn-c no-clp" data-cz="done" data-xc="1" id="mnwhy"><h3>⚡ 크게 움직인 대형주 — 왜?</h3>' + W.slice(0, lim).map(function(w){
-      var f = flowOf(D, w.c), nw = (w.news || [])[0];
-      var why = nw ? e(nw.t) : (f && f.f5 != null ? '관련 뉴스 없음 — 외국인 5일 ' + won(f.f5) + ' · 기관 ' + won(f.i5) : '관련 뉴스 없음 — 업종·수급 영향일 수 있어요');
-      return '<button type="button" class="mn-r" data-mnop="' + e(w.s) + '"><span class="mn-n"><b>' + e(w.n) + '</b><small>' + e(w.c) + '</small></span><span class="mn-p"><b class="' + cl(w.r) + '">' + sg(w.r) + '</b><small>' + px(w.p, true) + '</small></span><p class="mn-why">' + why + '</p></button>'; }).join("") +
-      '<p class="mn-ft">뉴스 제목은 네이버 증권 · 제목이 이유를 다 말해 주진 않아요</p></section>';
+    var lim = EZ() ? 3 : 5, G = window.__WHYGRP === false ? {g: [], solo: W} : whyGroups(W, D);
+    var items = G.g.map(function(x){ return {k: Math.max.apply(null, x.m.map(function(w){ return Math.abs(w.r); })), h: grpHtml(D, x)}; })
+      .concat(G.solo.map(function(w){ return {k: Math.abs(w.r), h: whyRow(D, w, false)}; }));
+    items.sort(function(a, b){ return b.k - a.k; });
+    return '<section class="card mn-c no-clp" data-cz="done" data-xc="1" id="mnwhy"><h3>⚡ 크게 움직인 대형주 — 왜?' + (G.g.length ? ' <span class="mut">' + W.length + '곳 · 묶음 ' + G.g.length + ' · 혼자 ' + G.solo.length + '</span>' : '') + '</h3>' +
+      items.slice(0, lim).map(function(x){ return x.h; }).join("") +
+      (items.length > lim ? '<details class="mn-more"><summary>＋ ' + (items.length - lim) + '개 더</summary>' + items.slice(lim).map(function(x){ return x.h; }).join("") + '</details>' : '') +
+      '<p class="mn-ft">' + (G.g.length ? '🫂 = 같은 업종·테마가 같은 방향으로 3곳 이상 — 이유는 「후보」예요 · ' : '') + '뉴스 제목은 네이버 증권 · 제목이 이유를 다 말해 주진 않아요</p></section>';
   }
 
   /* ── #9 📅 이번 주 ── */
@@ -2928,6 +2980,9 @@ __bk(7);
     ".mn-s{flex:1 0 100%;font-size:12.5px;color:var(--sub);margin-top:3px}.mn-s i{font-style:normal;font-weight:700}" +
     ".mn-why,.mn-nw{flex:1 0 100%;margin:4px 0 0;font-size:13px;line-height:1.45;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.mn-why{font-weight:700}.mn-nw{color:var(--sub)}" +
     "#mnbox .up{color:var(--up)}#mnbox .dn{color:var(--down)}.mn-ft{font-size:12px;color:var(--sub);margin:8px 0 0;line-height:1.5}" +
+    ".mn-grp{border-bottom:1px solid var(--line)}.mn-grp>summary{list-style:none;cursor:pointer;padding:10px 0;display:flex;flex-direction:column;gap:3px}.mn-grp>summary::-webkit-details-marker{display:none}" +
+    ".mn-gh{font-size:15px}.mn-gh b{font-weight:800}.mn-gs{font-size:12.5px;color:var(--sub);word-break:keep-all}.mn-ga{font-size:13px;font-weight:700;line-height:1.45;word-break:keep-all}.mn-go{font-size:12px;color:var(--acc,#7c9cff)}.mn-grp[open] .mn-go{display:none}" +
+    ".mn-grp .mn-r{padding-left:12px;border-left:2px solid var(--line)}.mn-grp .mn-why .mut{font-weight:400;color:var(--sub)}" +
     ".mn-more summary{cursor:pointer;font-size:13px;color:var(--sub);padding:8px 0 2px;list-style:none;text-align:center}.mn-more summary::-webkit-details-marker{display:none}" +
     ".mn-cal{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}.mn-cal:last-of-type{border-bottom:0}.mn-cal.today .mn-cd{color:var(--up);font-weight:800}" +
     ".mn-cd{flex:0 0 66px;white-space:nowrap;font-size:12.5px;font-weight:700;color:var(--sub)}.mn-ct{flex:0 0 46px;font-size:12px;color:var(--sub);white-space:nowrap}.mn-ce{flex:1;min-width:0;line-height:1.4;word-break:keep-all}.mn-ce small{color:var(--sub);font-size:12px}" +

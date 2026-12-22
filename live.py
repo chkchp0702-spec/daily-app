@@ -161,9 +161,9 @@ def main():
         x.pop("cap", None)
     # 테마 (단타 프로그램의 테마 목록)
     themes = []
+    g = defaultdict(list)
     try:
         byc = {x["c"]: x for x in rows}
-        g = defaultdict(list)
         for r in csv.DictReader(io.StringIO(get(THEMES, raw=True).lstrip("﻿"))):
             if r.get("kind") == "theme" and r.get("code") in byc:
                 g[r["group"]].append(byc[r["code"]])
@@ -175,6 +175,29 @@ def main():
         themes.sort(key=lambda x: -x["r"])
     except Exception as e:
         print("테마 실패", e)
+    # 🫂 12/22 A12/22-2 「같은 이유 묶음」 — 크게 움직인 대형주(movers·losers)마다 업종(sec.json)·테마(themes.csv)와 그 묶음의 오늘 평균
+    #   → wl_live.py 가 ⚡ 왜 움직였나 줄에 붙이고, 앱(mine.js)이 같은 업종·테마·방향 3곳 이상을 한 덩어리로 묶음
+    grp = {}
+    try:
+        cand = [x for x in rows if x["cap"] >= 1e12 and abs(x["r"]) >= 5]
+        iavg = {k: (round(wavg(v), 2), len(v)) for k, v in by_i.items() if len(v) >= 5}
+        tof = defaultdict(list)
+        for k, items in g.items():
+            if len(items) >= 4:
+                a = round(statistics.mean(x["r"] for x in items), 2)
+                for x in items:
+                    tof[x["c"]].append([k, len(items), a])
+        for x in cand:
+            m = meta.get(x["c"]) or []
+            ind = (m[1] if len(m) > 1 else "") or ""
+            o = {"i": ind}
+            if ind in iavg:
+                o["ir"], o["in"] = iavg[ind]
+            if tof.get(x["c"]):
+                o["t"] = sorted(tof[x["c"]], key=lambda t: t[1])[:6]   # 작은(구체적인) 테마 먼저
+            grp[x["c"]] = o
+    except Exception as e:
+        print("같은 이유 묶음 실패", e)
     tv = sorted(rows, key=lambda x: -x["v"])[:12]
     t = NOW.strftime("%H:%M")
     snaps = old.get("snaps", []) if old.get("date") == NOW.strftime("%Y-%m-%d") else []
@@ -187,7 +210,7 @@ def main():
            "weak": list(reversed(pool[-4:])) if len(pool) > 10 else [], "themes": themes[:8], "themes_weak": list(reversed(themes[-3:])) if len(themes) > 10 else [],
            "value": [dict(st(x), v=round(x["v"] / 1e8)) for x in tv], "snaps": snaps,
            "movers": [st(x) for x in sorted([x for x in rows if x["cap"] >= 1e12], key=lambda x: -x["r"])[:8]],
-           "losers": [st(x) for x in sorted([x for x in rows if x["cap"] >= 1e12], key=lambda x: x["r"])[:8]]}   # ⚡ 11/10 #8 왜 움직였나 — 크게 빠진 대형주도
+           "losers": [st(x) for x in sorted([x for x in rows if x["cap"] >= 1e12], key=lambda x: x["r"])[:8]], "grp": grp}   # ⚡ 11/10 #8 왜 움직였나 — 크게 빠진 대형주도
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("장중 나침반", t, f"상승 {up} 하락 {dn}", len(sectors), len(pool), len(themes))
