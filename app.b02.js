@@ -1,6 +1,6 @@
 /* 📦 app.b02.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 2/10 (products.js … onepage.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "plus.js", "cpin.js", "onepage.js"],[4, 994, 1226, 1591, 1653, 1790, 1992, 2094]);
+__bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "plus.js", "cpin.js", "onepage.js"],[4, 1068, 1300, 1665, 1727, 1864, 2066, 2168]);
 /* ======== products.js ======== */
 /* CH Investing — 🛍️ 상품: 미래에셋증권이 지금 파는 채권 · 펀드 · ELS (archive/x/products.json, products.yml 하루 3번 · 🇧🇷 브라질 실시간 금리·달러채 archive/x/brl_live.json 평일 20분마다)
    10/16 사용자: 「상품 카테고리 — 국채·미국채·브라질국채 / 펀드·사모펀드(수익률 순위) / ELS — 하위 3개 · 기존 카테고리 형식과 비슷하게」
@@ -109,16 +109,83 @@ __bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "
         '<div class="pd-row"><span>매수금리 <b>' + pc(r.buy, 3) + '</b></span><span>은행 예금으로 치면 <b>' + pc(r.bank) + '</b></span><span>단가 <b>' + fmt(r.px) + '</b></span></div></div>';
     }).join("") + '</div>';
   }
+  /* 🎚 12/22 A12/22-1 「채권 줄 세우기」(사용자 「네 추천대로 진행」) — 「1년 뒤 금리가 내리면 / 그대로 / 오르면」 칩을 누르면
+     채권이 「1년 들고 있다가 팔면 세후 얼마」 순으로 그 자리에서 다시 줄 섬 + 줄마다 「금리 +○%p 까지는 1년 뒤에도 원금 이상」.
+     계산(어림 · 개인 기준): 1년 몫 = 미래에셋 세후 수익률(국내) 또는 시세 수익률 − 이자 세금 몫(미국채) + 1년 뒤 남은 만기에서 금리가 s 만큼 움직였을 때 값 변화(다시 값 매기기 = 볼록성 포함 · 매매차익 비과세).
+     복리채(국민주택·도시철도·지역개발)는 만기에 한 번 받는 채권으로 봄. 잔존 1년 이하는 「만기까지 들고 감」. 금리 전망 아님. 끄기: SEL.rs 를 안 쓰면(칩 「끔」) 예전 화면 그대로 */
+  function rsOn(){ return typeof SEL.rs === "number" && isFinite(SEL.rs); }
+  function rsPx(yy, n, c){ return c == null ? 100 / Math.pow(1 + yy, n) : pvf(yy, n, c); }
+  function rsCore(carry, y, n, c, s){
+    if (carry == null || !isFinite(carry) || !isFinite(y) || !(n > 0)) return null;
+    var n1 = n - 1; if (n1 <= 0.05) return {ret: carry, be: null, n: n, short: true};
+    var p0 = rsPx(y, n1, c), d = function(ss){ var yy = Math.max(-0.009, y + ss / 100); return (rsPx(yy, n1, c) / p0 - 1) * 100; };
+    var be = null; if (carry > 0 && carry + d(10) < 0){ var lo = 0, hi = 10; for (var i = 0; i < 40; i++){ var mi = (lo + hi) / 2; if (carry + d(mi) >= 0) lo = mi; else hi = mi; } be = lo; }
+    return {ret: carry + d(s), be: be, n: n, short: false};
+  }
+  function rsK(r, s){
+    var n = (r.yrs || 0) + (r.days || 0) / 365, y = (r.buy != null ? r.buy : r.pre) / 100, m = /(\d{5})-/.exec(r.name || ""), c = r.cpn != null ? r.cpn : m ? +m[1] / 1000 : null;
+    if (/국민주택|도시철도|지역개발/.test(r.name || "") || /복리|할인/.test(r.ctype || "")) c = null;
+    if (/^9999/.test(r.mat || "")) return null;
+    return rsCore(r.after, y, n, c, s);
+  }
+  function rsU(r, s, f){
+    var n = Math.max(0.05, (new Date(r.mat) - Date.now()) / 365.25 / 864e5), y = (r.ytm || 0) / 100, c = r.cpn || 0;
+    if (r.frn || r.ytm == null) return null;
+    var o = rsCore(r.ytm - 0.154 * c * 100 / pvf(y, n, c), y, n, c, s); if (!o) return null;
+    o.usd = o.ret; o.ret = ((1 + o.ret / 100) * (1 + (f || 0) / 100) - 1) * 100; return o;
+  }
+  var RSA = null;   // 마지막으로 그린 줄 세우기 {kind, arr} — 다이얼을 끄는 동안 목록만 다시 그림
+  function rsBar(kind, D){
+    var s = SEL.rs, on = rsOn(), fx = (D.ust || {}).fx, f = +SEL.rsfx || 0, ch = on ? (s === -1 ? "-1" : s === 0 ? "0" : s === 1 ? "1" : "x") : "off";
+    var lab = function(v){ return (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toFixed(1) + "%p"; };
+    return '<section class="card rs-card" data-cz="done"><div class="rs-h"><b>🎚 1년 뒤 금리가 만약</b> <span class="mut">누르면 「1년 들고 있다 팔면 세후 얼마」 순으로 줄을 다시 세워요</span></div>' +
+      seg("pdrs", [["off", "끔"], ["-1", "📉 내림"], ["0", "➖ 그대로"], ["1", "📈 오름"]], ch) +
+      (on ? '<div class="rs-dial"><input type="range" id="rsdial" min="-1.5" max="1.5" step="0.1" value="' + s + '" aria-label="1년 뒤 금리 변화"><b id="rsdv">' + lab(s) + '</b></div>' : '') +
+      (on && kind === "ust" ? '<div class="rs-fx"><span class="mut">1년 뒤 환율</span>' + seg("pdrsfx", [["-10", "−10% " + fmt(Math.round(fx * 0.9))], ["0", "그대로 " + fmt(Math.round(fx))], ["10", "+10% " + fmt(Math.round(fx * 1.1))]], String(f)) + '</div>' : '') +
+      '<small class="mut rs-nt">' + (on ? '<b>금리 전망 아님</b> · 어림 · 개인 기준(매매차익 비과세 · 이자 15.4%) · 1년 뒤 그 금리로 판다고 가정 · 수수료 뺌 · 법인은 세금이 달라요' : '칩을 누르면 금리가 움직일 때 어느 채권이 앞에 서는지 바로 보여 줘요 · 끄면 원래 정렬') + '</small></section>';
+  }
+  function rsRows(kind, arr, s){
+    var f = +SEL.rsfx || 0, L = arr.map(function(r){ return {r: r, o: kind === "ust" ? rsU(r, s, f) : rsK(r, s)}; }).filter(function(x){ return x.o; });
+    L.sort(function(a, b){ return b.o.ret - a.o.ret; });
+    var mx = Math.max.apply(null, L.map(function(x){ return Math.abs(x.o.ret); }).concat([0.1]));
+    var sg = function(v){ return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%"; };
+    var head = L.length ? '<p class="rs-top">1등 <b>' + e(L[0].r.name) + '</b> <span class="mut">' + (kind === "ust" ? "만기 " + e(L[0].r.mat) : "잔존 " + yrs(L[0].r)) + ' · 1년 세후 ' + sg(L[0].o.ret) + '</span></p>' : '';
+    return head + '<div class="pd-list">' + L.map(function(x, i){ var r = x.r, o = x.o, w = Math.abs(o.ret) / mx * 100;
+      var line = o.short ? '⏱ 1년 안에 만기 — 금리가 움직여도 거의 그대로' : o.be != null ? '📏 금리 <b>+' + o.be.toFixed(1) + '%p</b> 까지 올라도 1년 뒤 원금 이상' + (kind === "ust" ? ' <span class="mut">(달러 기준)</span>' : '') : '';
+      var sub = kind === "ust" ? '만기 ' + e(r.mat) + ' · 표면 ' + pc(r.cpn, 3) + ' · 달러 몫 ' + sg(o.usd) : e(r.risk || "") + ' · 잔존 ' + yrs(r) + ' · 지금 세후 ' + pc(r.after);
+      return '<div class="pd-it pd-tap rs-it" data-rk="' + e(r.name + "|" + r.mat) + '"' + reg(kind === "ust" ? "ust" : "krw", kind === "ust" ? Object.assign({fx: ((window.__pdD || {}).ust || {}).fx}, r) : r) + '><div class="pd-h"><span class="rk">' + (i + 1) + '</span><div class="pd-n"><b>' + e(r.name) + '</b><small>' + sub + '</small></div>' +
+        '<div class="pd-v"><b class="' + (o.ret >= 0 ? "up" : "dn") + '">' + sg(o.ret) + '</b><small>1년 세후' + (kind === "ust" ? '(원화)' : '') + '</small></div></div>' +
+        '<div class="pd-bar' + (o.ret < 0 ? ' rs-neg' : '') + '"><i style="width:' + w.toFixed(0) + '%"></i></div>' + (line ? '<div class="rs-be">' + line + '</div>' : '') + '</div>'; }).join("") + '</div>';
+  }
+  function rsCard(t, b){ return card(t, b).replace('<section class="card"', '<section class="card" data-cz="done"'); }   // 처음엔 접어 두기(calm.js)에서 뺌
+  function rsWrap(kind, arr){ RSA = {kind: kind, arr: arr}; return '<div id="rslist">' + rsRows(kind, arr, SEL.rs) + '</div>'; }
+  function rsFlip(box, html){   // 줄이 미끄러지듯 자리를 바꿈(FLIP)
+    var old = {}; [].forEach.call(box.querySelectorAll(".rs-it"), function(n){ old[n.dataset.rk] = n.getBoundingClientRect().top; });
+    box.innerHTML = html;
+    [].forEach.call(box.querySelectorAll(".rs-it"), function(n){ var t0 = old[n.dataset.rk]; if (t0 == null) return; var dy = t0 - n.getBoundingClientRect().top; if (Math.abs(dy) < 2) return;
+      n.style.transition = "none"; n.style.transform = "translateY(" + dy + "px)"; requestAnimationFrame(function(){ requestAnimationFrame(function(){ n.style.transition = "transform .45s cubic-bezier(.2,.8,.2,1)"; n.style.transform = ""; }); }); });
+  }
+  window.__rsLive = function(s){ var b = document.getElementById("rslist"); if (!b || !RSA) return; rsFlip(b, rsRows(RSA.kind, RSA.arr, s)); };
   function bondBody(D, k){
     var K = D.krw || [], U = D.ust || {}, A = D.aud || {}, B = D.brl || {}, H = D.ust_hist || {};
+    window.__pdD = D;
+    if (rsOn() && (k === "gov" || k === "oth")){
+      var ra = K.filter(function(r){ return k === "gov" ? r.kind === "국채" : r.kind !== "국채"; });
+      return rsBar("krw", D) + rsCard((k === "gov" ? "🇰🇷 국고채·국민주택채권" : "공사채·회사채·신종자본증권") + " <span class='mut'>1년 세후 높은 순 · " + ra.length + "개</span>", rsWrap("krw", ra) +
+        '<p class="note">줄을 누르면 예전처럼 설명·만기까지 계산서가 펼쳐져요. 영구채(콜 가능)는 이 줄 세우기에서 빼요.</p>');
+    }
+    if (rsOn() && k === "ust"){
+      return rsBar("ust", D) + rsCard("🇺🇸 미래에셋이 파는 미국채 <span class='mut'>1년 세후(원화) 높은 순</span>", rsWrap("ust", U.items || []) +
+        '<p class="note">달러 몫 = 시세 수익률 − 이자 세금 몫 + 금리 변화에 따른 값 변화 · 원화 = 달러 몫 × 고른 환율 변화(환차익 비과세) · 변동금리채는 뺌.</p>');
+    }
     if (k === "gov"){
       var g = bs(K.filter(function(r){ return r.kind === "국채"; }), "after");
-      return doc("gov") + card("🇰🇷 국고채·국민주택채권 <span class='mut'>장외채권 · " + (bsk() === "y" ? "세후 수익률 높은" : BSL[bsk()].replace(" 순", "")) + " 순 · " + g.length + "개</span>",
+      return rsBar("krw", D) + doc("gov") + card("🇰🇷 국고채·국민주택채권 <span class='mut'>장외채권 · " + (bsk() === "y" ? "세후 수익률 높은" : BSL[bsk()].replace(" 순", "")) + " 순 · " + g.length + "개</span>",
         '<p class="note" style="margin:0 0 10px">「세후 수익률」은 이자 세금(15.4%)을 뗀 뒤 1년에 실제로 손에 쥐는 비율, 「은행 예금으로 치면」은 같은 돈을 예금했을 때 필요한 세전 금리예요. 만기가 긴 국채는 중간에 팔면 값이 크게 움직여요.</p>' + bondRows(g));
     }
     if (k === "ust"){
       var y = hist(H.y10, 260), fx = hist(H.usdkrw, 260), items = bs(U.items || [], "ytm");
-      var h = doc("ust") + card("🇺🇸 미래에셋이 파는 미국채 <span class='mut'>" + e(U.date ? md(U.date) + " 판매정보 · " : "") + BSL[bsk()] + "</span>",
+      var h = rsBar("ust", D) + doc("ust") + card("🇺🇸 미래에셋이 파는 미국채 <span class='mut'>" + e(U.date ? md(U.date) + " 판매정보 · " : "") + BSL[bsk()] + "</span>",
         (items.length ? '<div class="pd-list">' + items.map(function(r){
           var yr = Math.max(0, (new Date(r.mat) - Date.now()) / 365.25 / 864e5);
           return '<div class="pd-it pd-tap"' + reg("ust", Object.assign({fx: U.fx}, r)) + '><div class="pd-h"><div class="pd-n"><b>' + e(r.name) + '</b><small>만기 ' + e(r.mat) + ' (약 ' + yr.toFixed(1) + '년) · 표면금리 ' + pc(r.cpn, 3) + ' · ' + e(r.cur) + '</small></div>' +
@@ -166,7 +233,7 @@ __bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "
     }
     var o = bs((D.krw || []).filter(function(r){ return r.kind !== "국채"; }), "after");
     var kinds = {}; o.forEach(function(r){ kinds[r.kind] = (kinds[r.kind] || 0) + 1; });
-    return doc("oth") + card("공사채·회사채·신종자본증권 <span class='mut'>장외채권 · " + (bsk() === "y" ? "세후 수익률 높은" : BSL[bsk()].replace(" 순", "")) + " 순 · " + o.length + "개</span>",
+    return rsBar("krw", D) + doc("oth") + card("공사채·회사채·신종자본증권 <span class='mut'>장외채권 · " + (bsk() === "y" ? "세후 수익률 높은" : BSL[bsk()].replace(" 순", "")) + " 순 · " + o.length + "개</span>",
       '<div style="margin-bottom:8px">' + Object.keys(kinds).map(function(x){ return '<span class="chip2">' + e(x) + ' ' + kinds[x] + '</span>'; }).join("") + '</div>' +
       '<p class="note" style="margin:0 0 10px">「매우높은위험」으로 표시된 조건부자본증권(신종·후순위)은 은행이 어려워지면 원금을 날릴 수 있어서 금리가 높아요. 위험 등급을 꼭 같이 보세요.</p>' + bondRows(o));
   }
@@ -927,6 +994,11 @@ __bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "
         bindSeg("pdper", function(k){ PER = k; keep(); redraw(); });
         bindSeg("pdustk", function(k){ SEL.ustk = k; keep(); redraw(); });
         bindSeg("pdbsort", function(k){ SEL.bsort = k; keep(); redraw(); });
+        bindSeg("pdrs", function(k){ if (k === "off") delete SEL.rs; else SEL.rs = +k; keep(); redraw(); });   // 🎚 12/22 A12/22-1
+        bindSeg("pdrsfx", function(k){ SEL.rsfx = +k; keep(); redraw(); });
+        var rsd = document.getElementById("rsdial"), rsv = document.getElementById("rsdv"), rst = null;
+        if (rsd) { rsd.oninput = function(){ var v = Math.round(+rsd.value * 10) / 10; if (rsv) rsv.textContent = (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toFixed(1) + "%p"; clearTimeout(rst); rst = setTimeout(function(){ if (window.__rsLive) window.__rsLive(v); }, 90); };
+          rsd.onchange = function(){ SEL.rs = Math.round(+rsd.value * 10) / 10; keep(); var b = document.getElementById("pdrs"); if (b) [].forEach.call(b.children, function(x){ x.classList.toggle("on", x.dataset.k === String(SEL.rs)); }); }; }
         bindSeg("pdelsk", function(k){ SEL.elsk = k; keep(); redraw(); });
         bindSeg("pdpvp", function(k){ SEL.pvp = k; keep(); redraw(); });
         bindSeg("pdpvs", function(k){ SEL.pvs = k; keep(); redraw(); });
@@ -970,6 +1042,8 @@ __bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "
     ".pd-v{text-align:right;flex:none}.pd-v b{display:block;font-size:19px;letter-spacing:-.3px}.pd-v small{display:block;color:var(--dim);font-size:12.5px}" +
     ".pd-it .rk{flex:none;width:22px;height:22px;border-radius:7px;background:var(--panel);color:var(--sub);font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}" +
     ".pd-bar{height:5px;border-radius:3px;background:var(--panel);margin:8px 0 6px;overflow:hidden}.pd-bar i{display:block;height:100%;background:var(--up);border-radius:3px}" +
+    ".rs-card .rs-h{margin-bottom:8px;line-height:1.45}.rs-card .rs-h .mut{font-size:13px}.rs-dial{display:flex;align-items:center;gap:10px;margin-top:10px}.rs-dial input{flex:1;accent-color:var(--up)}.rs-dial b{min-width:62px;text-align:right;font-variant-numeric:tabular-nums}" +
+    ".rs-fx{margin-top:8px}.rs-fx .mut{font-size:13px;display:block;margin-bottom:4px}.rs-top{margin:0 0 8px;font-size:14px}.pd-bar.rs-neg i{background:var(--down)}.rs-be{font-size:13px;opacity:.85;margin-top:2px}.rs-it{will-change:transform}.rs-card .seg2{flex-wrap:wrap;overflow:visible}.rs-nt{display:block;margin-top:8px;font-size:13px;line-height:1.5}" +
     ".pd-row{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--sub);margin-top:6px;line-height:1.6}.pd-row b{color:var(--text)}" +
     ".pd-rep{margin:7px 0 2px;padding:7px 9px;border-radius:10px;background:color-mix(in srgb,var(--panel) 60%,var(--bg))}.pd-rph{font-size:12.5px;font-weight:700;color:var(--text)}.pd-rph .mut{font-weight:400}.pd-rpb{display:flex;height:7px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--sub) 25%,transparent);margin:5px 0 4px}.pd-rpb i{display:block;height:100%}.pd-rpt{font-size:12.5px;color:var(--sub);line-height:1.55}.pd-rpt b{color:var(--text)}.pd-rpt b.dn,.pd-rpm b.dn{color:var(--dn)}.pd-rpm{display:block;margin-top:3px;font-size:12.5px;color:var(--sub);line-height:1.35}.pd-rpm>span,.pd-rpm>b{display:block;word-break:keep-all;overflow-wrap:anywhere}.pd-ec td{vertical-align:top}.pd-rcmp{font-size:12.5px;color:var(--sub);line-height:1.5;margin:2px 0 8px}.pd-rcmp b{color:var(--text)}" +
     ".pd-e .chip2{margin:4px 4px 0 0}.pd-nt{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font-size:13px;line-height:1.45}.pd-nt .mut{flex:none;width:78px}" +
