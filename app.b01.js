@@ -2789,13 +2789,13 @@ __bk(7);
   var QG = [["all", "전체"], ["hot", "🔥 오늘 이슈"], ["주식", "📈 주식"], ["금리", "💱 금리·환율"], ["상품", "🧺 상품·연금"]];
   var CLS = '<button type="button" class="mn-qc qa-cl" data-qclose="1">✕ 답 닫기</button>';
   function richItem(x, i, open){
-    return '<details class="mn-q qa-r" data-g="' + e(x.g || "") + '"' + (x.hot ? ' data-hot="1"' : '') + (open ? " open" : "") + '><summary data-n="' + (i + 1) + '">' + (x.hot ? '<span class="qa-hot">🔥 이슈</span>' : '') + e(x.q) + '<em>' + e(x.a) + '</em></summary><div class="qa-body">' +
+    return '<details class="mn-q qa-r" data-g="' + e(x.g || "") + '"' + (x.hot ? ' data-hot="1"' : '') + (open ? " open" : "") + '><summary data-n="' + (i + 1) + '">' + (x.pin ? '<span class="qa-hot qa-pin">📌 늘 있는 질문</span>' : x.hot ? '<span class="qa-hot">🔥 이슈</span>' : '') + e(x.q) + '<em>' + e(x.a) + '</em></summary><div class="qa-body">' +
       '<p class="qa-a">' + e(x.a) + '</p>' +
       '<ol class="qa-pts">' + (x.pts || []).map(function(p){ return '<li><b>' + e(p.k) + '</b>' + e(p.t) + '</li>'; }).join("") + '</ol>' +
       ((x.act || []).length ? '<div class="qa-act"><small>그래서 이렇게</small>' + x.act.map(function(a){ return '<div><b>' + e(a[0]) + '</b><span>' + e(a[1]) + '</span></div>'; }).join("") + '</div>' : '') +
       (x.flip ? '<p class="qa-flip"><b>🔁 이 답이 바뀌는 조건</b>' + e(x.flip) + '</p>' : '') +
       (x.watch ? '<p class="qa-watch">👀 다음에 볼 것 · ' + e(x.watch) + '</p>' : '') +
-      (x.src ? '<p class="qa-src">근거: ' + e(x.src) + '</p>' : '') +
+      (x.src ? '<p class="qa-src">근거: ' + e(x.src) + (x.pin && x.at ? ' · 이 답은 ' + e(String(x.at).slice(5).replace("-", "/")) + ' 에 씀' : '') + '</p>' : '') +
       '<div class="qa-btn"><button type="button" class="mn-qc" data-qcopy="' + i + '" data-qm="s">📋 카톡용(짧게)</button><button type="button" class="mn-qc" data-qcopy="' + i + '" data-qm="f">📋 전체 복사</button><button type="button" class="mn-qc qa-img" data-qimg="' + i + '">🖼 그림 한 장</button>' + CLS + '</div></div></details>';
   }
   function qaChips(Q){
@@ -2902,7 +2902,7 @@ __bk(7);
   function propBtn(){
     if (cur() !== "prop") return; var m = document.getElementById("main"); if (!m || document.getElementById("qaprop")) return;
     var hero = m.querySelector(".hero"); if (!hero) return;
-    var b = document.createElement("button"); b.type = "button"; b.id = "qaprop"; b.className = "mn-btn qa-prop"; b.innerHTML = "💬 고객이 이렇게 물으면? <small>오늘 시황으로 쓴 답 20개 · 갈래별로 보기 · 카톡 복사</small>";
+    var b = document.createElement("button"); b.type = "button"; b.id = "qaprop"; b.className = "mn-btn qa-prop"; b.innerHTML = "💬 고객이 이렇게 물으면? <small>오늘 시황으로 쓴 답 · 갈래별로 보기 · 카톡 복사</small>";
     b.onclick = window.__qaOpen; hero.insertAdjacentElement("afterend", b);
   }
   document.addEventListener("click", function(ev){
@@ -2949,6 +2949,7 @@ __bk(7);
     ".qa-bk{flex:0 0 auto;border:1px solid var(--line);background:var(--panel2,transparent);color:var(--text);height:36px;padding:0 12px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:800;white-space:nowrap;cursor:pointer}" +
     ".qa-x{flex:0 0 auto;border:0;background:var(--panel2,rgba(127,127,127,.14));color:var(--text);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}" +
     ".qa-hot{display:inline-block;margin-right:6px;font-size:12px;font-weight:800;color:#fff;background:#f04452;border-radius:6px;padding:1px 6px;vertical-align:1px}" +
+    ".qa-hot.qa-pin{background:#3b6fe0}" +   // 📌 12/22 사용자 「질문을 고정값으로 두고 시황에 맞게 그때그때 답」 — qa.json 의 "pin": true (한국 반도체)
     ".qa-chips{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}.qa-chips::-webkit-scrollbar{display:none}.qa-chips button{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:999px;height:32px;padding:0 12px;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}" +
     ".qa-chips button.on{background:var(--text);color:var(--bg,var(--panel,#fff));border-color:var(--text)}#qasheet .mn-q{scroll-margin-top:148px}#mnqab .mn-q{scroll-margin-top:70px}";
     document.head.appendChild(st); })();

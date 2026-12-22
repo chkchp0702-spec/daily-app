@@ -202,11 +202,13 @@
     var fx = rcent("usdkrw"), r10 = rcent("us10y"), au = rcent("gold"), oil = rcent("wti");
     var fomc = ((PB && PB.events && PB.events.list) || []).filter(function(x){ return x.kind === "fomc"; })[0];
     var kdd = F.kospi && F.kospi.dd;
+    var semiK = null; try { var sv = K && K.date === td ? (K.value || []).filter(function(x){ return /^(005930|000660)/.test(x.s || "") && x.r != null; }) : []; if (sv.length === 2) semiK = (sv[0].r + sv[1].r) / 2; } catch(z) {}
     var R = [
       [/팔아야/, kpc != null && kpc <= -1.5 ? 5 + Math.abs(kpc) : 0, "코스피 " + sg(kpc)],
       [/^지금 사도/, kpc != null && kpc >= 1.5 ? 5 + kpc : 0, "코스피 " + sg(kpc)],
       [/바닥/, kdd != null && kdd <= -20 ? (kpc != null && kpc <= -1 ? 4.5 : 2.2) : 0, "코스피 고점보다 " + sg(kdd, 1)],
       [/200일선/, spd != null && Math.abs(spd) <= 2 ? 6 : 0, "S&P500 200일선과 " + sg(spd, 1)],
+      [/한국 반도체/, semiK != null && Math.abs(semiK) >= 2 ? 6 + Math.abs(semiK) / 2 : 0, "삼성전자·하이닉스 평균 " + sg(semiK)],   // 📌 12/22 고정 질문
       [/반도체/, sox != null && Math.abs(sox) >= 3 ? 4 + Math.abs(sox) / 2 : 0, "미 반도체 " + sg(sox)],
       [/금리|연준/, fomc ? 5 : r10 != null && Math.abs(r10) >= 8 ? 4 : 0, fomc ? "FOMC " + md(fomc.d) + "(" + wd(fomc.d) + ")" : "미 10년물 " + (r10 > 0 ? "+" : "−") + Math.abs(r10 || 0).toFixed(0) + "bp"],
       [/환율/, fx != null && Math.abs(fx) >= 0.7 ? 4 + Math.abs(fx) * 2 : 0, "원·달러 " + sg(fx)],

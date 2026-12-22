@@ -75,6 +75,7 @@
 
 ## 4. 입력 파일 채우기
 - **어제 예고 채점 — 바꾸지 않는다**: 장부 ledger.forecasts.items 를 **글자 그대로, 같은 개수로** ✓/✗/반반/보류 채점 → yesterday_grades (cls: ok/no/hold). 「보류」는 오늘 checks 에 그대로 이어 낸다.
+- **📌 고정 질문(12/22 사용자)**: qa 3번째는 늘 「삼성전자, 하이닉스 등 한국 반도체 종목은 어떻게 해야 해요?」(`"pin": true` · 질문 글 그대로 · 답만 오늘 시황으로 새로) — 그래서 qa 는 26개. 쓰는 법은 inbox/NOTES.md 「📌 12/22 고정 질문」.
 - $M/data/_template.json 양식대로 data/YYYY-MM-DD.json 을 만든다(kick, leaders, focus, duel, qa 포함 — 최근 data 파일을 양식·분량 기준으로 보되 그날 내용은 복사하지 않는다). checks 와 forecasts_p · forecasts_base · forecasts_base_how · forecasts_if_wrong, ledger_commit.series_add, summary, kakao 줄까지.
 - **🎯 「볼 것 3개」 (RULES 1-F)**: ① 예고마다 기저율을 서버에서 잰다 — manifest `"fcbase": [["CIBR","beat","SPY"], ["^GSPC","up"], …]`(형식 = `python -m src.fcbase <야후티커> above|below|band|up|down|beat … [--days N]` 의 인자들) 를 보내고 inbox_status_morning.json 의 fcbase 출력을 forecasts_base·forecasts_base_how 에 옮긴다. **기저율 0.65 넘는 예고는 내지 않는다** ② forecasts_p 는 기저율 이상, 벌어진 만큼 근거 ③ forecasts_if_wrong: 틀리면 무엇을 바꾸나(6자 이상) ④ 최근 이틀과 같은 숫자·선을 사흘째 내지 않는다 ⑤ 성적은 반반을 절반으로, 실력은 공짜 확률 대비.
 - 글은 「쉽게, 그러나 빈약하지 않게」: 쉬운 말(RULES 쉬운 말 사전), 숫자 카드마다 「그래서?」 한 줄 + 출처·시각, 배분표에 실제 종목·ETF.

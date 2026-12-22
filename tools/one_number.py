@@ -104,6 +104,11 @@ def main():
         if d: [check_text(s, C, p + w, out) for w, s in strings(d)]
     for p in sorted(glob.glob("archive/market/%s_*/kakao.txt" % today)):
         check_text(open(p).read(), C, p, out)
+    try:                                                   # 📌 12/22 고정 질문(한국 반도체)이 빠지거나 오늘 답이 아니면 같이 알림
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import semi_fact
+        out += semi_fact.check()
+    except Exception as e:
+        print("고정 질문 검사 건너뜀", e)
     out = list(dict.fromkeys(out))
     if "--json" in sys.argv:
         print(json.dumps({"at": today, "n": len(out), "problems": out}, ensure_ascii=False, indent=1))
