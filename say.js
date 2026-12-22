@@ -141,7 +141,14 @@
     for (var j = 0; j < pc.length; j++){ if (pc[j] === 0 || pc[j] === 50 || pc[j] === 100) continue; if (!dists.some(function(v){ return Math.abs(v - pc[j]) <= 0.5; })) return false; }
     if (M.big != null && M.isT){ var sy = BE.say || "";
       if (M.big <= -0.5 && /올라|올랐|오른|상승|반등|급등/.test(sy) && !/내려|내렸|하락|급락/.test(sy)) return false;
-      if (M.big >= 0.5 && /내려|내렸|하락|급락/.test(sy) && !/올라|올랐|상승|반등/.test(sy)) return false; }
+      if (M.big >= 0.5 && /내려|내렸|하락|급락/.test(sy) && !/올라|올랐|상승|반등/.test(sy)) return false;
+      /* 🩹 12/22 사용자 「이게 맞는 말이야?」 — 장중 −1.8%인데 아침 07:35 두뇌 문장 「어제 +2.7%로 5,290 · 5,338까지 0.9%」가 그대로 남음(실제 거리 2.7%) — 어제 거리(dist0)·미국 거리와도 맞대서 통과했음
+         → 오늘 장이 0.5% 넘게 움직였으면 어제 얘기만 하는 문장은 버리고, 코스피 선까지 거리는 「지금 거리」하고만 맞댐(0.3%p) */
+      if (Math.abs(M.big) >= 0.5 && /어제|전날|지난 장/.test(sy) && !/오늘|지금|장중/.test(sy)) return false;
+      var kr = R[0];
+      if (kr && kr.key === "kospi" && kr.live && kr.dist != null && kr.line){
+        var re = /(\d{1,2},\d{3}(?:\.\d+)?)\s*까지\s*(?:약\s*)?(\d+(?:\.\d+)?)\s*%/g, g;
+        while ((g = re.exec(tx))){ if (Math.abs(+g[1].replace(/,/g, "") / kr.line - 1) <= 0.002 && Math.abs(+g[2] - kr.dist) > 0.3) return false; } } }
     return true;
   }
   /* 🩹 12/4 아래 배지 「늘리기 · 미국 주식 100%」와 💰 100만원 「주식 52만원 · 현금 43만원」이 서로 다른 말 — 미국 규칙은 100%지만 💼 포트는 흔들림 맞춤(변동성)으로 주식 칸을 줄여 둠 → 두 숫자를 한 줄에 같이 */
