@@ -88,6 +88,46 @@ def pick(t):
             "all": [{"n": o["name"], "st": o["st"], "m": o["m"], "e": o["e"]} for o in sorted(S, key=lambda o: o["bl"])]}
 
 
+def live_now(k, v):
+    """📡 12/22 사용자 「한 시간에 한 번 시황 두뇌 돌 때 같이 생각하게 · 같이 바뀌고 같이 업데이트」 — 장중 10분 시세(archive/x/live_<나라>.json)의 업종 오늘 등락을 추세 상태 옆에 붙임.
+       추세 상태(1·3·6개월)는 종가로 하루 두 번만 바뀌므로, 장중에 「오늘 돈이 어디로 가나」는 이 칸이 맡는다. 오늘 하루 등락일 뿐 — 상태를 바꾸지 않는다."""
+    try:
+        with open(os.path.join(ROOT, "archive/x/live_%s.json" % k.lower()), encoding="utf-8") as f:
+            L = json.load(f)
+    except Exception:
+        return None
+    if not L.get("date") or L["date"] < v["day"] or not L.get("sectors"):
+        return None
+    ix = (L.get("index") or [{}])[0]
+    by = {x["name"]: x for x in L["sectors"] if x.get("r") is not None and (x.get("n") or 0) >= 5}
+    st = {a["n"]: a for a in v["all"]}
+    for o in v["lead"] + v["bounce"] + v["pull"]:
+        if o["name"] in by:
+            o["d"] = by[o["name"]]["r"]
+    for a in v["all"]:
+        if a["n"] in by:
+            a["d"] = by[a["n"]]["r"]
+    px = {}
+    for x in L["sectors"]:
+        for b in x.get("big") or []:
+            px[b["s"]] = b.get("r")
+    for b in (L.get("movers") or []) + (L.get("losers") or []):
+        px[b["s"]] = b.get("r")
+    for x in v["stk"] + v["lone"]:
+        if px.get(x["s"]) is not None:
+            x["d"] = px[x["s"]]
+    top = sorted(by.values(), key=lambda x: -x["r"])[:3]
+    bot = sorted(by.values(), key=lambda x: x["r"])[:2]
+    one = lambda x: {"n": x["name"], "r": x["r"], "st": (st.get(x["name"]) or {}).get("st"), "up": x.get("up"), "dn": x.get("down"),
+                     "big": [{"n": b["n"], "s": b["s"], "r": b["r"]} for b in sorted(x.get("big") or [], key=lambda b: -(b.get("r") or 0))[:2]]}
+    # 🌱 추세로 넘어오는 중일 수 있는 반등 업종 = 상태 B 인데 석 달 지수 대비가 −5%p 안쪽이고 오늘도 지수보다 셈
+    near = [a["n"] for a in v["all"] if a["st"] == "B" and a["e"][1] > -5 and a.get("d") is not None and ix.get("chg") is not None and a["d"] > ix["chg"]][:3]
+    # ⚠️ 추세 주도 업종이 오늘 지수보다 2%p 넘게 약함
+    weak = [o["name"] for o in v["lead"] if o.get("d") is not None and ix.get("chg") is not None and o["d"] - ix["chg"] <= -2]
+    return {"date": L["date"], "t": L.get("t"), "ix": ix.get("name"), "chg": ix.get("chg"), "open": ix.get("status") != "CLOSE" and L.get("sess") not in ("closed", "CLOSE"),
+            "top": [one(x) for x in top], "bot": [{"n": x["name"], "r": x["r"], "st": (st.get(x["name"]) or {}).get("st")} for x in bot], "near": near, "weak": weak}
+
+
 def main():
     fs = sorted(glob.glob(os.path.join(ROOT, "archive/sector/*/compass.json")), reverse=True)[:4]
     docs = []
@@ -114,12 +154,20 @@ def main():
             break
     if not res:
         print("trend_pick: 자료 없음 — 안 바꿈"); return 0
+    for k, v in res.items():
+        try:
+            nw = live_now(k, v)
+            if nw:
+                v["now"] = nw
+        except Exception as e:
+            print("trend_pick 오늘 칸", k, "실패", e)
     out = {"v": 1, "at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "mk": res,
            "how": "업종 = 시총 큰 30종목 가운데값을 그 나라 대표 지수와 견줌 · T 추세(1·3·6개월 모두 셈) · N 새 추세(1·3개월) · B 반등(한 달만) · P 눌림(석 달 오름 · 한 달 쉼) · 종목 = 정배열 + 1년 고점 10% 안 + 석 달 지수보다 셈"}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     for k, v in res.items():
-        print(k, v["day"], v["src"], v["cnt"], "주도:", [o["name"] for o in v["lead"]], "종목:", [x["n"] for x in v["stk"][:3]])
+        print(k, v["day"], v["src"], v["cnt"], "주도:", [(o["name"], o.get("d")) for o in v["lead"]], "종목:", [x["n"] for x in v["stk"][:3]],
+              "| 오늘", (v.get("now") or {}).get("t"), [(x["n"], x["r"], x["st"]) for x in (v.get("now") or {}).get("top", [])], "넘어오는 중", (v.get("now") or {}).get("near"), "흔들림", (v.get("now") or {}).get("weak"))
     return 0
 
 
