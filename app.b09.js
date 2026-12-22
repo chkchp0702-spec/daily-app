@@ -1,6 +1,6 @@
-/* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/10 (pick.js … harvest.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
+/* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/10 (pick.js … selfcheck.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "split.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js"],[4, 186, 243, 456, 1438, 1627, 1776, 1957, 2114, 2289, 2402, 2487, 2602, 2650, 2869, 2926]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "split.js", "stab.js", "tm.js", "selfcheck.js"],[4, 186, 243, 456, 1454, 1643, 1792, 1973, 2130, 2305, 2418, 2503, 2618, 2666, 2885]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -495,13 +495,13 @@ __bk(95);
   function usFresh(d){ var g = dGap(today(), d); return g <= 1 || (kst().getUTCDay() === 1 && g <= 3); }   // pb_today.py us_fresh 와 같음
 
   /* ───────────── 자료 ───────────── */
-  var MV = [], SEC = null, FL = null, FLG = null, BC = null, WLV = null, CNG = null, WH = null, SJ = null, SC = null, TRD = null, OPN = (function(){ try { var o = JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; if (o.f && o.l) o.f = false; var td = today(); if (o.d !== td){ ["f", "l", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "q"].forEach(function(k){ delete o[k]; }); o.d = td; } return o; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
+  var MV = [], SEC = null, FL = null, FLG = null, BC = null, WLV = null, CNG = null, WH = null, SJ = null, SC = null, TRD = null, TRL = null, OPN = (function(){ try { var o = JSON.parse(localStorage.getItem("pb_open") || "{}") || {}; if (o.f && o.l) o.f = false; var td = today(); if (o.d !== td){ ["f", "l", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "q"].forEach(function(k){ delete o[k]; }); o.d = td; } return o; } catch(x) { return {}; } })(), PB = null, QA = null, K = null, U = null, X = null, SY = null, RP = null, T0 = 0, BUSY = false;
   function load(force){
     if (BUSY || (!force && Date.now() - T0 < 120000 && PB)) return Promise.resolve();
     BUSY = true;
-    return Promise.all([gj("archive/x/pb_today.json", 300000), gj(RM + "qa.json", 300000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us.json", 300000), gj("archive/x/live_ix.json", 300000), gj(RM + "say.json", 120000), gj(RM + "sectors.json", 900000), gj("archive/x/flow_kr.json", 600000), gj("archive/x/funnel_log.json", 900000), gj("archive/x/wl_live.json", 120000), gj("archive/x/cn_growth.json", 900000), gj("archive/x/whale_pick.json", 900000), gj("inbox/msr/market/catch.json", 300000), gj("archive/x/strong_jp.json", 900000), gj("archive/x/strong_cn.json", 900000), gj("archive/x/trend.json", 900000)])
+    return Promise.all([gj("archive/x/pb_today.json", 300000), gj(RM + "qa.json", 300000), gj("archive/x/live_kr.json", 120000), gj("archive/x/live_us.json", 300000), gj("archive/x/live_ix.json", 300000), gj(RM + "say.json", 120000), gj(RM + "sectors.json", 900000), gj("archive/x/flow_kr.json", 600000), gj("archive/x/funnel_log.json", 900000), gj("archive/x/wl_live.json", 120000), gj("archive/x/cn_growth.json", 900000), gj("archive/x/whale_pick.json", 900000), gj("inbox/msr/market/catch.json", 300000), gj("archive/x/strong_jp.json", 900000), gj("archive/x/strong_cn.json", 900000), gj("archive/x/trend.json", 900000), gj("archive/mb/market/lab/k1222_trend.json", 1800000)])
       .then(function(r){
-        SEC = (r[6] && r[6].compass) ? r[6] : SEC; FL = (r[7] && r[7].secs) ? r[7] : FL; WLV = (r[9] && r[9].q) ? r[9] : WLV; CNG = (r[10] && r[10].rows) ? r[10] : CNG; WH = (r[11] && r[11].rank) ? r[11] : WH; BC = (r[12] && r[12].at) ? r[12] : BC; SJ = (r[13] && r[13].day) ? r[13] : SJ; SC = (r[14] && r[14].at) ? r[14] : SC; TRD = (r[15] && r[15].mk) ? r[15] : TRD; FLG = (r[8] && r[8].n) ? {n: r[8].n, first: r[8].first, score: r[8].score, stock: r[8].stock, us: r[8].us, hi: r[8].hi} : FLG;
+        SEC = (r[6] && r[6].compass) ? r[6] : SEC; FL = (r[7] && r[7].secs) ? r[7] : FL; WLV = (r[9] && r[9].q) ? r[9] : WLV; CNG = (r[10] && r[10].rows) ? r[10] : CNG; WH = (r[11] && r[11].rank) ? r[11] : WH; BC = (r[12] && r[12].at) ? r[12] : BC; SJ = (r[13] && r[13].day) ? r[13] : SJ; SC = (r[14] && r[14].at) ? r[14] : SC; TRD = (r[15] && r[15].mk) ? r[15] : TRD; TRL = (r[16] && (r[16].us || r[16].kr)) ? r[16] : TRL; FLG = (r[8] && r[8].n) ? {n: r[8].n, first: r[8].first, score: r[8].score, stock: r[8].stock, us: r[8].us, hi: r[8].hi} : FLG;
         PB = r[0] || PB; QA = (r[1] && r[1].items) ? r[1] : QA; K = r[2] || K; U = r[3] || U; X = r[4] || X; SY = (r[5] && r[5].markets) ? r[5] : SY; T0 = Date.now();
         if (!QA) return gj("archive/mb/market/qa.json", 600000).then(function(q){ if (q && q.items) QA = q; });
       }).then(function(){ BUSY = false; }, function(){ BUSY = false; });
@@ -862,7 +862,7 @@ __bk(95);
         (t.solo ? '<p class="pb-fv bad">⚠️ 한 종목이 끈 업종 — ' + e(t.solo.n) + ' 한 달 ' + sg(t.solo.r1, 0) + '(시총 가중 ' + sg(t.solo.cw, 0) + ' · 큰 종목 가운데값 ' + sg(t.m[0], 0) + ')</p>' : '') +
         ((t.lead || []).length ? '<p class="pb-fk"><em>추세 종목(석 달)</em>' + t.lead.map(function(x){ return '<span>' + e(x.n) + ' <i class="' + cl(Math.round(x.r3)) + '">' + sg(x.r3, 0) + '</i></span>'; }).join("") + '</p>' : '') + tail + '</div>')); });
     if (!rows.length) return "";
-    return '<p class="pb-fg">📈 추세 주도 업종 — 나라마다 한 곳 <small>한 달만이 아니라 석 달·여섯 달도 그 나라 지수보다 센 곳 · 오른쪽 = 석 달 등락 · ' + md(day) + ' 종가' + (heat ? ' · 시총 가중 어림(큰 종목 가운데값·추세 종목은 다음 시세 계산 뒤)' : ' · 업종 큰 30종목 가운데값') + '</small></p><div class="pb-sxl">' + rows.join("") + '</div>' + TRV;
+    return '<p class="pb-fg">📈 추세 주도 업종 — 나라마다 한 곳 <small>한 달만이 아니라 석 달·여섯 달도 그 나라 지수보다 센 곳 · 오른쪽 = 석 달 등락 · ' + md(day) + ' 종가' + (heat ? ' · 시총 가중 어림(큰 종목 가운데값·추세 종목은 다음 시세 계산 뒤)' : ' · 업종 큰 30종목 가운데값') + '</small></p><div class="pb-sxl">' + rows.join("") + '</div>' + trvHtml(fold);
   }
   /* ③ 나라 탭 맨 위 — 추세 주도 종목(정배열 · 1년 고점 10% 안 · 석 달 지수보다 셈 · 석 달 오른 순) */
   function trendStkHtml(c, H, NB, sx, ln, grpH){
@@ -878,7 +878,23 @@ __bk(95);
       if ((m.lone || []).length) h += '<p class="pb-fz">🧍 업종은 추세가 아니어도 혼자 추세인 큰 종목 · ' + m.lone.map(function(x){ return e(x.n) + ' <small>' + e(trCode(x.s)) + '</small> 석 달 ' + sg(x.r3, 0); }).join(" · ") + '</p>'; });
     return h;
   }
-  var TRV = "";   /* 검증 한 줄 — 서버 실험 k1222_trend 결과가 나오면 채움 */
+  /* 🧪 추세 고르기 검증 — 서버 실험 k1222_trend 결과 파일(archive/mb/market/lab/k1222_trend.json)이 오면 그 숫자 그대로 · 오기 전엔 「돌리는 중」 한 줄 (합격 기준은 실험 전에 고정: 지수 200일선 아래 장에서 지금 순서보다 +0.5%p↑ · 앞·뒤 둘 다 + · 이긴 비율 50%↑ · 100번↑) */
+  function trvHtml(fold){
+    try { if (!TRL) return '<p class="pb-note">🧪 추세로 고르기의 과거 검증은 서버에서 돌리는 중이에요 — 결과가 나오기 전까지는 「검증된 규칙」이 아니라 사실 정리예요</p>';
+      var okN = 0, tot = 0, body = '<div class="pb-fp"><small>2005년부터 · 5거래일마다 · 다음 날 종가에 사서 20거래일 뒤 · 그 나라 지수 대비 · 지수가 200일선 아래였던 장만(지금과 비슷) · 비용 0.3%</small>';
+      [["us", "🇺🇸"], ["kr", "🇰🇷"]].forEach(function(M){ var o = TRL[M[0]]; if (!o || o.err || !o.state) return;
+        var b = function(x){ return x && x.e20 && x.e20.bear && x.e20.bear.n ? x.e20.bear : null; }, T = b(o.state.T), N = b(o.state.N), Bn = b(o.state.B), W = b(o.state.W);
+        var one = function(nm, x){ return x ? nm + ' ' + sg(x.ex) + 'p(' + x.n + '번 · 이긴 비율 ' + x.win + '%)' : ''; };
+        body += '<small>' + M[1] + ' 업종 상태별 · ' + [one("추세", T), one("새 추세", N), one("한 달 반등", Bn), one("약함", W)].filter(Boolean).join(" · ") + '</small>';
+        var sp = o.sector_pass || {}, sv = ((o.sector_vs_now || {}).e20 || {}).tr, sb = sv && sv.bear;
+        if (sb){ tot++; if (sp.tr) okN++; body += '<small>' + M[1] + ' 업종 고르기 · 「추세 업종 3곳」은 「20일 센 순 3곳」보다 ' + sg(sb.diff) + 'p(' + sb.n + '번 중 ' + sb.better + '%가 나음) → ' + (sp.tr ? '✅ 합격' : '불합격 — 순서는 안 바꿈') + '</small>'; }
+        var k = o.stock && o.stock.tr, kv = k && k.vs_now && k.vs_now.e20 && k.vs_now.e20.alhi, kb = kv && kv.bear;
+        if (kb){ tot++; if (k.pass && k.pass.alhi) okN++; body += '<small>' + M[1] + ' 종목 고르기 · 「정배열 + 1년 고점 10% 안 · 석 달 순」은 「20일 많이 오른 순」보다 ' + sg(kb.diff) + 'p(' + kb.n + '번 중 ' + kb.better + '%가 나음) → ' + (k.pass && k.pass.alhi ? '✅ 합격' : '불합격 — 참고만') + '</small>'; }
+        var x = o.exit60, xh = x && x.hold && x.hold.bear, xs = x && x.stop50 && x.stop50.bear;
+        if (xh && xs && xh.n) body += '<small>' + M[1] + ' 파는 법(60거래일) · 그냥 들고 가기 ' + sg(xh.ex) + 'p vs 50일선 아래 종가면 팔기 ' + sg(xs.ex) + 'p</small>'; });
+      if (!tot) return "";
+      return fold("x9", "🧪 추세로 고르기 검증", md(TRL.at) + " · " + tot + "개 중 " + okN + "개 합격", body + '<small>종목·업종 목록이 오늘 기준이라 없어진 회사가 빠져 있어요 · 순서끼리 비교만 · 과거 빈도일 뿐 · 매수 추천 아님</small></div>');
+    } catch(z) { return ""; } }
   function funnelHtml(O){
     /* 😴 12/18 사용자 「쉬는 장이라고 쎈 업종이랑 쎈 종목들은 넣자」 — 쉬는 시장(주식 0%)도 ② 센 업종 ③ 센 종목을 보여 줌. 주식 몫·① 배분·고객 글은 그대로(담는 시장만) · 쉬는 곳엔 늘 「😴 쉬는 시장」 표시 */
     var H = O.held, RST = "😴 쉬는 시장(주식 0%) · 참고만";
@@ -2923,48 +2939,4 @@ __bk(106);
 })();
 ;
 __bk(107);
-/* ======== harvest.js ======== */
-/* CH Investing — 🍂 30일 가을걷이 (12/11 냉정 분석 10차 C14 — 사용자 「C 14 진행」)
-   30일 동안 앱 전체에서 2번 이하로 펼쳐진 카드는 그 화면 맨 아래 「🍂 덜 쓰는 카드」 줄 뒤로 접어 둠 — 지우지 않음 · 한 번 누르면 다 보임(그 화면은 계속 다 보임).
-   근거 = archive/x/usage_pub.json 의 「카드 · 화면:제목」 횟수(12/11부터 셈 · 기기 번호·이름 없음).
-   ⚠ 카드 펼치기는 12/11 전엔 세지 않았음 → 28일치가 쌓이기 전에는 아무것도 안 접음(느낌이 아니라 숫자로만). 가장 이르면 2027-01-08부터 작동.
-   안 건드리는 것: 🏠 오늘 첫 화면(🧱 4칸 약속이 따로 있음) · 연구실 목록(운세·단타 포함) · 사용자가 펼쳐 둔 카드 · 생긴 지 14일 안 된 카드(이 휴대폰이 처음 본 날 기준) */
-(function(){
-  var MIN_DAYS = 28, MAX_N = 2, NEW_DAYS = 14, U = null, T0 = 0;
-  var SKIP = {home: 1, lab: 1, send: 1, tm: 1, tax: 1, prop: 1};
-  function day(){ return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
-  function dd(a, b){ return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }
-  function lab(k){ return ("카드 · " + k).replace(/\s+/g, " ").trim().slice(0, 28).replace(/[\ud800-\udbff]$/, ""); }
-  function store(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "{}") || {}; localStorage.setItem(k, JSON.stringify(v)); } catch(_) { return {}; } }
-  function stats(P){
-    var D = P && P.days || {}, ks = Object.keys(D).sort(), first = null, cnt = {}, t = day();
-    ks.forEach(function(d){ var tp = D[d].taps || {}, has = false; for (var k in tp) if (k.indexOf("카드 · ") === 0){ has = true; if (dd(d, t) <= 30) cnt[k] = (cnt[k] || 0) + tp[k]; } if (has && !first) first = d; });
-    return {first: first, span: first ? dd(first, t) : 0, cnt: cnt};
-  }
-  function run(){
-    var tab = window.cur, main = document.getElementById("main"); if (!U || !tab || SKIP[tab] || !main) return;
-    if (U.span < MIN_DAYS) return;
-    var all = store("hv_all"), seen = store("hv_seen"), t = day(), ch = false, hid = [];
-    [].forEach.call(main.querySelectorAll(".cz[data-czk]"), function(c){
-      var k = c.dataset.czk; if (!seen[k]){ seen[k] = t; ch = true; }
-      var off = !all[tab] && c.classList.contains("cz-on") && dd(seen[k], t) >= NEW_DAYS && (U.cnt[lab(k)] || 0) <= MAX_N;
-      c.classList.toggle("hv-off", off); if (off) hid.push(c);
-    });
-    if (ch) store("hv_seen", seen);
-    var bar = document.getElementById("hvbar");
-    if (!hid.length){ if (bar) bar.remove(); return; }
-    if (!bar){ bar = document.createElement("button"); bar.type = "button"; bar.id = "hvbar"; bar.className = "hv-bar"; main.appendChild(bar);
-      bar.addEventListener("click", function(){ var a = store("hv_all"); a[window.cur] = 1; store("hv_all", a); run(); }); }
-    else if (bar !== main.lastElementChild) main.appendChild(bar);
-    var tx = "🍂 30일 동안 거의 안 열린 카드 " + hid.length + "개는 접어 뒀어요 · 모두 보기 ▾"; if (bar.textContent !== tx) bar.textContent = tx;
-  }
-  function load(){ if (U && Date.now() - T0 < 3600e3) return; T0 = Date.now();
-    if (!window.getJSON) return; getJSON("archive/x/usage_pub.json?" + Math.floor(Date.now() / 3600e3), {ttl: 3600e3}).then(function(P){ U = stats(P); window.__hv = {span: U.span, first: U.first, n: Object.keys(U.cnt).length}; run(); }).catch(function(){}); }
-  var s = document.createElement("style"); s.textContent = ".cz.hv-off{display:none!important}.hv-bar{display:block;width:100%;margin:6px 0 14px;padding:13px 12px;border:1px dashed var(--line);border-radius:14px;background:none;color:var(--sub);font:inherit;font-size:13px;line-height:1.45;text-align:center;word-break:keep-all}";
-  document.head.appendChild(s);
-  setTimeout(load, 5000); setInterval(function(){ load(); run(); }, 4000);
-  window.__harvest = {run: run, stats: stats, set: function(u){ U = u; run(); }};
-})();
-;
-__bk(108);
 __be(9);
