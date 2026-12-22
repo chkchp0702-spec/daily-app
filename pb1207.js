@@ -409,16 +409,19 @@
     return '<p class="pb-fg">📈 추세 주도 업종 — 나라마다 한 곳 <small>한 달만이 아니라 석 달·여섯 달도 그 나라 지수보다 센 곳 · 오른쪽 = 석 달 등락 · ' + md(day) + ' 종가' + (heat ? ' · 시총 가중 어림(큰 종목 가운데값·추세 종목은 다음 시세 계산 뒤)' : ' · 업종 큰 30종목 가운데값') + '</small></p><div class="pb-sxl">' + rows.join("") + '</div>' + trvHtml(fold);
   }
   /* ③ 나라 탭 맨 위 — 추세 주도 종목(정배열 · 1년 고점 10% 안 · 석 달 지수보다 셈 · 석 달 오른 순) */
+  /* 🧪 12/22 k1222_trend 결과로 나라마다 한마디 — 한국·미국만 과거 검증이 있음(일본·중국·홍콩은 종목 목록이 없어 못 함) */
+  function trPass(k){ try { var o = TRL && TRL[k === "KR" ? "kr" : k === "US" ? "us" : "x"]; if (!o) return k === "KR" || k === "US" ? "" : " · 과거 검증 자료 없음 · 참고만";
+      var b = o.stock.tr, v = b.vs_now.e20.alhi.bear; return b.pass.alhi ? " · 과거 검증 통과(20일 오른 순보다 " + sg(v.diff) + "p · " + v.n + "번)" : " · ⚠️ 과거 검증 불합격(20일 오른 순보다 " + sg(v.diff) + "p) · 참고만"; } catch(z) { return ""; } }
   function trendStkHtml(c, H, NB, sx, ln, grpH){
     var h = "";
     TMK.forEach(function(M){ if (M[3] !== c) return; var m = trM(M[0]); if (!m) return;
       var on = H.some(function(g){ return M[4].test(g.key); }), S = (m.stk || []).slice(0, 5), two = c === "cn" ? " · " + M[2] : "";
       if (!S.length){ h += '<p class="pb-fz">📈 추세 주도 종목' + two + ' · ' + (m.src === "heat" ? '다음 시세 계산(하루 두 번) 뒤부터 나와요' : '오늘 없음 <small>추세 업종에 정배열 + 1년 고점 근처인 큰 종목이 없어요 · 억지로 고르지 않아요</small>') + '</p>'; }
-      else { h += grpH("📈 추세 주도 종목" + two, "추세 업종의 큰 종목 중 정배열(값 &gt; 50일선 &gt; 200일선) · 1년 고점 10% 안 · 석 달 " + e(m.ix || "지수") + "(" + sg(m.bx[1], 0) + ")보다 셈 · 오른쪽 = 석 달" + (on ? "" : " · 😴 쉬는 시장 · 참고만")) +
+      else { h += grpH("📈 추세 주도 종목" + two, "추세 업종의 큰 종목 중 정배열(값 &gt; 50일선 &gt; 200일선) · 1년 고점 10% 안 · 석 달 " + e(m.ix || "지수") + "(" + sg(m.bx[1], 0) + ")보다 셈 · 오른쪽 = 석 달" + trPass(M[0]) + (on ? "" : " · 😴 쉬는 시장 · 참고만")) +
           '<div class="pb-sxl">' + S.map(function(x){ var cd = trCode(x.s);
             return sx("t" + x.s, ln(x.n + (x.lock ? " 🔒" : ""), cd + " · " + x.sec, x.hd > -0.05 ? '1년 <b class="up">최고가</b>' : '고점까지 <b>' + Math.abs(x.hd).toFixed(1) + '%</b>', sg(x.r3, 0), cl(x.r3)),
               '<div class="pb-fr' + (x.lock ? " lk" : "") + '"><p class="pb-f2">석 달 등락 · ' + e(x.sec) + '(' + (TST[x.st] || TST.W)[0] + ' 업종) · ' + md(m.day) + ' 종가</p><p class="pb-fc"><span class="' + cl(x.r1) + '">한 달 ' + sg(x.r1, 0) + '</span><span class="' + cl(x.r6) + '">여섯 달 ' + sg(x.r6, 0) + '</span><span>50일선 위 ' + sg(x.ext, 0) + '</span>' +
-              (x.ext >= 20 ? '<span class="dn">⚠️ 50일선에서 멀리 달아남</span>' : '') + (x.lock ? '<span class="lk">🔒 개인 매매 불가</span>' : '') + '</p><p class="pb-f2">' + (x.ext >= 20 ? '쫓아 사기보다 눌릴 때를 기다리는 자리 · ' : '') + '🛑 추세 추종의 파는 선 = 50일선 아래 종가</p></div>'); }).join("") + '</div>'; NB[c] += S.length; }
+              (x.ext >= 20 ? '<span class="dn">⚠️ 50일선에서 멀리 달아남</span>' : '') + (x.lock ? '<span class="lk">🔒 개인 매매 불가</span>' : '') + '</p>' + (x.ext >= 20 ? '<p class="pb-f2">이미 50일선에서 멀리 올라와 있어 되밀릴 수 있어요</p>' : '') + '</div>'); }).join("") + '</div>'; NB[c] += S.length; }
       if ((m.lone || []).length) h += '<p class="pb-fz">🧍 업종은 추세가 아니어도 혼자 추세인 큰 종목 · ' + m.lone.map(function(x){ return e(x.n) + ' <small>' + e(trCode(x.s)) + '</small> 석 달 ' + sg(x.r3, 0); }).join(" · ") + '</p>'; });
     return h;
   }

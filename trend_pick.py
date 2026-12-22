@@ -78,7 +78,7 @@ def pick(t):
         if o["st"] in "TN":
             continue
         for x in (o.get("lead") or [])[:1]:
-            if x["s"] not in seen:
+            if x["s"] not in seen and x["r3"] <= 150:           # 석 달 +150% 넘는 건 자료 오류·새 상장 의심 — 혼자 추세 줄에서 뺌
                 seen.add(x["s"]); lone.append(dict(x, sec=o["name"], st=o["st"]))
     lone.sort(key=lambda x: -x["r3"])
     return {"day": t["day"], "ix": t.get("ix"), "bx": t["bx"], "cnt": t["cnt"], "src": "heat" if t.get("heat") else "trend",
@@ -90,13 +90,17 @@ def pick(t):
 
 def main():
     fs = sorted(glob.glob(os.path.join(ROOT, "archive/sector/*/compass.json")), reverse=True)[:4]
-    res = {}
-    for p in fs:                                                 # 최신 파일부터 — 나라마다 가장 최근에 계산된 것
+    docs = []
+    for p in fs:
         try:
             with open(p, encoding="utf-8") as f:
-                M = json.load(f)["markets"]
+                d = json.load(f)
+            docs.append((str(d.get("updated") or ""), p, d["markets"]))
         except Exception as e:
-            print("trend_pick 건너뜀", p, e); continue
+            print("trend_pick 건너뜀", p, e)
+    docs.sort(reverse=True)                                      # 🩹 폴더 날짜가 아니라 「계산한 시각」이 최신인 것부터 (12/22: 새로 계산한 파일이 12-21 폴더에, 옛 파일이 12-22 폴더에 있었음)
+    res = {}
+    for _, p, M in docs:
         for k in MK:
             if k in res or k not in M:
                 continue
