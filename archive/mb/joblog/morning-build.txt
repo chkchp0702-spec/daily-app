@@ -1,54 +1,27 @@
-20261222T223605Z.log
-▶ 검산 data/2026-12-23.json
-⚔️ 1:1 대결 새로움 OK — 골드만삭스 (美 트레이딩 데스크) vs 조너선 크린스키 (BTIG 기술적 분석)
+20261223T220205Z.log
+▶ 검산 data/2026-12-24.json
+⚔️ 1:1 대결 새로움 OK — 크리스 자카렐리 (노스라이트 자산운용 CIO) vs 케빈 워시 (연준 의장)
 
 🎯 예고 규칙: 통과
 💬 고객 질문 답 26개 OK
 항목                               입력                 수집                           차이         판정
-S&P500                           7,318              7,318 (4:15 PM EST)          -0         OK
-나스닥 / 美 반도체                      24,746             24,746 (4:15 PM EST)         +0         OK
-美 10년 금리                         5.02%              5.02 (2026-12-22)            +0.00      OK
-코스피 / 코스닥                        5,173              5,173 (12/22/26 JST)         -0         OK
-외국인 코스피 (12/22)                  −11,294억           -11,294 (2026-12-22)         +0         OK
-VIX / 원·달러 / 브렌트                 17.4               17.4 (4:15 PM EST)           +0.0       OK
-series foreign_kospi 2026-12-22  -11294             -11,294 (2026-12-22)         +0         OK
-series us10y 2026-12-22          5.02               5.02 (2026-12-22)            +0.00      OK
+S&P500                           7,378              7,378 (4:15 PM EST)          -0         OK
+나스닥 / 美 반도체                      25,029             25,029 (4:15 PM EST)         +0         OK
+美 10년 금리                         5.03%              5.03 (2026-12-23)            +0.00      OK
+코스피 / 코스닥                        5,223              5,223 (12/23/26 JST)         -0         OK
+외국인 코스피 (12/23)                  +206억              206 (2026-12-23)             +0         OK
+VIX / 원·달러 / 브렌트                 15.7               15.7 (4:15 PM EST)           +0.0       OK
+series foreign_kospi 2026-12-23  206                206 (2026-12-23)             +0         OK
+series us10y 2026-12-23          5.03               5.03 (2026-12-23)            +0.00      OK
 
 어긋남 0건 — 통과
-Crumb fetch rate-limited (HTTP 429), continuing without crumb
-집중: 사이버보안 / 통신·미디어 · 나라 1위 일본 · 성적 41/88
+집중: 사이버보안 / 혁신 성장 · 나라 1위 한국 · 성적 41/88
 ▶ 리포트 만들기
-[Market_Strategy_Report_2026_12_23_AM] pages=8 p1:+194px p2:+207px p3:+43px p4:+62px p5:+152px p6:+237px p7:+56px p8:+47px
-[Market_Strategy_Summary_2026_12_23_AM] pages=1 p1:+156px
-장부 갱신: ledger/ledger.json (2026-12-23)
-완료 → /srv/msr/runs/morning-build.G5z3rt/repo/reports/2026-12-23_AM
-완료 → /srv/msr/runs/morning-build.G5z3rt/repo/docs/index.html (2026-12-23 AM)
-Crumb fetch rate-limited (HTTP 429), continuing without crumb
-/srv/msr/runs/morning-build.G5z3rt/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-/srv/msr/runs/morning-build.G5z3rt/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-포트 -4.10% vs S&P -4.31% · 57거래일 · 빠진 시세 []
-Crumb fetch rate-limited (HTTP 429), continuing without crumb
-HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
-HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
-$CFLT: possibly delisted; no timezone found
-$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-22)
-
-2 Failed downloads:
-['CFLT']: possibly delisted; no timezone found
-['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-22)
-기본 -4.10% · 킥 -8.17% · 슬리브 -13.46% · 거래 13 · 들고 있는 것 0
-Crumb fetch rate-limited (HTTP 429), continuing without crumb
-🗓 빈 종가 채움 0칸 · []
-/srv/msr/runs/morning-build.G5z3rt/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  x = d + pd.Timedelta(days=1)
-🎯 집중 🔴 아님(S&P 200일선 -0.9%) · -3.93% vs S&P -4.31% · 기본 -4.1 · 킥 -8.17
-홈 · 성적표 7줄 · 신호 색인 222종목 · 단타 오늘 0건
-push.sh: 올림 (1번째)
-보냄 ☕ 12/23 오늘 한 줄 · 아침판 | ⚡ 韓·美 「칩만 빠진 날」 — 코스피 −2.2%인데 오른 종목 486>377 · SMH −4.7%·S&P −0.4%
-🎯 돈은 일본(자동차) · CIBR 20일 +23.3% 주도
-💼 비중 변경: 🧭 반도체(HBM) 1→0(예고① ✗ 약속) · 🧭 필수소비재 5→6(예고② ✗ 약속) …
-🎯 어제 예고 ✗ ✗ ✓ — 앱에서 결과 보기
-아침 알림 보냄
-✅ 리포트 올림: reports/2026-12-23_AM
+[Market_Strategy_Report_2026_12_24_AM] pages=8 p1:+203px p2:+189px p3:-220px p4:+4px p5:+90px p6:+181px p7:-150px p8:-5px
+  !! page 3: content bottom 3541 vs footer 3321 (여유 -220px < 40)
+  !! page 4: content bottom 4440 vs footer 4444 (여유 4px < 40)
+  !! page 7: content bottom 7961 vs footer 7811 (여유 -150px < 40)
+  !! page 8: content bottom 8939 vs footer 8934 (여유 -5px < 40)
+[Market_Strategy_Summary_2026_12_24_AM] pages=1 p1:+192px
+빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
+✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
