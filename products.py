@@ -345,8 +345,8 @@ def fx_long(sym, years=10):
     if hasattr(c, "columns"):
         c = c.iloc[:, 0]
     out = [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in c.items() if float(v) > 0]
-    if len(out) < 1500:
-        raise RuntimeError(f"{sym} 10년 자료가 모자람({len(out)}개)")
+    if len(out) < 150 * years:
+        raise RuntimeError(f"{sym} {years}년 자료가 모자람({len(out)}개)")
     return drop_spikes(out)
 
 
@@ -393,16 +393,18 @@ def brl_long(P, old):
     """주마다 한 점 · 10년: 원/헤알 · 헤알/달러 · 브라질 장기 국채금리. 큰 내려받기는 하루 한 번, 마지막 점은 돌 때마다 지금 값으로"""
     today = datetime.datetime.now(KST).strftime("%Y-%m-%d")
     L = dict(old.get("brl_long") or {})
-    if L.get("built") != today or not L.get("fx") or not L.get("rate"):
+    FXY = 20   # 📈 12/23 사용자 「헤알화 환율은 20년짜리로」 — 환율(원/헤알·헤알/달러)만 20년, 금리는 10년 그대로
+    if L.get("built") != today or not L.get("fx") or not L.get("rate") or L.get("fx_years") != FXY:
         ok = True
         try:
-            ub, uk = dict(fx_long("BRL=X")), dict(fx_long("KRW=X"))
+            ub, uk = dict(fx_long("BRL=X", FXY)), dict(fx_long("KRW=X", FXY))
             fx = drop_spikes([[d, round(uk[d] / ub[d], 2)] for d in sorted(set(ub) & set(uk)) if ub[d]])
-            if len(fx) < 1500:
-                raise RuntimeError(f"원/헤알 10년 자료가 모자람({len(fx)}개)")
-            L["fx"], L["usdbrl"] = week_last(fx), week_last(sorted([d, v] for d, v in ub.items()))
+            if len(fx) < 150 * FXY:
+                raise RuntimeError(f"원/헤알 {FXY}년 자료가 모자람({len(fx)}개)")
+            L["fx"], L["usdbrl"] = week_last(fx), week_last(drop_spikes(sorted([d, v] for d, v in ub.items())))
+            L["fx_years"] = FXY
         except Exception as e:
-            ok = False; ERR.append(f"브라질 10년 환율: {str(e)[:160]}")
+            ok = False; ERR.append(f"브라질 {FXY}년 환율: {str(e)[:160]}")
         try:
             L["rate"] = week_last(tesouro_long())
             L["rate_name"] = "가장 긴 NTN-F"
