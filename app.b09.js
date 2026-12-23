@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/10 (pick.js … tm.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "split.js", "stab.js", "tm.js"],[4, 186, 243, 456, 1467, 1656, 1805, 1986, 2143, 2318, 2431, 2516, 2631, 2679]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "ux1223.js", "split.js", "stab.js", "tm.js"],[4, 186, 243, 456, 1467, 1656, 1805, 1986, 2143, 2318, 2431, 2516, 2594, 2709, 2757]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -2513,6 +2513,84 @@ __bk(102);
 })();
 ;
 __bk(103);
+/* ======== ux1223.js ======== */
+/* ⚡🔍 12/23 A12/23-1 「누르는 순간 찾아짐」 — 사용자 「네 추천대로 진행」
+   전: 🔍 를 열 때마다 opdata/idx.json(2만7천 종목 · 3MB · 압축 0.8MB)을 새로 받아 2만7천 줄을 모두 다듬어야(norm) 결과가 나옴
+       → 폰 흉내(CPU 4배 느림)에서 받기 빼고도 약 1.1초 + 휴대폰 망에서 0.8MB · 앱을 다시 켜면 처음부터.
+   후: ① 한 번 다듬은 목록을 이 폰 저장소(IndexedDB · opidx1223)에 날짜와 함께 넣어 둠 → 다음부터는 받지도 다듬지도 않고 바로 꺼냄
+       ② 첫 화면이 다 뜬 뒤 쉬는 틈(약 6초 뒤)에 미리 꺼내 둠 → 🔍 를 누르는 순간 이미 준비됨
+       ③ 저장한 지 20시간이 넘으면: 일단 저장본으로 바로 쓰고, 뒤에서 새 목록을 받아 조금씩(멈춤 없이) 다듬은 뒤 바꿔 끼움(신규 상장·이름 바뀜 대비)
+       ④ 저장소가 없거나 막히면(사생활 모드·사파리가 지움) 예전과 똑같이 받아서 씀
+   검색 점수·결과는 예전과 같음(같은 다듬기 · 같은 opSearch).
+   끄기: 콘솔 localStorage.setItem("opidx_off","1") (그 폰만) · 완전히: index.html 📦list 에서 ux1223.js 줄 빼고 python3 tools/bundle.py */
+(function(){
+  if (typeof window.opLoadIdx !== "function" || typeof norm !== "function") return;
+  try { if (localStorage.getItem("opidx_off") === "1") return; } catch(z) {}
+  var DBN = "opidx1223", STN = "k", KEY = "idx", FMT = 1, TTL = 20 * 3600e3;
+  var orig = window.opLoadIdx, P = null, refreshing = false;
+  function idb(){
+    return new Promise(function(ok, no){
+      try {
+        var q = indexedDB.open(DBN, 1);
+        q.onupgradeneeded = function(){ try { q.result.createObjectStore(STN); } catch(z) {} };
+        q.onsuccess = function(){ ok(q.result); };
+        q.onerror = q.onblocked = function(){ no(q.error || new Error("idb")); };
+      } catch(e) { no(e); }
+    });
+  }
+  function get(){ return idb().then(function(db){ return new Promise(function(ok, no){
+    try { var t = db.transaction(STN, "readonly"), r = t.objectStore(STN).get(KEY);
+      r.onsuccess = function(){ ok(r.result || null); db.close(); }; r.onerror = function(){ no(r.error); db.close(); }; } catch(e) { no(e); } }); }); }
+  function put(v){ return idb().then(function(db){ return new Promise(function(ok){
+    try { var t = db.transaction(STN, "readwrite"); t.objectStore(STN).put(v, KEY);
+      t.oncomplete = function(){ ok(true); db.close(); }; t.onerror = t.onabort = function(){ ok(false); db.close(); }; } catch(e) { ok(false); } }); }).catch(function(){ return false; }); }
+  // 예전 opLoadIdx 와 같은 다듬기 (index.html 「function opLoadIdx」 와 똑같이 맞출 것)
+  function proc(r){ return {sym:r[0], name:r[1], mkt:r[2], built:r[4], etf:r[5] === "E", tier:r[6] || 0, key:norm(r[0] + " " + r[1] + " " + r[3]), n1:norm(r[1]), s1:norm(r[0]), alts:r[3].split(" ").map(norm),
+    altRaw: r[3].split(" ").filter(function(w){ return /[가-힣]{2,}/.test(w); })}; }
+  var SEP = "\u0001";
+  function pack(L){ return JSON.stringify(L.map(function(r){ return [r.sym, r.name, r.mkt, r.built, r.etf ? 1 : 0, r.tier, r.key, r.n1, r.s1, r.alts.join(SEP), r.altRaw.join(SEP)]; })); }
+  function unpack(s){ return JSON.parse(s).map(function(a){ return {sym:a[0], name:a[1], mkt:a[2], built:a[3], etf:!!a[4], tier:a[5], key:a[6], n1:a[7], s1:a[8],
+    alts: a[9] ? a[9].split(SEP) : [""], altRaw: a[10] ? a[10].split(SEP) : []}; }); }
+  function save(L){ var s; try { s = pack(L); } catch(e) { return; } put({f: FMT, t: Date.now(), n: L.length, s: s}); }
+  function swap(L){ OPIDX = L; try { PHON = null; OP_CHO = null; } catch(z) {} window.__opidxAt = Date.now(); }
+  // 멈춤 없이 조금씩 다듬기 (뒤에서 새로 받을 때만)
+  function procSlow(x){ return new Promise(function(ok){ var out = new Array(x.length), i = 0;
+    (function step(){ var end = Math.min(x.length, i + 1500); for (; i < end; i++) out[i] = proc(x[i]); if (i < x.length) setTimeout(step, 16); else ok(out); })(); }); }
+  function refresh(){
+    if (refreshing) return; refreshing = true;
+    getJSON(OPD + "idx.json", {ttl: 0}).then(function(x){ if (!Array.isArray(x) || x.length < 1000) throw 0; return procSlow(x); })
+      .then(function(L){ swap(L); window.__opidxSrc = "새로 받음(뒤에서)"; save(L); })
+      .catch(function(){}).then(function(){ refreshing = false; });
+  }
+  window.opLoadIdx = function(){
+    if (OPIDX) return Promise.resolve(OPIDX);
+    if (P) return P;
+    var t0 = performance.now();
+    P = get().catch(function(){ return null; }).then(function(rec){
+      if (!OPIDX && rec && rec.f === FMT && rec.s && rec.n > 1000){
+        try { swap(unpack(rec.s)); window.__opidxSrc = "폰 저장본 " + new Date(rec.t).toLocaleString("ko-KR"); } catch(e) { OPIDX = null; }
+        if (OPIDX){ window.__opidxMs = Math.round(performance.now() - t0);
+          if (Date.now() - rec.t > TTL) setTimeout(refresh, 8000);
+          return OPIDX; }
+      }
+      if (OPIDX) return OPIDX;
+      return orig().then(function(L){ window.__opidxSrc = "새로 받음"; window.__opidxMs = Math.round(performance.now() - t0); window.__opidxAt = Date.now();
+        setTimeout(function(){ save(L); }, 1500); return L; });
+    });
+    P.then(null, function(){ P = null; });   // 실패하면 다음에 다시
+    return P;
+  };
+  // 첫 화면이 다 뜬 뒤 쉬는 틈에 미리 — 🔍 누르는 순간 준비돼 있게
+  function warm(){
+    try { var c = navigator.connection; if (c && c.saveData) return; } catch(z) {}
+    var go = function(){ if (!OPIDX) window.opLoadIdx().catch(function(){}); };
+    if (window.requestIdleCallback) requestIdleCallback(go, {timeout: 4000}); else go();
+  }
+  if (document.readyState === "complete") setTimeout(warm, 6000);
+  else window.addEventListener("load", function(){ setTimeout(warm, 6000); });
+})();
+;
+__bk(104);
 /* ======== split.js ======== */
 /* CH Investing — 🧩 오늘 화면 나누기 (12/02 사용자 「오늘 칸을 좀 심플하게 · 옆에 한 장은 별거 없으니 어디 합치고 · 시장/종목 카테고리를 만들어 오늘의 기능을 분산」 → 「네 뜻대로 진행」)
    아래 탭: 🏠 오늘 · 🌐 시장 · 🔍 종목 · 📝 제안서(+고객에게 한 장·포트 진단) · 🛍️ 상품   (nav2.js GROUPS)
@@ -2627,7 +2705,7 @@ __bk(103);
   };
 })();
 ;
-__bk(104);
+__bk(105);
 /* ======== stab.js ======== */
 /* 🛡 11/18 안정도 (사용자 「어플 안정도를 좀 높여 포괄적으로」) — 묶음 맨 끝에서 읽힘
    ① 화면 그리기 보호: go()(탭 열기)가 그리다 오류를 내면 전엔 화면이 반쯤 그려진 채 멈추거나 비었음
@@ -2675,7 +2753,7 @@ __bk(104);
   }, 3000);
 })();
 ;
-__bk(105);
+__bk(106);
 /* ======== tm.js ======== */
 /* CH Investing — 📼 타임머신 · 🛡 지킨 돈·놓친 돈 저울 · 🎯 확률 성적표 (12/11 냉정 분석 10차 A2·A4·A5 — 사용자 「A 1,2,4,5 진행」)
    새 판정·새 예측 없음 — 이미 쌓인 기록만 다시 보여 줌:
@@ -2894,5 +2972,5 @@ __bk(105);
   }
 })();
 ;
-__bk(106);
+__bk(107);
 __be(9);

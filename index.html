@@ -1803,7 +1803,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261222h";
+var APPV = "20261223a";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1898,8 +1898,8 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="app.b06.js?v=bce26c1c77"></script>
 <script defer src="app.b07.js?v=295ab2ba9b"></script>
 <script defer src="app.b08.js?v=b43239cb93"></script>
-<script defer src="app.b09.js?v=f8d2b358bb"></script>
-<script defer src="app.b10.js?v=f18c7071b3"></script>
+<script defer src="app.b09.js?v=a3c3e24e4b"></script>
+<script defer src="app.b10.js?v=76dc6bed03"></script>
 <!--📦list
 <script defer src="views.js?v=38"></script>
 <script defer src="ixchart.js?v=8"></script>
@@ -2008,6 +2008,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="ux1218.js?v=1"></script>   <!· 🤔 12/18 A12/18-1 주문마다 「왜? ›」 — 왜 오늘·틀리면 얼마·맞으면 + 선 그림·과거 (pb1207.js 뒤 · 규칙 문장이 준비된 주문에만) ·>
 <script defer src="ux1221.js?v=1"></script>   <!· 🚥 12/21 A12/21-1 종목리포트 첫 줄 = 홈 깔때기 결론 한 문장 — plus3 「지금은 …」 줄을 바꿔 끼움 · 시장 몫(__ezE.grid) → 업종 20일 순위(pb1207 __fnSecOf) → 👀 컵·바닥 반등 · 누르면 🔻 새 돈이면 ·>
 <script defer src="ux1221b.js?v=1"></script>   <!· 🔒 12/21 A12/21-2 잠금 화면 = 오늘의 주문서 — ⚙️ 보기 설정 「🔒 잠금 화면」 → 미리보기·주소 복사·단축어 안내 (그림: lockshot.py · lock.yml 평일 08:20·16:15 → archive/lock) ·>
+<script defer src="ux1223.js?v=1"></script>   <!· ⚡🔍 12/23 A12/23-1 누르는 순간 찾아짐 — 검색 목록(idx.json)을 다듬은 채 폰 저장소(IndexedDB)에 · 첫 화면 뒤 쉬는 틈에 미리 꺼냄 · 20시간 지나면 뒤에서 새로 ·>
 <script defer src="split.js?v=3"></script>   <!· 🧩 12/02 오늘 화면 나누기 — 오늘·시장·종목 칸 ·>
 <script defer src="stab.js?v=2"></script>
 <script defer src="tm.js?v=1"></script>

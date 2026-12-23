@@ -1,6 +1,6 @@
 /* 📦 app.b10.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 10/10 (selfcheck.js … shelter.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(10,107,["selfcheck.js", "harvest.js", "shelter.js"],[4, 61, 105]);
+__bs(10,108,["selfcheck.js", "harvest.js", "shelter.js"],[4, 61, 105]);
 /* ======== selfcheck.js ======== */
 /* CH Investing — 🩺 실기기 자가 진단 (12/11 냉정 분석 10차 C12 — 사용자 「C 12 진행」)
    지금까지 화면 확인은 전부 PC 크롬 390px 흉내였고, 깨진 화면은 사용자가 먼저 발견했음(11/30 「이게 뭐냐 쫌」 · 12/7 「지키기·코스피가 두 줄로 꺾임」).
@@ -57,7 +57,7 @@ __bs(10,107,["selfcheck.js", "harvest.js", "shelter.js"],[4, 61, 105]);
   window.__selfcheck = {scan: scan, run: function(){ DONE = {}; run(); return window.__scLast; }};
 })();
 ;
-__bk(107);
+__bk(108);
 /* ======== harvest.js ======== */
 /* CH Investing — 🍂 30일 가을걷이 (12/11 냉정 분석 10차 C14 — 사용자 「C 14 진행」)
    30일 동안 앱 전체에서 2번 이하로 펼쳐진 카드는 그 화면 맨 아래 「🍂 덜 쓰는 카드」 줄 뒤로 접어 둠 — 지우지 않음 · 한 번 누르면 다 보임(그 화면은 계속 다 보임).
@@ -101,7 +101,7 @@ __bk(107);
   window.__harvest = {run: run, stats: stats, set: function(u){ U = u; run(); }};
 })();
 ;
-__bk(108);
+__bk(109);
 /* ======== shelter.js ======== */
 /* 🛟 12/11 대피소 안내 띠 (사용자 「같은 어플이 두 개가 된거네」 → 「ㅇㅇ」)
    오라클 서버의 비상용 사본(https://168-110-49-71.sslip.io/market/lab/app/)에서 열었을 때만 맨 위에 띠 한 줄.
@@ -125,5 +125,5 @@ __bk(108);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add); else add();
 })();
 ;
-__bk(109);
+__bk(110);
 __be(10);
