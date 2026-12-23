@@ -1,5 +1,68 @@
-=== src/lab/k1211_shelter.py 2026-12-23 00:39:09 KST
-/tmp/tmp.1zs3gjACLn/r/src/lab/k1211_shelter.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  R = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "ok": False, "steps": []}
-{"at": "2026-12-23 00:39 UTC", "ok": true, "steps": [["clone", 0, "Cloning into '/tmp/ch_shelter_clone'...\n"], ["sparse", 0, ""]], "free_gb": 41.7, "sha": "42e74d5", "files": 1847, "mb": 104.0, "ver": "20261222h"}
+=== src/lab/k1223_pull.py 2026-12-23 07:42:10 KST
+받음 40 / 295 → 40
+받음 80 / 295 → 80
+받음 120 / 295 → 120
+받음 160 / 295 → 160
+받음 200 / 295 → 200
+받음 240 / 295 → 240
+받음 280 / 295 → 279
+받음 295 / 295 → 293
+kr 끝
+받음 40 / 181 → 40
+받음 80 / 181 → 80
+받음 120 / 181 → 120
+받음 160 / 181 → 160
+받음 181 / 181 → 181
+us 끝
+kr 고르기 alhi {'n': 319, 'ex': 1.33, 'med': 0.3, 'win': 51, 'bad10': -8.6, 't': -0.25} | 60 {'n': 319, 'ex': 5.28, 'med': 1.94, 'win': 55, 'bad10': -13.6, 't': 2.02}
+kr 고르기 now {'n': 344, 'ex': 0.11, 'med': -0.84, 'win': 45, 'bad10': -10.5, 't': -0.17} | 60 {'n': 344, 'ex': 3.32, 'med': 1.38, 'win': 53, 'bad10': -15.0, 't': 1.8}
+kr 고르기 near5 {'n': 286, 'ex': 0.62, 'med': -0.81, 'win': 46, 'bad10': -8.7, 't': 0.8} | 60 {'n': 286, 'ex': 3.2, 'med': -0.02, 'win': 50, 'bad10': -13.2, 't': 1.73}
+kr 고르기 near10 {'n': 323, 'ex': 0.77, 'med': -0.39, 'win': 46, 'bad10': -8.5, 't': 0.35} | 60 {'n': 323, 'ex': 2.92, 'med': 0.18, 'win': 51, 'bad10': -13.2, 't': 0.72}
+kr 고르기 near15 {'n': 326, 'ex': 0.63, 'med': -0.28, 'win': 48, 'bad10': -8.9, 't': -0.39} | 60 {'n': 326, 'ex': 2.84, 'med': 0.35, 'win': 52, 'bad10': -14.0, 't': 1.17}
+kr 고르기 near10hi {'n': 303, 'ex': -0.04, 'med': -0.45, 'win': 47, 'bad10': -8.3, 't': 0.2} | 60 {'n': 303, 'ex': 2.33, 'med': 0.29, 'win': 51, 'bad10': -13.3, 't': 0.87}
+kr 고르기 ne30 {'n': 318, 'ex': 0.77, 'med': 0.09, 'win': 50, 'bad10': -8.5, 't': 1.57} | 60 {'n': 318, 'ex': 4.6, 'med': 2.02, 'win': 55, 'bad10': -14.0, 't': 2.24}
+kr vs alhi now {'n': 319, 'diff': -1.44, 'better': 45} {'n': 132, 'diff': -1.85, 'better': 46} {'n': 187, 'diff': -1.14, 'better': 43} False
+kr vs alhi near5 {'n': 278, 'diff': -0.7, 'better': 45} {'n': 108, 'diff': -0.62, 'better': 47} {'n': 170, 'diff': -0.75, 'better': 44} False
+kr vs alhi near10 {'n': 313, 'diff': -0.65, 'better': 40} {'n': 127, 'diff': -1.23, 'better': 35} {'n': 186, 'diff': -0.26, 'better': 44} False
+kr vs alhi near15 {'n': 316, 'diff': -0.81, 'better': 37} {'n': 129, 'diff': -1.03, 'better': 33} {'n': 187, 'diff': -0.66, 'better': 40} False
+kr vs alhi near10hi {'n': 303, 'diff': -1.33, 'better': 37} {'n': 122, 'diff': -1.08, 'better': 34} {'n': 181, 'diff': -1.5, 'better': 39} False
+kr vs alhi ne30 {'n': 318, 'diff': -0.5, 'better': 15} {'n': 131, 'diff': -0.07, 'better': 15} {'n': 187, 'diff': -0.8, 'better': 15} False
+kr vs now alhi {'n': 319, 'diff': 1.44, 'better': 52} {'n': 132, 'diff': 1.85, 'better': 52} {'n': 187, 'diff': 1.14, 'better': 51} True
+kr vs now near5 {'n': 286, 'diff': 0.53, 'better': 49} {'n': 114, 'diff': 0.78, 'better': 46} {'n': 172, 'diff': 0.36, 'better': 50} False
+kr vs now near10 {'n': 323, 'diff': 0.6, 'better': 50} {'n': 135, 'diff': 0.24, 'better': 50} {'n': 188, 'diff': 0.87, 'better': 50} False
+kr vs now near15 {'n': 326, 'diff': 0.49, 'better': 49} {'n': 137, 'diff': 0.52, 'better': 48} {'n': 189, 'diff': 0.47, 'better': 50} False
+kr vs now near10hi {'n': 303, 'diff': -0.12, 'better': 51} {'n': 122, 'diff': 0.03, 'better': 52} {'n': 181, 'diff': -0.21, 'better': 51} False
+kr vs now ne30 {'n': 318, 'diff': 0.94, 'better': 51} {'n': 131, 'diff': 1.8, 'better': 54} {'n': 187, 'diff': 0.34, 'better': 49} True
+kr 거리 50일선 위 0~10% {'n': 304, 'ex': -0.08, 'med': -0.3, 'win': 46, 'bad10': -6.9, 't': 1.06} | 60 {'n': 304, 'ex': 2.25, 'med': 0.68, 'win': 55, 'bad10': -10.4, 't': 2.9}
+kr 거리 10~20% {'n': 250, 'ex': 1.0, 'med': -0.2, 'win': 49, 'bad10': -7.5, 't': 0.43} | 60 {'n': 250, 'ex': 4.34, 'med': 2.35, 'win': 58, 'bad10': -13.0, 't': 2.36}
+kr 거리 20~50% {'n': 186, 'ex': 1.82, 'med': 0.18, 'win': 51, 'bad10': -11.6, 't': 1.36} | 60 {'n': 186, 'ex': 7.17, 'med': 2.26, 'win': 55, 'bad10': -16.8, 't': 2.28}
+kr 거리 50% 넘게 {'n': 37, 'ex': 2.64, 'med': -0.52, 'win': 49, 'bad10': -22.4, 't': 0.36} | 60 {'n': 37, 'ex': 10.15, 'med': -5.76, 'win': 43, 'bad10': -25.8, 't': 1.14}
+kr 기다리기 {'now': {'all': {'n': 707, 'ex': 9.08, 'med': 3.3, 'win': 56, 'bad10': -19.5, 't': 3.11}, 'bear': {'n': 185, 'ex': 9.15, 'med': 2.82, 'win': 56, 'bad10': -17.2, 't': 1.7}, 'reb': {'n': 82, 'ex': 12.16, 'med': 6.06, 'win': 59, 'bad10': -19.6, 't': 2.21}, 'bear_a': {'n': 77, 'ex': 6.91, 'med': 2.1, 'win': 53, 'bad10': -20.5, 't': 0.15}, 'bear_b': {'n': 108, 'ex': 10.74, 'med': 4.63, 'win': 58, 'bad10': -16.4, 't': 1.38}, 'bull': {'n': 522, 'ex': 9.06, 'med': 3.57, 'win': 56, 'bad10': -19.7, 't': 3.1}}, 'wait': {'all': {'n': 707, 'ex': 3.76, 'med': 0.0, 'win': 39, 'bad10': -12.7, 't': 2.38}, 'bear': {'n': 185, 'ex': 5.02, 'med': 0.0, 'win': 39, 'bad10': -11.7, 't': 0.79}, 'reb': {'n': 82, 'ex': 5.02, 'med': 0.0, 'win': 34, 'bad10': -13.1, 't': 2.64}, 'bear_a': {'n': 77, 'ex': 4.17, 'med': 0.0, 'win': 44, 'bad10': -10.3, 't': -0.3}, 'bear_b': {'n': 108, 'ex': 5.62, 'med': 0.0, 'win': 35, 'bad10': -11.6, 't': 0.88}, 'bull': {'n': 522, 'ex': 3.32, 'med': 0.0, 'win': 39, 'bad10': -12.8, 't': 2.61}}, 'tried': 1395, 'came': 771, 'vs': {'bear': {'n': 185, 'diff': -4.13, 'better': 62}, 'bear_a': {'n': 77, 'diff': -2.74, 'better': 65}, 'bear_b': {'n': 108, 'diff': -5.12, 'better': 59}, 'reb': {'n': 82, 'diff': -7.14, 'better': 56}, 'bull': {'n': 522, 'diff': -5.74, 'better': 56}, 'all': {'n': 707, 'diff': -5.32, 'better': 57}}} {'med': 14.5, 'p90': 31.2, 'over20': 31}
+us 고르기 alhi {'n': 202, 'ex': -0.64, 'med': -0.23, 'win': 49, 'bad10': -10.5, 't': -1.83} | 60 {'n': 202, 'ex': 2.3, 'med': 0.79, 'win': 52, 'bad10': -12.8, 't': 0.44}
+us 고르기 now {'n': 216, 'ex': 0.04, 'med': 0.07, 'win': 50, 'bad10': -11.6, 't': -0.34} | 60 {'n': 216, 'ex': 4.61, 'med': 2.24, 'win': 55, 'bad10': -16.0, 't': 2.43}
+us 고르기 near5 {'n': 175, 'ex': -0.23, 'med': -0.8, 'win': 40, 'bad10': -7.4, 't': -0.63} | 60 {'n': 175, 'ex': 0.08, 'med': -0.48, 'win': 47, 'bad10': -12.0, 't': -0.32}
+us 고르기 near10 {'n': 197, 'ex': -0.78, 'med': -0.98, 'win': 43, 'bad10': -8.9, 't': -1.73} | 60 {'n': 197, 'ex': -0.67, 'med': -0.9, 'win': 47, 'bad10': -13.9, 't': -0.81}
+us 고르기 near15 {'n': 204, 'ex': -0.87, 'med': -0.99, 'win': 41, 'bad10': -9.6, 't': 0.51} | 60 {'n': 204, 'ex': 0.23, 'med': 0.09, 'win': 50, 'bad10': -13.7, 't': 0.31}
+us 고르기 near10hi {'n': 188, 'ex': -0.86, 'med': -0.92, 'win': 44, 'bad10': -8.7, 't': -1.46} | 60 {'n': 188, 'ex': -0.46, 'med': -0.89, 'win': 47, 'bad10': -13.4, 't': -0.18}
+us 고르기 ne30 {'n': 202, 'ex': -0.82, 'med': -0.58, 'win': 47, 'bad10': -9.9, 't': -2.31} | 60 {'n': 202, 'ex': 1.26, 'med': -0.05, 'win': 50, 'bad10': -13.4, 't': -0.76}
+us vs alhi now {'n': 202, 'diff': 0.86, 'better': 50} {'n': 114, 'diff': 1.23, 'better': 46} {'n': 88, 'diff': 0.38, 'better': 55} True
+us vs alhi near5 {'n': 172, 'diff': -0.14, 'better': 46} {'n': 97, 'diff': -0.28, 'better': 39} {'n': 75, 'diff': 0.04, 'better': 55} False
+us vs alhi near10 {'n': 194, 'diff': -0.39, 'better': 38} {'n': 109, 'diff': -0.82, 'better': 32} {'n': 85, 'diff': 0.17, 'better': 45} False
+us vs alhi near15 {'n': 201, 'diff': -0.18, 'better': 31} {'n': 113, 'diff': -0.54, 'better': 26} {'n': 88, 'diff': 0.28, 'better': 38} False
+us vs alhi near10hi {'n': 188, 'diff': -0.6, 'better': 27} {'n': 103, 'diff': -0.94, 'better': 23} {'n': 85, 'diff': -0.19, 'better': 32} False
+us vs alhi ne30 {'n': 202, 'diff': -0.18, 'better': 5} {'n': 114, 'diff': -0.1, 'better': 1} {'n': 88, 'diff': -0.27, 'better': 10} False
+us vs now alhi {'n': 202, 'diff': -0.86, 'better': 46} {'n': 114, 'diff': -1.23, 'better': 48} {'n': 88, 'diff': -0.38, 'better': 42} False
+us vs now near5 {'n': 175, 'diff': -0.37, 'better': 50} {'n': 100, 'diff': 0.01, 'better': 53} {'n': 75, 'diff': -0.87, 'better': 45} False
+us vs now near10 {'n': 197, 'diff': -0.99, 'better': 46} {'n': 112, 'diff': -1.44, 'better': 45} {'n': 85, 'diff': -0.39, 'better': 47} False
+us vs now near15 {'n': 204, 'diff': -1.08, 'better': 49} {'n': 116, 'diff': -1.83, 'better': 47} {'n': 88, 'diff': -0.11, 'better': 51} False
+us vs now near10hi {'n': 188, 'diff': -0.55, 'better': 44} {'n': 103, 'diff': -0.39, 'better': 43} {'n': 85, 'diff': -0.74, 'better': 46} False
+us vs now ne30 {'n': 202, 'diff': -1.03, 'better': 45} {'n': 114, 'diff': -1.33, 'better': 46} {'n': 88, 'diff': -0.65, 'better': 43} False
+us 거리 50일선 위 0~10% {'n': 189, 'ex': -0.89, 'med': -0.45, 'win': 43, 'bad10': -7.8, 't': -1.52} | 60 {'n': 189, 'ex': -0.72, 'med': -1.34, 'win': 44, 'bad10': -11.0, 't': -0.68}
+us 거리 10~20% {'n': 137, 'ex': -0.3, 'med': 0.49, 'win': 55, 'bad10': -10.5, 't': -1.01} | 60 {'n': 137, 'ex': 1.99, 'med': 0.47, 'win': 52, 'bad10': -16.5, 't': 0.67}
+us 거리 20~50% {'n': 65, 'ex': 0.77, 'med': 0.92, 'win': 55, 'bad10': -14.2, 't': -0.35} | 60 {'n': 65, 'ex': 9.36, 'med': 7.77, 'win': 68, 'bad10': -15.5, 't': 1.13}
+us 거리 50% 넘게 {'n': 5, 'ex': -2.52, 'med': -22.71, 'win': 40, 'bad10': -28.2, 't': None} | 60 {'n': 5, 'ex': 14.94, 'med': 3.4, 'win': 60, 'bad10': -16.9, 't': None}
+us 기다리기 {'now': {'all': {'n': 598, 'ex': 9.12, 'med': 4.39, 'win': 58, 'bad10': -21.3, 't': 3.66}, 'bear': {'n': 64, 'ex': 11.5, 'med': 9.81, 'win': 69, 'bad10': -15.6, 't': 1.36}, 'reb': {'n': 33, 'ex': 17.23, 'med': 13.26, 'win': 79, 'bad10': -14.1, 't': 3.08}, 'bear_a': {'n': 23, 'ex': 3.67, 'med': 4.46, 'win': 57, 'bad10': -19.6, 't': -0.56}, 'bear_b': {'n': 41, 'ex': 15.89, 'med': 12.39, 'win': 76, 'bad10': -10.3, 't': 1.78}, 'bull': {'n': 534, 'ex': 8.83, 'med': 3.92, 'win': 57, 'bad10': -21.9, 't': 2.66}}, 'wait': {'all': {'n': 598, 'ex': 4.2, 'med': 0.0, 'win': 37, 'bad10': -11.1, 't': 2.41}, 'bear': {'n': 64, 'ex': 1.74, 'med': 0.0, 'win': 36, 'bad10': -10.9, 't': 0.48}, 'reb': {'n': 33, 'ex': 2.11, 'med': 0.0, 'win': 30, 'bad10': -11.1, 't': 1.1}, 'bear_a': {'n': 23, 'ex': -0.62, 'med': 0.0, 'win': 35, 'bad10': -12.2, 't': -0.72}, 'bear_b': {'n': 41, 'ex': 3.06, 'med': 0.0, 'win': 37, 'bad10': -10.1, 't': 0.5}, 'bull': {'n': 534, 'ex': 4.5, 'med': 0.0, 'win': 37, 'bad10': -11.4, 't': 2.25}}, 'tried': 1024, 'came': 573, 'vs': {'bear': {'n': 64, 'diff': -9.76, 'better': 39}, 'bear_a': {'n': 23, 'diff': -4.29, 'better': 57}, 'bear_b': {'n': 41, 'diff': -12.83, 'better': 29}, 'reb': {'n': 33, 'diff': -15.12, 'better': 33}, 'bull': {'n': 534, 'diff': -4.34, 'better': 57}, 'all': {'n': 598, 'diff': -4.92, 'better': 55}}} {'med': 10.3, 'p90': 20.8, 'over20': 12}
+=== 끝 코드=0
+=== src/lab/k1223_probe.py 2026-12-23 07:43:28 KST
+{"at": "2026-12-23 16:43", "steps": {"ver": {"ok": true, "sec": 0.5, "v": {"yf": "1.8.0", "pd": "3.1.1", "py": "3.12.3"}}, "wiki": {"ok": true, "sec": 0.6, "v": {"code": 200, "kb": 559}}, "dl20": {"ok": true, "sec": 3.9, "v": {"n": 20, "rows": 5173, "cols_ok": 20}}, "eps5": {"ok": true, "sec": 4.3, "v": {"AAPL": [100, 1.6], "MSFT": [100, 0.6], "XOM": [100, 0.6], "JNJ": [100, 0.6], "GE": [100, 0.8]}}}, "done": true}
 === 끝 코드=0
