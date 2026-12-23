@@ -546,7 +546,7 @@ def html_full(R):
     # 2 금리 위치
     rc = R["rc"] or {}
     b2 = kpi_html(R)
-    b2 += '<div class="card"><h3>%s <small>%s</small></h3>%s%s</div>' % (esc(rc.get("title", R["rname"])), "출처: " + ("FRED·한국은행" if key == "ktb" else "미 재무부·야후" if key == "ust" else "ANBIMA·브라질 중앙은행"),
+    b2 += '<div class="card"><h3>%s <small>%s</small></h3>%s%s</div>' % (esc(rc.get("title", R["rname"])), "출처: " + ("FRED·한국은행" if key == "ktb" else "미 재무부·야후" if key == "ust" else "브라질 재무부(Tesouro Direto)" if rc.get("span") else "ANBIMA·브라질 중앙은행"),
                                                                     svg_line(rc, h=290, color=c, unit="%"), gauge(R["r_pos"], color=c))
     b2 += '<div class="card"><h3>읽는 법 <small>숫자를 쉬운 말로</small></h3><ul class="pt">%s</ul></div>' % "".join("<li>%s</li>" % esc(v) for v in (mk.get("view") or [])[:5])
     pages.append(page(R, 2, total, "① 지금 금리는 어디쯤", "높을 때 사면 이자를 오래 묶어 둠", b2))
