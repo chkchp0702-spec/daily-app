@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23 07:50",
+ "at": "2026-12-23 09:30",
  "cash2": 4.1,
  "markets": [
   {
@@ -11,33 +11,33 @@
    "ok": true,
    "staged": false,
    "anchor": "2026-11-12",
-   "asof": "2026-12-22",
+   "asof": "2026-12-23",
    "stock": 0,
    "cash": 100,
-   "next": "50일선(5,321) 위로 올라오면 주식",
+   "next": "50일선(5,306) 위로 올라오면 주식",
    "loo": {
-    "med": 12.2,
-    "worst": -42.6,
+    "med": 15.1,
+    "worst": -18.8,
     "beat_cash": 8,
     "n": 12
    },
-   "y2_med": 19.7,
-   "y2_worst": -18.3,
+   "y2_med": 20.0,
+   "y2_worst": -18.8,
    "beat_cash": 8,
    "n": 12,
-   "lump_med": -0.4,
+   "lump_med": -1.1,
    "lump_worst": -63.9,
    "fwd": {
     "more10": 10,
     "more_med": -29.6,
-    "y1_up": 6,
+    "y1_up": 5,
     "n": 12
    },
    "shape": "bubble",
    "shape_name": "거품 뒤 급락",
    "why": "같은 꼴 11번: 그 뒤 가운데값 51% 더 빠짐 · 지금 다 삼 2년 −7% · 50일선 회복 뒤 사기 +15%",
    "trough": -48.5,
-   "knn": "dca12"
+   "knn": "a50"
   },
   {
    "key": "kosdaq",
@@ -48,10 +48,10 @@
    "ok": true,
    "staged": false,
    "anchor": "2026-11-20",
-   "asof": "2026-12-22",
+   "asof": "2026-12-23",
    "stock": 75,
    "cash": 25,
-   "next": "200일선(905.3) 위로 올라오면 나머지 4분의 1도 주식",
+   "next": "200일선(904.1) 위로 올라오면 나머지 4분의 1도 주식",
    "loo": {
     "med": 36.5,
     "worst": -30.2,
@@ -85,21 +85,21 @@
    "ok": true,
    "staged": false,
    "anchor": "2026-11-20",
-   "asof": "2026-12-21",
-   "stock": 100,
-   "cash": 0,
-   "next": "50일선(61,341) 아래로 내려가면 현금",
+   "asof": "2026-12-23",
+   "stock": 0,
+   "cash": 100,
+   "next": "50일선(61,174) 위로 올라오면 주식",
    "loo": {
-    "med": 28.9,
-    "worst": 6.2,
-    "beat_cash": 12,
+    "med": 25.9,
+    "worst": -24.4,
+    "beat_cash": 9,
     "n": 12
    },
    "y2_med": 21.5,
-   "y2_worst": -4.0,
+   "y2_worst": -4.1,
    "beat_cash": 11,
    "n": 12,
-   "lump_med": 31.1,
+   "lump_med": 32.1,
    "lump_worst": -24.4,
    "fwd": {
     "more10": 7,
@@ -111,7 +111,7 @@
    "shape_name": "중간 하락",
    "why": "고점 −20~−40% 388+166달: 50일선 규칙이 「다 삼」과 평균은 같고 나쁜 경우 손실은 절반",
    "trough": -22.0,
-   "knn": "dca12"
+   "knn": "third"
   },
   {
    "key": "shanghai",
@@ -270,25 +270,25 @@
    "ok": true,
    "staged": false,
    "anchor": "2026-11-20",
-   "asof": "2026-12-22",
+   "asof": "2026-12-21",
    "stock": 0,
    "cash": 100,
-   "next": "200일선(7,385) 위로 올라오면 주식",
+   "next": "200일선(7,382) 위로 올라오면 주식",
    "loo": {
     "med": 6.7,
-    "worst": -20.5,
+    "worst": -24.7,
     "beat_cash": 6,
     "n": 12
    },
-   "y2_med": 13.9,
+   "y2_med": 13.8,
    "y2_worst": -10.6,
    "beat_cash": 10,
    "n": 12,
-   "lump_med": 10.7,
+   "lump_med": 9.1,
    "lump_worst": -42.5,
    "fwd": {
     "more10": 9,
-    "more_med": -15.3,
+    "more_med": -15.6,
     "y1_up": 7,
     "n": 12
    },
