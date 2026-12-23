@@ -183,7 +183,15 @@ def fit_market(P):
     P = P.copy()
     for f in FEATS:
         P[f] = P[f].replace([np.inf, -np.inf], np.nan)
-    last_day = P["date"].max()
+    # 12/23: 마지막 날에 종목 한두 개(또는 0개)만 값이 있으면(받는 시각에 따라 하루치가 덜 찬 날) 종목 0개 → 고래 원픽까지 멈춤
+    #        → 값이 다 찬 종목이 평소(최근 20일 중앙값)의 절반 넘는 가장 늦은 날을 「마지막 날」로
+    ok_n = P.dropna(subset=FEATS).groupby("date").size().sort_index()
+    if len(ok_n):
+        need = 0.5 * float(ok_n.iloc[-20:].median())
+        good = ok_n[ok_n >= need]
+        last_day = good.index.max() if len(good) else ok_n.index.max()
+    else:
+        last_day = P["date"].max()
     cur = P[P["date"] == last_day].dropna(subset=FEATS)
     dates = np.sort(P["date"].unique())
     cut = dates[-(HOLD + 6)] if len(dates) > HOLD + 30 else dates[len(dates) // 2]
@@ -653,6 +661,8 @@ def main():
     out = {"at": int(time.time() * 1000), "t": NOW.strftime("%m-%d %H:%M"), "markets": old,
            "note": "종목마다 2년 일봉으로 「내일 오름 · 5일 뒤 오름 · 5일 동안 시장보다 나음」을 로지스틱 회귀로 계산 · 섹터는 속한 종목의 시가총액 가중 평균 · AUC 는 마지막 60거래일(학습에서 뺀 구간) 검증, 0.5 = 동전. 검증이 약한 시장은 확률을 평소 쪽으로 눌러 보여 줌(순위는 그대로)."}
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    if whale and not whale.get("pick"):
+        print("🐋 원픽 후보 없음 — 지난 원픽 그대로 둠"); whale = None
     if whale:
         json.dump(whale, open(WOUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         p = whale["pick"]

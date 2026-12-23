@@ -198,12 +198,14 @@ def sweep(pg, url, tab, cap=45):
     pg.on("pageerror", lambda e: errs.append(str(e)[:120]))
     pg.goto(url, wait_until="domcontentloaded", timeout=45000); pg.wait_for_timeout(3000); settle(pg)
     n = pg.evaluate(LIST_JS, SEL)
+    # 🔧 12/23: 목록을 만든 뒤 앞 단추를 누르다 그 단추가 든 <details>(🫂 내 종목 묶음 등)가 접히면, 크기는 남지만 안 보이는 단추(글자 「」)를 눌러
+    #          「#home 누른 버튼이 튐: 「」 39→2008px」 가짜 경보 → 누르기 직전에도 보이는지(checkVisibility) 다시 봄
     for i in range(min(n, cap)):
         try:
             info = pg.evaluate(f"""(()=>{{var e=document.querySelector('[data-au="{i}"]'); if(!e||!e.isConnected) return null; e.scrollIntoView({{block:'center',behavior:'instant'}}); return 1}})()""")
             if not info: continue
             pg.wait_for_timeout(250)
-            info = pg.evaluate(f"""(()=>{{var e=document.querySelector('[data-au="{i}"]'); if(!e||!e.isConnected) return null; var r=e.getBoundingClientRect(); if(!r.width||!r.height) return null; return [Math.round(r.top),((e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,22).replace(/\\s+/g,' ')), document.body.innerHTML.length, !!e.closest('[data-j]')]}})()""")
+            info = pg.evaluate(f"""(()=>{{var e=document.querySelector('[data-au="{i}"]'); if(!e||!e.isConnected) return null; var r=e.getBoundingClientRect(); if(!r.width||!r.height||(e.checkVisibility&&!e.checkVisibility())) return null; return [Math.round(r.top),((e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,22).replace(/\\s+/g,' ')), document.body.innerHTML.length, !!e.closest('[data-j]')]}})()""")
             if not info: continue
             h0 = pg.evaluate("location.hash + '|' + history.length"); ne = len(errs)   # 🩺 10/30 history.length: #onepager 종목 단추(opShow)는 해시 그대로 pushState 로 리포트를 엶 — 이동이지 튐 아님
             top0 = pg.evaluate("((document.getElementById('main')||{}).innerText||'').slice(0,80)")
