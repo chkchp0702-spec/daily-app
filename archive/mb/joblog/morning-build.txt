@@ -1,12 +1,9 @@
-20261223T223705Z.log
+20261223T224806Z.log
 ▶ 검산 data/2026-12-24.json
 ⚔️ 1:1 대결 새로움 OK — 크리스 자카렐리 (노스라이트 자산운용 CIO) vs 케빈 워시 (연준 의장)
 
 🎯 예고 규칙: 통과
-
-💬 고객 질문 답(qa) 검산 — RULES 1-N:
-  ✗ ECB도 올리고 연준도 더 올린다는데, 산타 랠리는 오는 거예요?: 근거에 오늘 숫자가 거의 없음 — 3개 중 2개 이상은 숫자
-  → data 파일의 "qa" 를 고치세요 (양식: data/_template.json · 본보기: market/qa.json).
+💬 고객 질문 답 26개 OK
 항목                               입력                 수집                           차이         판정
 S&P500                           7,378              7,378 (4:15 PM EST)          -0         OK
 나스닥 / 美 반도체                      25,029             25,029 (4:15 PM EST)         +0         OK
@@ -18,4 +15,12 @@ series foreign_kospi 2026-12-23  206                206 (2026-12-23)            
 series us10y 2026-12-23          5.03               5.03 (2026-12-23)            +0.00      OK
 
 어긋남 0건 — 통과
-✗ 검산 불합격 — 리포트 안 만듦 (위 목록을 고쳐 다시 보내기 · 날짜 차이만 남았으면 only=force)
+집중: 사이버보안 / 혁신 성장 · 나라 1위 한국 · 성적 41/88
+▶ 리포트 만들기
+[Market_Strategy_Report_2026_12_24_AM] pages=8 p1:+203px p2:+207px p3:-9px p4:+21px p5:+156px p6:+257px p7:-150px p8:+45px
+  !! page 3: content bottom 3330 vs footer 3321 (여유 -9px < 40)
+  !! page 4: content bottom 4423 vs footer 4444 (여유 21px < 40)
+  !! page 7: content bottom 7961 vs footer 7811 (여유 -150px < 40)
+[Market_Strategy_Summary_2026_12_24_AM] pages=1 p1:+225px
+빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
+✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
