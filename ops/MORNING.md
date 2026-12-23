@@ -13,6 +13,19 @@
   - `inbox/msr/` 의 다른 칸(맨 위 = 두뇌, `_bt`, `_misc`)은 건드리지 않는다. `git add` 는 `inbox/msr/_morning` 만.
 - 이 세션에서 **돌리지 않는 것**(서버가 함): pip install · python -m src.* 전부 · playwright · 저장소 push. 서버 06:15 `fetch`(포트·킥·집중 포트·섹터·집중) 와 06:24 `morning-pre`(섹터·집중·킥 후보)가 아침마다 스스로 돈다.
 
+## 🧊 12/23 냉정 분석 12차 — 글 쓰는 법 고침 (사용자 「다 진행해」 · 매 회차 · 아래 3~4번의 옛 문장과 다르면 이 절이 먼저)
+근거: 프로젝트 문서 「🧊 냉정 분석 12차 — 아침 시황리포트 전체 점검 2026-12-23」. 숫자는 맞았지만 「그래서 뭘 하나」가 적고, 성적 나쁜 칸에 지면을 가장 많이 썼다.
+1. **🧭 섹터 비율은 얼린다** (RULES 1-E 🧊): 섹터 칸 실제 비중이 0%인 동안 ledger.sector_views pct 를 바꾸지 않는다 · 배지·행동 카드에 「🧭 a→b」를 내지 않는다(→ 1쪽 머리가 「오늘은 바꿀 것 없음」이 되게). 돈이 돌아온 뒤에도 하루 예고 결과로는 안 바꾸고 5~20거래일 증거로만. 3-C 3번의 「약함 이틀·집중 사흘」 규칙은 섹터 칸에 돈이 있을 때만.
+2. **예고(볼 것 3개)** (RULES 1-F 6번): 5~10거래일짜리(fcbase 인자 끝에 `"--days","5"`) 또는 그날 밤 일정에 건 조건부 예고를 먼저 · 새 예고는 내 확률 0.60 이상일 때만 · 날짜 안 온 예고는 「보류」로 이어 냄 · if_wrong 은 「어떤 판단·해설을 접나」(섹터 비율 변경 금지). 하루짜리 0.50~0.59 예고를 세 개 늘어놓지 않는다.
+3. **오늘 밤 일정 → 조건부 대응** (그날·다음 날 큰 지표·회의·실적이 있을 때 꼭): `schedule[].then` 과 `story.korea` 한 줄에 「이렇게 나오면 → 금리·선까지 거리·우리 규칙이 이렇게」를 두 갈래로 쓴다(예 「근원 PCE 0.2% 이하 → 금리 부담 덜고 S&P 200일선 시험 / 0.3% 이상 → 인상 걱정, 복귀 늦어짐」). 예상치는 archive/x/cal_week.json · 과거 빈도 숫자는 출처가 있을 때만(지어내지 않음).
+4. **「규칙이 지켜 준 것·놓친 것」 한 줄** — decision.reasons 첫째나 둘째 줄에 매일: `$M/market/history.csv` 종가로 계산. 🇰🇷 코스피 = bear.json markets[kospi].analog.anchor(규칙 채택일 · 지금 2026-11-12 종가 5,342.73)부터 지수 등락 · 🇺🇸 = ledger.skeleton.cut 의 half_at(12/9)·all_at(12/17) 종가부터 S&P 등락. 피한 낙폭이면 「피함」, 놓친 반등이면 「놓침」이라고 **둘 다 그대로** 쓴다(12/23 기준: 코스피 −3.2% 피함 · S&P 절반 +0.8%·나머지 +1.7% 놓침). 💼 vs S&P 는 「+0.24%p 앞섬/뒤짐」처럼 차이로.
+5. **1쪽은 PB가 그대로 읽을 수 있게**: one_liner 둘째 줄 = 「그래서 오늘 고객에게 할 말」 한 문장(은어·기호 없이). kick.so 도 고객 말투로. 💼⚡🎯🧭 를 처음 쓰는 자리엔 뜻을 붙인다(💼 기본 포트 · ⚡ 신호 종목 · 🎯 지수 집중 · 🧭 업종 의견) · 「down_all」「뼈대」 같은 안쪽 말은 리포트 글에 쓰지 않는다(「미국 주식 전부 현금」).
+6. **이야기를 먼저 지킨다**: story.lead 는 「무슨 일 → 왜 → 그래서」 세 문장 · counter 3개 유지. 쪽이 넘치면 줄이는 순서 = ① kpis change 의 곁가지 숫자 ② yesterday_grades.text ③ quotes ④ focus.why → **story.lead·kick·counter 는 마지막까지 남긴다**(지금까지는 거꾸로였음). kick rows 의 text 는 18자 안(그림에서 글자 겹침 — 12/23).
+7. **🎯 집중은 사실 정리**: leaders.title 이 「돈은 ○○」일 때 그 시장 주식 몫이 0%면 같은 문장에 「(규칙은 쉼 · 참고만)」을 붙인다 · leaders.so·focus.why 에 「담기·모아가기·매수」 낱말을 쓰지 않는다(「지켜볼 선」으로) · 주도라고 부르는 건 trend.json T·N 만.
+8. **배분표 한 목소리**: decision.reasons 포트 줄에 「지수 몫 0% · ⚡ 신호 종목 n%(kick.json hold 합계)」를 한 문장으로 밝힌다 — 「미국 주식 0%」라고만 쓰고 배분표에 종목이 나오는 일이 없게. allocation_note 에도 같은 말.
+9. **죽은 글 치우기**: scenario_desc 에 「0」 같은 빈 값을 쓰지 않는다(없으면 「새 재료 없음」) · 경우의 수 확률은 조건(conditions·jobs·금리 선)이 움직인 날만 바꾸고, 2주 넘게 그대로면 scenario_rule_note 에 「○/○부터 그대로 — 바꿀 조건: …」 · outside_today 엔 살아 있는 판정만 · candidates_signal 의 이름은 ledger.candidates 의 name 과 같게(안 맞으면 표가 빈다).
+10. 서버 프로그램을 고쳐야 하는 것(쪽 틀·그림 글자 겹침·요약본 줄 잘림·끝난 조건 줄·삼성/하이닉스 수집 값·대시보드 링크)은 이 작업이 못 고친다 — 보이면 missing 에 적지 말고 마지막 답변 「검산 메모」에만 한 줄.
+
 ## 1. 준비
 1. add_repo 로 chkchp0702-spec/daily-app 을 push 권한으로 붙이고 `git clone -q --depth 1 --filter=blob:none --sparse https://github.com/chkchp0702-spec/daily-app /home/claude/daily-app && git -C /home/claude/daily-app sparse-checkout set --no-cone /archive/mb/ /inbox/ /ops/ /archive/x/live_kr.json /archive/x/live_us_pre.json /archive/x/live_us.json /archive/x/flow_kr.json /archive/x/wl_live.json`. `M=/home/claude/daily-app/archive/mb`.
 2. `$M/_pulled.json` 의 at 이 30분보다 오래됐으면 위 live.yml 을 한 번 켜고 3~4분 뒤 pull. `$M/market/sectors.json`·`focus.json`·`kick_candidates.json` 이 오늘 아침 것이 아니면 manifest `{"jobs":[{"name":"morning-pre"}]}` 로 한 번 시키고(2~3분) live.yml 을 다시 켜 받는다. 그래도 낡았으면 있는 것으로 진행하고 그 사실을 적는다.
