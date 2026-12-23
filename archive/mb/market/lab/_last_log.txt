@@ -1,84 +1,36 @@
-=== src/lab/k1223_ebp.py 2026-12-23 12:27:10 KST
-000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
-399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
-$^HSTECH: possibly delisted; no timezone found
-
-1 Failed download:
-['^HSTECH']: possibly delisted; no timezone found
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
-$^HSTECH: possibly delisted; no timezone found
-
-1 Failed download:
-['^HSTECH']: possibly delisted; no timezone found
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
-skip {} t 34
-verdict {"score_pick": "E2", "score_main": false, "score_robust": {"dd16": false, "dd24": false, "lag3m": false, "w2": false, "w4": false}, "score_fake_rate": 0.01, "score_pass": false, "share_pick": "Tq_50", "share_front": false, "share_back": true, "share_robust": {"dd16": false, "dd24": false, "q48": false, "q72": false, "lag3m": false}, "share_fake_back_rate": 0.4, "share_pass": false, "mark_score": "❌", "mark_share": "🟡"}
-E1 {'front': {'n': 3008, 'years': 28, 'auc': 0.496, 'q': [55, 62, 47, 41, 63], 'diff': 8, 'base': 54}, 'back': {'n': 1423, 'years': 12, 'auc': 0.617, 'q': [19, 56, 68, 58, 53], 'diff': 34, 'base': 51}}
-E2 {'front': {'n': 3008, 'years': 28, 'auc': 0.518, 'q': [52, 47, 65, 48, 57], 'diff': 5, 'base': 54}, 'back': {'n': 1423, 'years': 12, 'auc': 0.449, 'q': [55, 57, 47, 47, 47], 'diff': -8, 'base': 51}}
-=== 끝 코드=0
-=== src/lab/k1130_shadow13.py 2026-12-23 12:27:44 KST
-000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
-399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
-$^HSTECH: possibly delisted; no timezone found
-
-1 Failed download:
-['^HSTECH']: possibly delisted; no timezone found
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^HSTECH"}}}
-$^HSTECH: possibly delisted; no timezone found
-
-1 Failed download:
-['^HSTECH']: possibly delisted; no timezone found
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-HSTECH.HK: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['HSTECH.HK']: Period 'max' is invalid, must be one of: 1d, 5d
-000688.SS: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['000688.SS']: Period 'max' is invalid, must be one of: 1d, 5d
-399006.SZ: Period 'max' is invalid, must be one of: 1d, 5d
-
-1 Failed download:
-['399006.SZ']: Period 'max' is invalid, must be one of: 1d, 5d
-$^HSTECH: No data found, symbol may be delisted
-
-1 Failed download:
-['^HSTECH']: No data found, symbol may be delisted
-rows 13 today {"kospi": {"d": "2026-12-23", "c": 5223.44, "dd": -42.7, "now": 0, "h63": 39, "h126": 17}, "kosdaq": {"d": "2026-12-23", "c": 740.53, "dd": -39.6, "now": 100, "h63": 43, "h126": 35}, "nikkei": {"d": "2026-12-23", "c": 60196.63, "dd": -16.8, "now": 0, "h63": 51, "h126": 29}, "shanghai": {"d": "2026-12-23", "c": 3578.63, "dd": -15.6, "now": 0, "h63": 50, "h126": 22}, "shenzhen": {"d": "2026-12-23", "c": 10437.29, "dd": -36.3, "now": 0, "h63": 61, "h126": 24}, "hsi": {"d": "2026-12-23", "c": 22593.49, "dd": -19.2, "now": 0, "h63": 42, "h126": 35}, "hscei": {"d": "2026-12-23", "c": 7706.27, "dd": -19.3, "now": 0, "h63": 44, "h126": 38}, "star50": {"d": "2026-12-23", "c": 1.32, "dd": -43.8, "now": 0, "h63": 48, "h126": 23}, "chinext": {"d": "2026-12-23", "c": 2.24, "dd": -49.0, "now": 0, "h63": 62, "h126": 36}, "hstech": {"d": "2026-12-23", "c": 3.52, "dd": -39.0, "now": 0, "h63": 56, "h126": 50}, "sox": {"d": "2026-12-21", "c": 10125.62, "dd": -30.8, "now": 100, "h63": 33, "h126": 12}, "sp500": {"d": "2026-12-21", "c": 7349.16, "dd": -6.0, "now": 0, "h63": null, "h126": null}, "nasdaq": {"d": "2026-12-21", "c": 27897.92, "dd": -10.7, "now": 0, "h63": null, "h126": null}}
-tally {'h63': {'hi': {'up': 0, 'n': 0}, 'lo': {'up': 0, 'n': 0}}, 'h126': {'hi': {'up': 0, 'n': 0}, 'lo': {'up': 0, 'n': 0}}} skip {}
-🇨🇳 국가대 그림자 2026-12-23 off ETF 거래량 nan 배 · 사건 0 · 채점 {'h63': {'on': {'up': 0, 'rebreak': 0, 'n': 0}, 'off': {'up': 0, 'rebreak': 0, 'n': 0}}, 'h126': {'on': {'up': 0, 'rebreak': 0, 'n': 0}, 'off': {'up': 0, 'rebreak': 0, 'n': 0}}}
-👻 g1·g8 그림자 2026-12-23 VIX g1 None {'kospi': (0, True), 'kosdaq': (0, True), 'nikkei': (0, False), 'shanghai': (0, False), 'shenzhen': (0, True), 'star50': (0, True), 'chinext': (0, True), 'hsi': (0, False), 'hscei': (0, False), 'hstech': (0, False), 'sox': (0, True), 'sp500': (0, False), 'nasdaq': (0, False)}
+=== src/lab/k1223_lssat.py 2026-12-23 14:51:10 KST
+CUR {'cagr': 13.99, 'mdd': -20.4, 'sharpe': 1.026, 'yrs': 9.9} S0 {'cagr': 13.99, 'mdd': -20.4, 'sharpe': 1.026, 'yrs': 9.9} 9
+0.1|126|LS|0.1|21 {'cagr': 12.85, 'mdd': -18.4, 'sharpe': 1.025, 'yrs': 9.9} 224.0 9
+0.1|126|LS|0.1|5 {'cagr': 12.94, 'mdd': -18.4, 'sharpe': 1.034, 'yrs': 9.9} 262.0 9
+0.1|126|LS|0.15|21 {'cagr': 12.84, 'mdd': -18.3, 'sharpe': 1.021, 'yrs': 9.9} 236.0 9
+0.1|126|LS|0.15|5 {'cagr': 12.92, 'mdd': -18.3, 'sharpe': 1.03, 'yrs': 9.9} 288.0 9
+0.1|126|LO|0.1|21 {'cagr': 13.14, 'mdd': -18.6, 'sharpe': 1.041, 'yrs': 9.9} 205.0 9
+0.1|126|LO|0.1|5 {'cagr': 13.19, 'mdd': -18.6, 'sharpe': 1.045, 'yrs': 9.9} 225.0 9
+0.1|126|LO|0.15|21 {'cagr': 13.24, 'mdd': -18.6, 'sharpe': 1.041, 'yrs': 9.9} 212.0 9
+0.1|126|LO|0.15|5 {'cagr': 13.28, 'mdd': -18.6, 'sharpe': 1.046, 'yrs': 9.9} 239.0 10
+0.1|252|LS|0.1|21 {'cagr': 12.92, 'mdd': -18.6, 'sharpe': 1.027, 'yrs': 9.9} 215.0 10
+0.1|252|LS|0.1|5 {'cagr': 12.99, 'mdd': -18.2, 'sharpe': 1.033, 'yrs': 9.9} 236.0 10
+0.1|252|LS|0.15|21 {'cagr': 12.93, 'mdd': -18.5, 'sharpe': 1.022, 'yrs': 9.9} 225.0 10
+0.1|252|LS|0.15|5 {'cagr': 13.0, 'mdd': -18.1, 'sharpe': 1.029, 'yrs': 9.9} 252.0 10
+0.1|252|LO|0.1|21 {'cagr': 13.19, 'mdd': -18.7, 'sharpe': 1.042, 'yrs': 9.9} 201.0 10
+0.1|252|LO|0.1|5 {'cagr': 13.22, 'mdd': -18.5, 'sharpe': 1.045, 'yrs': 9.9} 212.0 10
+0.1|252|LO|0.15|21 {'cagr': 13.29, 'mdd': -18.8, 'sharpe': 1.042, 'yrs': 9.9} 207.0 10
+0.1|252|LO|0.15|5 {'cagr': 13.32, 'mdd': -18.5, 'sharpe': 1.046, 'yrs': 9.9} 221.0 10
+0.2|126|LS|0.1|21 {'cagr': 11.71, 'mdd': -16.6, 'sharpe': 1.022, 'yrs': 9.9} 244.0 10
+0.2|126|LS|0.1|5 {'cagr': 11.88, 'mdd': -16.9, 'sharpe': 1.041, 'yrs': 9.9} 319.0 10
+0.2|126|LS|0.15|21 {'cagr': 11.69, 'mdd': -16.2, 'sharpe': 1.011, 'yrs': 9.9} 267.0 10
+0.2|126|LS|0.15|5 {'cagr': 11.85, 'mdd': -16.8, 'sharpe': 1.032, 'yrs': 9.9} 372.0 10
+0.2|126|LO|0.1|21 {'cagr': 12.29, 'mdd': -17.1, 'sharpe': 1.057, 'yrs': 9.9} 207.0 10
+0.2|126|LO|0.1|5 {'cagr': 12.38, 'mdd': -17.3, 'sharpe': 1.068, 'yrs': 9.9} 245.0 10
+0.2|126|LO|0.15|21 {'cagr': 12.49, 'mdd': -17.2, 'sharpe': 1.057, 'yrs': 9.9} 220.0 11
+0.2|126|LO|0.15|5 {'cagr': 12.58, 'mdd': -17.4, 'sharpe': 1.069, 'yrs': 9.9} 274.0 11
+0.2|252|LS|0.1|21 {'cagr': 11.86, 'mdd': -17.3, 'sharpe': 1.027, 'yrs': 9.9} 226.0 11
+0.2|252|LS|0.1|5 {'cagr': 12.0, 'mdd': -16.5, 'sharpe': 1.04, 'yrs': 9.9} 267.0 11
+0.2|252|LS|0.15|21 {'cagr': 11.87, 'mdd': -17.2, 'sharpe': 1.016, 'yrs': 9.9} 246.0 11
+0.2|252|LS|0.15|5 {'cagr': 12.0, 'mdd': -16.3, 'sharpe': 1.03, 'yrs': 9.9} 300.0 11
+0.2|252|LO|0.1|21 {'cagr': 12.38, 'mdd': -17.5, 'sharpe': 1.06, 'yrs': 9.9} 197.0 11
+0.2|252|LO|0.1|5 {'cagr': 12.44, 'mdd': -17.1, 'sharpe': 1.067, 'yrs': 9.9} 219.0 11
+0.2|252|LO|0.15|21 {'cagr': 12.6, 'mdd': -17.7, 'sharpe': 1.06, 'yrs': 9.9} 210.0 11
+0.2|252|LO|0.15|5 {'cagr': 12.65, 'mdd': -17.2, 'sharpe': 1.068, 'yrs': 9.9} 238.0 11
+S&P {'cagr': 14.42, 'mdd': -33.7, 'sharpe': 0.83, 'yrs': 9.9} | 지금 {'cagr': 13.99, 'mdd': -20.4, 'sharpe': 1.026, 'yrs': 9.9} | 고른 0.2|126|LS|0.15|5 {'cagr': 11.85, 'mdd': -16.8, 'sharpe': 1.032, 'yrs': 9.9} | maybe shake_ok False secs 12
 === 끝 코드=0
