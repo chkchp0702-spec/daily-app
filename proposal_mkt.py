@@ -96,9 +96,16 @@ def get(url, timeout=20):
         return resp.read().decode("utf-8", "replace")
 
 
+def month_last(xs):
+    m = {}
+    for d, v in xs or []:
+        m[d[:7]] = [d, v]
+    return [m[k] for k in sorted(m)]
+
+
 def sgs(code, years=3):
-    """브라질 중앙은행 시계열 (SGS) → [(date, value)]"""
-    a = (dt.date.today() - dt.timedelta(days=365 * years)).strftime("%d/%m/%Y")
+    """브라질 중앙은행 시계열 (SGS) → [(date, value)]  (날마다 자료는 한 번에 10년까지만 줌 → 10년이면 며칠 덜 물어봄)"""
+    a = (dt.date.today() - dt.timedelta(days=365 * years - (20 if years >= 10 else 0))).strftime("%d/%m/%Y")
     b = dt.date.today().strftime("%d/%m/%Y")
     j = json.loads(get(f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados?formato=json&dataInicial={a}&dataFinal={b}"))
     out = []
@@ -146,6 +153,7 @@ def macro(old):
     jobs = {
         "selic": lambda: sgs(432, 3),          # Selic 목표금리 (% 연)
         "ipca12": lambda: sgs(13522, 3),       # IPCA 12개월 물가 (%)
+        "selic10": lambda: month_last(sgs(432, 10)),   # 📈 12/23 Selic 10년 (달마다 마지막 값 — 장기 차트용)
         "f_selic": lambda: focus("Selic"),
         "f_fx": lambda: focus("Câmbio"),
         "f_ipca": lambda: focus("IPCA"),
@@ -783,6 +791,26 @@ def mkt_brl(P, M):
                 break
     if fx:
         charts.insert(1, {"title": "원/헤알 환율 · 1년", "unit": "원", "color": "#e6a817", "labels": [x[0] for x in fx[-260:]], "vals": fxv[-260:]})
+    # 📈 12/23 사용자 「브라질국채 금리·환율 차트는 장기(10년쯤)로」 — 보이는 차트는 10년(주마다 한 점), 1년 차트는 charts1y 로 남김(전망 보고서의 변동폭 계산용)
+    charts1y = list(charts)
+    LG = P.PR.get("brl_long") or {}
+    lr, lf, lu = LG.get("rate") or [], LG.get("fx") or [], LG.get("usdbrl") or []
+    s10 = M.get("selic10") or []
+
+    def yrs_of(h):
+        try:
+            return max(1, round((dt.date.fromisoformat(h[-1][0]) - dt.date.fromisoformat(h[0][0])).days / 365.25))
+        except Exception:
+            return 10
+
+    def long_chart(title, unit, col, h):
+        n = yrs_of(h)
+        return {"title": title.replace("10년", f"{n}년"), "unit": unit, "color": col, "span": f"{n}년", "labels": [x[0] for x in h], "vals": [x[1] for x in h]}
+    if len(lr) > 150 or len(lf) > 150:
+        c_rate = long_chart("브라질 장기 국채금리 · 10년 (가장 긴 NTN-F)", "%", "#22a06b", lr) if len(lr) > 150 else next((c for c in charts1y if "금리" in c["title"]), None)
+        c_fx = long_chart("원/헤알 환율 · 10년", "원", "#e6a817", lf) if len(lf) > 150 else next((c for c in charts1y if "환율" in c["title"]), None)
+        c_3 = long_chart("Selic 기준금리 · 10년", "%", "#1f9fb5", s10) if len(s10) > 60 else long_chart("헤알/달러 · 10년 (오르면 헤알 약세)", "", "#c98500", lu) if len(lu) > 150 else None
+        charts = [c for c in (c_rate, c_fx, c_3) if c]
     f_s, f_fx, f_i = M.get("f_selic"), M.get("f_fx"), M.get("f_ipca")
     y0 = str(P.NOW.year)
     y1 = str(P.NOW.year + 1)
@@ -807,11 +835,20 @@ def mkt_brl(P, M):
     if fxv:
         vol = (sum((math.log(fxv[i] / fxv[i - 1])) ** 2 for i in range(1, len(fxv))) / max(1, len(fxv) - 1)) ** 0.5 * math.sqrt(252) * 100
         view.append(f"원/헤알은 1년 새 {min(fxv):,.0f}~{max(fxv):,.0f}원을 오갔고 1년 변동성은 약 {vol:.0f}% — 금리가 높아도 환율로 크게 잃을 수 있어 자산의 10~20% 안에서만 권함")
+    if len(lf) > 150 and fxv:
+        lv = [x[1] for x in lf]
+        hi_i, lo_i = lv.index(max(lv)), lv.index(min(lv))
+        pos = round(100 * sum(1 for x in lv if x <= fxv[-1]) / len(lv))
+        view.append(f"길게 {yrs_of(lf)}년으로 보면 원/헤알은 가장 높을 때 {lv[hi_i]:,.0f}원({lf[hi_i][0][:7].replace('-', '.')}) · 가장 낮을 때 {lv[lo_i]:,.0f}원({lf[lo_i][0][:7].replace('-', '.')}) — 지금 {fxv[-1]:,.0f}원은 그 범위에서 아래부터 {pos}% 자리임 (낮을수록 헤알이 싼 편)")
+    if len(lr) > 150:
+        rv = [x[1] for x in lr]
+        pos = round(100 * sum(1 for x in rv if x <= rv[-1]) / len(rv))
+        view.append(f"브라질 장기 국채금리는 {yrs_of(lr)}년 동안 {min(rv):.1f}~{max(rv):.1f}% 사이를 오갔고 지금 {rv[-1]:.2f}%는 아래부터 {pos}% 자리임 — 높은 자리일수록 이자를 높게 묶어 두는 셈임")
     if f_fx and y1 in (f_fx.get("y") or {}) and ub:
         d = (f_fx["y"][y1] / ub[-1][1] - 1) * 100
         view.append(f"시장 전망(Focus 설문 중간값)은 내년 말 헤알/달러 {f_fx['y'][y1]:.2f} — 지금보다 헤알이 {abs(d):.1f}% " + ("약해질" if d > 0 else "강해질") + " 것으로 봄")
     view.append("한-브라질 조세협약으로 개인의 이자·매매차익·환차익이 비과세 → 금융소득종합과세 대상 고객에게 특히 큰 장점임")
-    return {"title": "브라질 금리·헤알화 시장 지금", "kpis": kp, "charts": charts[:3], "view": view,
+    return {"title": "브라질 금리·헤알화 시장 지금", "kpis": kp, "charts": charts[:3], "charts1y": charts1y[:3], "view": view,
             "outlook": {"title": "브라질 중앙은행 Focus 설문 — 시장 전망 중간값", "cols": ["항목", "지금", f"{y0}년 말", f"{y1}년 말"], "rows": out_rows,
                         "src": f"BCB Focus {f_fx.get('date') if f_fx else ''} · 원/헤알은 달러·원 {P.FX:,.0f}원 그대로 둔 단순 환산"} if out_rows else None,
             "curve": {"title": "NTN-F 만기별 금리 (ANBIMA)", "rows": [[a["mat"][:4], round(a["r"], 2)] for a in anb if a.get("code") == "NTN-F"]}}

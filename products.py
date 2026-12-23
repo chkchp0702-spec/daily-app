@@ -311,6 +311,123 @@ def tesouro_hist():
     return {TD_KIND[t][0] + " " + yr: [[d, v] for d, v in sorted(ser.items())] for t, (yr, ser) in pick.items()}
 
 
+# ───────── 📈 12/23 사용자 「브라질국채 금리·환율 차트는 장기(10년쯤)로」 — 상품·제안서·전망 보고서가 같이 씀 (P["brl_long"]) ─────────
+def week_last(pairs):
+    """날마다 [[날짜, 값]] → 주마다 마지막 값 (10년 치를 가볍게)"""
+    wk = {}
+    for d, v in sorted(pairs):
+        try:
+            y, w, _ = datetime.date.fromisoformat(d).isocalendar()
+        except Exception:
+            continue
+        wk[(y, w)] = [d, v]
+    return [wk[k] for k in sorted(wk)]
+
+
+def drop_spikes(pairs, lim=0.08, win=3):
+    """하루만 튀었다 돌아온 값(야후 환율에 가끔 있음)을 뺌 — 앞뒤 가운데값과 lim 넘게 다르면 버림. 마지막 5개는 그대로"""
+    out = []
+    for i, (d, v) in enumerate(pairs):
+        if i >= len(pairs) - 5:
+            out.append([d, v]); continue
+        w = sorted(x[1] for x in pairs[max(0, i - win):i + win + 1])
+        med = w[len(w) // 2]
+        if med and abs(v / med - 1) <= lim:
+            out.append([d, v])
+    return out
+
+
+def fx_long(sym, years=10):
+    """야후 환율 10년(날마다) — [[날짜, 값]]. 못 받으면 예외"""
+    import yfinance as yf
+    h = yf.download(sym, period=f"{years}y", interval="1d", progress=False, auto_adjust=False)
+    c = h["Close"].dropna()
+    if hasattr(c, "columns"):
+        c = c.iloc[:, 0]
+    out = [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in c.items() if float(v) > 0]
+    if len(out) < 1500:
+        raise RuntimeError(f"{sym} 10년 자료가 모자람({len(out)}개)")
+    return drop_spikes(out)
+
+
+def tesouro_long(years=10):
+    """브라질 장기 국채금리 10년 — Tesouro Transparente CSV 에서 날마다 「가장 만기가 긴 고정금리 이표채(NTN-F)」의 금리를 이어 붙임.
+       (한 종목은 10년 기록이 없음 — NTN-F 2037 은 2026-02 에 새로 나옴. 그래서 그때그때 가장 긴 것 = 약 10년물)"""
+    r = S.get("https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv", timeout=300, stream=True)
+    r.raise_for_status()
+    lim = datetime.date.today() - datetime.timedelta(days=365 * years + 10)
+    best = {}                      # 날짜 → (만기, 금리)
+    buf, older, stop = "", 0, False
+    for chunk in r.iter_content(262144, decode_unicode=False):
+        buf += chunk.decode("utf-8", "ignore")
+        lines = buf.split("\n"); buf = lines.pop()
+        for ln in lines:
+            c = ln.strip().split(";")
+            if len(c) < 5 or c[0] != "Tesouro Prefixado com Juros Semestrais":
+                continue
+            try:
+                d = datetime.datetime.strptime(c[2], "%d/%m/%Y").date()
+                m = datetime.datetime.strptime(c[1], "%d/%m/%Y").date()
+                v = float(c[3].replace(",", "."))
+            except Exception:
+                continue
+            if d < lim:
+                older += 1
+                if older > 3000:   # 파일은 최신이 위 — 옛 줄이 한참 이어지면 그만 읽음(순서가 조금 섞여 있어도 안전하게)
+                    stop = True; break
+                continue
+            if v <= 0 or v > 40 or (m - d).days < 365 * 4:
+                continue
+            k = d.isoformat()
+            if k not in best or m > best[k][0]:
+                best[k] = (m, v)
+        if stop:
+            break
+    out = [[d, round(best[d][1], 2)] for d in sorted(best)]
+    if len(out) < 1200:
+        raise RuntimeError(f"브라질 10년 금리 기록이 모자람({len(out)}개)")
+    return out
+
+
+def brl_long(P, old):
+    """주마다 한 점 · 10년: 원/헤알 · 헤알/달러 · 브라질 장기 국채금리. 큰 내려받기는 하루 한 번, 마지막 점은 돌 때마다 지금 값으로"""
+    today = datetime.datetime.now(KST).strftime("%Y-%m-%d")
+    L = dict(old.get("brl_long") or {})
+    if L.get("built") != today or not L.get("fx") or not L.get("rate"):
+        ok = True
+        try:
+            ub, uk = dict(fx_long("BRL=X")), dict(fx_long("KRW=X"))
+            fx = drop_spikes([[d, round(uk[d] / ub[d], 2)] for d in sorted(set(ub) & set(uk)) if ub[d]])
+            if len(fx) < 1500:
+                raise RuntimeError(f"원/헤알 10년 자료가 모자람({len(fx)}개)")
+            L["fx"], L["usdbrl"] = week_last(fx), week_last(sorted([d, v] for d, v in ub.items()))
+        except Exception as e:
+            ok = False; ERR.append(f"브라질 10년 환율: {str(e)[:160]}")
+        try:
+            L["rate"] = week_last(tesouro_long())
+            L["rate_name"] = "가장 긴 NTN-F"
+        except Exception as e:
+            ok = False; ERR.append(f"브라질 10년 금리: {str(e)[:160]}")
+        if ok:
+            L["built"] = today
+    # 마지막 점 = 지금 값 (1년 자료의 마지막과 같은 숫자가 되게)
+    def tip(key, ser):
+        a = L.get(key) or []
+        if not a or not ser:
+            return
+        d, v = ser[-1][0], ser[-1][1]
+        if d >= a[-1][0]:
+            same = datetime.date.fromisoformat(d).isocalendar()[:2] == datetime.date.fromisoformat(a[-1][0]).isocalendar()[:2]
+            L[key] = (a[:-1] if same else a) + [[d, v]]
+    B = P.get("brl") or {}
+    tip("fx", B.get("fx")); tip("usdbrl", B.get("usdbrl"))
+    th = P.get("td_hist") or {}
+    nf = sorted(k for k in th if k.startswith("NTN-F"))
+    if nf:
+        tip("rate", th[nf[-1]])
+    return L
+
+
 def get_url(u):
     for k in range(3):
         try:
@@ -755,6 +872,12 @@ def main():
     P["brl"] = {"fx": [[d, round(uk[d] / ub[d], 2)] for d in sorted(set(ub) & set(uk)) if ub[d]], "usdbrl": [[d, ub[d]] for d in sorted(ub)]}
     if not P["brl"]["fx"] and old.get("brl"):
         P["brl"] = old["brl"]
+    try:
+        P["brl_long"] = brl_long(P, old)
+        print("✓ brl_long", {k: len(v) for k, v in P["brl_long"].items() if isinstance(v, list)})
+    except Exception as e:
+        ERR.append(f"브라질 10년 차트: {str(e)[:160]}")
+        P["brl_long"] = old.get("brl_long")
     P["errors"] = ERR
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(P, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

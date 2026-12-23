@@ -311,12 +311,15 @@ def build(key, P, BL):
         sig_y = yearly_sigma(rc)
         fc = chart_by(form, "환율")
     else:
+        # 📈 12/23 사용자 「브라질국채 금리·환율 차트는 장기(10년쯤)로」 — 그림·「몇 % 높이」는 10년 차트(mkt.charts), 1년 변동폭 가정은 날마다 자료(mkt.charts1y)로
+        c1 = (form.get("mkt") or {}).get("charts1y") or (form.get("mkt") or {}).get("charts") or []
+        by1 = lambda w: next((c for c in c1 if w in c.get("title", "")), None)
         rc = chart_by(form, "NTN-F") or chart_by(form, "LTN")
-        sig_y = yearly_sigma(rc)
+        sig_y = yearly_sigma(by1("NTN-F") or by1("LTN") or (rc if not (rc or {}).get("span") else None))
         fc = chart_by(form, "환율")
     if key == "ust":
         rc = despike(rc, 0.6)   # 브라질은 실제로 크게 튀는 날이 있어 손대지 않음(변동폭만 위·아래 한도)
-    sig_fx = fx_sigma_pct(fc) if fc else None
+    sig_fx = fx_sigma_pct(by1("환율") or fc) if key == "brl" and fc else fx_sigma_pct(fc) if fc else None
     cap = {"ktb": (0.3, 0.9), "ust": (0.4, 1.1), "brl": (0.8, 2.0)}[key]
     if sig_y is not None:
         sig_y = max(cap[0], min(cap[1], sig_y))   # 자료 튐(하루 이상치)에 가정이 끌려가지 않게
@@ -353,7 +356,7 @@ def build(key, P, BL):
     else:
         verdict, vcol, vtag = "서두를 필요 없음", "#6b7280", "⚪"
     if key == "brl" and fx_pos is not None and fx_pos >= 80 and verdict == "담기 좋은 자리":
-        verdict, vcol, vtag = "나눠서 담기", "#d99a06", "🟡"   # 헤알이 1년 중 비싼 자리면 한 번에 사지 않음
+        verdict, vcol, vtag = "나눠서 담기", "#d99a06", "🟡"   # 헤알이 (차트 기간 중) 비싼 자리면 한 번에 사지 않음
     if key == "brl":
         hp = next((p.get("pct") for p in picks if p.get("cur") == "BRL"), 70)
         stance = "헤알 국채 %d · 달러표시 %d — 환율 충격을 달러로 나눠 받음" % (hp, 100 - hp) + (" · 한 번에 말고 나눠 사기" if (fx_pos or 0) >= 60 or up >= 45 else "")
@@ -367,11 +370,14 @@ def build(key, P, BL):
     if key == "ktb" and (rc or {}).get("labels"):
         rname += "(%d월 평균)" % int(str(rc["labels"][-1])[5:7])   # FRED 월 자료 — 한두 달 늦게 나옴
     span = {"ktb": "지난 10년", "ust": "지난 1년", "brl": "지난 1년"}[key]
+    if (rc or {}).get("span"):
+        span = "지난 " + rc["span"]
+    fspan = (fc or {}).get("span") or "1년"
     lvl = "" if r_pos is None else ("높은 편" if r_pos >= 60 else "중간쯤" if r_pos >= 35 else "낮은 편")
     top = max(S, key=lambda s: s["pct"]) if S else None
     s1 = "%s %s는 %s 중 %d%% 높이로 %s임." % (rname, f1(r_now, 2) + "%", span, r_pos or 0, lvl) if r_pos is not None else "%s %s임." % (rname, f1(r_now, 2) + "%")
     if key == "brl":
-        s2 = "원/헤알은 1년 범위의 %d%% 자리 — %s" % (fx_pos or 0, "헤알이 싼 편이라 들어가기 나쁘지 않지만, 시황이 「%s」 %d%%라 나눠 사는 게 좋음." % (top["label"], top["pct"]) if (fx_pos or 0) < 40 and top else "환율 부담이 있어 나눠 사는 게 좋음.")
+        s2 = "원/헤알은 %s 범위의 %d%% 자리 — %s" % (fspan, fx_pos or 0, "헤알이 싼 편이라 들어가기 나쁘지 않지만, 시황이 「%s」 %d%%라 나눠 사는 게 좋음." % (top["label"], top["pct"]) if (fx_pos or 0) < 40 and top else "환율 부담이 있어 나눠 사는 게 좋음.")
     elif key == "ust":
         s2 = "달러·원은 1년 범위의 %d%% 자리(%s) · 시황이 「%s」 %d%%라 %s." % (fx_pos or 0, "달러가 싼 편" if (fx_pos or 50) < 40 else "달러가 비싼 편" if (fx_pos or 50) > 70 else "중간", top["label"] if top else "–", top["pct"] if top else 0,
             "짧은 채권부터 담고 긴 채권은 금리가 더 오를 때 나눠 추가하는 게 좋음" if up >= 45 else "긴 채권까지 고루 담아도 됨")

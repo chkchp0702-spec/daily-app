@@ -1,6 +1,6 @@
 /* 📦 app.b02.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 2/10 (products.js … onepage.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "plus.js", "cpin.js", "onepage.js"],[4, 1068, 1300, 1665, 1727, 1864, 2066, 2168]);
+__bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "plus.js", "cpin.js", "onepage.js"],[4, 1078, 1310, 1675, 1737, 1874, 2076, 2178]);
 /* ======== products.js ======== */
 /* CH Investing — 🛍️ 상품: 미래에셋증권이 지금 파는 채권 · 펀드 · ELS (archive/x/products.json, products.yml 하루 3번 · 🇧🇷 브라질 실시간 금리·달러채 archive/x/brl_live.json 평일 20분마다)
    10/16 사용자: 「상품 카테고리 — 국채·미국채·브라질국채 / 펀드·사모펀드(수익률 순위) / ELS — 하위 3개 · 기존 카테고리 형식과 비슷하게」
@@ -225,10 +225,20 @@ __bs(2,9,["products.js", "els_design.js", "extras.js", "burst.js", "usage.js", "
       } else if (T.length){
         h += card("만기별 브라질 국채 <span class='mut'>" + T.length + "개 · 브라질 재무부</span>", '<div class="pd-list">' + bs(T, "r").map(function(x){ return brow({code: x.code, kind: x.kind, mat: x.mat, pu: x.px, r: x.r, asof: x.asof}); }).join("") + '</div>');
       }
-      Object.keys(TH).forEach(function(nm){ var hh = hist(TH[nm], 260); if (hh.length > 5) h += card("브라질 국채 금리 · " + e(nm) + " <span class='mut'>1년 · 연 %</span>", line1(vals(hh), lbl(hh), {name: nm, color: "#d95926", h: 130})); });
-      h += card("헤알/원 환율 <span class='mut'>1년 · 원/달러 ÷ 헤알/달러</span>", (f.length > 5 ? line1(vals(f), lbl(f), {name: "헤알/원", color: "#199e70", h: 150}) : '<div class="spark-empty">자료 준비 중</div>') +
-          '<p class="note">지금 <b>' + (last ? fmt(last[1]) + "원" : "–") + '</b>' + (yr1 != null ? ' · 1년 ' + sg(yr1) : '') + '. 브라질국채 수익은 「채권 금리 + 환율」이라 헤알이 싸질 때 사면 환차익 몫이 커지고, 비쌀 때 사면 금리를 받아도 환손실이 더 클 수 있어요.</p>') +
-        card("헤알/달러 <span class='mut'>1년 · 숫자가 커지면 헤알 약세</span>", (ub.length > 5 ? line1(vals(ub), lbl(ub), {name: "헤알/달러", color: "#c98500", h: 120}) : '<div class="spark-empty">자료 준비 중</div>'));
+      /* 📈 12/23 사용자 「브라질국채 금리·환율 차트는 장기(10년쯤)로」 — D.brl_long(주마다 한 점 · 10년)이 있으면 그걸로, 없으면 예전 1년 차트 그대로 */
+      var LG = D.brl_long || {}, lr = LG.rate || [], lf = LG.fx || [], lu = LG.usdbrl || [];
+      var yrsOf = function(a){ return a.length > 1 ? Math.max(1, Math.round((new Date(a[a.length - 1][0]) - new Date(a[0][0])) / 864e5 / 365.25)) : 0; };
+      var posOf = function(a){ var v = a[a.length - 1][1], n = 0; a.forEach(function(x){ if (x[1] <= v) n++; }); return Math.round(n / a.length * 100); };
+      var hiLo = function(a){ var hi = a[0], lo = a[0]; a.forEach(function(x){ if (x[1] > hi[1]) hi = x; if (x[1] < lo[1]) lo = x; }); return [hi, lo]; };
+      var ym = function(d){ return String(d).slice(0, 7).replace("-", "."); };
+      if (lr.length > 150){ var rhl = hiLo(lr);
+        h += card("브라질 장기 국채금리 <span class='mut'>" + yrsOf(lr) + "년 · 가장 긴 NTN-F · 연 %</span>", line1(vals(lr), lbl(lr), {name: "장기 금리", color: "#d95926", h: 150}) +
+          '<p class="note">지금 <b>' + lr[lr.length - 1][1].toFixed(2) + '%</b> · ' + yrsOf(lr) + '년 범위 ' + rhl[1][1].toFixed(1) + '%(' + ym(rhl[1][0]) + ') ~ ' + rhl[0][1].toFixed(1) + '%(' + ym(rhl[0][0]) + ')의 아래부터 <b>' + posOf(lr) + '%</b> 자리예요. 한 종목은 10년 기록이 없어서 그때그때 가장 만기가 긴 이표채(NTN-F) 금리를 이어 붙였어요.</p>');
+      } else Object.keys(TH).forEach(function(nm){ var hh = hist(TH[nm], 260); if (hh.length > 5) h += card("브라질 국채 금리 · " + e(nm) + " <span class='mut'>1년 · 연 %</span>", line1(vals(hh), lbl(hh), {name: nm, color: "#d95926", h: 130})); });
+      var fL = lf.length > 150, fC = fL ? lf : f, fhl = fL ? hiLo(lf) : null;
+      h += card("헤알/원 환율 <span class='mut'>" + (fL ? yrsOf(lf) + "년" : "1년") + " · 원/달러 ÷ 헤알/달러</span>", (fC.length > 5 ? line1(vals(fC), lbl(fC), {name: "헤알/원", color: "#199e70", h: 150}) : '<div class="spark-empty">자료 준비 중</div>') +
+          '<p class="note">지금 <b>' + (last ? fmt(last[1]) + "원" : "–") + '</b>' + (yr1 != null ? ' · 1년 ' + sg(yr1) : '') + (fL ? ' · ' + yrsOf(lf) + '년 범위 ' + fmt(Math.round(fhl[1][1])) + '원(' + ym(fhl[1][0]) + ') ~ ' + fmt(Math.round(fhl[0][1])) + '원(' + ym(fhl[0][0]) + ')의 아래부터 <b>' + posOf(lf) + '%</b> 자리' : '') + '. 브라질국채 수익은 「채권 금리 + 환율」이라 헤알이 싸질 때 사면 환차익 몫이 커지고, 비쌀 때 사면 금리를 받아도 환손실이 더 클 수 있어요.</p>') +
+        card("헤알/달러 <span class='mut'>" + (lu.length > 150 ? yrsOf(lu) + "년" : "1년") + " · 숫자가 커지면 헤알 약세</span>", ((lu.length > 150 ? lu : ub).length > 5 ? line1(vals(lu.length > 150 ? lu : ub), lbl(lu.length > 150 ? lu : ub), {name: "헤알/달러", color: "#c98500", h: 120}) : '<div class="spark-empty">자료 준비 중</div>'));
       return h;
     }
     var o = bs((D.krw || []).filter(function(r){ return r.kind !== "국채"; }), "after");
