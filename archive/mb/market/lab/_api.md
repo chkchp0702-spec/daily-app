@@ -136,8 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1207_dualmom.json
-- market/lab/k1207_fixcheck.json
 - market/lab/k1207_leadback.json
 - market/lab/k1207_rulecard.json
 - market/lab/k1207_rulecard2.json
@@ -186,10 +184,12 @@
 - market/lab/k1222_pcr.json
 - market/lab/k1222_qqqgold.json
 - market/lab/k1222_trend.json
+- market/lab/k1223_egap.json
 - market/lab/k1223_p70.json
 - market/lab/k1223_probe.json
 - market/lab/k1223_pull.json
 - market/lab/k1223_spxeps2.json
+- market/lab/k1223_vote.json
 - market/lab/kr_flow_hist.json
 - market/lab/nt_shadow.json
 - market/lab/pick_shadow.json
