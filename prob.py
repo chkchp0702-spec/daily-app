@@ -1000,14 +1000,25 @@ def score(hist, H, res, vol=None):
         # 🩹 12/2 14시: 장중엔 야후 일봉의 「어제 봉」 종가가 잠깐 틀리게 옴(12/2 오전 일본 12/1 +0.47% → 0.0%, 중국 −0.58% → −0.0%, 홍콩 −0.22% → +0.23%)
         #   → 아침판 적중이 70~73% 로 잘못 보였음. 그 시장이 장중이면 이미 채점된 행은 건드리지 않고(마감 뒤 실행이 확정 종가로 다시 채점), 새 행만 채점.
         frz = x["mk"] in cut and x.get("r1") is not None and len(after) >= 1
+        # 🩹 12/24 14시: 장 밖에서도 야후 일봉이 「다음 날 봉」을 잠깐 빠뜨림(12/24 07~09시 미국 12/22 봉 없음 → 12/21 행이 12/23 종가로
+        #   −0.42% → +0.40% 로 다시 채점돼 아침판 미국 적중이 68% → 64% 로 잘못 보였음). 채점한 날짜(d1·d5)를 적어 두고,
+        #   그 날짜보다 늦은 봉이 첫 봉으로 오면(= 봉이 빠짐) 다시 채점하지 않음. 새 행도 다음 영업일 봉이 아니면 봉이 2개 이상 쌓일 때까지 기다림.
         if len(after) >= 1 and not frz:
+            d0_ = str(after.index[0].date())
+            if x.get("d1") and d0_ > x["d1"]:
+                frz = True
+            elif x.get("r1") is None and after.index[0] > pd.Timestamp(x["base_date"]) + pd.offsets.BDay(1) and len(after) < 2:
+                frz = True
+        if len(after) >= 1 and not frz:
+            x["d1"] = str(after.index[0].date())
             x["r1"] = r2((float(after.iloc[0]) / x["c0"] - 1) * 100); x["hit1"] = int((x["r1"] > 0) == (x["p1"] >= 0.5)); x["y1"] = int(x["r1"] > 0)
             if x.get("p1m") is not None:
                 x["hit1m"] = int((x["r1"] > 0) == (x["p1m"] >= 0.5))
         elif x.get("r1") is not None and x["mk"] in cut and x["base_date"] >= str((cut[x["mk"]] - pd.offsets.BDay(1)).date()):
-            for k_ in ("r1", "hit1", "y1", "hit1m"):          # 장중 값으로 굳은 어제 기준 행 → 마감 뒤 다시 채점
+            for k_ in ("r1", "hit1", "y1", "hit1m", "d1"):    # 장중 값으로 굳은 어제 기준 행 → 마감 뒤 다시 채점
                 x.pop(k_, None)
-        if len(after) >= 5 and not (frz and x.get("r5") is not None):
+        if len(after) >= 5 and not (frz and x.get("r5") is not None) and not (x.get("d5") and str(after.index[4].date()) > x["d5"]):
+            x["d5"] = str(after.index[4].date())
             x["r5"] = r2((float(after.iloc[4]) / x["c0"] - 1) * 100); x["hit5"] = int((x["r5"] > 0) == (x["p5"] >= 0.5)); x["y5"] = int(x["r5"] > 0)
     rows = rows[-2000:]
     hist["rows"] = rows
