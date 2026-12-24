@@ -15,14 +15,14 @@ FEE = 0.003; SPLIT = "2016-01-01"
 
 
 def _ix_kr(t): return "^KQ11" if t.endswith(".KQ") else "^KS11"
-def _ix_cnt(t): return "^HSI" if t.endswith(".HK") else "000300.SS"
+def _ix_cnt(t): return "^HSI" if t.endswith(".HK") else "000001.SS"   # 12/24 고침: 000300.SS 는 야후에서 안 받아짐 → 상해종합
 
 MK = {  # 이름 · 종목 · 종목별 견줄 지수 · 장 판정 지수
     "kr": ("🇰🇷 한국", sorted({t for v in K.KR.values() for t in v}), _ix_kr, "^KS11"),
     "us": ("🇺🇸 미국", sorted({t for v in K.US.values() for t in v}), (lambda t: "^GSPC"), "^GSPC"),
-    "cn": ("🇨🇳 중국 본토 대형주", CN, (lambda t: "000300.SS"), "000300.SS"),
+    "cn": ("🇨🇳 중국 본토 대형주", CN, (lambda t: "000001.SS"), "000001.SS"),
     "hk": ("🇭🇰 홍콩 대형주", HK, (lambda t: "^HSI"), "^HSI"),
-    "cnt": ("🇨🇳 중국 반도체·AI 인프라(사용자 목록)", CNT, _ix_cnt, "000300.SS"),
+    "cnt": ("🇨🇳 중국 반도체·AI 인프라(사용자 목록)", CNT, _ix_cnt, "000001.SS"),
     "jp": ("🇯🇵 일본 대형주", JP, (lambda t: "^N225"), "^N225"),
 }
 
