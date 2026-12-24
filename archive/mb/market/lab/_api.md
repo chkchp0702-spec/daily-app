@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1209_credit.json
 - market/lab/k1209_eqdial2.json
 - market/lab/k1209_floorev.json
 - market/lab/k1209_floorrob.json
@@ -185,6 +184,7 @@
 - market/lab/k1223_spxeps2.json
 - market/lab/k1223_vote.json
 - market/lab/k1224_chain.json
+- market/lab/k1224_cli.json
 - market/lab/k1224_cn.json
 - market/lab/k1224_dip.json
 - market/lab/k1224_mkt2.json
