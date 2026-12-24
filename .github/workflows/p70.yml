@@ -1,0 +1,31 @@
+name: p70
+# 🎯 12/24 「이 시장의 솔직한 확률」 — 지금 어느 조건인지(지수 200일선·50일선 위아래 · 폭 급반전 최근 6개월) 매일 계산 → archive/x/p70_state.json (돈·AI 안 씀)
+# 확률 숫자(archive/x/p70.json)는 서버 실험 요약이라 여기서 안 바꿈.
+on:
+  schedule:
+    - cron: "20 8 * * 1-5"     # KST 17:20 평일 (한국·중국·일본·홍콩 장 끝난 뒤)
+    - cron: "20 22 * * 1-5"    # KST 07:20 화~토 (미국 장 끝난 뒤)
+  push:
+    branches: [main]
+    paths: [p70_state.py, .github/workflows/p70.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: p70
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance pandas numpy
+      - name: 지금 조건
+        run: python -u p70_state.py
+      - name: 저장
+        run: |
+          [ -f archive/x/p70_state.json ] && bash scripts/push.sh "p70 $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/p70_state.json || echo "파일 없음 — 건너뜀"
