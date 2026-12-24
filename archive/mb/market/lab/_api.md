@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1208_eqdial.json
 - market/lab/k1208_kickbig.json
 - market/lab/k1208_kickbig2.json
 - market/lab/k1208_kickqqq.json
@@ -190,6 +189,7 @@
 - market/lab/k1223_pull.json
 - market/lab/k1223_spxeps2.json
 - market/lab/k1223_vote.json
+- market/lab/k1224_dip.json
 - market/lab/kr_flow_hist.json
 - market/lab/nt_shadow.json
 - market/lab/pick_shadow.json
