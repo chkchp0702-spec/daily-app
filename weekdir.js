@@ -22,11 +22,11 @@
       if (W.d2) on.push("S&P500 5일 " + sg(W.sp.chg5));
       if (W.d5) on.push("미 반도체 5일 " + sg(W.sox.chg5));
       return on.length
-        ? '<span class="wk-l up"><b>🌤 이번 주 위쪽 우세</b><small>' + on.join(" · ") + ' → 닮은 장(급등 뒤 급락)에서 5일 뒤 오른 비율 ' + (W.d2 ? "55~68%" : "54~59%") + ' · 평소 46~50%</small><em>한국에서만 검증 통과한 신호</em></span>'
+        ? '<span class="wk-l up"><b>🌤 이번 주 위쪽 우세</b><small>' + on.join(" · ") + ' → 비슷한 자리(크게 오른 뒤 급하게 빠진 장)에서 닷새 뒤 오른 날 100번 중 ' + (W.d2 ? "55~68" : "54~59") + '번 · 평소 46~50번</small><em>한국에서만 검증 통과한 신호</em></span>'
         : '<span class="wk-l"><b>⛅ 이번 주 신호 없음</b><small>S&P500 5일 ' + sg(W.sp.chg5) + ' · 미 반도체 5일 ' + sg(W.sox.chg5) + ' — 반반 쪽</small></span>';
     }
     if (!mk || !RG[mk.rg]) return "";
-    return '<span class="wk-l q">⛅ 이번 주 검증된 신호 없음 · 꼴 「' + RG[mk.rg] + '」 ' + sg(mk.dd) + ' · 이 꼴 평소 5일 뒤 오른 비율 ' + BASE[mk.rg] + '</span>';
+    return "";   // 🧊 12/24 냉정 분석 13차 — 「검증된 신호 없음」 줄이 13줄 중 11줄(화면 2장) → 신호가 켜진 시장에만 붙임 · 꺼진 시장 설명은 📄 시장 한 장(mkt1224.js)에 쉬운 말로
   }
   function paint(){
     if (!W || busy) return; busy = true;

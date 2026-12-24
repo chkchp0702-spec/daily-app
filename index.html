@@ -1803,7 +1803,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261223d";
+var APPV = "20261224a";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1892,14 +1892,14 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <!-- 📦 JS 묶음 (tools/bundle.py) — 아래 📦list 주석 안 목록 순서대로 합쳐 약 320KB 씩 나눈 조각들. 새 .js 는 목록에 줄을 넣고 python3 tools/bundle.py (push 때 Actions 가 자동으로도 돌림) -->
 <script defer src="app.b01.js?v=6650018bf8"></script>
 <script defer src="app.b02.js?v=556383e789"></script>
-<script defer src="app.b03.js?v=3d6e4e68ac"></script>
-<script defer src="app.b04.js?v=0ab97bf2d0"></script>
+<script defer src="app.b03.js?v=91d620d9d6"></script>
+<script defer src="app.b04.js?v=86993020d7"></script>
 <script defer src="app.b05.js?v=9cdf67f4e2"></script>
-<script defer src="app.b06.js?v=bce26c1c77"></script>
+<script defer src="app.b06.js?v=9a704434f5"></script>
 <script defer src="app.b07.js?v=295ab2ba9b"></script>
 <script defer src="app.b08.js?v=b43239cb93"></script>
-<script defer src="app.b09.js?v=42da0b30e7"></script>
-<script defer src="app.b10.js?v=76dc6bed03"></script>
+<script defer src="app.b09.js?v=4f0fed9c38"></script>
+<script defer src="app.b10.js?v=ad6bb33b0d"></script>
 <!--📦list
 <script defer src="views.js?v=38"></script>
 <script defer src="ixchart.js?v=8"></script>
@@ -1927,7 +1927,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="plus6.js?v=16"></script>
 <script defer src="plus7.js?v=5"></script>
 <script defer src="plus8.js?v=13"></script>
-<script defer src="gsearch.js?v=10"></script>
+<script defer src="gsearch.js?v=11"></script>
 <script defer src="brain.js?v=9"></script>
 <script defer src="feed.js?v=11"></script>
 <script defer src="push.js?v=6"></script>
@@ -1936,7 +1936,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="pdfx.js?v=9"></script>
 <script defer src="honest.js?v=1"></script>
 <script defer src="up10.js?v=30"></script>
-<script defer src="nav2.js?v=40"></script>
+<script defer src="nav2.js?v=41"></script>
 <script defer src="vvfix.js?v=2"></script>   <!· 📱 11/02 iOS 26 키보드 뒤 아래 탭 바·위 띠 떠 보임 바로잡기 ·>
 <script defer src="clamp.js?v=5"></script>
 <script defer src="ticker.js?v=3"></script>
@@ -1965,7 +1965,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="iconz.js?v=3"></script>   <!· 🔣 10/22 아이콘 풀이 ·>
 <script defer src="today.js?v=15"></script>   <!· 🏠 10/22 오늘 탭 10가지 ·>
 <script defer src="vidmap.js?v=7"></script>   <!· 🎬 조이 설명 영상 목록(자동 생성) ·>
-<script defer src="guide.js?v=37"></script>   <!· 🧒 10/22 꼬마 안내원 ·>
+<script defer src="guide.js?v=38"></script>   <!· 🧒 10/22 꼬마 안내원 ·>
 <script defer src="easy.js?v=5"></script>   <!· 🗣 10/28 쉬운 말 (끄기: localStorage easy=off) ·>
 <script defer src="habit.js?v=2"></script>   <!· 🏠 10/31 다시 오게: 홈 접기·1탭 예측·배지·운세 다리·장중 바뀐 것·이번 주 한 장·본 뒤 바뀐 것 ·>
 <script defer src="home2.js?v=23"></script>   <!· 🏠 10/31 오늘 v2 — 기본으로 켬 (예전 홈 ?home2=0) ·>
@@ -1996,7 +1996,7 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="ux1124b.js?v=1"></script>   <!· 🗺 11/24 A11/24-2 섹터 지도 기간 탭 — 점이 옛 자리→새 자리로 미끄러짐 · 꼬리 남김 (compass.js SECP 뒤) ·>
 <script defer src="say.js?v=22"></script>   <!· 🧮 11/30 A11/30-1 13곳 한 판(등락·주식 몫·바닥·이익% 한 줄 · 칸 머리로 줄 세움) · 🗣 11/24 오늘 첫 화면 한 목소리 — 원본 say.json 하나 · 한 문장+지수+주식 몫 3줄+보내기 · 예전 칸은 근거 줄로(순서만 CSS order) ·>
 <script defer src="pick.js?v=7"></script>   <!· 👀 12/2 오늘 눈여겨볼 종목 — ☕ 컵 돌파(시장 판정이 문) · 🪃 바닥 반등(검증 통과 시장만) · 접힌 한 줄 (say.js 뒤에 둘 것) ·>
-<script defer src="weekdir.js?v=3"></script>   <!· 🌤 12/3 이번 주 방향 — 🏁 경주의 코스피·코스닥 줄 밑 한 줄 (오라클 검증 k1203_alike2 B 통과 2칸 · 급등 뒤 급락 장일 때만 · 규칙 그대로) ·>
+<script defer src="weekdir.js?v=4"></script>   <!· 🌤 12/3 이번 주 방향 — 🏁 경주의 코스피·코스닥 줄 밑 한 줄 (오라클 검증 k1203_alike2 B 통과 2칸 · 급등 뒤 급락 장일 때만 · 규칙 그대로) ·>
 <!· 🧹 12/4 사용자 「이거 그냥 없애자 지저분하다」 — fan.js 끔 · <script defer src="fan.js?v=1"></script>    🪭 12/3 A12/3-1 지나온 후보 부채꼴 — 👀 목록 맨 위 · 앱 컵 신호가 실제로 간 길(perf_cup.json path) · 오늘 후보 굵은 선 (pick.js 뒤) ·>
 <!· 🧹 12/3 사용자 「오늘 바뀔 수 있는 거 빼자」 — dial.js 끔 · <script defer src="dial.js?v=1"></script>    🎚 12/2 A12/2-1 종가 다이얼 — 🚧 카드 안 −5~+5% 를 끌면 13곳이 다시 줄 서고 선 넘는 곳에 불 · 💰 100만원 다시 셈 (say.js 뒤 · window.__ezE)  ·>
 <script defer src="ux1207.js?v=1"></script>   <!· 👯 12/7 A12/7-1 같은 기초자산 형제 — 이자가 왜 다를까 (🟢 청약 중 맨 위 · els_design.js replayFor · 📨 두 개 비교 한 장) ·>
@@ -2009,7 +2009,8 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <script defer src="ux1221.js?v=1"></script>   <!· 🚥 12/21 A12/21-1 종목리포트 첫 줄 = 홈 깔때기 결론 한 문장 — plus3 「지금은 …」 줄을 바꿔 끼움 · 시장 몫(__ezE.grid) → 업종 20일 순위(pb1207 __fnSecOf) → 👀 컵·바닥 반등 · 누르면 🔻 새 돈이면 ·>
 <script defer src="ux1221b.js?v=1"></script>   <!· 🔒 12/21 A12/21-2 잠금 화면 = 오늘의 주문서 — ⚙️ 보기 설정 「🔒 잠금 화면」 → 미리보기·주소 복사·단축어 안내 (그림: lockshot.py · lock.yml 평일 08:20·16:15 → archive/lock) ·>
 <script defer src="ux1223.js?v=1"></script>   <!· ⚡🔍 12/23 A12/23-1 누르는 순간 찾아짐 — 검색 목록(idx.json)을 다듬은 채 폰 저장소(IndexedDB)에 · 첫 화면 뒤 쉬는 틈에 미리 꺼냄 · 20시간 지나면 뒤에서 새로 ·>
-<script defer src="split.js?v=3"></script>   <!· 🧩 12/02 오늘 화면 나누기 — 오늘·시장·종목 칸 ·>
+<script defer src="split.js?v=4"></script>   <!· 🧩 12/02 오늘 화면 나누기 — 오늘·시장·종목 칸 ·>
+<script defer src="mkt1224.js?v=1"></script>   <!· 🧊 12/24 냉정 분석 13차 「🌐 시장 탭」 — 오늘 시장 한 문장 · 🌙 릴레이 · 🗺 13곳 색 지도⇄표 · 📄 시장 한 장 · 📈 달라진 것 · 🌍 왜 움직였나 나라 탭 · 📨 세계 시장 한 장 (say.js·split.js 뒤 · window.__ezE · pb_today.json·trend.json·live_ix.json) ·>
 <script defer src="stab.js?v=2"></script>
 <script defer src="tm.js?v=1"></script>
 <script defer src="selfcheck.js?v=1"></script>

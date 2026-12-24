@@ -18,7 +18,7 @@
     pre(MKT_IN, R + " #sayhero") + "," + pre(MKT_OUT, R) + "," + pre(STK, R) + "," + R + " #mnqa{display:none!important}" +
     /* 🌐 시장: 오늘 위주 칸·종목 칸 숨김 · 모르는 새 칸도 숨김(아래 허용 목록만) */
     pre(".say-head,.ez-mix,.say-cta", RM + " #sayhero") + "," + pre("#hpgo,#x18home,#msbar,#mnwl,#mnwhy,#mnqa", RM) + "," +
-    RM + " > :not(#sayhero):not(#saylist):not(#mnbox):not(#ezmore):not(#hmbody):not(#ezhero):not(#jobmap):not(#ezrows):not(#mo19):not(#stabbar):not(.loading):not(.wow-sk):not(.hero){display:none!important}" +
+    RM + " > :not(#mk24):not(#sayhero):not(#saylist):not(#mnbox):not(#ezmore):not(#hmbody):not(#ezhero):not(#jobmap):not(#ezrows):not(#mo19):not(#stabbar):not(.loading):not(.wow-sk):not(.hero){display:none!important}" +
     /* 👀 종목: 종목 칸만 */
     RS + " > :not(#pickbox):not(#mnbox):not(#stabbar):not(.loading):not(.wow-sk):not(.hero){display:none!important}" +
     pre("#mncal,#mnqa", RS) + "{display:none!important}" +
@@ -73,7 +73,7 @@
   function autoOpen(){
     if (window.cur !== "home") return;
     var hp = window.__hp;
-    if (hp === "mkt") openOnce("ezg", "#sayhero .ezg-old[data-ezgopen]", function(b){ return b.classList.contains("on"); });
+    /* 🧊 12/24 냉정 분석 13차 — 🗺 13곳 지도(mkt1224.js)가 생겨 🧮 13곳 한 판을 저절로 펼치지 않음(5.8장 → 접힌 한 줄 · 누르면 그대로 열림) */
     if (hp === "stk"){
       openOnce("pk", "#pickbox .pk-h", function(b){ return b.classList.contains("on"); });
       mnOpen();
