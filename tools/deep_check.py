@@ -15,7 +15,7 @@ GLITCH = r",\s*,|·\s*·|\(\s*\)|,\s*$|%%|\+\s*[−-]\d|[−-]\s*\+\d"
 LINT_JS = r"""(a) => {
   const KNOWN = new Set(a.ids), main = document.getElementById('main'); if (!main) return {err: 'main 없음'};
   const W = document.documentElement.clientWidth, txt = main.innerText || '', out = {bad: [], ids: [], glitch: [], img: [], empty: [], dup: [], tiny: [], off: [], goto: [], anchors: []};
-  const vis = el => { const r = el.getBoundingClientRect(); if (!r.width || !r.height) return false; if (el.checkVisibility && !el.checkVisibility()) return false;   /* 🔧 12/1 접힌 <details>(☀️ 모닝 섹터 브리핑) 안 카드는 크기는 있지만 안 보임 — 「#sector 빈 카드 4개」 가짜 경보였음 */ const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity !== 0; };
+  const vis = el => { const r = el.getBoundingClientRect(); if (!r.width || !r.height) return false; if (el.checkVisibility && !el.checkVisibility({visibilityProperty:true})) return false;   /* 🔧 12/1 접힌 <details>(☀️ 모닝 섹터 브리핑) 안 카드는 크기는 있지만 안 보임 — 「#sector 빈 카드 4개」 가짜 경보였음 */ const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity !== 0; };
   (txt.match(new RegExp(a.bad, 'g')) || []).slice(0, 6).forEach(m => out.bad.push(m));
   // 영어 내부 이름 — 알려진 신호 이름(nh52·cust·earn…) 또는 snake_case 가 한글 화면에 그대로 (피드·검색 결과의 영어 기사 제목은 안 셈)
   if (!a.en) txt.split('\n').forEach(l => {
@@ -176,7 +176,10 @@ def facts(texts, src, now):
 SEL = "#main button, #main .fold, #main summary, #main [data-pf], #main [data-m], #main [data-f], #main [data-win], #main [data-bg], #main [data-cm], #main .chip[data-k], #main [data-goto]"
 # 🔧 11/12: 접힌 <details> 속 단추는 크롬에서 크기·위치가 그대로 잡혀(content-visibility) 「안 보이는 단추를 눌러 튐」 가짜 경보(🏠 ✕ 답 닫기 404→2125 · 📝 ▴ 접기 402→1227) → checkVisibility 로 보이는 것만 · 누른 뒤 숨으면 사라진 것
 # 🩹 12/11 다시 셀 때 옛 번호(data-au)를 안 지워서, 그사이 숨은 단추(3분→30분 바꾸면 숨는 아침 카드 「🛡 안정추구형」)가 같은 번호를 들고 남아 엉뚱한 단추를 잼 → 「0→7625px」 가짜 튐. 셀 때마다 옛 번호를 모두 지우고, 누르기 전 크기 0(숨음)이면 건너뜀
-LIST_JS = """(sel)=>{[].forEach.call(document.querySelectorAll('[data-au]'),function(e){e.removeAttribute('data-au')}); var a=[].slice.call(document.querySelectorAll(sel)).filter(function(e){var r=e.getBoundingClientRect();return r.width>0&&r.height>0&&(!e.checkVisibility||e.checkVisibility())&&!e.closest('a[href^=http]')&&!/공유|복사|📤|PDF|PPT|크게 보기|새 창|보내기|내려받|다운/.test(e.innerText||'');});
+# 🔧 12/24: 「#home 누른 버튼이 튐: 「」 39→418px」 — 진짜 원인: 검진(전체 메뉴 모드)이 「🔰 쉬운 화면으로 보기」(#ezpro)를 눌러 쉬운 화면 그림자(snap1216)가 저장됨
+#          → 다음 다시 열기 때 그림자를 띄우고 진짜 #main 을 visibility:hidden 으로 7초 숨김(전체 메뉴엔 걷는 신호가 없음) → 숨은 단추(글자 「」)를 누름.
+#          모드 바꾸기 단추는 안 누르고 · 보이는가 검사에 visibility 도 봄(checkVisibility 기본값은 visibility:hidden 을 못 봄). 사람 화면은 늘 쉬운 화면이라 영향 없음
+LIST_JS = """(sel)=>{[].forEach.call(document.querySelectorAll('[data-au]'),function(e){e.removeAttribute('data-au')}); var a=[].slice.call(document.querySelectorAll(sel)).filter(function(e){var r=e.getBoundingClientRect();return r.width>0&&r.height>0&&(!e.checkVisibility||e.checkVisibility({visibilityProperty:true}))&&e.id!=='ezpro'&&!e.closest('a[href^=http]')&&!/공유|복사|📤|PDF|PPT|크게 보기|새 창|보내기|내려받|다운/.test(e.innerText||'');});
   a.forEach(function(e,i){e.setAttribute('data-au',i)}); return a.length;}"""
 EXPAND = re.compile(r"보기 ▾|더 보기|펼치기|전체 보기|열기|▾|▸|추가|고치기|편집|✏️")   # 펼침·입력 칸 열기(그 칸으로 옮겨 감)는 정상
 
@@ -205,7 +208,7 @@ def sweep(pg, url, tab, cap=45):
             info = pg.evaluate(f"""(()=>{{var e=document.querySelector('[data-au="{i}"]'); if(!e||!e.isConnected) return null; e.scrollIntoView({{block:'center',behavior:'instant'}}); return 1}})()""")
             if not info: continue
             pg.wait_for_timeout(250)
-            info = pg.evaluate(f"""(()=>{{var e=document.querySelector('[data-au="{i}"]'); if(!e||!e.isConnected) return null; var r=e.getBoundingClientRect(); if(!r.width||!r.height||(e.checkVisibility&&!e.checkVisibility())) return null; return [Math.round(r.top),((e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,22).replace(/\\s+/g,' ')), document.body.innerHTML.length, !!e.closest('[data-j]')]}})()""")
+            info = pg.evaluate(f"""(()=>{{var e=document.querySelector('[data-au="{i}"]'); if(!e||!e.isConnected) return null; var r=e.getBoundingClientRect(); if(!r.width||!r.height||(e.checkVisibility&&!e.checkVisibility({{visibilityProperty:true}}))) return null; return [Math.round(r.top),((e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,22).replace(/\\s+/g,' ')), document.body.innerHTML.length, !!e.closest('[data-j]')]}})()""")
             if not info: continue
             h0 = pg.evaluate("location.hash + '|' + history.length"); ne = len(errs)   # 🩺 10/30 history.length: #onepager 종목 단추(opShow)는 해시 그대로 pushState 로 리포트를 엶 — 이동이지 튐 아님
             top0 = pg.evaluate("((document.getElementById('main')||{}).innerText||'').slice(0,80)")
@@ -216,7 +219,7 @@ def sweep(pg, url, tab, cap=45):
             top1 = pg.evaluate("((document.getElementById('main')||{}).innerText||'').slice(0,80)")
             if h1 != h0 or peek or info[3] or top1 != top0:   # 다른 화면으로 감(종목 화면 열기 등) — 튐 아님, 돌아와서 계속
                 pg.goto(url, wait_until="domcontentloaded", timeout=45000); pg.wait_for_timeout(2200); settle(pg); pg.evaluate(LIST_JS, SEL); continue
-            aft = pg.evaluate(f"""(()=>{{var e=document.querySelector('[data-au="{i}"]'); if(!e||!e.isConnected||!e.getClientRects().length||(e.checkVisibility&&!e.checkVisibility())) return [null, document.body.innerHTML.length]; return [Math.round(e.getBoundingClientRect().top), document.body.innerHTML.length]}})()""")
+            aft = pg.evaluate(f"""(()=>{{var e=document.querySelector('[data-au="{i}"]'); if(!e||!e.isConnected||!e.getClientRects().length||(e.checkVisibility&&!e.checkVisibility({{visibilityProperty:true}}))) return [null, document.body.innerHTML.length]; return [Math.round(e.getBoundingClientRect().top), document.body.innerHTML.length]}})()""")
             if aft[0] is not None and abs(aft[0] - info[0]) > 150 and not EXPAND.search(info[1]):
                 jumps.append(f"「{info[1]}」 {info[0]}→{aft[0]}px")
             if aft[0] is None: pg.evaluate(LIST_JS, SEL)   # 🔧 11/05: 사라진 단추(카드 맨 아래 「접기 ▴」 — 접히면 숨음)는 튐이 아님
