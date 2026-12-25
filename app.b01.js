@@ -2774,13 +2774,16 @@ __bk(7);
   /* ── #10 💬 고객 질문 (11/10 10개 → 11/11 20개 → 11/12 25개 = 기본 20 + 🔥 이슈 5) ── */
   /* 🔧 11/24 자가 업그레이드: 고객 질문 답(qa.json)의 근거·본문에 자료 파일 이름(daily-app live_kr·live_us_pre·flow_kr·wl_live)이 그대로 보이고
      카톡 복사에도 그대로 나가던 것 → 화면·복사 모두 한글 이름으로 (건강검진 「#home 영어 내부 이름 그대로: live_kr」) */
-  var QA_KO = [[/daily-app\s*/g, ""], [/\blive_kr\b/g, "앱 국장 실시간"], [/\blive_us_pre\b/g, "앱 미국·해외 시세"], [/\bflow_kr\b/g, "앱 수급"], [/\bwl_live\b/g, "앱 관심종목 시세"], [/\bprob\.json\b/g, "앱 확률"], [/\b([a-z]+_[a-z_]+)\.json\b/g, "앱 자료"]];
+  var QA_KO = [[/daily-app\s*/g, ""], [/\blive_kr\b/g, "앱 국장 실시간"], [/\blive_us_pre\b/g, "앱 미국·해외 시세"], [/\bflow_kr\b/g, "앱 수급"], [/\bwl_live\b/g, "앱 관심종목 시세"], [/\bprob\.json\b/g, "앱 확률"], [/\b([a-z]+_[a-z_]+)\.json\b/g, "앱 자료"],
+    /* 🔧 12/25 자가 업그레이드: 두뇌 점검 도구 이름(semi_fact 등 snake_case)이 고정 질문 답 괄호에 그대로 → 한글로 (건강검진 「#home·#mkt·#stk 영어 내부 이름 그대로: semi_fact」) */
+    [/\bsemi_fact\b/g, "반도체 시세 점검"], [/\blive_us\b/g, "앱 미국 시세"], [/\blive_cn\b/g, "앱 중국 시세"], [/\blive_ix\b/g, "앱 지수 시세"], [/\bbrl_live\b/g, "앱 브라질 시세"], [/\bfloor_check\b/g, "바닥 점검"], [/(^|[\s(·,])[a-z]{2,}(?:_[a-z0-9]+)+(?=[\s)·,]|$)/g, "$1앱 자료"]];
   function qaKo(v){
     if (typeof v === "string"){ QA_KO.forEach(function(x){ v = v.replace(x[0], x[1]); }); return v; }
     if (Array.isArray(v)) return v.map(qaKo);
     if (v && typeof v === "object"){ var o = {}; for (var k in v) o[k] = qaKo(v[k]); return o; }
     return v;
   }
+  window.qaKo = qaKo;
   var QD = null;
   function qload(){
     if (QD) return Promise.resolve(QD);
