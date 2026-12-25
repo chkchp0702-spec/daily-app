@@ -442,6 +442,43 @@ def ladder_now(H):
     return {"rows": L, "bt": v}
 
 
+# 📈 12/25 A12/25-1 — 종목리포트 1년 차트 배경 띠용: 13곳 지수의 최근 약 1년 종가 + 50일선(날짜 붙임)
+#   → archive/x/ix_band.json (종목리포트를 열 때만 앱 ux1225.js 가 읽음 · pb_today.json 은 그대로라 첫 화면 무게 안 늘어남)
+#   띠 = 「지수가 50일선 위/아래」 하나만 본 것 — 앱 규칙(🚥 줄)과 같지 않음(앱에 그렇게 적음)
+BAND = "archive/x/ix_band.json"
+
+
+def ix_band(H, now):
+    mk = {}
+    for k in MK13:
+        rows = H.get(k)
+        if not rows or len(rows) < 60:
+            continue
+        v = [float(x[1]) for x in rows]
+        ma = [None] * len(v)
+        s = 0.0
+        for i, x in enumerate(v):
+            s += x
+            if i >= 50:
+                s -= v[i - 50]
+            if i >= 49:
+                ma[i] = s / 50
+        rr = rows[-270:]
+        o = len(rows) - len(rr)
+        d0 = dt.date.fromisoformat(str(rr[0][0])[:10])
+        nd = 0 if max(v[-270:]) >= 1000 else 2
+        mk[k] = {"s": d0.isoformat(),
+                 "t": [(dt.date.fromisoformat(str(x[0])[:10]) - d0).days for x in rr],
+                 "c": [round(x[1], nd) if nd else round(x[1]) for x in rr],
+                 "m": [None if ma[o + i] is None else (round(ma[o + i], nd) if nd else round(ma[o + i])) for i in range(len(rr))]}
+    if len(mk) < 8:
+        return
+    with open(BAND, "w", encoding="utf-8") as f:
+        json.dump({"at": now.isoformat(timespec="seconds"), "note": "13곳 지수 종가·50일선(약 1년) — 종목리포트 1년 차트 배경 띠용 · 앱 규칙과 같지 않음", "mk": mk},
+                  f, ensure_ascii=False, separators=(",", ":"))
+    print("ix_band", len(mk), "곳")
+
+
 # ───────────────────────── 본체 ─────────────────────────
 def main():
     now = dt.datetime.now(KST)
@@ -523,6 +560,10 @@ def main():
             out["hist"], out["odd"], out["rg"] = hist, odd, rg_now
             out["hist_at"] = now.isoformat(timespec="seconds")
             out["bad"] = [k for k in list(YH) + list(TC) if k not in H]
+            try:
+                ix_band(H, now)
+            except Exception as e:
+                print("ix_band 실패", e)
 
         # ⛓ 사슬
         if H.get("kospi"):

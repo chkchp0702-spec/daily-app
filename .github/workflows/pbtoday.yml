@@ -32,4 +32,4 @@ jobs:
       - run: python strong_jp.py || true   # 🇯🇵 12/18 새 돈이면 — 쉬는 시장 일본의 센 업종·종목
       - run: python trend_pick.py || true   # 📈 12/22 추세 추종 — 나라마다 추세 주도 업종·종목(나침반 추세 칸에서 뽑음)
       - name: 저장
-        run: bash scripts/push.sh "pb_today $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/pb_today.json archive/x/funnel_log.json archive/x/strong_jp.json archive/x/trend.json
+        run: bash scripts/push.sh "pb_today $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/pb_today.json archive/x/ix_band.json archive/x/funnel_log.json archive/x/strong_jp.json archive/x/trend.json
