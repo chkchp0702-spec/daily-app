@@ -1,5 +1,5 @@
 {
- "fetched_kst": "2026-12-25 09:00",
+ "fetched_kst": "2026-12-25 10:00",
  "items": {
   "sp500": {
    "value": 7430.93,
@@ -17,10 +17,10 @@
    "prev": 25028.96,
    "change": 158.19,
    "change_pct": 0.63,
-   "asof_utc": "2026-12-24T14:30:00+00:00",
-   "asof_kst": "12/24 23:30",
-   "market_state": null,
-   "src": "Yahoo Finance ^IXIC",
+   "asof_utc": "2026-12-24T14:15:59.000-0500",
+   "asof_kst": "2:15 PM EST",
+   "market_state": "REG_MKT",
+   "src": "CNBC .IXIC",
    "name": "나스닥"
   },
   "dow": {
@@ -39,10 +39,10 @@
    "prev": 15.68,
    "change": -0.86,
    "change_pct": -5.48,
-   "asof_utc": "2026-12-24T13:15:00.000-0500",
-   "asof_kst": "1:15 PM EST",
-   "market_state": "REG_MKT",
-   "src": "CNBC .VIX",
+   "asof_utc": "2026-12-24T08:00:00+00:00",
+   "asof_kst": "12/24 17:00",
+   "market_state": null,
+   "src": "Yahoo Finance ^VIX",
    "name": "VIX"
   },
   "us10y": {
@@ -81,10 +81,10 @@
   "usdkrw": {
    "value": 1333.0,
    "prev": 1333.5,
-   "change": -0.5,
+   "change": -0.4,
    "change_pct": -0.03,
-   "asof_utc": "2026-12-24T18:49:00.000-0500",
-   "asof_kst": "6:49 PM EST",
+   "asof_utc": "2026-12-24T19:49:00.000-0500",
+   "asof_kst": "7:49 PM EST",
    "market_state": "REG_MKT",
    "src": "CNBC KRW=",
    "name": "달러/원"
@@ -105,8 +105,8 @@
    "prev": 81.29,
    "change": -0.66,
    "change_pct": -0.81,
-   "asof_utc": "2026-12-24T18:38:49.000-0500",
-   "asof_kst": "6:38 PM EST",
+   "asof_utc": "2026-12-24T19:06:34.000-0500",
+   "asof_kst": "7:06 PM EST",
    "market_state": "REG_MKT",
    "src": "CNBC @CL.1",
    "name": "WTI"
@@ -116,8 +116,8 @@
    "prev": 90.65,
    "change": -0.06,
    "change_pct": -0.07,
-   "asof_utc": "2026-12-24T20:00:00.000+0100",
-   "asof_kst": "8:00 PM BST",
+   "asof_utc": "2026-12-25T00:55:03.000+0100",
+   "asof_kst": "12:55 AM BST",
    "market_state": "REG_MKT",
    "src": "CNBC @LCO.1",
    "name": "브렌트"
@@ -127,8 +127,8 @@
    "prev": 3618.6,
    "change": 32.9,
    "change_pct": 0.91,
-   "asof_utc": "2026-12-24T18:38:49.000-0500",
-   "asof_kst": "6:38 PM EST",
+   "asof_utc": "2026-12-24T19:06:47.000-0500",
+   "asof_kst": "7:06 PM EST",
    "market_state": "REG_MKT",
    "src": "CNBC @GC.1",
    "name": "금"
@@ -193,10 +193,10 @@
    "prev": 140.81,
    "change": 1.02,
    "change_pct": 0.72,
-   "asof_utc": "2026-12-24T14:30:00+00:00",
-   "asof_kst": "12/24 23:30",
-   "market_state": null,
-   "src": "Yahoo Finance NVDA",
+   "asof_utc": "2026-12-24T13:00:00.000-0500",
+   "asof_kst": "1:00 PM EST",
+   "market_state": "POST_MKT",
+   "src": "CNBC NVDA",
    "name": "엔비디아"
   },
   "kbe": {
@@ -251,8 +251,8 @@
  },
  "errors": {
   "yahoo ^GSPC": "HTTP Error 429: Too Many Requests",
+  "yahoo ^IXIC": "HTTP Error 429: Too Many Requests",
   "yahoo ^DJI": "HTTP Error 429: Too Many Requests",
-  "yahoo ^VIX": "HTTP Error 429: Too Many Requests",
   "yahoo ^TNX": "HTTP Error 429: Too Many Requests",
   "yahoo ^TYX": "HTTP Error 429: Too Many Requests",
   "yahoo 2YY=F": "HTTP Error 429: Too Many Requests",
@@ -268,6 +268,7 @@
   "yahoo 000660.KS": "HTTP Error 429: Too Many Requests",
   "cnbc 000660-KR": "{'code': 3, 'symbol': '000660-KR'}",
   "yahoo MU": "HTTP Error 429: Too Many Requests",
+  "yahoo NVDA": "HTTP Error 429: Too Many Requests",
   "yahoo KBE": "HTTP Error 429: Too Many Requests",
   "yahoo TLT": "HTTP Error 429: Too Many Requests"
  }
