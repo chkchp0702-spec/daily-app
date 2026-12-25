@@ -1,5 +1,5 @@
 {
- "fetched_kst": "2026-12-25 16:00",
+ "fetched_kst": "2026-12-25 22:30",
  "items": {
   "sp500": {
    "value": 7430.93,
@@ -50,10 +50,10 @@
    "prev": 5.028,
    "change": 0.0,
    "change_pct": 0.0,
-   "asof_utc": "2026-12-24T14:30:00.000-0500",
-   "asof_kst": "2:30 PM EST",
-   "market_state": "REG_MKT",
-   "src": "CNBC US10Y",
+   "asof_utc": "2026-12-24T15:30:00+00:00",
+   "asof_kst": "12/25 00:30",
+   "market_state": null,
+   "src": "Yahoo Finance ^TNX",
    "name": "미 10년 금리"
   },
   "us30y": {
@@ -79,12 +79,12 @@
    "name": "미 2년 금리(선물)"
   },
   "usdkrw": {
-   "value": 1337.6,
-   "prev": 1333.4,
-   "change": 4.2,
-   "change_pct": 0.31,
-   "asof_utc": "2026-12-25T01:59:00.000-0500",
-   "asof_kst": "1:59 AM EST",
+   "value": 1342.2,
+   "prev": 1333.5,
+   "change": 8.7,
+   "change_pct": 0.65,
+   "asof_utc": "2026-12-25T08:10:00.000-0500",
+   "asof_kst": "8:10 AM EST",
    "market_state": "REG_MKT",
    "src": "CNBC KRW=",
    "name": "달러/원"
@@ -101,25 +101,25 @@
    "name": "달러지수"
   },
   "wti": {
-   "value": 80.63,
+   "value": 80.93,
    "prev": 81.29,
-   "change": -0.66,
-   "change_pct": -0.81,
-   "asof_utc": "2026-12-24",
-   "asof_kst": "12/24/26 EST",
-   "market_state": "REG_MKT",
-   "src": "CNBC @CL.1",
+   "change": -0.36,
+   "change_pct": -0.44,
+   "asof_utc": "2026-12-24T14:30:00+00:00",
+   "asof_kst": "12/24 23:30",
+   "market_state": null,
+   "src": "Yahoo Finance CL=F",
    "name": "WTI"
   },
   "brent": {
-   "value": 90.59,
+   "value": 90.8,
    "prev": 90.65,
-   "change": -0.06,
-   "change_pct": -0.07,
-   "asof_utc": "2026-12-26T00:55:03.000+0100",
-   "asof_kst": "12:55 AM BST",
-   "market_state": "REG_MKT",
-   "src": "CNBC @LCO.1",
+   "change": 0.15,
+   "change_pct": 0.17,
+   "asof_utc": "2026-12-24T14:30:00+00:00",
+   "asof_kst": "12/24 23:30",
+   "market_state": null,
+   "src": "Yahoo Finance BZ=F",
    "name": "브렌트"
   },
   "gold": {
@@ -182,10 +182,10 @@
    "prev": 771.03,
    "change": -10.84,
    "change_pct": -1.41,
-   "asof_utc": "2026-12-24",
-   "asof_kst": "12/24/26 EST",
-   "market_state": "POST_MKT",
-   "src": "CNBC MU",
+   "asof_utc": "2026-12-24T14:30:00+00:00",
+   "asof_kst": "12/24 23:30",
+   "market_state": null,
+   "src": "Yahoo Finance MU",
    "name": "마이크론"
   },
   "nvidia": {
@@ -254,13 +254,10 @@
   "yahoo ^IXIC": "HTTP Error 429: Too Many Requests",
   "yahoo ^DJI": "HTTP Error 429: Too Many Requests",
   "yahoo ^VIX": "HTTP Error 429: Too Many Requests",
-  "yahoo ^TNX": "HTTP Error 429: Too Many Requests",
   "yahoo ^TYX": "HTTP Error 429: Too Many Requests",
   "yahoo 2YY=F": "HTTP Error 429: Too Many Requests",
   "yahoo KRW=X": "HTTP Error 429: Too Many Requests",
   "yahoo DX-Y.NYB": "HTTP Error 429: Too Many Requests",
-  "yahoo CL=F": "HTTP Error 429: Too Many Requests",
-  "yahoo BZ=F": "HTTP Error 429: Too Many Requests",
   "yahoo GC=F": "HTTP Error 429: Too Many Requests",
   "yahoo ^KS11": "HTTP Error 429: Too Many Requests",
   "yahoo ^KQ11": "HTTP Error 429: Too Many Requests",
@@ -268,7 +265,6 @@
   "cnbc 005930-KR": "{'code': 3, 'symbol': '005930-KR'}",
   "yahoo 000660.KS": "HTTP Error 429: Too Many Requests",
   "cnbc 000660-KR": "{'code': 3, 'symbol': '000660-KR'}",
-  "yahoo MU": "HTTP Error 429: Too Many Requests",
   "yahoo NVDA": "HTTP Error 429: Too Many Requests",
   "yahoo KBE": "HTTP Error 429: Too Many Requests",
   "yahoo TLT": "HTTP Error 429: Too Many Requests"
