@@ -1,105 +1,114 @@
 {
- "at": "2026-12-24 23:28",
- "ok": true,
- "problems": [],
+ "at": "2026-12-25 16:03",
+ "ok": false,
+ "problems": [
+  "피드 0개·실패: 이그전 (이은택의 그림 전략), 新聞 · 홍콩·중국 증시",
+  "#home 영어 내부 이름 그대로: semi_fact ← 「지금은 새로 담기보다 지키면서 기다릴 때예요. 12/2」",
+  "#mkt 영어 내부 이름 그대로: semi_fact ← 「지금은 새로 담기보다 지키면서 기다릴 때예요. 12/2」",
+  "#stk 영어 내부 이름 그대로: semi_fact ← 「지금은 새로 담기보다 지키면서 기다릴 때예요. 12/2」"
+ ],
  "data": [
   {
    "name": "💼 포트",
    "ok": true,
-   "age_h": 1.0,
+   "age_h": 0.1,
    "lim": 3
   },
   {
    "name": "⚡ 킥",
    "ok": true,
-   "age_h": 1.0,
+   "age_h": 0.0,
    "lim": 3
   },
   {
    "name": "🏠 홈",
    "ok": true,
-   "age_h": 0.9,
+   "age_h": 0.0,
    "lim": 3
   },
   {
    "name": "📊 성적표",
    "ok": true,
-   "age_h": 0.9,
+   "age_h": 0.0,
    "lim": 3
   },
   {
    "name": "🌏 동종주",
    "ok": true,
-   "age_h": 0.9,
+   "age_h": 0.0,
    "lim": 3
   },
   {
    "name": "🎯 집중",
    "ok": true,
-   "age_h": 14.9,
+   "age_h": 8.9,
    "lim": 30
   },
   {
    "name": "📰 피드",
    "ok": true,
-   "age_h": 0.2,
-   "lim": 1.5
+   "age_h": 0.1,
+   "lim": 1.5,
+   "zero": [
+    "이그전 (이은택의 그림 전략)",
+    "新聞 · 홍콩·중국 증시"
+   ]
   },
   {
    "name": "🧠 두뇌",
    "ok": true,
-   "age_h": 0.9,
+   "age_h": 0.4,
    "lim": 3
   },
   {
    "name": "🧪 단타 학습",
    "ok": true,
-   "age_h": 8.4,
+   "age_h": 1.0,
    "lim": 30
   },
   {
    "name": "📱 앱 목록",
    "ok": true,
-   "age_h": 0.7,
+   "age_h": 0.5,
    "lim": 30
   },
   {
    "name": "🎲 시장확률",
    "ok": true,
-   "age_h": 0.0,
+   "age_h": 0.2,
    "lim": 2
   },
   {
    "name": "🧭 섹터·종목 확률",
    "ok": true,
-   "age_h": 5.7,
+   "age_h": 5.3,
    "lim": 12
   }
  ],
  "app": [
   {
    "tab": "home",
-   "s": 2.0,
-   "cards": 15,
-   "len": 9114,
+   "s": 1.5,
+   "cards": 18,
+   "len": 9883,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "mkt",
-   "s": 0.7,
-   "cards": 19,
-   "len": 10350,
+   "s": 0.8,
+   "cards": 18,
+   "len": 9881,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "market",
-   "s": 0.3,
-   "cards": 33,
-   "len": 1190,
+   "s": 0.2,
+   "cards": 32,
+   "len": 1211,
    "bad": [],
    "loading": 0,
    "errs": []
@@ -107,26 +116,26 @@
   {
    "tab": "sector",
    "s": 0.9,
-   "cards": 40,
-   "len": 1363,
+   "cards": 41,
+   "len": 980,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "feed",
-   "s": 0.9,
+   "s": 1.1,
    "cards": 1,
-   "len": 17642,
+   "len": 18669,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "stk",
-   "s": 0.9,
-   "cards": 19,
-   "len": 10350,
+   "s": 1.0,
+   "cards": 18,
+   "len": 9881,
    "bad": [],
    "loading": 0,
    "errs": []
@@ -135,23 +144,23 @@
    "tab": "onepager",
    "s": 0.2,
    "cards": 1,
-   "len": 364,
+   "len": 170,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "flow",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 6,
-   "len": 2303,
+   "len": 2340,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "prop",
-   "s": 0.8,
+   "s": 0.9,
    "cards": 5,
    "len": 5585,
    "bad": [],
@@ -160,7 +169,7 @@
   },
   {
    "tab": "send",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 3,
    "len": 164,
    "bad": [],
@@ -169,7 +178,7 @@
   },
   {
    "tab": "diag",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 1,
    "len": 247,
    "bad": [],
@@ -178,7 +187,7 @@
   },
   {
    "tab": "bond",
-   "s": 0.6,
+   "s": 0.5,
    "cards": 4,
    "len": 3195,
    "bad": [],
@@ -196,7 +205,7 @@
   },
   {
    "tab": "els",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 6,
    "len": 8992,
    "bad": [],
@@ -205,7 +214,7 @@
   },
   {
    "tab": "divc",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 1,
    "len": 255,
    "bad": [],
@@ -214,7 +223,7 @@
   },
   {
    "tab": "lab",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 7,
    "len": 676,
    "bad": [],
@@ -223,16 +232,16 @@
   },
   {
    "tab": "port",
-   "s": 1.5,
+   "s": 1.9,
    "cards": 15,
-   "len": 881,
+   "len": 891,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "score",
-   "s": 0.7,
+   "s": 0.9,
    "cards": 11,
    "len": 317,
    "bad": [],
@@ -241,36 +250,36 @@
   },
   {
    "tab": "sigall",
-   "s": 0.7,
+   "s": 0.9,
    "cards": 4,
-   "len": 885,
+   "len": 858,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "screen",
-   "s": 0.7,
+   "s": 0.8,
    "cards": 0,
-   "len": 6586,
+   "len": 6571,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "sigmore",
-   "s": 0.8,
+   "s": 1.2,
    "cards": 3,
-   "len": 1972,
+   "len": 1951,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "whale",
-   "s": 0.8,
+   "s": 0.9,
    "cards": 21,
-   "len": 1225,
+   "len": 1217,
    "bad": [],
    "loading": 0,
    "errs": []
@@ -279,25 +288,25 @@
    "tab": "cup",
    "s": 0.2,
    "cards": 11,
-   "len": 3152,
+   "len": 3149,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "gap",
-   "s": 0.4,
+   "s": 0.2,
    "cards": 15,
-   "len": 2444,
+   "len": 2426,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "prob",
-   "s": 1.0,
+   "s": 1.5,
    "cards": 7,
-   "len": 362,
+   "len": 440,
    "bad": [],
    "loading": 0,
    "errs": []
@@ -313,7 +322,7 @@
   },
   {
    "tab": "saju",
-   "s": 0.3,
+   "s": 0.6,
    "cards": 1,
    "len": 139,
    "bad": [],
@@ -322,7 +331,7 @@
   },
   {
    "tab": "tarot",
-   "s": 0.7,
+   "s": 0.8,
    "cards": 4,
    "len": 734,
    "bad": [],
@@ -331,16 +340,16 @@
   },
   {
    "tab": "lotto",
-   "s": 0.7,
+   "s": 0.9,
    "cards": 4,
-   "len": 1759,
+   "len": 1769,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "tax",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 3,
    "len": 324,
    "bad": [],
@@ -359,24 +368,24 @@
   {
    "tab": "accum",
    "s": 0.2,
-   "cards": 12,
-   "len": 1305,
+   "cards": 10,
+   "len": 1129,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "danta",
-   "s": 0.2,
+   "s": 0.3,
    "cards": 12,
-   "len": 2182,
+   "len": 1199,
    "bad": [],
    "loading": 0,
    "errs": []
   },
   {
    "tab": "alarm",
-   "s": 0.3,
+   "s": 0.2,
    "cards": 4,
    "len": 880,
    "bad": [],
@@ -453,19 +462,19 @@
    "sweep": [
     {
      "tab": "home",
-     "buttons": 103,
+     "buttons": 14,
      "errs": [],
      "jumps": []
     },
     {
      "tab": "mkt",
-     "buttons": 103,
+     "buttons": 96,
      "errs": [],
      "jumps": []
     },
     {
      "tab": "market",
-     "buttons": 29,
+     "buttons": 28,
      "errs": [],
      "jumps": []
     },
@@ -477,19 +486,19 @@
     },
     {
      "tab": "feed",
-     "buttons": 36,
+     "buttons": 34,
      "errs": [],
      "jumps": []
     },
     {
      "tab": "stk",
-     "buttons": 103,
+     "buttons": 96,
      "errs": [],
      "jumps": []
     },
     {
      "tab": "onepager",
-     "buttons": 10,
+     "buttons": 2,
      "errs": [],
      "jumps": []
     },
@@ -573,7 +582,7 @@
     },
     {
      "tab": "sigmore",
-     "buttons": 14,
+     "buttons": 13,
      "errs": [],
      "jumps": []
     },
@@ -639,13 +648,13 @@
     },
     {
      "tab": "accum",
-     "buttons": 19,
+     "buttons": 17,
      "errs": [],
      "jumps": []
     },
     {
      "tab": "danta",
-     "buttons": 22,
+     "buttons": 13,
      "errs": [],
      "jumps": []
     },
@@ -662,16 +671,25 @@
      "jumps": []
     }
    ],
-   "buttons": 1007
+   "buttons": 881
   },
   {
    "tab": "숫자 맞추기",
    "ok": [
     "🏠 기본 포트",
+    "🏠 공격 포트",
+    "🏠 S&P500",
     "🏠 시장 n곳 중",
     "🏠 앞선 곳 수(공격)",
+    "🏠 기준일(미국 종가)",
+    "💼 기본 포트",
+    "💼 공격 포트",
+    "💼 거래일 수",
+    "💼 기준일",
+    "💼 S&P500",
+    "📊 성적표 공격",
     "📊 성적표 기본",
-    "🏠 코스피 마감"
+    "📊 성적표 S&P"
    ],
    "bad": []
   },
@@ -680,7 +698,9 @@
    "lint": {
     "home": {
      "bad": [],
-     "ids": [],
+     "ids": [
+      "semi_fact ← 「지금은 새로 담기보다 지키면서 기다릴 때예요. 12/2」"
+     ],
      "glitch": [],
      "img": [],
      "empty": [],
@@ -688,12 +708,14 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 9111,
-     "cards": 15
+     "len": 9883,
+     "cards": 18
     },
     "mkt": {
      "bad": [],
-     "ids": [],
+     "ids": [
+      "semi_fact ← 「지금은 새로 담기보다 지키면서 기다릴 때예요. 12/2」"
+     ],
      "glitch": [],
      "img": [],
      "empty": [],
@@ -701,8 +723,8 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 10350,
-     "cards": 19
+     "len": 9881,
+     "cards": 18
     },
     "market": {
      "bad": [],
@@ -714,8 +736,8 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 1190,
-     "cards": 33
+     "len": 1211,
+     "cards": 32
     },
     "sector": {
      "bad": [],
@@ -727,8 +749,8 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 1363,
-     "cards": 40
+     "len": 980,
+     "cards": 41
     },
     "feed": {
      "bad": [],
@@ -740,12 +762,14 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 17642,
+     "len": 18669,
      "cards": 1
     },
     "stk": {
      "bad": [],
-     "ids": [],
+     "ids": [
+      "semi_fact ← 「지금은 새로 담기보다 지키면서 기다릴 때예요. 12/2」"
+     ],
      "glitch": [],
      "img": [],
      "empty": [],
@@ -753,8 +777,8 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 10350,
-     "cards": 19
+     "len": 9881,
+     "cards": 18
     },
     "onepager": {
      "bad": [],
@@ -766,7 +790,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 364,
+     "len": 170,
      "cards": 1
     },
     "flow": {
@@ -779,7 +803,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 2303,
+     "len": 2340,
      "cards": 6
     },
     "prop": {
@@ -896,7 +920,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 881,
+     "len": 891,
      "cards": 15
     },
     "score": {
@@ -922,7 +946,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 885,
+     "len": 858,
      "cards": 4
     },
     "screen": {
@@ -935,7 +959,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 6586,
+     "len": 6571,
      "cards": 0
     },
     "sigmore": {
@@ -948,7 +972,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 1972,
+     "len": 1951,
      "cards": 3
     },
     "whale": {
@@ -961,7 +985,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 1225,
+     "len": 1217,
      "cards": 21
     },
     "cup": {
@@ -974,7 +998,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 3152,
+     "len": 3149,
      "cards": 11
     },
     "gap": {
@@ -987,7 +1011,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 2444,
+     "len": 2426,
      "cards": 15
     },
     "prob": {
@@ -1000,7 +1024,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 362,
+     "len": 440,
      "cards": 7
     },
     "luck": {
@@ -1052,7 +1076,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 1759,
+     "len": 1769,
      "cards": 4
     },
     "tax": {
@@ -1091,8 +1115,8 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 1305,
-     "cards": 12
+     "len": 1129,
+     "cards": 10
     },
     "danta": {
      "bad": [],
@@ -1104,7 +1128,7 @@
      "tiny": [],
      "off": [],
      "goto": [],
-     "len": 2182,
+     "len": 1199,
      "cards": 12
     },
     "alarm": {
@@ -1141,19 +1165,19 @@
    "repo": "daily-app",
    "job": "bond_outlook",
    "ok": true,
-   "when": "2026-12-24T03:43"
+   "when": "2026-12-25T03:24"
   },
   {
    "repo": "daily-app",
    "job": "brief",
    "ok": true,
-   "when": "2026-12-24T03:11"
+   "when": "2026-12-25T03:01"
   },
   {
    "repo": "daily-app",
    "job": "brl_live",
    "ok": true,
-   "when": "2026-12-24T07:27"
+   "when": "2026-12-25T07:12"
   },
   {
    "repo": "daily-app",
@@ -1165,25 +1189,25 @@
    "repo": "daily-app",
    "job": "bundle",
    "ok": true,
-   "when": "2026-12-24T06:17"
+   "when": "2026-12-25T02:13"
   },
   {
    "repo": "daily-app",
    "job": "cal",
    "ok": true,
-   "when": "2026-12-24T01:24"
+   "when": "2026-12-25T01:17"
   },
   {
    "repo": "daily-app",
    "job": "cn_growth",
    "ok": true,
-   "when": "2026-12-24T03:40"
+   "when": "2026-12-25T03:21"
   },
   {
    "repo": "daily-app",
    "job": "collect",
    "ok": true,
-   "when": "2026-12-24T13:43"
+   "when": "2026-12-25T06:58"
   },
   {
    "repo": "daily-app",
@@ -1213,7 +1237,7 @@
    "repo": "daily-app",
    "job": "els_dart",
    "ok": true,
-   "when": "2026-12-24T12:54"
+   "when": "2026-12-25T03:13"
   },
   {
    "repo": "daily-app",
@@ -1225,7 +1249,7 @@
    "repo": "daily-app",
    "job": "feedback",
    "ok": true,
-   "when": "2026-12-24T14:12"
+   "when": "2026-12-25T07:12"
   },
   {
    "repo": "daily-app",
@@ -1237,49 +1261,49 @@
    "repo": "daily-app",
    "job": "fillcheck",
    "ok": true,
-   "when": "2026-12-24T01:20"
+   "when": "2026-12-25T01:13"
   },
   {
    "repo": "daily-app",
    "job": "flow_kr",
    "ok": true,
-   "when": "2026-12-24T02:54"
+   "when": "2026-12-25T02:44"
   },
   {
    "repo": "daily-app",
    "job": "gex",
    "ok": true,
-   "when": "2026-12-24T01:47"
+   "when": "2026-12-25T01:42"
   },
   {
    "repo": "daily-app",
    "job": "health",
    "ok": true,
-   "when": "2026-12-24T07:00"
+   "when": "2026-12-24T14:27"
   },
   {
    "repo": "daily-app",
    "job": "hi_kr",
    "ok": true,
-   "when": "2026-12-24T03:05"
+   "when": "2026-12-25T02:56"
   },
   {
    "repo": "daily-app",
    "job": "keeper",
    "ok": true,
-   "when": "2026-12-24T14:45"
+   "when": "2026-12-25T01:00"
   },
   {
    "repo": "daily-app",
    "job": "krwhale",
    "ok": true,
-   "when": "2026-12-24T02:54"
+   "when": "2026-12-25T02:44"
   },
   {
    "repo": "daily-app",
    "job": "krx-fund",
    "ok": true,
-   "when": "2026-12-24T02:43"
+   "when": "2026-12-25T02:37"
   },
   {
    "repo": "daily-app",
@@ -1297,13 +1321,13 @@
    "repo": "daily-app",
    "job": "live",
    "ok": true,
-   "when": "2026-12-24T14:43"
+   "when": "2026-12-25T07:23"
   },
   {
    "repo": "daily-app",
    "job": "lock",
    "ok": true,
-   "when": "2026-12-24T14:51"
+   "when": "2026-12-25T03:13"
   },
   {
    "repo": "daily-app",
@@ -1315,19 +1339,19 @@
    "repo": "daily-app",
    "job": "mbpull",
    "ok": true,
-   "when": "2026-12-24T14:44"
+   "when": "2026-12-25T07:16"
   },
   {
    "repo": "daily-app",
    "job": "opdb",
    "ok": true,
-   "when": "2026-12-23T18:57"
+   "when": "2026-12-24T18:41"
   },
   {
    "repo": "daily-app",
    "job": "opest",
    "ok": true,
-   "when": "2026-12-23T22:12"
+   "when": "2026-12-24T22:11"
   },
   {
    "repo": "daily-app",
@@ -1339,37 +1363,37 @@
    "repo": "daily-app",
    "job": "opfix",
    "ok": true,
-   "when": "2026-12-23T20:55"
+   "when": "2026-12-24T20:54"
   },
   {
    "repo": "daily-app",
    "job": "opmedia",
    "ok": true,
-   "when": "2026-12-23T19:09"
+   "when": "2026-12-24T18:58"
   },
   {
    "repo": "daily-app",
    "job": "opnews",
    "ok": true,
-   "when": "2026-12-23T20:43"
+   "when": "2026-12-24T20:40"
   },
   {
    "repo": "daily-app",
    "job": "oppdf-all",
    "ok": true,
-   "when": "2026-12-23T20:36"
+   "when": "2026-12-24T20:35"
   },
   {
    "repo": "daily-app",
    "job": "oppdf",
    "ok": true,
-   "when": "2026-12-24T14:21"
+   "when": "2026-12-25T03:23"
   },
   {
    "repo": "daily-app",
    "job": "opprice",
    "ok": true,
-   "when": "2026-12-24T07:20"
+   "when": "2026-12-25T02:45"
   },
   {
    "repo": "daily-app",
@@ -1381,31 +1405,31 @@
    "repo": "daily-app",
    "job": "p70",
    "ok": true,
-   "when": "2026-12-24T06:17"
+   "when": "2026-12-25T02:40"
   },
   {
    "repo": "daily-app",
    "job": "pages",
    "ok": true,
-   "when": "2026-12-24T14:46"
+   "when": "2026-12-25T07:07"
   },
   {
    "repo": "daily-app",
    "job": "pbtoday",
    "ok": true,
-   "when": "2026-12-24T14:25"
+   "when": "2026-12-25T07:18"
   },
   {
    "repo": "daily-app",
    "job": "pdz_req",
    "ok": true,
-   "when": "2026-12-24T09:13"
+   "when": "2026-12-25T01:40"
   },
   {
    "repo": "daily-app",
    "job": "pickrun",
    "ok": true,
-   "when": "2026-12-24T02:45"
+   "when": "2026-12-25T02:39"
   },
   {
    "repo": "daily-app",
@@ -1417,37 +1441,37 @@
    "repo": "daily-app",
    "job": "prob",
    "ok": true,
-   "when": "2026-12-24T14:27"
+   "when": "2026-12-25T06:52"
   },
   {
    "repo": "daily-app",
    "job": "prob_sec",
    "ok": true,
-   "when": "2026-12-24T08:42"
+   "when": "2026-12-25T07:05"
   },
   {
    "repo": "daily-app",
    "job": "products",
    "ok": true,
-   "when": "2026-12-24T13:40"
+   "when": "2026-12-25T03:19"
   },
   {
    "repo": "daily-app",
    "job": "pv_hold",
    "ok": true,
-   "when": "2026-12-24T01:55"
+   "when": "2026-12-25T01:51"
   },
   {
    "repo": "daily-app",
    "job": "regime",
    "ok": true,
-   "when": "2026-12-24T08:10"
+   "when": "2026-12-25T01:53"
   },
   {
    "repo": "daily-app",
    "job": "shelter",
    "ok": true,
-   "when": "2026-12-24T00:29"
+   "when": "2026-12-25T00:21"
   },
   {
    "repo": "daily-app",
@@ -1465,7 +1489,7 @@
    "repo": "daily-app",
    "job": "uspre",
    "ok": true,
-   "when": "2026-12-24T12:55"
+   "when": "2026-12-25T05:41"
   },
   {
    "repo": "daily-app",
@@ -1477,13 +1501,13 @@
    "repo": "daily-app",
    "job": "vote",
    "ok": true,
-   "when": "2026-12-24T14:21"
+   "when": "2026-12-25T03:23"
   },
   {
    "repo": "daily-app",
    "job": "watch",
    "ok": true,
-   "when": "2026-12-24T14:47"
+   "when": "2026-12-25T06:52"
   },
   {
    "repo": "daily-app",
@@ -1499,51 +1523,39 @@
   },
   {
    "repo": "서버",
+   "job": "alt",
+   "ok": true,
+   "when": "2026-12-24T22:51"
+  },
+  {
+   "repo": "서버",
    "job": "bear-fast",
    "ok": true,
-   "when": "2026-12-24T08:26"
+   "when": "2026-12-25T06:51"
   },
   {
    "repo": "서버",
    "job": "build",
    "ok": true,
-   "when": "2026-12-24T12:28"
-  },
-  {
-   "repo": "서버",
-   "job": "feed-score",
-   "ok": true,
-   "when": "2026-12-24T07:13"
+   "when": "2026-12-25T03:33"
   },
   {
    "repo": "서버",
    "job": "feeds",
    "ok": true,
-   "when": "2026-12-24T14:16"
+   "when": "2026-12-25T06:46"
   },
   {
    "repo": "서버",
    "job": "fetch",
    "ok": true,
-   "when": "2026-12-24T13:33"
+   "when": "2026-12-25T06:02"
   },
   {
    "repo": "서버",
    "job": "inbox",
    "ok": true,
-   "when": "2026-12-24T13:44"
-  },
-  {
-   "repo": "서버",
-   "job": "season",
-   "ok": true,
-   "when": "2026-12-24T07:51"
-  },
-  {
-   "repo": "서버",
-   "job": "sentiment",
-   "ok": true,
-   "when": "2026-12-24T07:10"
+   "when": "2026-12-25T06:46"
   },
   {
    "repo": "stock-screener",
@@ -1555,19 +1567,19 @@
    "repo": "stock-screener",
    "job": "daily-briefing",
    "ok": true,
-   "when": "2026-12-24T06:38"
+   "when": "2026-12-25T06:53"
   },
   {
    "repo": "stock-screener",
    "job": "premarket",
    "ok": true,
-   "when": "2026-12-24T03:44"
+   "when": "2026-12-25T03:26"
   },
   {
    "repo": "stock-screener",
    "job": "push-relay",
    "ok": true,
-   "when": "2026-12-24T10:31"
+   "when": "2026-12-25T01:23"
   },
   {
    "repo": "stock-screener",
@@ -1579,19 +1591,19 @@
    "repo": "stock-screener",
    "job": "screener",
    "ok": true,
-   "when": "2026-12-24T09:58"
+   "when": "2026-12-25T03:48"
   },
   {
    "repo": "stock-screener",
    "job": "universe",
    "ok": true,
-   "when": "2026-12-24T03:12"
+   "when": "2026-12-25T03:01"
   },
   {
    "repo": "Cup",
    "job": "⏰ 새벽 알람 (제시간 시동)",
    "ok": true,
-   "when": "2026-12-23T23:41"
+   "when": "2026-12-24T23:24"
   },
   {
    "repo": "Cup",
@@ -1603,31 +1615,31 @@
    "repo": "Cup",
    "job": "컵앤핸들 스캔 v2",
    "ok": true,
-   "when": "2026-12-24T01:34"
+   "when": "2026-12-25T01:26"
   },
   {
    "repo": "Gap",
    "job": "⏰ 새벽 알람 (제시간 시동)",
    "ok": true,
-   "when": "2026-12-23T23:42"
+   "when": "2026-12-24T23:25"
   },
   {
    "repo": "Gap",
    "job": "갭 돌파 스캔 v2",
    "ok": true,
-   "when": "2026-12-24T01:34"
+   "when": "2026-12-25T01:26"
   },
   {
    "repo": "whale40",
    "job": "whale40 daily",
    "ok": true,
-   "when": "2026-12-24T05:57"
+   "when": "2026-12-25T05:53"
   },
   {
    "repo": "whale40",
    "job": "⏰ 새벽 알람 (제시간 시동)",
    "ok": true,
-   "when": "2026-12-23T23:41"
+   "when": "2026-12-24T23:24"
   },
   {
    "repo": "whale40",
