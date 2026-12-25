@@ -1,39 +1,8 @@
-=== src/lab/k1224_etfcap.py 2026-12-25 03:09:10 KST
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
-$WBA: possibly delisted; no timezone found
-$BK: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-24)
-
-2 Failed downloads:
-['WBA']: possibly delisted; no timezone found
-['BK']: possibly delisted; no price data found  (1d 2006-01-01 -> 2026-12-24)
-/tmp/tmp.VfJ3adB3n7/r/src/lab/k1224_etfcap.py:151: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
-  dd = pd.concat({'up': up, 'usd': btc_raw, 'fx': krw.reindex(btc_raw.index, method='ffill')}, axis=1).dropna()
-ACC 앞 21.53 -17.0 | 뒤 31.84 -25.2 1.56 | h2 23.58 -25.2 최악 -19.9 배율 93.0
-ACC_K4 앞 22.31 -15.8 | 뒤 28.42 -24.4 1.42 | h2 21.05 -24.4 최악 -20.0 배율 93.0
-ACC_c25 앞 18.65 -17.4 | 뒤 28.44 -27.1 1.42 | h2 20.42 -27.1 최악 -21.7 배율 93.0
-ACC_s0 앞 13.96 -18.5 | 뒤 24.96 -24.3 1.27 | h2 19.68 -24.3 최악 -20.0 배율 93.0
-P_ACC 앞 19.99 -14.8 | 뒤 28.78 -18.8 1.67 | h2 21.95 -18.8 최악 -11.5 배율 78.7
-ACC_noBTC 앞 20.78 -17.0 | 뒤 26.5 -23.0 1.32 | h2 21.59 -23.0 최악 -18.7 배율 93.0
-REG_ON 앞 21.64 -32.8 | 뒤 31.56 -33.6 1.42 | h2 23.59 -33.6 최악 -28.8 배율 93.0
-VOL_OFF 앞 21.14 -17.3 | 뒤 31.26 -28.4 1.48 | h2 22.27 -28.4 최악 -23.7 배율 96.0
-MAXEQ 앞 19.45 -44.9 | 뒤 30.32 -40.9 1.23 | h2 21.91 -40.9 최악 -36.8 배율 100.0
-VOL_G30 앞 21.2 -17.0 | 뒤 31.85 -28.4 1.51 | h2 22.85 -28.4 최악 -23.7 배율 95.6
-P_MAXEQ 앞 18.84 -42.9 | 뒤 29.71 -38.8 1.25 | h2 21.65 -38.8 최악 -34.9 배율 100.0
-RD_FULL 앞 21.66 -32.8 | 뒤 31.52 -33.7 1.42 | h2 23.56 -33.7 최악 -29.0 배율 93.0
-RD_GLD 앞 21.8 -20.6 | 뒤 32.25 -27.1 1.56 | h2 23.47 -27.1 최악 -22.0 배율 93.0
-RD_GLD50 앞 21.96 -24.9 | 뒤 32.59 -29.2 1.55 | h2 23.27 -29.2 최악 -24.3 배율 93.0
-E3 앞 21.53 -17.0 | 뒤 32.24 -25.9 1.56 | h2 23.78 -25.9 최악 -20.7 배율 93.0
-E5 앞 21.53 -17.0 | 뒤 32.48 -26.5 1.54 | h2 23.9 -26.5 최악 -21.2 배율 93.0
-E8 앞 21.53 -17.0 | 뒤 32.81 -27.3 1.52 | h2 24.05 -27.3 최악 -21.9 배율 93.0
-E10 앞 21.53 -17.0 | 뒤 33.01 -27.8 1.5 | h2 24.13 -27.8 최악 -22.4 배율 93.0
-E12 앞 21.53 -17.0 | 뒤 33.18 -28.3 1.47 | h2 24.19 -28.3 최악 -22.9 배율 93.0
-E15 앞 21.53 -17.0 | 뒤 33.41 -29.2 1.43 | h2 24.26 -29.2 최악 -23.7 배율 93.0
-E10_NOG 앞 21.53 -17.0 | 뒤 32.82 -27.8 1.47 | h2 23.16 -27.8 최악 -22.4 배율 93.0
-E10_c25 앞 18.65 -17.4 | 뒤 29.57 -29.7 1.37 | h2 20.96 -29.7 최악 -24.1 배율 93.0
-E10_K4 앞 22.31 -15.8 | 뒤 29.23 -27.6 1.35 | h2 21.07 -27.6 최악 -22.8 배율 93.0
-E10_s0 앞 13.96 -18.5 | 뒤 25.05 -27.4 1.19 | h2 18.71 -27.4 최악 -23.2 배율 93.0
-E10_noBTC 앞 20.78 -17.0 | 뒤 27.85 -25.7 1.34 | h2 22.31 -25.7 최악 -21.2 배율 93.0
-P_E10 앞 19.99 -14.8 | 뒤 29.76 -21.0 1.59 | h2 22.67 -21.0 최악 -13.2 배율 78.7
-BE 앞 21.17 -17.0 | 뒤 29.88 -25.4 1.46 | h2 22.97 -25.4 최악 -20.5 배율 93.0
-B20 앞 22.17 -17.0 | 뒤 37.05 -27.3 1.68 | h2 25.39 -27.3 최악 -21.2 배율 93.0
+=== src/lab/k1225_wikiprobe.py 2026-12-25 03:21:10 KST
+/tmp/tmp.GlFnYnwhhe/r/src/lab/k1225_wikiprobe.py:74: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  R = {'at': dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC'), 'pages': []}
+{"url": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", "code": 200, "kb": 559, "sec": 0.5, "has_changes_id": false, "h2": ["Contents", "S&amp;P 500 component stocks", "See also", "References", "External links"]}
+ 표 constituents wikitable sortable mw-collapsible sticky-header S&P 500 component stocks 504 8 날짜첫칸 0 rowspan 0 [['Symbol', 'Security', 'GICS Sector', 'GICS Sub-Industry', 'Headquarters Location', 'Date added', 'CIK', 'Founded']]
+ 표 None nowraplinks mw-collapsible mw-collapsed navbox-inner External links 12 2 날짜첫칸 0 rowspan 0 [['.mw-parser-output .navbar{disp']]
+{"url": "https://en.wikipedia.org/w/index.php?title=List_of_S%26P_500_companies&action=raw", "code": 200, "kb": 84, "sec": 0.6, "wikitable_n": 1, "date_lines": 0, "h2": ["S&P 500 component stocks", "See also", "References", "External links"]}
 === 끝 코드=0
