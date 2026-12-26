@@ -1,57 +1,96 @@
-=== src/lab/k1226_weak.py 2026-12-26 09:33:10 KST
-받음 262 / 264
+=== src/lab/k1226_calm.py 2026-12-26 10:09:11 KST
+받음 5 / 5
+튼튼 [] {}
+kr 2000-03-16 base 58 합격 []
+   21|med   on 157 59 off 58 | a 63 51 | b 51 66 p 0.44 | 200: {'calm_up': (116, 61), 'calm_dn': (41, 51), 'loud_up': (68, 50), 'loud_dn': (83, 64)} 지금 True
+   21|p3y   on 176 56 off 61 | a 60 53 | b 47 67 p 0.707 | 200: {'calm_up': (130, 56), 'calm_dn': (46, 57), 'loud_up': (54, 59), 'loud_dn': (78, 62)} 지금 False
+   63|med   on 163 66 off 50 | a 67 46 | b 64 55 p 0.05 | 200: {'calm_up': (121, 67), 'calm_dn': (42, 62), 'loud_up': (63, 38), 'loud_dn': (82, 59)} 지금 True
+   63|p3y   on 180 59 off 57 | a 61 49 | b 53 62 p 0.407 | 200: {'calm_up': (131, 58), 'calm_dn': (49, 61), 'loud_up': (53, 55), 'loud_dn': (75, 59)} 지금 False
+   126|med  on 172 66 off 48 | a 68 42 | b 63 55 p 0.073 | 200: {'calm_up': (125, 66), 'calm_dn': (47, 68), 'loud_up': (59, 39), 'loud_dn': (77, 55)} 지금 False
+   126|p3y  on 174 62 off 53 | a 63 43 | b 59 59 p 0.257 | 200: {'calm_up': (123, 59), 'calm_dn': (51, 71), 'loud_up': (61, 54), 'loud_dn': (73, 52)} 지금 False
+us 1998-03-04 base 71 합격 []
+   21|med   on 181 73 off 67 | a 69 62 | b 81 76 p 0.35 | 200: {'calm_up': (157, 78), 'calm_dn': (24, 42), 'loud_up': (93, 71), 'loud_dn': (66, 62)} 지금 False
+   21|p3y   on 185 73 off 68 | a 69 62 | b 79 78 p 0.337 | 200: {'calm_up': (167, 75), 'calm_dn': (18, 50), 'loud_up': (83, 76), 'loud_dn': (72, 58)} 지금 False
+   63|med   on 186 77 off 63 | a 73 58 | b 83 73 p 0.057 | 200: {'calm_up': (166, 80), 'calm_dn': (20, 55), 'loud_up': (84, 68), 'loud_dn': (70, 57)} 지금 False
+   63|p3y   on 180 74 off 66 | a 73 58 | b 77 80 p 0.293 | 200: {'calm_up': (163, 77), 'calm_dn': (17, 53), 'loud_up': (87, 74), 'loud_dn': (73, 58)} 지금 False
+   126|med  on 202 76 off 62 | a 73 57 | b 82 73 p 0.103 | 200: {'calm_up': (178, 80), 'calm_dn': (24, 46), 'loud_up': (72, 64), 'loud_dn': (66, 61)} 지금 False
+   126|p3y  on 171 77 off 64 | a 74 57 | b 82 76 p 0.18 | 200: {'calm_up': (149, 81), 'calm_dn': (22, 45), 'loud_up': (101, 67), 'loud_dn': (68, 60)} 지금 False
+cn 2000-10-23 base 51 합격 []
+   21|med   on 167 56 off 43 | a 48 38 | b 66 53 p 0.097 | 200: {'calm_up': (92, 54), 'calm_dn': (75, 59), 'loud_up': (61, 44), 'loud_dn': (69, 42)} 지금 False
+   21|p3y   on 170 54 off 46 | a 48 37 | b 62 59 p 0.29 | 200: {'calm_up': (97, 52), 'calm_dn': (73, 58), 'loud_up': (56, 48), 'loud_dn': (71, 44)} 지금 False
+   63|med   on 162 57 off 42 | a 53 33 | b 63 58 p 0.137 | 200: {'calm_up': (96, 52), 'calm_dn': (66, 65), 'loud_up': (57, 47), 'loud_dn': (78, 38)} 지금 True
+   63|p3y   on 171 52 off 48 | a 48 37 | b 58 67 p 0.447 | 200: {'calm_up': (96, 50), 'calm_dn': (75, 55), 'loud_up': (57, 51), 'loud_dn': (69, 46)} 지금 False
+   126|med  on 161 57 off 43 | a 55 31 | b 58 66 p 0.083 | 200: {'calm_up': (93, 54), 'calm_dn': (68, 60), 'loud_up': (60, 45), 'loud_dn': (76, 42)} 지금 False
+   126|p3y  on 161 47 off 55 | a 45 41 | b 49 74 p 0.79 | 200: {'calm_up': (90, 44), 'calm_dn': (71, 49), 'loud_up': (63, 59), 'loud_dn': (73, 52)} 지금 False
+hk 1998-03-31 base 58 합격 []
+   21|med   on 182 59 off 55 | a 58 59 | b 62 50 p 0.38 | 200: {'calm_up': (120, 63), 'calm_dn': (62, 52), 'loud_up': (73, 55), 'loud_dn': (77, 56)} 지금 True
+   21|p3y   on 178 58 off 57 | a 58 59 | b 58 55 p 0.51 | 200: {'calm_up': (124, 62), 'calm_dn': (54, 48), 'loud_up': (69, 57), 'loud_dn': (85, 58)} 지금 True
+   63|med   on 185 59 off 56 | a 61 55 | b 55 57 p 0.45 | 200: {'calm_up': (123, 63), 'calm_dn': (62, 52), 'loud_up': (70, 56), 'loud_dn': (77, 56)} 지금 True
+   63|p3y   on 182 57 off 58 | a 57 60 | b 56 56 p 0.583 | 200: {'calm_up': (127, 63), 'calm_dn': (55, 44), 'loud_up': (66, 55), 'loud_dn': (84, 61)} 지금 True
+   126|med  on 177 62 off 52 | a 66 49 | b 56 56 p 0.257 | 200: {'calm_up': (115, 68), 'calm_dn': (62, 52), 'loud_up': (78, 49), 'loud_dn': (77, 56)} 지금 True
+   126|p3y  on 174 58 off 57 | a 59 57 | b 55 57 p 0.517 | 200: {'calm_up': (120, 63), 'calm_dn': (54, 46), 'loud_up': (73, 55), 'loud_dn': (85, 59)} 지금 True
+jp 1998-03-30 base 59 합격 []
+   21|med   on 177 60 off 58 | a 54 52 | b 70 67 p 0.45 | 200: {'calm_up': (128, 58), 'calm_dn': (49, 65), 'loud_up': (68, 65), 'loud_dn': (85, 52)} 지금 True
+   21|p3y   on 167 57 off 60 | a 52 54 | b 68 70 p 0.603 | 200: {'calm_up': (121, 54), 'calm_dn': (46, 67), 'loud_up': (75, 71), 'loud_dn': (88, 51)} 지금 False
+   63|med   on 174 59 off 58 | a 52 54 | b 73 65 p 0.533 | 200: {'calm_up': (120, 57), 'calm_dn': (54, 65), 'loud_up': (76, 66), 'loud_dn': (80, 51)} 지금 False
+   63|p3y   on 160 61 off 56 | a 56 50 | b 69 68 p 0.357 | 200: {'calm_up': (119, 58), 'calm_dn': (41, 71), 'loud_up': (77, 64), 'loud_dn': (93, 51)} 지금 False
+   126|med  on 183 64 off 52 | a 59 44 | b 73 64 p 0.17 | 200: {'calm_up': (136, 61), 'calm_dn': (47, 72), 'loud_up': (60, 58), 'loud_dn': (87, 48)} 지금 False
+   126|p3y  on 165 58 off 59 | a 57 48 | b 60 77 p 0.543 | 200: {'calm_up': (125, 55), 'calm_dn': (40, 68), 'loud_up': (71, 69), 'loud_dn': (94, 52)} 지금 False
+=== 끝 코드=0
+=== src/lab/k1226_hold.py 2026-12-26 10:09:13 KST
+받음 293 / 295
 kr 끝
 받음 181 / 181
 us 끝
-받음 82 / 82
-jp 끝
-받음 84 / 85
+받음 92 / 92
 cn 끝
-받음 158 / 167
+받음 89 / 93
 hk 끝
-kr 약한 곳 합격 ['r126|b200', 'blend|b200'] 튼튼 False | 센 곳 합격 [] 튼튼 False {'r63': (51, 0.157), 'r126': (53, 0.067), 'r252': (59, 0.027), 'blend': (54, 0.023)} all up 73 지금 ['방산·항공우주', '화학·소재', '기계·중장비']
-   r63|none    n 1056 weak up 63 | xs 44 46 41 avg -1.6 | rest 74 vs all 73 p 0.107
-   r63|b200    n 789 weak up 59 | xs 45 47 43 avg -1.7 | rest 71 vs all 70 p None
-   r126|none   n 1056 weak up 61 | xs 40 40 40 avg -2.4 | rest 73 vs all 73 p 0.03
-   r126|b200   n 789 weak up 57 | xs 42 44 40 avg -1.7 | rest 69 vs all 70 p None
-   r252|none   n 1056 weak up 61 | xs 40 39 40 avg -2.3 | rest 74 vs all 73 p 0.083
-   r252|b200   n 786 weak up 55 | xs 42 47 37 avg -2.2 | rest 71 vs all 70 p None
-   blend|none  n 1056 weak up 61 | xs 40 40 41 avg -2.7 | rest 74 vs all 73 p 0.047
-   blend|b200  n 786 weak up 57 | xs 41 43 38 avg -2.0 | rest 70 vs all 70 p None
-us 약한 곳 합격 [] 튼튼 False | 센 곳 합격 [] 튼튼 False {'r63': (50, 0.15), 'r126': (53, 0.07), 'r252': (50, 0.197), 'blend': (49, 0.36)} all up 83 지금 ['IBIT', 'NLR', 'URA']
-   r63|none    n 1079 weak up 70 | xs 47 47 47 avg 2.1 | rest 83 vs all 83 p 0.633
-   r63|b200    n 843 weak up 69 | xs 46 46 45 avg 1.8 | rest 83 vs all 82 p None
-   r126|none   n 1079 weak up 71 | xs 48 49 46 avg 2.3 | rest 84 vs all 83 p 0.693
-   r126|b200   n 843 weak up 70 | xs 46 47 45 avg 2.8 | rest 84 vs all 82 p None
-   r252|none   n 1079 weak up 70 | xs 45 37 54 avg 2.8 | rest 84 vs all 83 p 0.517
-   r252|b200   n 840 weak up 70 | xs 45 37 52 avg 2.8 | rest 84 vs all 82 p None
-   blend|none  n 1079 weak up 74 | xs 48 44 52 avg 1.7 | rest 84 vs all 83 p 0.763
-   blend|b200  n 840 weak up 72 | xs 48 43 52 avg 2.4 | rest 83 vs all 82 p None
-jp 약한 곳 합격 [] 튼튼 False | 센 곳 합격 [] 튼튼 False {'r63': (49, 0.49), 'r126': (45, 0.85), 'r252': (45, 0.717), 'blend': (45, 0.757)} all up 71 지금 ['에너지', '필수소비재', '금융']
-   r63|none    n 1048 weak up 70 | xs 48 49 47 avg 0.2 | rest 70 vs all 71 p 0.523
-   r63|b200    n 511 weak up 68 | xs 48 53 41 avg 0.4 | rest 68 vs all 69 p None
-   r126|none   n 1048 weak up 72 | xs 47 47 47 avg 0.4 | rest 69 vs all 71 p 0.32
-   r126|b200   n 511 weak up 67 | xs 45 50 40 avg 0.0 | rest 69 vs all 69 p None
-   r252|none   n 1048 weak up 71 | xs 50 49 50 avg 0.5 | rest 70 vs all 71 p 0.66
-   r252|b200   n 511 weak up 67 | xs 45 47 43 avg 0.6 | rest 68 vs all 69 p None
-   blend|none  n 1048 weak up 73 | xs 50 51 48 avg 0.6 | rest 69 vs all 71 p 0.583
-   blend|b200  n 511 weak up 69 | xs 48 54 41 avg 0.7 | rest 68 vs all 69 p None
-cn 약한 곳 합격 ['r126|b200'] 튼튼 False | 센 곳 합격 [] 튼튼 False {'r63': (55, 0.007), 'r126': (56, 0.037), 'r252': (49, 0.393), 'blend': (53, 0.087)} all up 68 지금 ['IT·기술', '소재', '산업재']
-   r63|none    n 942 weak up 61 | xs 40 40 40 avg -2.0 | rest 71 vs all 68 p 0.06
-   r63|b200    n 521 weak up 63 | xs 41 35 46 avg -2.2 | rest 72 vs all 70 p None
-   r126|none   n 929 weak up 59 | xs 37 44 32 avg -2.6 | rest 71 vs all 68 p 0.023
-   r126|b200   n 521 weak up 65 | xs 41 42 41 avg -1.6 | rest 72 vs all 70 p None
-   r252|none   n 904 weak up 63 | xs 42 49 36 avg -1.8 | rest 70 vs all 68 p 0.357
-   r252|b200   n 519 weak up 64 | xs 46 48 45 avg -1.3 | rest 71 vs all 70 p None
-   blend|none  n 904 weak up 59 | xs 37 42 34 avg -2.5 | rest 71 vs all 68 p 0.03
-   blend|b200  n 519 weak up 65 | xs 44 42 44 avg -1.4 | rest 72 vs all 70 p None
-hk 약한 곳 합격 ['r63|b200'] 튼튼 False | 센 곳 합격 ['r126', 'blend'] 튼튼 False {'r63': (61, 0.0), 'r126': (65, 0.0), 'r252': (64, 0.027), 'blend': (66, 0.003)} all up 71 지금 ['소재', 'IT·기술', '유틸리티']
-   r63|none    n 1056 weak up 67 | xs 41 45 37 avg -1.8 | rest 72 vs all 71 p 0.043
-   r63|b200    n 468 weak up 62 | xs 38 45 33 avg -1.8 | rest 71 vs all 67 p None
-   r126|none   n 1056 weak up 68 | xs 40 49 32 avg -1.9 | rest 71 vs all 71 p 0.02
-   r126|b200   n 468 weak up 62 | xs 40 53 31 avg -1.3 | rest 69 vs all 67 p None
-   r252|none   n 1056 weak up 67 | xs 44 54 34 avg -1.2 | rest 71 vs all 71 p 0.243
-   r252|b200   n 460 weak up 63 | xs 43 58 32 avg -1.3 | rest 67 vs all 66 p None
-   blend|none  n 1056 weak up 69 | xs 40 48 31 avg -1.8 | rest 71 vs all 71 p 0.097
-   blend|b200  n 460 weak up 64 | xs 42 53 33 avg -1.0 | rest 68 vs all 66 p None
+받음 96 / 99
+cnt 끝
+받음 88 / 88
+jp 끝
+튼튼 [] {}
+kr 합격 []
+   none     n 1027 up 74 77 70 avg 12.5 11.7 13.3 bad10 -9.3 -9.0 -9.3 worst -43.9 sold 0
+   stop15   n 1027 up 67 71 63 avg 9.4 9.8 9.1 bad10 -8.9 -8.4 -9.4 worst -22.6 sold 42
+   stop25   n 1027 up 71 75 67 avg 11.1 10.9 11.3 bad10 -10.4 -9.9 -10.9 worst -28.5 sold 21
+   trail20  n 1027 up 67 73 62 avg 7.8 9.0 6.6 bad10 -8.0 -7.0 -8.7 worst -22.8 sold 59
+   ma50     n 1027 up 62 65 59 avg 3.3 3.2 3.5 bad10 -4.8 -4.9 -4.5 worst -15.9 sold 99
+   idx200   n 1027 up 56 58 54 avg 7.2 8.0 6.4 bad10 -4.5 -4.4 -4.5 worst -35.6 sold 77
+us 합격 []
+   none     n 1039 up 81 79 83 avg 7.9 6.0 9.9 bad10 -5.2 -6.5 -4.4 worst -48.0 sold 0
+   stop15   n 1039 up 74 74 74 avg 6.5 5.8 7.3 bad10 -7.6 -7.8 -7.2 worst -17.9 sold 28
+   stop25   n 1039 up 77 76 78 avg 7.3 6.2 8.5 bad10 -7.0 -7.2 -6.4 worst -26.0 sold 13
+   trail20  n 1039 up 75 73 76 avg 6.4 5.6 7.2 bad10 -7.4 -7.8 -7.1 worst -20.1 sold 34
+   ma50     n 1039 up 59 54 64 avg 1.6 1.0 2.2 bad10 -4.1 -4.2 -3.8 worst -14.2 sold 99
+   idx200   n 1039 up 55 53 57 avg 3.6 2.5 4.6 bad10 -6.3 -6.1 -6.9 worst -15.0 sold 66
+cn 합격 []
+   none     n 846 up 71 72 70 avg 15.3 22.1 9.5 bad10 -12.1 -14.7 -11.1 worst -45.3 sold 0
+   stop15   n 846 up 64 62 66 avg 12.8 18.8 7.8 bad10 -11.4 -12.5 -10.4 worst -20.5 sold 38
+   stop25   n 846 up 69 68 70 avg 14.6 21.4 8.7 bad10 -12.4 -15.4 -11.5 worst -27.6 sold 18
+   trail20  n 846 up 65 63 67 avg 11.7 16.5 7.5 bad10 -9.7 -12.6 -8.5 worst -23.5 sold 58
+   ma50     n 846 up 54 57 52 avg 5.8 10.0 2.2 bad10 -6.0 -6.3 -5.9 worst -14.0 sold 98
+   idx200   n 846 up 55 58 52 avg 9.8 17.5 3.2 bad10 -5.5 -6.9 -5.1 worst -33.6 sold 79
+hk 합격 []
+   none     n 853 up 72 72 72 avg 11.9 13.3 10.8 bad10 -9.8 -12.2 -8.5 worst -27.3 sold 0
+   stop15   n 853 up 66 68 64 avg 9.0 11.4 7.0 bad10 -9.5 -10.1 -9.0 worst -20.7 sold 33
+   stop25   n 853 up 69 70 68 avg 10.7 13.0 8.7 bad10 -10.2 -12.4 -9.5 worst -23.5 sold 13
+   trail20  n 853 up 66 72 62 avg 7.0 8.8 5.5 bad10 -8.6 -9.1 -8.2 worst -22.9 sold 47
+   ma50     n 853 up 50 55 46 avg 2.6 3.7 1.6 bad10 -5.7 -5.2 -5.9 worst -15.6 sold 99
+   idx200   n 853 up 47 47 47 avg 3.1 4.3 2.0 bad10 -7.7 -9.9 -5.6 worst -34.4 sold 82
+cnt 합격 []
+   none     n 706 up 73 80 67 avg 16.4 20.4 13.1 bad10 -19.0 -16.7 -20.2 worst -48.9 sold 0
+   stop15   n 706 up 65 72 58 avg 12.0 14.9 9.5 bad10 -15.6 -15.6 -15.6 worst -21.7 sold 48
+   stop25   n 706 up 70 76 64 avg 14.8 18.5 11.6 bad10 -20.1 -21.4 -20.1 worst -31.4 sold 27
+   trail20  n 706 up 64 69 59 avg 10.2 13.3 7.7 bad10 -14.5 -13.1 -15.1 worst -26.6 sold 76
+   ma50     n 706 up 59 59 58 avg 4.8 4.5 5.1 bad10 -8.2 -8.3 -8.0 worst -24.0 sold 99
+   idx200   n 706 up 59 68 52 avg 9.3 14.4 4.9 bad10 -8.7 -7.1 -9.3 worst -42.6 sold 75
+jp 합격 []
+   none     n 946 up 69 56 80 avg 8.7 7.8 9.5 bad10 -8.7 -14.4 -3.9 worst -38.6 sold 0
+   stop15   n 946 up 61 52 69 avg 7.4 7.4 7.4 bad10 -10.0 -12.2 -6.9 worst -21.5 sold 31
+   stop25   n 946 up 66 54 76 avg 8.1 7.8 8.4 bad10 -10.6 -14.3 -7.0 worst -25.3 sold 12
+   trail20  n 946 up 61 51 70 avg 7.3 7.2 7.4 bad10 -10.0 -12.9 -7.3 worst -22.7 sold 39
+   ma50     n 946 up 51 45 56 avg 2.1 2.5 1.7 bad10 -4.8 -5.7 -3.7 worst -13.5 sold 99
+   idx200   n 946 up 44 40 48 avg 2.5 2.3 2.8 bad10 -8.9 -10.1 -6.5 worst -25.4 sold 78
 === 끝 코드=0
