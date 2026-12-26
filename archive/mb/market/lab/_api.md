@@ -136,8 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1211_shelter.json
-- market/lab/k1211_vixts.json
 - market/lab/k1211_vote.json
 - market/lab/k1214_bigdoom.json
 - market/lab/k1214_bigw.json
@@ -187,6 +185,8 @@
 - market/lab/k1225_pitcov.json
 - market/lab/k1225_wikiprobe.json
 - market/lab/k1225_wikirev.json
+- market/lab/k1226_calm.json
+- market/lab/k1226_hold.json
 - market/lab/k1226_score.json
 - market/lab/k1226_sec.json
 - market/lab/k1226_weak.json
