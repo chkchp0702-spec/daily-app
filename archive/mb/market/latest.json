@@ -1,5 +1,5 @@
 {
- "fetched_kst": "2026-12-26 06:15",
+ "fetched_kst": "2026-12-27 06:15",
  "items": {
   "sp500": {
    "value": 7430.93,
@@ -17,10 +17,10 @@
    "prev": 25028.96,
    "change": 158.19,
    "change_pct": 0.63,
-   "asof_utc": "2026-12-24",
-   "asof_kst": "12/24/26 EST",
-   "market_state": "REG_MKT",
-   "src": "CNBC .IXIC",
+   "asof_utc": "2026-12-24T14:30:00+00:00",
+   "asof_kst": "12/24 23:30",
+   "market_state": null,
+   "src": "Yahoo Finance ^IXIC",
    "name": "나스닥"
   },
   "dow": {
@@ -80,11 +80,11 @@
   },
   "usdkrw": {
    "value": 1332.8,
-   "prev": 1333.5,
-   "change": -0.7,
-   "change_pct": -0.05,
-   "asof_utc": "2026-12-25T16:14:00.000-0500",
-   "asof_kst": "4:14 PM EST",
+   "prev": 1332.8,
+   "change": 0.0,
+   "change_pct": 0.0,
+   "asof_utc": "2026-12-25T16:55:00.000-0500",
+   "asof_kst": "4:55 PM EST",
    "market_state": "REG_MKT",
    "src": "CNBC KRW=",
    "name": "달러/원"
@@ -105,19 +105,19 @@
    "prev": 81.29,
    "change": -0.66,
    "change_pct": -0.81,
-   "asof_utc": "2026-12-24",
-   "asof_kst": "12/24/26 EST",
+   "asof_utc": "2026-12-25",
+   "asof_kst": "12/25/26 EST",
    "market_state": "REG_MKT",
    "src": "CNBC @CL.1",
    "name": "WTI"
   },
   "brent": {
-   "value": 90.59,
-   "prev": 90.65,
-   "change": -0.06,
-   "change_pct": -0.07,
-   "asof_utc": "2026-12-26T00:55:03.000+0100",
-   "asof_kst": "12:55 AM BST",
+   "value": 90.8,
+   "prev": 90.8,
+   "change": 0.0,
+   "change_pct": 0.0,
+   "asof_utc": "2026-12-25",
+   "asof_kst": "12/25/26 BST",
    "market_state": "REG_MKT",
    "src": "CNBC @LCO.1",
    "name": "브렌트"
@@ -127,8 +127,8 @@
    "prev": 3618.6,
    "change": 32.9,
    "change_pct": 0.91,
-   "asof_utc": "2026-12-24",
-   "asof_kst": "12/24/26 EST",
+   "asof_utc": "2026-12-25",
+   "asof_kst": "12/25/26 EST",
    "market_state": "REG_MKT",
    "src": "CNBC @GC.1",
    "name": "금"
@@ -251,7 +251,6 @@
  },
  "errors": {
   "yahoo ^GSPC": "HTTP Error 429: Too Many Requests",
-  "yahoo ^IXIC": "HTTP Error 429: Too Many Requests",
   "yahoo ^DJI": "HTTP Error 429: Too Many Requests",
   "yahoo ^VIX": "HTTP Error 429: Too Many Requests",
   "yahoo ^TNX": "HTTP Error 429: Too Many Requests",
