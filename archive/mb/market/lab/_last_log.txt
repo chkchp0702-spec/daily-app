@@ -1,49 +1,4 @@
-=== src/lab/k1226_score.py 2026-12-26 09:09:11 KST
-받음 9 / 9
-받음 293 / 295
-kr 끝
-받음 181 / 181
-us 끝
-받음 92 / 92
-cn 끝
-받음 89 / 93
-hk 끝
-받음 96 / 99
-cnt 끝
-받음 88 / 88
-jp 끝
-kr 합격 [] base126 60 지금 0.57 M2 | 배움 ['a200', 'gx', 'm12', 'b200', 'nh', 'calm', 'vix', 'cred', 'cug', 'usd', 'spx'] 표본 부족
-   H 111 61 a 60 b 62 기준 미달 p 0.403
-   M2 67 57 a 61 b 53 기준 미달 p 0.737
-   M1 37 54 a 62 b 48 표본 부족 p 0.737
-   L 37 65 a 61 b 68 표본 부족 p 0.347
-us 합격 [] base126 74 지금 0.69 M2 | 배움 ['a200', 'a50', 'gx', 'm12', 'b200', 'b50', 'nh', 'calm', 'vix', 'cred', 'cug', 'usd'] 기준 미달
-   H 151 77 a 78 b 76 기준 미달 p 0.2
-   M2 48 73 a 61 b 84 기준 미달 p 0.657
-   M1 26 62 a 60 b 64 표본 부족 p 0.881
-   L 32 75 a 61 b 93 표본 부족 p 0.517
-cn 합격 [] base126 56 지금 0.5 M2 | 배움 ['a50', 'm12', 'b200', 'b50', 'nh', 'calm', 'vix', 'cred', 'cug', 'usd', 'spx'] 표본 부족
-   H 76 53 a 45 b 58 기준 미달 p 0.56
-   M2 84 50 a 47 b 54 기준 미달 p 0.88
-   M1 53 70 a 66 b 75 우연 검사 미달(p 0.067) p 0.067
-   L 35 60 a 39 b 82 표본 부족 p 0.407
-hk 합격 [] base126 59 지금 0.29 M1 | 배움 ['b200', 'b50', 'nh', 'calm', 'vix', 'cug', 'usd', 'spx'] 기준 미달
-   H 101 62 a 69 b 53 기준 미달 p 0.373
-   M2 66 56 a 58 b 54 기준 미달 p 0.72
-   M1 48 46 a 43 b 47 기준 미달 p 0.943
-   L 37 73 a 63 b 83 표본 부족 p 0.16
-cnt 합격 [] base126 56 지금 0.43 M1 | 배움 ['a50', 'm12', 'b200', 'nh', 'calm', 'vix', 'cred', 'cug', 'usd', 'spx'] 표본 부족
-   H 77 52 a 45 b 57 기준 미달 p 0.597
-   M2 89 54 a 51 b 58 기준 미달 p 0.697
-   M1 49 63 a 56 b 73 기준 미달 p 0.277
-   L 33 64 a 44 b 82 표본 부족 p 0.29
-jp 합격 [] base126 62 지금 0.57 M2 | 배움 ['a50', 'gx', 'nh', 'cred', 'usd'] 합격
-   H 114 59 a 52 b 67 기준 미달 p 0.73
-   M2 71 63 a 66 b 62 기준 미달 p 0.39
-   M1 31 61 a 42 b 74 표본 부족 p 0.617
-   L 34 68 a 62 b 80 표본 부족 p 0.35
-=== 끝 코드=0
-=== src/lab/k1226_sec.py 2026-12-26 09:11:21 KST
+=== src/lab/k1226_weak.py 2026-12-26 09:33:10 KST
 받음 262 / 264
 kr 끝
 받음 181 / 181
@@ -54,29 +9,49 @@ jp 끝
 cn 끝
 받음 158 / 167
 hk 끝
-kr 업종 26 base abs 72 rel 80 | 절대 합격 [] | 상대 합격 ['r252|a200|3'] | 지금 m5 ['소프트웨어·IT서비스', '음식료·생활용품', '의료기기·서비스']
-   r252|none|3 1056 abs 71 77 65 rel 69 xs 59 61 56 p 0.0 0.0 avg 14.3
-   r252|a200|3 1013 abs 71 77 64 rel 69 xs 60 64 56 p 0.0 0.0 avg 14.0
-   r126|none|3 1056 abs 70 72 67 rel 67 xs 53 48 59 p 0.0 0.005 avg 14.0
-   r126|a200|3 1014 abs 69 72 67 rel 68 xs 54 51 58 p 0.02 0.0 avg 13.8
-us 업종 39 base abs 82 rel 83 | 절대 합격 [] | 상대 합격 [] | 지금 m2 ['CIBR', 'XRT', 'XBI']
-   r126|br|3 1036 abs 75 72 78 rel 67 xs 53 49 57 p 0.885 0.0 avg 14.9
-   r126|a200|3 1054 abs 74 70 77 rel 68 xs 54 47 60 p 0.995 0.0 avg 18.2
-   r63|a200|3 1054 abs 73 69 77 rel 64 xs 50 45 56 p 1.0 0.005 avg 17.2
-   r63|br|3 1036 abs 73 71 76 rel 64 xs 52 49 55 p 1.0 0.0 avg 15.9
-jp 업종 11 base abs 71 rel 70 | 절대 합격 [] | 상대 합격 [] | 지금 m5 ['경기소비재', '통신·미디어', '헬스케어']
-   r252|a200|3 893 abs 67 57 75 rel 62 xs 46 49 43 p 0.945 0.985 avg 7.8
-   r63|a200|3 893 abs 66 57 75 rel 65 xs 50 47 53 p 0.985 0.375 avg 8.2
-   r252|none|3 1048 abs 66 57 75 rel 58 xs 45 49 42 p 0.985 1.0 avg 6.5
-   r252|br|3 788 abs 66 56 75 rel 62 xs 47 48 45 p 0.985 0.94 avg 7.1
-cn 업종 11 base abs 68 rel 94 | 절대 합격 [] | 상대 합격 [] | 지금 m5 ['에너지', '헬스케어', '필수소비재']
-   r126|br|3 587 abs 70 62 74 rel 79 xs 53 51 54 p 0.0 0.005 avg 12.1
-   r126|none|3 929 abs 69 64 74 rel 81 xs 56 55 57 p 0.015 0.0 avg 10.6
-   r126|a200|3 759 abs 69 64 72 rel 81 xs 59 59 60 p 0.015 0.0 avg 10.7
-   r252|br|3 563 abs 69 60 74 rel 75 xs 46 40 49 p 0.015 0.815 avg 11.0
-hk 업종 11 base abs 70 rel 82 | 절대 합격 [] | 상대 합격 ['r63|none|1', 'r63|a200|1', 'r126|none|1', 'r126|none|3', 'r126|a200|1', 'r126|a200|3', 'r252|none|3', 'r252|a200|1', 'r252|a200|3', 'blend|none|1', 'blend|none|3', 'blend|a200|1', 'blend|a200|3', 'blend|br|3'] | 지금 m5 ['경기소비재', '헬스케어', '필수소비재']
-   r252|a200|3 894 abs 76 74 78 rel 84 xs 71 68 74 p 0.0 0.0 avg 15.2
-   r252|br|3 647 abs 76 76 76 rel 81 xs 59 53 65 p 0.0 0.0 avg 15.3
-   r126|br|3 649 abs 74 72 75 rel 79 xs 60 54 66 p 0.0 0.0 avg 16.0
-   r252|none|3 1056 abs 74 68 80 rel 79 xs 64 58 70 p 0.0 0.0 avg 14.2
+kr 약한 곳 합격 ['r126|b200', 'blend|b200'] 튼튼 False | 센 곳 합격 [] 튼튼 False {'r63': (51, 0.157), 'r126': (53, 0.067), 'r252': (59, 0.027), 'blend': (54, 0.023)} all up 73 지금 ['방산·항공우주', '화학·소재', '기계·중장비']
+   r63|none    n 1056 weak up 63 | xs 44 46 41 avg -1.6 | rest 74 vs all 73 p 0.107
+   r63|b200    n 789 weak up 59 | xs 45 47 43 avg -1.7 | rest 71 vs all 70 p None
+   r126|none   n 1056 weak up 61 | xs 40 40 40 avg -2.4 | rest 73 vs all 73 p 0.03
+   r126|b200   n 789 weak up 57 | xs 42 44 40 avg -1.7 | rest 69 vs all 70 p None
+   r252|none   n 1056 weak up 61 | xs 40 39 40 avg -2.3 | rest 74 vs all 73 p 0.083
+   r252|b200   n 786 weak up 55 | xs 42 47 37 avg -2.2 | rest 71 vs all 70 p None
+   blend|none  n 1056 weak up 61 | xs 40 40 41 avg -2.7 | rest 74 vs all 73 p 0.047
+   blend|b200  n 786 weak up 57 | xs 41 43 38 avg -2.0 | rest 70 vs all 70 p None
+us 약한 곳 합격 [] 튼튼 False | 센 곳 합격 [] 튼튼 False {'r63': (50, 0.15), 'r126': (53, 0.07), 'r252': (50, 0.197), 'blend': (49, 0.36)} all up 83 지금 ['IBIT', 'NLR', 'URA']
+   r63|none    n 1079 weak up 70 | xs 47 47 47 avg 2.1 | rest 83 vs all 83 p 0.633
+   r63|b200    n 843 weak up 69 | xs 46 46 45 avg 1.8 | rest 83 vs all 82 p None
+   r126|none   n 1079 weak up 71 | xs 48 49 46 avg 2.3 | rest 84 vs all 83 p 0.693
+   r126|b200   n 843 weak up 70 | xs 46 47 45 avg 2.8 | rest 84 vs all 82 p None
+   r252|none   n 1079 weak up 70 | xs 45 37 54 avg 2.8 | rest 84 vs all 83 p 0.517
+   r252|b200   n 840 weak up 70 | xs 45 37 52 avg 2.8 | rest 84 vs all 82 p None
+   blend|none  n 1079 weak up 74 | xs 48 44 52 avg 1.7 | rest 84 vs all 83 p 0.763
+   blend|b200  n 840 weak up 72 | xs 48 43 52 avg 2.4 | rest 83 vs all 82 p None
+jp 약한 곳 합격 [] 튼튼 False | 센 곳 합격 [] 튼튼 False {'r63': (49, 0.49), 'r126': (45, 0.85), 'r252': (45, 0.717), 'blend': (45, 0.757)} all up 71 지금 ['에너지', '필수소비재', '금융']
+   r63|none    n 1048 weak up 70 | xs 48 49 47 avg 0.2 | rest 70 vs all 71 p 0.523
+   r63|b200    n 511 weak up 68 | xs 48 53 41 avg 0.4 | rest 68 vs all 69 p None
+   r126|none   n 1048 weak up 72 | xs 47 47 47 avg 0.4 | rest 69 vs all 71 p 0.32
+   r126|b200   n 511 weak up 67 | xs 45 50 40 avg 0.0 | rest 69 vs all 69 p None
+   r252|none   n 1048 weak up 71 | xs 50 49 50 avg 0.5 | rest 70 vs all 71 p 0.66
+   r252|b200   n 511 weak up 67 | xs 45 47 43 avg 0.6 | rest 68 vs all 69 p None
+   blend|none  n 1048 weak up 73 | xs 50 51 48 avg 0.6 | rest 69 vs all 71 p 0.583
+   blend|b200  n 511 weak up 69 | xs 48 54 41 avg 0.7 | rest 68 vs all 69 p None
+cn 약한 곳 합격 ['r126|b200'] 튼튼 False | 센 곳 합격 [] 튼튼 False {'r63': (55, 0.007), 'r126': (56, 0.037), 'r252': (49, 0.393), 'blend': (53, 0.087)} all up 68 지금 ['IT·기술', '소재', '산업재']
+   r63|none    n 942 weak up 61 | xs 40 40 40 avg -2.0 | rest 71 vs all 68 p 0.06
+   r63|b200    n 521 weak up 63 | xs 41 35 46 avg -2.2 | rest 72 vs all 70 p None
+   r126|none   n 929 weak up 59 | xs 37 44 32 avg -2.6 | rest 71 vs all 68 p 0.023
+   r126|b200   n 521 weak up 65 | xs 41 42 41 avg -1.6 | rest 72 vs all 70 p None
+   r252|none   n 904 weak up 63 | xs 42 49 36 avg -1.8 | rest 70 vs all 68 p 0.357
+   r252|b200   n 519 weak up 64 | xs 46 48 45 avg -1.3 | rest 71 vs all 70 p None
+   blend|none  n 904 weak up 59 | xs 37 42 34 avg -2.5 | rest 71 vs all 68 p 0.03
+   blend|b200  n 519 weak up 65 | xs 44 42 44 avg -1.4 | rest 72 vs all 70 p None
+hk 약한 곳 합격 ['r63|b200'] 튼튼 False | 센 곳 합격 ['r126', 'blend'] 튼튼 False {'r63': (61, 0.0), 'r126': (65, 0.0), 'r252': (64, 0.027), 'blend': (66, 0.003)} all up 71 지금 ['소재', 'IT·기술', '유틸리티']
+   r63|none    n 1056 weak up 67 | xs 41 45 37 avg -1.8 | rest 72 vs all 71 p 0.043
+   r63|b200    n 468 weak up 62 | xs 38 45 33 avg -1.8 | rest 71 vs all 67 p None
+   r126|none   n 1056 weak up 68 | xs 40 49 32 avg -1.9 | rest 71 vs all 71 p 0.02
+   r126|b200   n 468 weak up 62 | xs 40 53 31 avg -1.3 | rest 69 vs all 67 p None
+   r252|none   n 1056 weak up 67 | xs 44 54 34 avg -1.2 | rest 71 vs all 71 p 0.243
+   r252|b200   n 460 weak up 63 | xs 43 58 32 avg -1.3 | rest 67 vs all 66 p None
+   blend|none  n 1056 weak up 69 | xs 40 48 31 avg -1.8 | rest 71 vs all 71 p 0.097
+   blend|b200  n 460 weak up 64 | xs 42 53 33 avg -1.0 | rest 68 vs all 66 p None
 === 끝 코드=0
