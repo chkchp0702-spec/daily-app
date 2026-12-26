@@ -1,11 +1,5 @@
-=== src/lab/k1225_goldtrend.py 2026-12-25 14:48:10 KST
-CUR {'cagr': 14.09, 'mdd': -20.4, 'sharpe': 1.032, 'yrs': 10.0} G5none {'cagr': 14.09, 'mdd': -20.4, 'sharpe': 1.032, 'yrs': 10.0} 8
-0.05 10
-0.1 11
-0.15 13
-0.2 15
-S&P {'cagr': 14.55, 'mdd': -33.7, 'sharpe': 0.836, 'yrs': 10.0} | 지금 {'cagr': 14.09, 'mdd': -20.4, 'sharpe': 1.032, 'yrs': 10.0} | 고른 0.2|mom252|QQQ|C {'cagr': 13.42, 'mdd': -21.3, 'sharpe': 1.021, 'yrs': 10.0} | reject shake_ok False secs 15
-=== 끝 코드=0
-=== src/lab/k1225_epu.py 2026-12-25 14:48:26 KST
-EPU 못 받음 {'FRED USEPUINDXM': "HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)", 'FRED CHIEPUINDXM': "HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)", 'FRED CHNEPUINDXM': "HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)", 'FRED CHINAEPUINDXM': "HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)", 'FRED KOREPUINDXM': "HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)", 'FRED KOREAEPUINDXM': "HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)", 'FRED KREPUINDXM': "HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)", 'FRED JPNEPUINDXM': "HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)", 'FRED JPEPUINDXM': "HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)", 'pu_xlsx': '`Import openpyxl` failed.  Use pip, conda, or your preferred package management tool to install the openpyxl package.'}
+=== src/lab/k1211_shelter.py 2026-12-26 00:15:11 KST
+/tmp/tmp.KswoHHQT69/r/src/lab/k1211_shelter.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  R = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "ok": False, "steps": []}
+{"at": "2026-12-26 00:15 UTC", "ok": true, "steps": [["clone", 0, "dating files:  97% (197/203)\nUpdating files:  98% (199/203)\nUpdating files:  99% (201/203)\nUpdating files: 100% (203/203)\nUpdating files: 100% (203/203), done.\n"], ["sparse", 0, ""]], "free_gb": 41.1, "sha": "dcab1f6", "files": 1878, "mb": 104.7, "ver": "20261225b"}
 === 끝 코드=0

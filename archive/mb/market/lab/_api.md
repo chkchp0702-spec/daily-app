@@ -136,8 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1210_lead.json
-- market/lab/k1210_triple.json
 - market/lab/k1211_b10chk.json
 - market/lab/k1211_krwk4.json
 - market/lab/k1211_policy.json
@@ -187,6 +185,8 @@
 - market/lab/k1224_mkt2.json
 - market/lab/k1224_thrust.json
 - market/lab/k1224_wtime.json
+- market/lab/k1225_epu.json
+- market/lab/k1225_goldtrend.json
 - market/lab/k1225_pitcov.json
 - market/lab/k1225_wikiprobe.json
 - market/lab/k1225_wikirev.json
