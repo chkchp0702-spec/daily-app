@@ -8,6 +8,7 @@
    편의성  ⑥ 맨 위에서 아래로 당기면 새로고침(손 떼기 전 「놓으면 새로고침」 표시 · 90px 넘게 당겨야 함 · 창·시트 안에서는 안 됨)
            ⑦ 입력칸 글자 16px↑ (아이폰이 입력할 때 화면을 확대하지 않게)
            ⑧ 옆으로 미는 칩 줄 스크롤바 감춤
+   2회차   ⑨ 글자 대비 올림(빨강·파랑 숫자 · 흐린 카드) ⑩ 작은 단추 누름 영역 넓힘
    움직임 줄이기(prefers-reduced-motion) 켜진 기기에서는 움직임 없음. */
 (function(){
   "use strict";
@@ -62,6 +63,18 @@
     /* ⑧ 칩 줄 스크롤바 */
     P + ".tabs," + P + ".seg2," + P + ".pb-fc," + P + ".mk-ch{scrollbar-width:none}" +
     P + ".tabs::-webkit-scrollbar," + P + ".seg2::-webkit-scrollbar," + P + ".pb-fc::-webkit-scrollbar," + P + ".mk-ch::-webkit-scrollbar{display:none}" +
+    /* ⑨ 12/26 2회차 — 읽기 어려운 글자 대비 올림(밝은 화면 · WCAG 4.5:1 기준으로 자동 점검: 글 1,350개 중 215개 미달 → 대부분 빨강·파랑 숫자)
+          빨강 #f04452(흰 바탕 3.7:1) → #d42a38(5.0) · 파랑 #3182f6(3.7) → #1b64da(5.4) · 어두운 화면용 밝은 색이 밝은 화면에 그대로 쓰이던 곳 · 종목 탭 「기다리는 중」 카드 통째 흐림(2.4:1) → 글자색만 한 단계 옅게 */
+    L + "{--up:#d42a38;--down:#1b64da}" +
+    L + "#main .up," + L + "#main .u:not(i):not(svg *){color:#d42a38!important}" + L + "#main .dn," + L + "#main .down{color:#1b64da!important}" +
+    L + ".say-head .up," + L + ".say-head .dn," + L + ".say-cta .up," + L + ".say-cta .dn{color:inherit!important}" +
+    L + "#pickbox .pk-r.off{opacity:1!important}" + L + "#pickbox .pk-r.off b," + L + "#pickbox .pk-r.off .pk-s{color:var(--sub)!important}" +
+    L + "#pickbox .pk-r.off .pk-p," + L + "#pickbox .pk-r.off .pk-w," + L + "#pickbox .pk-r.off em," + L + "#pickbox .pk-r.off .tk2{color:var(--dim)!important}" +
+    L + ".pp-reg .ok{color:#147a4b!important}" + L + ".pp-reg .no{color:#b3261e!important}" + L + ".pp-need{color:#d42a38!important}" + L + ".pp-warn{color:#b3261e!important}" +
+    /* ⑩ 작은 단추 누름 영역 넓힘(모양은 그대로 · 보이지 않는 여백) — 머리줄 찾기·설정·보내기 단추 28~34px → 44px↑ (#gdbtn 은 guide.js 가 :after 를 고리 그림에 써서 뺌) */
+    P + "#gsbtn," + P + "#uibtn," + P + "#opbtn," + P + ".lv-go," + P + ".at-go," + P + ".x23-lk{position:relative}" +
+    P + "#gsbtn:after," + P + "#uibtn:after," + P + "#opbtn:after{content:'';position:absolute;left:-3px;right:-3px;top:-8px;bottom:-8px}" +
+    P + ".lv-go:after," + P + ".at-go:after," + P + ".x23-lk:after{content:'';position:absolute;left:-4px;right:-4px;top:-7px;bottom:-7px}" +
     /* ⑥ 당겨서 새로고침 표시 */
     "#proptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:200;transform:translate(-50%,-70px);display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;" +
       "background:var(--panel);color:var(--sub);font-size:14px;font-weight:700;box-shadow:0 4px 18px rgba(20,28,45,.16);pointer-events:none;opacity:0;white-space:nowrap}" +
