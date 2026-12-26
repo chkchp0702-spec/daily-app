@@ -24,7 +24,7 @@ def _bye(*_):
 
 
 try:
-    signal.signal(signal.SIGALRM, _bye); signal.alarm(1380)
+    signal.signal(signal.SIGALRM, _bye); signal.alarm(800)
 except Exception:
     pass
 
@@ -99,13 +99,15 @@ def load_events(tks):
     cik = {v["ticker"].upper(): int(v["cik_str"]) for v in r.json().values()}
     out = {}; t0 = time.time(); bad = 0
     for t in tks:
-        if time.time() - t0 > 600:
+        if time.time() - t0 > 330:
             break
         c = cik.get(t.upper()) or cik.get(t.upper().replace("-", "."))
         if not c:
             bad += 1; continue
+        if len(out) % 30 == 0:
+            print("공시", len(out), "초", round(time.time() - t0), flush=True)
         try:
-            r = requests.get("https://data.sec.gov/api/xbrl/companyfacts/CIK%010d.json" % c, headers=UA, timeout=60)
+            r = requests.get("https://data.sec.gov/api/xbrl/companyfacts/CIK%010d.json" % c, headers=UA, timeout=(8, 25))
             if not r.ok:
                 bad += 1; time.sleep(0.5); continue
             g = (r.json().get("facts") or {}).get("us-gaap") or {}
@@ -183,7 +185,7 @@ def run():
         TAB[r] = tab
     rng = np.random.default_rng(23); PL = {r: [] for r in CAND}; t1 = time.time()
     for _ in range(200):
-        if time.time() - t1 > 240:
+        if time.time() - t1 > 90:
             break
         c2 = conds(*fill(E, cols, cal, T, rng))
         for r in CAND:

@@ -19,7 +19,6 @@ import numpy as np, pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import k1224_u as U
-import k1223_egap as G
 
 
 def _bye(*_):
@@ -27,14 +26,47 @@ def _bye(*_):
 
 
 try:
-    signal.signal(signal.SIGALRM, _bye); signal.alarm(1380)
+    signal.signal(signal.SIGALRM, _bye); signal.alarm(700)
 except Exception:
     pass
 
 SPLIT = U.SPLIT; FEE = U.FEE; HS = (63, 126); STEP = 5; WIN = 63; OUT = "market/lab/k1226_sue.json"
 RN = {"ev": "최근 실적 낸 종목 전부", "pos5": "예상보다 5%↑ 좋음", "pos2": "두 번 연속 예상보다 좋음", "neg": "예상보다 나쁨", "k2": "정배열·고점 근처(🧺)", "k2pos5": "🧺 + 예상보다 5%↑", "k2pos0": "🧺 + 예상보다 좋음", "k2neg": "🧺 + 예상보다 나쁨"}
 CAND = {"pos5": ("ev", "neg"), "pos2": ("ev", "neg"), "k2pos5": ("k2", "k2neg"), "k2pos0": ("k2", "k2neg")}
-BUD = {"us": 330, "kr": 200, "jp": 150, "hk": 150, "cn": 150}
+BUD = {"us": 300, "kr": 330, "jp": 130, "hk": 130, "cn": 130}
+
+
+MARKETS = ("us",); LIMIT = 700      # 12/26 20:55 — 5개 시장을 한 번에 돌린 첫 요청(19:38)이 70분 넘게 결과 없이 멈춤 → 시장별로 쪼개고(k1226_sue_kr · k1226_sue_as 가 이 파일을 불러 씀) 종목마다 8초 제한
+
+
+def earn_dates(tks, budget=300):
+    """{종목: [(날짜, 서프라이즈%)]} — 종목마다 따로 실(thread)로 받아 8초 넘으면 건너뜀(멈춤 방지)"""
+    import threading
+    import yfinance as yf
+    out = {}; t0 = time.time(); bad = 0
+    def one(t, box):
+        try:
+            e = yf.Ticker(t).get_earnings_dates(limit=100)
+            if e is None or len(e) == 0:
+                return
+            idx = pd.to_datetime(e.index); idx = idx.tz_localize(None) if getattr(idx, "tz", None) is not None else idx
+            sc = [c for c in e.columns if "urprise" in c]
+            sp = e[sc[0]].values if sc else [np.nan] * len(e)
+            box.append([(pd.Timestamp(d).normalize(), (float(s) if s == s else np.nan)) for d, s in zip(idx, sp)])
+        except Exception:
+            pass
+    for i, t in enumerate(tks):
+        if time.time() - t0 > budget:
+            print("발표일 시간 예산 끝 — %d번째에서 멈춤" % i, flush=True); break
+        box = []; th = threading.Thread(target=one, args=(t, box), daemon=True); th.start(); th.join(8)
+        if box:
+            out[t] = box[0]
+        else:
+            bad += 1
+        if i % 40 == 0:
+            print("발표일", i, "/", len(tks), "받음", len(out), "초", round(time.time() - t0), flush=True)
+    print("발표일 받음", len(out), "/", len(tks), "실패", bad, "초", round(time.time() - t0), flush=True)
+    return out
 
 
 def st(xs):
@@ -70,7 +102,7 @@ def run(key):
     if D is None:
         return {"err": "지수 자료 없음"}
     C, cal, reg = D["C"], D["cal"], D["reg"]; T = len(cal); dates = [str(x.date()) for x in cal]; cols = list(C.columns)
-    E = G.earn_dates(cols, budget=BUD.get(key, 150))
+    E = earn_dates(cols, budget=BUD.get(key, 150))
     nS = sum(1 for t in cols if any(s == s for _, s in E.get(t, [])))
     out = {"name": D["name"], "n_stock": len(cols), "n_earn": len(E), "n_with_surprise": nS}
     if nS < 40:
@@ -108,7 +140,7 @@ def run(key):
         TAB[r] = tab
     rng = np.random.default_rng(21); PL = {r: [] for r in CAND}; t1 = time.time()
     for _ in range(200):
-        if time.time() - t1 > 60:
+        if time.time() - t1 > 45:
             break
         l2, p2 = fill(E, cols, cal, T, rng); c2 = conds(l2, p2)
         for r in CAND:
@@ -140,13 +172,13 @@ def main():
          "how": "야후 실적 발표일·서프라이즈% · 발표 다음 거래일부터 63거래일 동안 유효 · 5거래일마다 · 다음 날 종가부터 63·126거래일 · 비용 0.3% · up = 묶음 평균이 오른 날 비율 · k = 묶음 평균 종목 수 · a ~2015 / b 2016~",
          "rn": RN, "pass_rule": "날짜 120↑(앞·뒤 40↑) · 오른 비율 70%↑ · 견줄 기준보다 5%p↑ · 평균 기준 이상(앞·뒤 모두) · 나쁜 쪽보다 8%p↑ · 뒤섞기 우연 검사 p 0.05↓", "note": "야후 서프라이즈는 지금 정리된 값 · 오늘 목록 종목 · 매수 추천 아님"}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    for key in ("us", "kr", "jp", "hk", "cn"):
+    for key in MARKETS:
         try:
             R[key] = run(key)
         except Exception as e:
             import traceback; traceback.print_exc(); R[key] = {"err": repr(e)[:300]}
         json.dump(R, open(OUT, "w"), ensure_ascii=False, indent=1); print(key, "끝", flush=True)
-    for key in ("us", "kr", "jp", "hk", "cn"):
+    for key in MARKETS:
         o = R[key]
         if "rule" not in o:
             print(key, o.get("err"), o.get("n_with_surprise")); continue
