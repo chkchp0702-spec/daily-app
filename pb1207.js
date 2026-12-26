@@ -479,6 +479,24 @@
             '<div class="pb-fr"><p class="pb-f2">추세 업종의 정배열·고점 근처 종목 5개(업종당 2개까지)를 같은 비중으로 60거래일 들었을 때 지수를 이긴 비율 · 지수 200일선 아래 장</p>' +
             '<p class="pb-fc"><span>묶음 ' + b.win + '% · ' + sg(b.ex) + 'p</span><span class="dn">나쁜 10% ' + sg(b.bad10) + 'p</span><span>종목 하나씩 ' + b.one + '% · ' + sg(b.one_ex) + 'p</span></p>' +
             '<p class="pb-f2">' + (b.ok ? '✅ 묶음으로 담기 채택' : '채택 없음 — 참고만') + ' · 종목 하나를 골라 지수를 이길 확률은 어떤 조건으로도 50% 안팎이었어요</p></div>')); }
+        var SE = o.sec; if (SE && SE.abs && SE.abs.n){ /* 🏭 12/26 사용자 「시장, 업종, 종목 성공 확률 높이기」 — 센 업종 3곳을 통째로 6개월 · 서버 실험 k1226_sec(5개 시장 × 24가지 방법) · 지금 장 상태는 p70_state.json */
+          var S8 = (P7S && P7S.mk && P7S.mk[k]) || null, sc = (S8 && S8.cur) || (o.grp && o.grp.cur) || "", MN8 = {m2: "200일선·50일선 위", m1: "200일선 위", m4: "200일선 아래·50일선 위", m5: "200일선·50일선 아래"},
+              by = SE.by && SE.by[sc], hv = by && by.n >= 60 ? by.up : SE.abs.up, dA = SE.abs.up - SE.base.up, dB = SE.base.up - SE.bot.up,
+              sv = SE.robust && SE.ok_rel ? "✅ 「센 업종이 평균 업종을 이긴다」는 통과(" + SE.n_var + "가지 방법 중 " + SE.n_rel + "가지) — 다만 오를 확률 자체는 아무 업종과 " + sg(dA, 0) + "p 차이라 70% 기준은 미달"
+                 : SE.xs.up >= 55 ? "센 업종이 평균 업종을 조금 더 자주 이겼지만(" + SE.xs.up + "%) 앞·뒤 구간 기준에는 미달 · 오를 확률은 아무 업종과 " + sg(dA, 0) + "p"
+                 : "센 업종을 골라도 평균 업종을 이긴 날이 " + SE.xs.up + "% — 고르기 효과 없음 · 오를 확률도 아무 업종과 " + sg(dA, 0) + "p";
+          sm.push("🏭 " + hv + "%"); rk.push(sx("p7s" + k, ln("🏭 " + pre + "센 업종 3곳 6개월", "", (by && by.n >= 60 ? "지금 " + MN8[sc] + " · " : "") + "아무 업종 " + (by && by.n >= 60 ? by.base : SE.base.up) + "%" + (SE.robust && SE.ok_rel ? " · 평균 이김 ✅" : ""), hv + "%", ""),
+            '<div class="pb-fr"><p class="pb-f2">석 달·여섯 달·1년 등락 순위가 가장 높은 업종 3곳을 같은 비중으로 사서 6개월(126거래일) 들었을 때 · 업종 ' + SE.n_sec + '개 · ' + e(SE.first) + '년~ · 비용 0.3% · ' + md(SE.at) + ' 검증</p>' +
+            '<p class="pb-fc"><span>오른 비율 ' + SE.abs.up + '%</span><span>~2015 ' + SE.abs.a + '% · 2016~ ' + SE.abs.b + '%</span><span>아무 업종 평균 ' + SE.base.up + '%</span><span class="' + (SE.robust && SE.ok_rel ? "up" : "") + '">평균 업종을 이긴 날 ' + SE.xs.up + '% · ' + sg(SE.xs.avg) + 'p</span><span class="dn">가장 약한 3곳 ' + SE.bot.up + '%</span><span class="dn">나쁜 10% ' + sg(SE.abs.bad10) + '</span></p>' +
+            (SE.by ? '<p class="pb-fc">' + ["m2", "m1", "m4", "m5"].map(function(m){ var x = SE.by[m]; return x && x.n ? '<span class="' + (m === sc ? "up" : "") + '">' + (m === sc ? "▶ 지금 · " : "") + MN8[m] + ' ' + x.up + '%' + (x.n < 120 ? " · 표본 적음" : "") + '</span>' : ''; }).join("") + '</p>' : '') +
+            '<p class="pb-f2">' + sv + (dB >= 8 ? ' · 반대로 가장 약한 3곳은 ' + SE.bot.up + '%로 아무 업종보다 ' + dB + '%p 낮았어요 — 「센 곳 고르기」보다 「약한 곳 피하기」가 차이가 컸어요(따로 검증 전)' : '') + ' · 오늘 살아남은 종목으로 만든 업종 지수라 실제보다 좋게 나온 숫자예요</p></div>')); }
+        var SC = o.score; if (SC && SC.bk && SC.bk.H && SC.bk.H.n){ /* 🧮 12/26 시장 점수판 — 조건 14가지(지수·종목 폭 8 + 공포지수·금리·신용·구리/금·달러 6)를 동시에 세기 · 서버 실험 k1226_score · 6개 시장 24칸 모두 미달 */
+          var hh = SC.bk.H, ll = SC.bk.L, dd = hh.up - SC.base;
+          sm.push("🧮 " + hh.up + "%"); rk.push(sx("p7x" + k, ln("🧮 " + pre + "조건 " + SC.n_cond + "가지 점수판 6개월", "", "많이 켜진 날 · 아무 날 " + SC.base + "%", hh.up + "%", ""),
+            '<div class="pb-fr"><p class="pb-f2">지수가 200일선·50일선 위인지, 종목 절반이 평균선 위인지, 공포지수·미국 금리차·신용·구리/금·달러까지 조건 ' + SC.n_cond + '가지를 날마다 세어, 켜진 비율별로 6개월 뒤 지수(' + e(o.ix) + ')가 오른 비율 · ' + md(SC.at) + ' 검증</p>' +
+            '<p class="pb-fc">' + [["H", "75%↑ 켜짐"], ["M2", "50~75%"], ["M1", "25~50%"], ["L", "25%↓"]].map(function(q){ var x = SC.bk[q[0]]; return x && x.n ? '<span>' + q[1] + ' ' + x.up + '%' + (x.n < 40 ? " · 표본 적음" : "") + '</span>' : ''; }).join("") + '<span>아무 날 ' + SC.base + '%</span></p>' +
+            '<p class="pb-f2">' + (SC.ok ? '✅ 미리 정한 기준 통과' : dd < 3 ? '조건이 많이 켜진 날도 아무 날과 차이가 없었어요(' + sg(dd, 0) + 'p) — 기준 미달' : '조금 높지만(' + sg(dd, 0) + 'p) 70%·앞뒤 구간 기준 미달') +
+            (ll && ll.n && ll.up - hh.up >= 3 ? ' · 오히려 거의 다 꺼진 날(' + ll.up + '%)이 더 높았어요 — 많이 빠진 뒤가 나쁘지 않았다는 뜻(표본 ' + ll.n + '개)' : '') + ' · 좋은 조건을 여러 개 겹쳐도 「지수가 오를 확률」은 거의 안 올라갔어요</p></div>')); }
         if (many && rk.length) rows.push(sx("p7m" + k, ln(o.name, "", sm.join(" · "), "", ""), '<div class="pb-sxl">' + rk.join("") + '</div>')); else rows = rows.concat(rk); });
       if (!rows.length) return "";
       return grpH("🎯 이 시장의 솔직한 확률", at + " 검증 · 통과·미달 그대로 · 빨강 = 기준 통과 · 과거 빈도일 뿐 보장 아님") + '<div class="pb-sxl">' + rows.join("") + '</div>'; } catch(z) { return ""; } }

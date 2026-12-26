@@ -1,6 +1,6 @@
-/* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/10 (pick.js … split.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
+/* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/10 (pick.js … ux1225.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js", "split.js"],[4, 186, 243, 456, 1531, 1720, 1869, 2050, 2207, 2382, 2495, 2580, 2658, 2825]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js"],[4, 186, 243, 456, 1549, 1738, 1887, 2068, 2225, 2400, 2513, 2598, 2676]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -935,6 +935,24 @@ __bk(95);
             '<div class="pb-fr"><p class="pb-f2">추세 업종의 정배열·고점 근처 종목 5개(업종당 2개까지)를 같은 비중으로 60거래일 들었을 때 지수를 이긴 비율 · 지수 200일선 아래 장</p>' +
             '<p class="pb-fc"><span>묶음 ' + b.win + '% · ' + sg(b.ex) + 'p</span><span class="dn">나쁜 10% ' + sg(b.bad10) + 'p</span><span>종목 하나씩 ' + b.one + '% · ' + sg(b.one_ex) + 'p</span></p>' +
             '<p class="pb-f2">' + (b.ok ? '✅ 묶음으로 담기 채택' : '채택 없음 — 참고만') + ' · 종목 하나를 골라 지수를 이길 확률은 어떤 조건으로도 50% 안팎이었어요</p></div>')); }
+        var SE = o.sec; if (SE && SE.abs && SE.abs.n){ /* 🏭 12/26 사용자 「시장, 업종, 종목 성공 확률 높이기」 — 센 업종 3곳을 통째로 6개월 · 서버 실험 k1226_sec(5개 시장 × 24가지 방법) · 지금 장 상태는 p70_state.json */
+          var S8 = (P7S && P7S.mk && P7S.mk[k]) || null, sc = (S8 && S8.cur) || (o.grp && o.grp.cur) || "", MN8 = {m2: "200일선·50일선 위", m1: "200일선 위", m4: "200일선 아래·50일선 위", m5: "200일선·50일선 아래"},
+              by = SE.by && SE.by[sc], hv = by && by.n >= 60 ? by.up : SE.abs.up, dA = SE.abs.up - SE.base.up, dB = SE.base.up - SE.bot.up,
+              sv = SE.robust && SE.ok_rel ? "✅ 「센 업종이 평균 업종을 이긴다」는 통과(" + SE.n_var + "가지 방법 중 " + SE.n_rel + "가지) — 다만 오를 확률 자체는 아무 업종과 " + sg(dA, 0) + "p 차이라 70% 기준은 미달"
+                 : SE.xs.up >= 55 ? "센 업종이 평균 업종을 조금 더 자주 이겼지만(" + SE.xs.up + "%) 앞·뒤 구간 기준에는 미달 · 오를 확률은 아무 업종과 " + sg(dA, 0) + "p"
+                 : "센 업종을 골라도 평균 업종을 이긴 날이 " + SE.xs.up + "% — 고르기 효과 없음 · 오를 확률도 아무 업종과 " + sg(dA, 0) + "p";
+          sm.push("🏭 " + hv + "%"); rk.push(sx("p7s" + k, ln("🏭 " + pre + "센 업종 3곳 6개월", "", (by && by.n >= 60 ? "지금 " + MN8[sc] + " · " : "") + "아무 업종 " + (by && by.n >= 60 ? by.base : SE.base.up) + "%" + (SE.robust && SE.ok_rel ? " · 평균 이김 ✅" : ""), hv + "%", ""),
+            '<div class="pb-fr"><p class="pb-f2">석 달·여섯 달·1년 등락 순위가 가장 높은 업종 3곳을 같은 비중으로 사서 6개월(126거래일) 들었을 때 · 업종 ' + SE.n_sec + '개 · ' + e(SE.first) + '년~ · 비용 0.3% · ' + md(SE.at) + ' 검증</p>' +
+            '<p class="pb-fc"><span>오른 비율 ' + SE.abs.up + '%</span><span>~2015 ' + SE.abs.a + '% · 2016~ ' + SE.abs.b + '%</span><span>아무 업종 평균 ' + SE.base.up + '%</span><span class="' + (SE.robust && SE.ok_rel ? "up" : "") + '">평균 업종을 이긴 날 ' + SE.xs.up + '% · ' + sg(SE.xs.avg) + 'p</span><span class="dn">가장 약한 3곳 ' + SE.bot.up + '%</span><span class="dn">나쁜 10% ' + sg(SE.abs.bad10) + '</span></p>' +
+            (SE.by ? '<p class="pb-fc">' + ["m2", "m1", "m4", "m5"].map(function(m){ var x = SE.by[m]; return x && x.n ? '<span class="' + (m === sc ? "up" : "") + '">' + (m === sc ? "▶ 지금 · " : "") + MN8[m] + ' ' + x.up + '%' + (x.n < 120 ? " · 표본 적음" : "") + '</span>' : ''; }).join("") + '</p>' : '') +
+            '<p class="pb-f2">' + sv + (dB >= 8 ? ' · 반대로 가장 약한 3곳은 ' + SE.bot.up + '%로 아무 업종보다 ' + dB + '%p 낮았어요 — 「센 곳 고르기」보다 「약한 곳 피하기」가 차이가 컸어요(따로 검증 전)' : '') + ' · 오늘 살아남은 종목으로 만든 업종 지수라 실제보다 좋게 나온 숫자예요</p></div>')); }
+        var SC = o.score; if (SC && SC.bk && SC.bk.H && SC.bk.H.n){ /* 🧮 12/26 시장 점수판 — 조건 14가지(지수·종목 폭 8 + 공포지수·금리·신용·구리/금·달러 6)를 동시에 세기 · 서버 실험 k1226_score · 6개 시장 24칸 모두 미달 */
+          var hh = SC.bk.H, ll = SC.bk.L, dd = hh.up - SC.base;
+          sm.push("🧮 " + hh.up + "%"); rk.push(sx("p7x" + k, ln("🧮 " + pre + "조건 " + SC.n_cond + "가지 점수판 6개월", "", "많이 켜진 날 · 아무 날 " + SC.base + "%", hh.up + "%", ""),
+            '<div class="pb-fr"><p class="pb-f2">지수가 200일선·50일선 위인지, 종목 절반이 평균선 위인지, 공포지수·미국 금리차·신용·구리/금·달러까지 조건 ' + SC.n_cond + '가지를 날마다 세어, 켜진 비율별로 6개월 뒤 지수(' + e(o.ix) + ')가 오른 비율 · ' + md(SC.at) + ' 검증</p>' +
+            '<p class="pb-fc">' + [["H", "75%↑ 켜짐"], ["M2", "50~75%"], ["M1", "25~50%"], ["L", "25%↓"]].map(function(q){ var x = SC.bk[q[0]]; return x && x.n ? '<span>' + q[1] + ' ' + x.up + '%' + (x.n < 40 ? " · 표본 적음" : "") + '</span>' : ''; }).join("") + '<span>아무 날 ' + SC.base + '%</span></p>' +
+            '<p class="pb-f2">' + (SC.ok ? '✅ 미리 정한 기준 통과' : dd < 3 ? '조건이 많이 켜진 날도 아무 날과 차이가 없었어요(' + sg(dd, 0) + 'p) — 기준 미달' : '조금 높지만(' + sg(dd, 0) + 'p) 70%·앞뒤 구간 기준 미달') +
+            (ll && ll.n && ll.up - hh.up >= 3 ? ' · 오히려 거의 다 꺼진 날(' + ll.up + '%)이 더 높았어요 — 많이 빠진 뒤가 나쁘지 않았다는 뜻(표본 ' + ll.n + '개)' : '') + ' · 좋은 조건을 여러 개 겹쳐도 「지수가 오를 확률」은 거의 안 올라갔어요</p></div>')); }
         if (many && rk.length) rows.push(sx("p7m" + k, ln(o.name, "", sm.join(" · "), "", ""), '<div class="pb-sxl">' + rk.join("") + '</div>')); else rows = rows.concat(rk); });
       if (!rows.length) return "";
       return grpH("🎯 이 시장의 솔직한 확률", at + " 검증 · 통과·미달 그대로 · 빨강 = 기준 통과 · 과거 빈도일 뿐 보장 아님") + '<div class="pb-sxl">' + rows.join("") + '</div>'; } catch(z) { return ""; } }
@@ -2822,119 +2840,4 @@ __bk(104);
 })();
 ;
 __bk(105);
-/* ======== split.js ======== */
-/* CH Investing — 🧩 오늘 화면 나누기 (12/02 사용자 「오늘 칸을 좀 심플하게 · 옆에 한 장은 별거 없으니 어디 합치고 · 시장/종목 카테고리를 만들어 오늘의 기능을 분산」 → 「네 뜻대로 진행」)
-   아래 탭: 🏠 오늘 · 🌐 시장 · 🔍 종목 · 📝 제안서(+고객에게 한 장·포트 진단) · 🛍️ 상품   (nav2.js GROUPS)
-   🏠 오늘(#home)  = 판정 한 문장 · 코스피/코스닥 · 💰 100만원 · 📨 고객에게 한 장 · 시장/종목 입구 두 줄 · 내 바로가기
-   🌐 시장(#mkt)   = 왜 올랐나 · 지수 등락 · 오늘 바뀔 수 있는 곳 · 13곳 한 판·경주 · 규칙 통장 · 이번 주 · 근거 더 보기 · 오늘 자세히 보기
-   👀 종목(#stk)   = 눈여겨볼 종목 · 내 종목 · 크게 움직인 대형주
-   세 칸은 같은 오늘 화면(cur = "home")을 그리고 html[data-hp] 로 보이는 칸만 바꿈 — 기능·숫자는 그대로(지운 것 없음), 칸을 그리는 스크립트도 그대로.
-   💬 고객이 이렇게 물으면은 📝 제안서 › 고객에게 한 장 안에 이미 있어 오늘 화면에선 뺌. */
-(function(){
-  var MKT_IN = ".say-ixt,.ezq,.ezk,.ezg-old,.ezg-fold,.ezg-oldb,.say-why";          // #sayhero 안 시장 칸
-  var MKT_OUT = "#saylist,#mncal,#ezmore,#hmbody,#ezhero,#jobmap,#ezrows,#mo19";     // #main 아래 시장 칸
-  var STK = "#pickbox,#mnwl,#mnwhy";
-  var TODAY = ".say-head,.ez-mix,.say-cta,#hpgo,#x18home,#msbar";
-  function pre(sel, root){ return sel.split(",").map(function(s){ return root + " " + s; }).join(","); }
-  var R = "html[data-ez=easy][data-hp=today] #main", RM = "html[data-ez=easy][data-hp=mkt] #main", RS = "html[data-ez=easy][data-hp=stk] #main";   // 🔧 12/2 자가 업그레이드: 쉬운 화면에서만 나눔 — ☰ 전체 메뉴(자동 검진 브라우저)는 옛 홈(#hmbody)이 통째로 숨어 #home 50자·#stk 빈 화면이 되던 것
-  var st = document.createElement("style");
-  st.textContent =
-    /* 🏠 오늘: 시장·종목 칸 숨김 */
-    pre(MKT_IN, R + " #sayhero") + "," + pre(MKT_OUT, R) + "," + pre(STK, R) + "," + R + " #mnqa{display:none!important}" +
-    /* 🌐 시장: 오늘 위주 칸·종목 칸 숨김 · 모르는 새 칸도 숨김(아래 허용 목록만) */
-    pre(".say-head,.ez-mix,.say-cta", RM + " #sayhero") + "," + pre("#hpgo,#x18home,#msbar,#mnwl,#mnwhy,#mnqa", RM) + "," +
-    RM + " > :not(#mk24):not(#sayhero):not(#saylist):not(#mnbox):not(#ezmore):not(#hmbody):not(#ezhero):not(#jobmap):not(#ezrows):not(#mo19):not(#stabbar):not(.loading):not(.wow-sk):not(.hero){display:none!important}" +
-    /* 👀 종목: 종목 칸만 */
-    RS + " > :not(#pickbox):not(#mnbox):not(#stabbar):not(.loading):not(.wow-sk):not(.hero){display:none!important}" +
-    pre("#mncal,#mnqa", RS) + "{display:none!important}" +
-    /* 🌐 시장 칸 안 순서: 왜 올랐나 → 지수 → 바뀔 수 있는 곳 → 13곳 한 판 → 규칙 통장 */
-    RM + " #sayhero>.say-top{order:0!important}" + RM + " #sayhero>.say-why{order:1!important;margin-bottom:4px}" + RM + " #sayhero>.say-ts{order:2!important}" +
-    RM + " #sayhero>.say-ixt{order:3!important}" + RM + " #sayhero>.ezq{order:4!important}" + RM + " #sayhero>.ezg-old{order:5!important}" +
-    RM + " #sayhero>.ezg-fold,"+ RM + " #sayhero>.ezg-oldb{order:6!important}" + RM + " #sayhero>.ezk{order:7!important}" + RM + " #sayhero>:not(.say-top):not(.say-why):not(.say-ts):not(.say-ixt):not(.ezq):not(.ezg-old):not(.ezg-fold):not(.ezg-oldb):not(.ezk){order:8}" +
-    RM + " #saylist{order:2!important}" + RM + " #mnbox{order:3!important}" + RS + " #mnbox{order:3!important}" + RS + " #pickbox{order:1!important}" +
-    /* 오늘 → 시장·종목 입구 두 줄 */
-    RS + " #mnbox .ez-f>h3::after{display:none!important}" +
-    "#hpgo{order:1;margin:0 0 12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}" +
-    "#hpgo button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--line);font:inherit;color:var(--text);text-align:left;padding:12px 14px;cursor:pointer;min-height:56px}" +
-    "#hpgo button:first-child{border-top:0}" +
-    "#hpgo .hg-i{flex:0 0 auto;font-size:20px;line-height:1}" +
-    "#hpgo .hg-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}" +
-    "#hpgo .hg-t b{font-size:15.5px;font-weight:800;line-height:1.35}" +
-    "#hpgo .hg-t span{font-size:13px;color:var(--sub);line-height:1.45;word-break:keep-all;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}" +
-    "#hpgo .hg-a{flex:0 0 auto;color:var(--sub);font-size:18px}" +
-    "#hpgo .hg-n{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:rgba(49,130,246,.12);color:#3182f6;font-size:12px;font-weight:800;vertical-align:1px}";
-  document.head.appendChild(st);
-  if (!document.documentElement.getAttribute("data-hp")) document.documentElement.setAttribute("data-hp", "today");
-
-  function ck(){ return window.curKey ? window.curKey() : window.cur; }
-  function txt(sel){ var el = document.querySelector(sel); return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
-  function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-
-  /* ── 🏠 오늘 → 시장·종목 입구 ── */
-  function teaser(){
-    if (window.cur !== "home") return;
-    var sh = document.getElementById("sayhero"); if (!sh || !sh.parentNode) return;
-    var box = document.getElementById("hpgo");
-    if (!box){ box = document.createElement("section"); box.id = "hpgo"; box.setAttribute("data-noemo", "1"); box.className = "no-clp";
-      box.addEventListener("click", function(ev){ var b = ev.target.closest && ev.target.closest("[data-hpgo]"); if (!b) return; ev.stopPropagation(); if (typeof window.go === "function") window.go(b.getAttribute("data-hpgo")); }); }
-    if (box.previousElementSibling !== sh) sh.insertAdjacentElement("afterend", box);
-    var q = txt("#sayhero .ezq .ezp-h"), why = txt("#sayhero .say-why .say-bw p"), nq = (/(\d+)\s*곳/.exec(q) || [])[1];
-    var pk = txt("#pickbox .pk-h span"), ix = txt("#sayhero .say-ixt span");
-    var m1 = why ? "🧠 " + why : (ix ? "나머지 11곳 · " + ix : "13곳 한 판 · 규칙 통장 · 왜 올랐나");
-    var m2 = pk || "눈여겨볼 종목 · 내 종목 · 크게 움직인 대형주";
-    var h = '<button type="button" data-hpgo="mkt"><span class="hg-i">🌐</span><span class="hg-t"><b>시장 13곳' + '' + '</b><span>' + e(m1) + '</span></span><span class="hg-a">›</span></button>' +
-            '<button type="button" data-hpgo="stk"><span class="hg-i">👀</span><span class="hg-t"><b>오늘 눈여겨볼 종목</b><span>' + e(m2) + '</span></span><span class="hg-a">›</span></button>';
-    if (box.__h !== h){ box.innerHTML = h; box.__h = h; }
-  }
-
-  /* ── 칸에 들어가면 주요 카드는 펼쳐서 (한 번만 · 사용자가 접으면 그대로) ── */
-  var DONE = {};
-  function openOnce(key, sel, isOpen){
-    if (DONE[key]) return; var b = document.querySelector(sel); if (!b) return;
-    DONE[key] = 1; if (isOpen(b)) return;
-    var y = window.scrollY; try { b.click(); } catch(x) {}
-    if (y < 5) setTimeout(function(){ window.scrollTo(0, 0); }, 30);
-  }
-  function autoOpen(){
-    if (window.cur !== "home") return;
-    var hp = window.__hp;
-    /* 🧊 12/24 냉정 분석 13차 — 🗺 13곳 지도(mkt1224.js)가 생겨 🧮 13곳 한 판을 저절로 펼치지 않음(5.8장 → 접힌 한 줄 · 누르면 그대로 열림) */
-    if (hp === "stk"){
-      openOnce("pk", "#pickbox .pk-h", function(b){ return b.classList.contains("on"); });
-      mnOpen();
-    }
-  }
-  /* 👀 종목 칸: 내 종목·대형주 카드는 늘 펼침 — 제목을 누르면 꼬마 설명이 떠서(제목 = 설명) 누르기 대신 펼친 표시(ez-x)를 붙여 둠.
-     접기 스크립트(ux1105c mnFold)가 떼면 그 자리에서 다시 붙임(그리기 전이라 깜빡임 없음) */
-  function mnOpen(){ if (window.__hp !== "stk") return; ["mnwl", "mnwhy"].forEach(function(id){ var c = document.getElementById(id); if (c && !c.classList.contains("ez-x")) c.classList.add("ez-x"); }); }
-  try { new MutationObserver(function(){ mnOpen(); }).observe(document.getElementById("main") || document.body, {attributes: true, attributeFilter: ["class"], subtree: true}); } catch(x) {}
-  var T = 0;
-  window.__hpOn = function(){ clearTimeout(T); var n = 0; (function f(){ teaser(); autoOpen(); if (++n < 25) T = setTimeout(f, 400); })(); };
-  try { new MutationObserver(function(){ clearTimeout(window.__hpMo); window.__hpMo = setTimeout(function(){ try { teaser(); autoOpen(); } catch(x) {} }, 200); })
-    .observe(document.getElementById("main") || document.body, {childList: true, subtree: true}); } catch(x) {}
-  var G0 = window.go;   // 처음 그릴 때(#mkt·#stk 로 바로 열기 포함)도 펼치기
-  if (typeof G0 === "function"){ var gw = function(k){ var r = G0.apply(this, arguments); try { if (window.cur === "home") window.__hpOn(); } catch(x) {} return r; }; for (var p in G0) gw[p] = G0[p]; try { window.go = gw; go = gw; } catch(x) {} }
-  setTimeout(function(){ try { if (window.cur === "home") window.__hpOn(); } catch(x) {} }, 300);
-
-  /* ── 다른 칸에 있는 카드로 가라고 하면(알림·고객 질문·메뉴 찾기) 그 칸으로 저절로 ── */
-  function hpOf(el){
-    if (!el || !el.closest || !el.closest("#main")) return null;
-    if (el.closest(STK)) return "stk";
-    if (el.closest(MKT_OUT) || el.closest(pre(MKT_IN, "#sayhero"))) return "mkt";
-    if (el.closest(pre(".say-head,.ez-mix,.say-cta", "#sayhero")) || el.closest("#hpgo,#x18home,#msbar")) return "home";
-    return null;
-  }
-  function follow(el){ if (window.cur !== "home") return; var h = hpOf(el); if (h && h !== ck() && typeof window.go === "function") window.go(h); }
-  window.__hpFollow = follow;
-  var SIV = Element.prototype.scrollIntoView;
-  Element.prototype.scrollIntoView = function(){ try { if (!this.offsetParent) follow(this); } catch(x) {} return SIV.apply(this, arguments); };
-  var GT = window.goTo;
-  if (typeof GT === "function") window.goTo = function(tab, anchor){
-    if ({home: 1, mkt: 1, stk: 1}[tab] && window.cur === "home" && ck() !== tab && !anchor && typeof window.go === "function") window.go(tab);
-    if (anchor && (tab === "home" || tab === "mkt" || tab === "stk")){ var t0 = Date.now(); (function f(){ var el = document.getElementById(anchor); if (el){ follow(el); return; } if (Date.now() - t0 < 8000) setTimeout(f, 120); })(); }
-    return GT.apply(this, arguments);
-  };
-})();
-;
-__bk(106);
 __be(9);
