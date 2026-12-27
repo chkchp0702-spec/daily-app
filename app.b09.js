@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/10 (pick.js … ux1225.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js"],[4, 186, 243, 456, 1557, 1746, 1895, 2076, 2233, 2408, 2521, 2606, 2684]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js"],[4, 186, 243, 456, 1573, 1762, 1911, 2092, 2249, 2424, 2537, 2622, 2700]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -961,6 +961,22 @@ __bk(95);
             '<p class="pb-fc">' + [["H", "75%↑ 켜짐"], ["M2", "50~75%"], ["M1", "25~50%"], ["L", "25%↓"]].map(function(q){ var x = SC.bk[q[0]]; return x && x.n ? '<span>' + q[1] + ' ' + x.up + '%' + (x.n < 40 ? " · 표본 적음" : "") + '</span>' : ''; }).join("") + '<span>아무 날 ' + SC.base + '%</span></p>' +
             '<p class="pb-f2">' + (SC.ok ? '✅ 미리 정한 기준 통과' : dd < 3 ? '조건이 많이 켜진 날도 아무 날과 차이가 없었어요(' + sg(dd, 0) + 'p) — 기준 미달' : '조금 높지만(' + sg(dd, 0) + 'p) 70%·앞뒤 구간 기준 미달') +
             (ll && ll.n && ll.up - hh.up >= 3 ? ' · 오히려 거의 다 꺼진 날(' + ll.up + '%)이 더 높았어요 — 많이 빠진 뒤가 나쁘지 않았다는 뜻(표본 ' + ll.n + '개)' : '') + ' · 좋은 조건을 여러 개 겹쳐도 「지수가 오를 확률」은 거의 안 올라갔어요</p></div>')); }
+        var SU = o.sue, UR = SU && SU.r; if (UR && UR.pos5 && UR.ev && UR.pos5.n){ /* 📣 12/27 사용자 「다른 종류의 자료까지 네가 다 찾아서 업그레이드」 — 가격 밖 자료 ①: 실적 서프라이즈(예상보다 잘 나온 실적) 묶음 6개월 · 서버 실험 k1226_sue·k1227_sue_* · 5개 시장 모두 합격 없음 */
+          var d5 = UR.pos5.up - UR.ev.up, dn = UR.pos5.up - UR.neg.up, okS = (SU.pass || []).length > 0,
+              uv = okS ? "✅ 미리 정한 기준 통과" : SU.thin ? "자료가 " + e(SU.first) + "년부터뿐이라 판정 못 함 — 좋았던 쪽 " + UR.pos5.up + "% · 전부 " + UR.ev.up + "% · 나빴던 쪽 " + UR.neg.up + "%"
+                 : d5 >= 3 ? "예상보다 잘 나온 쪽이 조금 높았지만(" + sg(d5, 0) + "p) 앞·뒤 구간 70%·+5%p 기준에는 미달"
+                 : "예상보다 잘 나온 종목만 골라도 오를 확률이 안 올랐어요(" + sg(d5, 0) + "p)" + (dn >= 4 ? " · 나쁘게 나온 쪽만 " + dn + "%p 낮음" : "");
+          sm.push("📣 " + UR.pos5.up + "%"); rk.push(sx("p7u" + k, ln("📣 " + pre + "실적이 예상보다 좋았던 종목 묶음 6개월", "", "실적 낸 종목 전부 " + UR.ev.up + "%" + (SU.thin ? " · " + e(SU.first) + "년~ 표본 적음" : ""), UR.pos5.up + "%", ""),
+            '<div class="pb-fr"><p class="pb-f2">최근 석 달 안에 실적을 낸 종목 가운데 실제 이익이 예상보다 5%↑ 좋았던 종목을 같은 비중으로 6개월(126거래일) · 발표 다음 날부터 알았다고 침 · 종목 ' + SU.n_stock + '개 · ' + e(SU.first) + '년~ · 비용 0.3% · ' + md(SU.at) + ' 검증</p>' +
+            '<p class="pb-fc"><span>예상보다 5%↑ 좋음 ' + UR.pos5.up + '%</span><span>두 번 연속 좋음 ' + UR.pos2.up + '%</span><span>실적 낸 종목 전부 ' + UR.ev.up + '%</span><span class="dn">예상보다 나쁨 ' + UR.neg.up + '%</span>' +
+            (UR.k2 && UR.k2pos5 && UR.k2pos5.n ? '<span>🧺 묶음 ' + UR.k2.up + '%</span><span>🧺 + 5%↑ 좋음 ' + UR.k2pos5.up + '%' + (UR.k2pos5.n < 120 ? " · 표본 적음" : "") + '</span>' : '') + '</p>' +
+            '<p class="pb-f2">' + uv + ' · 평균 수익은 ' + sg(UR.pos5.avg) + '(전부 ' + sg(UR.ev.avg) + ') · 야후가 지금 정리해 둔 서프라이즈 값이라 당시 예상과 조금 다를 수 있어요</p></div>')); }
+        var FU = o.fund, FR = FU && FU.r; if (FR && FR.g15 && FR.fa && FR.g15.n){ /* 📑 12/27 가격 밖 자료 ②: 미국 SEC 공시 매출·이익 성장 묶음 6개월 · 공시일 기준(그날 알 수 있던 숫자만) · 서버 실험 k1226_fund · 합격 없음 */
+          var dg = FR.g15.up - FR.fa.up;
+          sm.push("📑 " + FR.g15.up + "%"); rk.push(sx("p7f" + k, ln("📑 " + pre + "매출이 15%↑ 크는 회사 묶음 6개월", "", "공시 있는 종목 전부 " + FR.fa.up + "%", FR.g15.up + "%", ""),
+            '<div class="pb-fr"><p class="pb-f2">회사가 공시한 분기 매출이 1년 전보다 15%↑ 늘어난 종목을 같은 비중으로 6개월 · 공시한 날 다음 거래일부터(그날 실제로 알 수 있던 숫자만) · 미국 ' + FU.n_stock + '종목 · ' + e(FU.first) + '년~ · 비용 0.3% · ' + md(FU.at) + ' 검증</p>' +
+            '<p class="pb-fc"><span>매출 +15%↑ ' + FR.g15.up + '% · 평균 ' + sg(FR.g15.avg) + '</span><span>+15%↑ · 성장 가속 ' + FR.g15acc.up + '%</span><span>매출·이익 +25%↑ ' + FR.g25e.up + '% · 평균 ' + sg(FR.g25e.avg) + '</span><span>전부 ' + FR.fa.up + '% · 평균 ' + sg(FR.fa.avg) + '</span><span class="dn">매출 감소 ' + FR.shr.up + '%</span><span class="dn">나쁜 10% ' + sg(FR.g25e.bad10) + ' (전부 ' + sg(FR.fa.bad10) + ')</span></p>' +
+            '<p class="pb-f2">' + ((FU.pass || []).length ? '✅ 미리 정한 기준 통과' : '빨리 크는 회사를 골라도 오를 확률은 오히려 ' + sg(dg, 0) + 'p — 평균 수익은 높지만(' + sg(FR.g15.avg) + ' vs ' + sg(FR.fa.avg) + ') 빠질 때 더 깊게 빠져서, 「확률」이 아니라 「크게 먹을 때 더 먹는」 쪽이에요') + ' · 오늘 살아남은 종목만 본 숫자라 실제보다 좋게 나와요</p></div>')); }
         if (many && rk.length) rows.push(sx("p7m" + k, ln(o.name, "", sm.join(" · "), "", ""), '<div class="pb-sxl">' + rk.join("") + '</div>')); else rows = rows.concat(rk); });
       if (!rows.length) return "";
       return grpH("🎯 이 시장의 솔직한 확률", at + " 검증 · 통과·미달 그대로 · 빨강 = 기준 통과 · 과거 빈도일 뿐 보장 아님") + '<div class="pb-sxl">' + rows.join("") + '</div>'; } catch(z) { return ""; } }
