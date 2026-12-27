@@ -24,7 +24,7 @@ def _bye(*_):
 
 
 try:
-    signal.signal(signal.SIGALRM, _bye); signal.alarm(800)
+    signal.signal(signal.SIGALRM, _bye); signal.alarm(900)
 except Exception:
     pass
 
@@ -41,6 +41,14 @@ def st(xs):
     if len(xs) == 0:
         return {"n": 0}
     return {"n": int(len(xs)), "up": round(100 * float((xs > 0).mean())), "avg": round(100 * float(xs.mean()), 1), "bad10": round(100 * float(np.percentile(xs, 10)), 1)}
+
+
+def _mb():
+    try:
+        import resource
+        return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
+    except Exception:
+        return -1
 
 
 def quarters(g, tags):
@@ -97,9 +105,9 @@ def load_events(tks):
     import requests
     r = requests.get("https://www.sec.gov/files/company_tickers.json", headers=UA, timeout=40); r.raise_for_status()
     cik = {v["ticker"].upper(): int(v["cik_str"]) for v in r.json().values()}
-    out = {}; t0 = time.time(); bad = 0
+    out = {}; t0 = time.time(); bad = 0; SS = requests.Session()
     for t in tks:
-        if time.time() - t0 > 330:
+        if time.time() - t0 > 420:
             break
         c = cik.get(t.upper()) or cik.get(t.upper().replace("-", "."))
         if not c:
@@ -107,22 +115,26 @@ def load_events(tks):
         if len(out) % 30 == 0:
             print("공시", len(out), "초", round(time.time() - t0), flush=True)
         try:
-            r = requests.get("https://data.sec.gov/api/xbrl/companyfacts/CIK%010d.json" % c, headers=UA, timeout=(8, 25))
-            if not r.ok:
-                bad += 1; time.sleep(0.5); continue
-            g = (r.json().get("facts") or {}).get("us-gaap") or {}
+            # 12/27 고침: 회사 전체 공시 숫자(companyfacts · 회사당 수십 MB)를 통째로 읽던 것이 서버에서 결과 없이 사라져(메모리로 짐작), 항목 하나씩(companyconcept · 수십 KB)만 받음
+            g = {}
+            for tag in REV[:4] + NI[:1]:
+                r = SS.get("https://data.sec.gov/api/xbrl/companyconcept/CIK%010d/us-gaap/%s.json" % (c, tag), headers=UA, timeout=(8, 20))
+                if r.ok:
+                    g[tag] = {"units": {k: v for k, v in (r.json().get("units") or {}).items() if k == "USD"}}
+                time.sleep(0.11)
+            if not g:
+                bad += 1; continue
             rv = yoy(quarters(g, REV)); ni = {e: x for _, e, x in yoy(quarters(g, NI))}
             ev = []
             for i, (f, e, x) in enumerate(rv):
                 ev.append((pd.Timestamp(f), x, (rv[i - 1][2] if i > 0 else np.nan), ni.get(e, np.nan)))
             if len(ev) >= 4:
                 out[t] = ev
-            time.sleep(0.15)
         except Exception as ex:
             bad += 1
             if bad < 4:
                 print("공시 실패", t, repr(ex)[:120], flush=True)
-    print("공시 숫자 받음", len(out), "/", len(tks), "실패", bad, "초", round(time.time() - t0), flush=True)
+    print("공시 숫자 받음", len(out), "/", len(tks), "실패", bad, "초", round(time.time() - t0), "MB", _mb(), flush=True)
     return out
 
 
@@ -159,7 +171,7 @@ def run():
     if t0 is None:
         out["err"] = "40종목↑ 쌓인 날이 없음"; return out
     smp = [t for t in range(t0, T - 2 - HS[0], STEP)]
-    fw = {h: np.full((T, len(cols)), np.nan) for h in HS}
+    fw = {h: np.full((T, len(cols)), np.nan, dtype=np.float32) for h in HS}
     for h in HS:
         for t in smp:
             if t + 1 + h < T:
@@ -184,8 +196,8 @@ def run():
             tab[h] = {"all": st([q[1] for q in rows]), "a": st([q[1] for q in A]), "b": st([q[1] for q in B]), "k": round(float(np.mean([q[2] for q in rows])), 1) if rows else 0}
         TAB[r] = tab
     rng = np.random.default_rng(23); PL = {r: [] for r in CAND}; t1 = time.time()
-    for _ in range(200):
-        if time.time() - t1 > 90:
+    for _ in range(120):
+        if time.time() - t1 > 60:
             break
         c2 = conds(*fill(E, cols, cal, T, rng))
         for r in CAND:
