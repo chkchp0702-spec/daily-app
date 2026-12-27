@@ -136,8 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1215_varmgd.json
-- market/lab/k1216_horizon.json
 - market/lab/k1216_tsmom.json
 - market/lab/k1217_offlight.json
 - market/lab/k1217_simple3.json
@@ -185,9 +183,11 @@
 - market/lab/k1226_sec.json
 - market/lab/k1226_sue.json
 - market/lab/k1226_weak.json
+- market/lab/k1227_ev_cn.json
 - market/lab/k1227_ev_fund0.json
 - market/lab/k1227_ev_fund1.json
 - market/lab/k1227_ev_fund2.json
+- market/lab/k1227_ev_hk.json
 - market/lab/k1227_ev_jp.json
 - market/lab/k1227_ok.json
 - market/lab/kr_flow_hist.json
