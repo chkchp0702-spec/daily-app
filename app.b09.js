@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/10 (pick.js … ux1225.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js"],[4, 186, 243, 456, 1573, 1762, 1911, 2092, 2249, 2424, 2537, 2622, 2700]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js"],[4, 186, 243, 456, 1589, 1778, 1927, 2108, 2265, 2440, 2553, 2638, 2716]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -977,6 +977,22 @@ __bk(95);
             '<div class="pb-fr"><p class="pb-f2">회사가 공시한 분기 매출이 1년 전보다 15%↑ 늘어난 종목을 같은 비중으로 6개월 · 공시한 날 다음 거래일부터(그날 실제로 알 수 있던 숫자만) · 미국 ' + FU.n_stock + '종목 · ' + e(FU.first) + '년~ · 비용 0.3% · ' + md(FU.at) + ' 검증</p>' +
             '<p class="pb-fc"><span>매출 +15%↑ ' + FR.g15.up + '% · 평균 ' + sg(FR.g15.avg) + '</span><span>+15%↑ · 성장 가속 ' + FR.g15acc.up + '%</span><span>매출·이익 +25%↑ ' + FR.g25e.up + '% · 평균 ' + sg(FR.g25e.avg) + '</span><span>전부 ' + FR.fa.up + '% · 평균 ' + sg(FR.fa.avg) + '</span><span class="dn">매출 감소 ' + FR.shr.up + '%</span><span class="dn">나쁜 10% ' + sg(FR.g25e.bad10) + ' (전부 ' + sg(FR.fa.bad10) + ')</span></p>' +
             '<p class="pb-f2">' + ((FU.pass || []).length ? '✅ 미리 정한 기준 통과' : '빨리 크는 회사를 골라도 오를 확률은 오히려 ' + sg(dg, 0) + 'p — 평균 수익은 높지만(' + sg(FR.g15.avg) + ' vs ' + sg(FR.fa.avg) + ') 빠질 때 더 깊게 빠져서, 「확률」이 아니라 「크게 먹을 때 더 먹는」 쪽이에요') + ' · 오늘 살아남은 종목만 본 숫자라 실제보다 좋게 나와요</p></div>')); }
+        var PL = o.plan; if (PL && (PL.idx || PL.k2)){ /* 🗺 12/27 사용자 「시장 업종 종목 수익 확률 70% 이상 달성하기 위한 모든 검증 및 플랜 수행해」 — 무엇을(6층) × 얼마나 오래(6개월~3년) × 어떻게(끝까지·나눠 사기·목표 매도) × 장 상태 격자 · 서버 실험 k1227_plan(6개 시장) · 층마다 가장 단순하고 짧은 합격 방법 하나 */
+          var HN7 = {126: "6개월", 252: "1년", 504: "2년", 756: "3년"}, LN7 = {idx: "시장(" + e(o.ix) + ")", sec3: "업종 · 센 업종 3곳", k2: "종목 묶음 · 🧺 강한 종목 전부", one: "종목 하나"}, SH7 = {idx: "시장", sec3: "업종", k2: "묶음", one: "종목 하나"},
+              rl7 = function(c){ return c.rule === "hold" ? "한 번에 사서 " + HN7[c.H] + " 들기" : c.rule === "split6" ? "한 달 간격 6번에 나눠 사서 " + HN7[c.H] : (c.rule === "tgt20" ? "+20%" : "+10%") + "에 닿으면 팔기(안 닿으면 " + HN7[c.H] + "까지)"; },
+              S9 = (P7S && P7S.mk && P7S.mk[k]) || null, cur9 = (S9 && S9.cur) || (o.grp && o.grp.cur) || "", nowUp = cur9 === "m2", okN = 0, tot = 0, hd = [], body = "";
+          ["idx", "sec3", "k2", "one"].forEach(function(u){ var r = PL[u]; if (!r || !r.sel) return; tot++; var c = r.sel, t = r.tgt, txt;
+            if (r.ok){ okN++; hd.push(SH7[u] + " " + HN7[c.H] + (c.state === "m2" ? "(지수 위)" : ""));
+              txt = '✅ <b>' + LN7[u] + '</b> — ' + (c.state === "m2" ? "지수가 200일선·50일선 위일 때만, " : "") + rl7(c) + ' → 이익으로 끝난 비율 <b>' + c.up + '%</b> (~2015 ' + c.a + '% · 2016~ ' + c.b + '%) · 평균 ' + sg(c.avg) + ' · 가장 나빴던 때 ' + sg(c.worst, 0) +
+                (r.alt && r.alt.state === "m2" && r.alt.up != null ? ' · 지수가 평균선 위일 때만 사면 ' + r.alt.up + '%' : '') + (r.short ? ' · 지수 위일 때만이면 ' + HN7[r.short.H] + '로도 ' + r.short.up + '%' : '') +
+                (c.state === "m2" && cur9 ? (nowUp ? ' · 지금 이 조건 맞음' : ' · <b>지금은 지수가 평균선 아래라 이 조건이 아님</b>') : ''); }
+            else { hd.push(SH7[u] + " ✗");
+              txt = '✗ <b>' + LN7[u] + '</b> — 70%가 되는 방법 없음 · 끝까지 들기 최고 ' + c.up + '%(' + HN7[c.H] + (c.state === "m2" ? " · 지수 위" : "") + ')' +
+                (t && t.hold_avg != null ? ' · ' + (t.rule === "tgt20" ? "+20%" : "+10%") + ' 목표에 팔면 ' + t.up + '%로 보이지만 평균 수익이 ' + sg(t.avg) + '(끝까지 ' + sg(t.hold_avg) + ')로 줄어요 — 작은 이익을 자주, 큰 손실을 가끔 맞는 「겉보기」 확률' : ''); }
+            body += '<p class="pb-f2">' + txt + '</p>' + (r.tab && r.tab.length ? '<p class="pb-fc">' + r.tab.map(function(x){ return '<span class="' + (x.ok ? "up" : "") + '">' + HN7[x.H] + ' ' + x.up + '%' + (x.ok ? " ✅" : "") + (x.m2 != null && !x.ok && x.okm ? ' · 지수 위 ' + x.m2 + '% ✅' : '') + '</span>'; }).join("") + '</p>' : ''); });
+          if (tot){ sm.unshift("🗺 " + okN + "/" + tot); rk.unshift(sx("p7p" + k, ln("🗺 " + pre + "70%가 되는 방법 — 시장·업종·종목", "", hd.join(" · "), okN + "/" + tot, ""),
+            '<div class="pb-fr"><p class="pb-f2">「무엇을 고르나」로는 70%가 안 됐어요. 그래서 「얼마나 오래 드나 · 나눠 사나 · 목표에 파나 · 지수가 평균선 위일 때만 사나」를 층마다 다 재서(' + e(PL.first) + '년~ · 비용 0.3% · ' + md(PL.at) + ' 검증), 미리 정한 기준(전체 70%↑ · 앞·뒤 구간 65%↑ · 평균 +)을 넘은 것 중 가장 단순하고 짧은 방법 하나씩만 적었어요. 칩은 한 번에 사서 끝까지 들었을 때 기간별 숫자예요.</p>' + body +
+            '<p class="pb-f2">시장(지수)은 실제 지수 그대로라 믿을 만하고, 업종·종목은 오늘 목록에 살아남은 종목으로 만든 숫자라 실제보다 좋게 나와요(기간이 길수록 더). 2~3년 숫자는 서로 겹치지 않는 구간이 7~10번뿐이에요. 과거에 그랬다는 뜻이지 앞으로의 약속이 아니에요.</p></div>')); } }
         if (many && rk.length) rows.push(sx("p7m" + k, ln(o.name, "", sm.join(" · "), "", ""), '<div class="pb-sxl">' + rk.join("") + '</div>')); else rows = rows.concat(rk); });
       if (!rows.length) return "";
       return grpH("🎯 이 시장의 솔직한 확률", at + " 검증 · 통과·미달 그대로 · 빨강 = 기준 통과 · 과거 빈도일 뿐 보장 아님") + '<div class="pb-sxl">' + rows.join("") + '</div>'; } catch(z) { return ""; } }
