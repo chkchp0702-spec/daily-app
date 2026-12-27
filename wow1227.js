@@ -10,6 +10,7 @@
    4회차(사용자 「남은 것들도 다 진행해」) ⑱ 파란 큰 단추 한 벌 ⑲ 수급 숫자 칸 ⑳ 세무계산기·배당비교 ㉑ 찾기·설명·전체 화면 창 ㉒ 입력칸 ㉓ 떠 있는 뒤로·접기 단추 유리
    5회차(사용자 「전체적인 디자인, 레이아웃도 고퀄리티로」) ㉔ 오늘·시장·종목 여백을 나머지 화면 값으로 ㉕ 주문서 큰 한마디·담는 곳/쉬는 곳 칩·보내기 단추 가로 가득 ㉖ 종목 줄 여백
    6회차(사용자 「…다른 투자 어플들보다 몇 배 더 좋게」) ㉗ 읽은 만큼 선 ㉘ 칩 단추 40px·누름 반응 ㉙ 시장 한 장 창 손잡이·아래로 밀어 닫기 ㉚ 새 돈이면 펼친 칸 ㉛ 옆으로 밀어 옆 탭
+   7회차(사용자 「네 추천대로」) ㉜ 화면이 자리 잡을 때까지 본문을 가렸다 한 번에 보여 줌(탭 옮길 때 최대 0.4초 · 처음 열 때 최대 2초)
    움직임 줄이기(prefers-reduced-motion) 켜진 기기에서는 전부 멈춘 그림. */
 (function(){
   "use strict";
@@ -279,6 +280,14 @@
     P + ".pb-fsend small{opacity:.9!important;font-size:12.5px!important}" +
     /* 🩹 종합 검사: pro1226 이 누름 영역을 옆으로 4px 넓힌 단추(바꾸기·같이 보내기·선 층 보기)가 칸 넘침 +4px 로 잡힘 → 위아래로만 */
     P + ".lv-go:after," + P + ".at-go:after," + P + ".x23-lk:after{left:0!important;right:0!important}" +
+    /* ───────── 7회차(사용자 「네 추천대로」) — ㉜ 자리 잡을 때까지 가렸다 한 번에 ─────────
+       화면을 열거나 탭을 옮기면 0.6~1.8초 동안 「그리고 → 다시 그리고 → 카드가 위에 끼어들고 → 뒤늦게 접힘」이 눈에 보였음(종합 검사: 자료가 0.25초씩 늦으면 시황 2.6 · 시장 흐름 2.6 …)
+       → 본문(#main)을 잠깐 투명하게 두고, 높이·위쪽 칸 자리가 0.14초 동안 그대로면 서서히 보여 줌. 탭 옮길 땐 길어야 0.4초, 처음 열 땐 받는 자료가 다 올 때까지 · 길어야 2초(오늘·시장은 맨 위 칸이 늦게 와서 3초) 뒤엔 무조건 보여 줌. 머리줄·아래 탭은 그대로 보임. */
+    "html.wv-mask #main,html.wv-mask footer{opacity:0!important;transition:none!important}" +
+    "html.wv-rev #main{animation:wvRev .16s ease-out both!important}" +
+    "#wvsk{position:fixed;left:16px;right:16px;z-index:5;pointer-events:none}" +
+    "@keyframes wvRev{from{opacity:0}to{opacity:1}}" +
+    "@media (prefers-reduced-motion:reduce){html.wv-rev #main{animation:none!important}}" +
     /* ⑤ 아래 탭 */
     P + "#bnav button .i{width:58px;height:30px!important;border-radius:999px;margin:0 auto;transition:background-color .25s ease,transform .22s cubic-bezier(.3,1.5,.6,1)}" +
     L + "#bnav button.on .i{background:rgba(49,130,246,.14);color:#1b64da}" + L + "#bnav button.on{color:#1b64da!important;font-weight:800!important}" +
@@ -504,6 +513,37 @@
       if (dy > 110) { var x = D.querySelector("#mk24sh [data-mk24x]"); b.style.transform = ""; if (x) try { x.click(); } catch(er) {} }
       else b.style.transform = ""; }
     D.addEventListener("touchend", end, {passive: true}); D.addEventListener("touchcancel", end, {passive: true});
+  })();
+
+  /* ㉜ 자리 잡을 때까지 가렸다 한 번에 */
+  (function(){
+    var tmr = 0, cap = 0, seq = 0, firstOn = false;
+    function sig(m){ var s = m.scrollHeight + "|" + m.children.length, c = m.children; for (var i = 0; i < c.length && i < 6; i++) s += "|" + c[i].offsetTop + ":" + c[i].offsetHeight; return s; }
+    var NEED = {mkt: "#mk24 .mk-top", home: "#sayhero .say-head", "": "#sayhero .say-head"};      /* 처음 열 때 그 화면의 맨 위 칸이 올 때까지(늦게 끼어드는 칸) */
+    function need(){ var k = (location.hash || "").slice(1).split("~")[0], q = NEED[k]; return !q || !!D.querySelector(q); }
+    function ready(m){ if (!m.children.length) return false; if (m.querySelector(":scope > .wow-sk")) return false; var t = m.textContent || ""; return t.replace(/\s+/g, "").length > 12; }
+    function reveal(){ clearInterval(tmr); clearTimeout(cap); tmr = 0; cap = 0; firstOn = false; var k = D.getElementById("wvsk"); if (k) k.remove(); if (!H.classList.contains("wv-mask")) return;
+      H.classList.remove("wv-mask"); H.classList.add("wv-rev"); setTimeout(function(){ H.classList.remove("wv-rev"); }, 260); }
+    function mask(maxMs, first){
+      var m = D.getElementById("main"); if (!m || W.__wvNoMask) return; try { if (localStorage.getItem("wv_nomask") === "1") return; } catch(e) {} if (H.classList.contains("g1216on")) return;      // 지난 화면 먼저 보여 주는 중이면 그쪽에 맡김
+      if (firstOn && !first) return;                                   // 처음 열기 가림이 도는 중이면(앱이 켜지며 스스로 화면을 옮김) 짧은 가림으로 바꾸지 않음
+      if (first) { firstOn = true;                                     // 처음 열 때만: 빈 화면 대신 회색 뼈대(앱이 원래 쓰던 모양)
+        try { if (!D.getElementById("wvsk")) { var k = D.createElement("div"); k.id = "wvsk"; k.setAttribute("aria-hidden", "true"); k.innerHTML = '<div class="wow-sk tall"></div><div class="wow-sk"></div><div class="wow-sk"></div>'; var hd = D.querySelector("header"); k.style.top = ((hd ? hd.getBoundingClientRect().bottom : 60) + 4) + "px"; D.body.appendChild(k); } } catch(e) {} }
+      var my = ++seq, last = "", same = 0, t0 = Date.now();
+      clearInterval(tmr); clearTimeout(cap); H.classList.remove("wv-rev"); H.classList.add("wv-mask");
+      cap = setTimeout(reveal, maxMs);
+      tmr = setInterval(function(){ if (my !== seq) return; var s; try { s = ready(m) ? sig(m) : ""; } catch(e) { return reveal(); }
+        var fly = 0; try { fly = W.__wvNet && W.__wvNet.p > 0 ? 1 : 0; } catch(e) {}      /* 받는 중인 자료가 있으면 더 기다림(index.html 맨 위 __wvNet · 그래도 정한 시간 넘으면 보여 줌) */
+        if (s && s === last && !fly && (!first || need())) { same += 35; if (same >= (first ? 210 : 140) && Date.now() - t0 >= 120) reveal(); } else { same = 0; last = s; } }, 35);
+    }
+    W.__wvMask = mask;
+    try { if (performance.now() < 5000 && D.readyState !== "complete") var k0 = (location.hash || "").slice(1).split("~")[0]; mask(NEED[k0] ? 3000 : 2000, true); } catch(e) {}
+    var wrapped = false;
+    function wrap(){ if (wrapped || typeof W.go !== "function") return; var g0 = W.go; if (g0.__wvm) return; wrapped = true;
+      var g1 = function(k){ try { var now = W.curKey ? W.curKey() : W.cur; if (!D.body.classList.contains("sheet-open") && !(k && k === now)) mask(400); } catch(e) {} return g0.apply(this, arguments); }; /* 같은 화면을 다시 누른 건 가리지 않음 */ g1.__wvm = 1; W.go = g1; }
+    wrap(); if (!wrapped) W.addEventListener("load", wrap);
+    W.addEventListener("popstate", function(){ try { if (!D.body.classList.contains("sheet-open") && !D.querySelector("#mk24sh.on,#gsq,#gdq")) mask(400); } catch(e) {} });
+    W.addEventListener("pageshow", function(e){ if (e && e.persisted) reveal(); });
   })();
   var st = 0;
   function run(){ st = 0; try { hero(); } catch(e) {} try { mkt(); } catch(e) {} try { tiles(); } catch(e) {} try { big(); } catch(e) {} try { chips(); } catch(e) {} try { pri(); } catch(e) {} try { count(); } catch(e) {} }
