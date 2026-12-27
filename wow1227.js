@@ -9,6 +9,7 @@
    3회차(사용자 「넓히고 디자인 두배 더 좋게」) ⑨ 바탕 빛 번짐·상표·위 탭 ⑩ 카드 한 벌(둥글기 22·깊은 그림자) ⑪ 13곳 타일 광택 ⑫ 주문서 단추·입구 아이콘 ⑬ 시황 맨 위 저녁 장면 ⑭ 시장 흐름 묶음 아이콘 ⑮ 종목 머리 띠 ⑯ 연구실·메뉴 찾기 ⑰ 색 단추 한 벌
    4회차(사용자 「남은 것들도 다 진행해」) ⑱ 파란 큰 단추 한 벌 ⑲ 수급 숫자 칸 ⑳ 세무계산기·배당비교 ㉑ 찾기·설명·전체 화면 창 ㉒ 입력칸 ㉓ 떠 있는 뒤로·접기 단추 유리
    5회차(사용자 「전체적인 디자인, 레이아웃도 고퀄리티로」) ㉔ 오늘·시장·종목 여백을 나머지 화면 값으로 ㉕ 주문서 큰 한마디·담는 곳/쉬는 곳 칩·보내기 단추 가로 가득 ㉖ 종목 줄 여백
+   6회차(사용자 「…다른 투자 어플들보다 몇 배 더 좋게」) ㉗ 읽은 만큼 선 ㉘ 칩 단추 40px·누름 반응 ㉙ 시장 한 장 창 손잡이·아래로 밀어 닫기 ㉚ 새 돈이면 펼친 칸 ㉛ 옆으로 밀어 옆 탭
    움직임 줄이기(prefers-reduced-motion) 켜진 기기에서는 전부 멈춘 그림. */
 (function(){
   "use strict";
@@ -245,6 +246,30 @@
     P + "#sayhero>.say-cta{width:100%!important;padding:16px!important;border-radius:18px!important;font-size:17px!important}" +
     /* ㉖ 🔍 종목 */
     P + "#pickbox{padding:10px 16px 14px!important}" + P + "#pickbox .pk-r{padding:14px 15px!important;margin-top:10px}" +
+    /* ───────── 6회차(사용자 「레이아웃 디자인 편의성 사용성 등을 다른 투자 어플들보다 몇 배 더 좋게」) — 손맛 ───────── */
+    /* ㉗ 얼마나 읽었는지 머리줄 아래 가는 선 */
+    "#wvprog{position:absolute;left:0;bottom:0;height:2.5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#3b82f6,#8b5cf6,#ec4899);opacity:0;transition:opacity .25s ease;pointer-events:none;border-radius:0 2px 2px 0}" +
+    "html.pro-sc #wvprog{opacity:1}" +
+    /* ㉘ 칩 단추 누르는 높이 34~36 → 40px · 줄·카드 누름 반응 */
+    P + ".seg2 button," + P + ".cg-chip," + P + ".mk-tsc button," + P + ".dv-ns button," + P + ".rb-tab{min-height:40px}" +
+    P + "#hpgo button:active," + P + ".hub-l button:active," + P + "#main .say-l:active," + P + ".pb-fold>summary:active," + P + ".pb-qr:active{background-color:var(--panel2)!important}" +
+    P + ".mk-card," + P + "#main .card{-webkit-touch-callout:none}" +
+    /* ㉙ 시장 한 장 창: 손잡이 · 아래로 밀어 닫기 · 둥글게 */
+    P + "#mk24sh .mk-shb{border-radius:28px 28px 0 0!important;padding-top:10px!important;overscroll-behavior:contain;touch-action:pan-y}" +
+    P + "#mk24sh .mk-shb:before{content:'';display:block;width:42px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 12px;opacity:.9}" +
+    P + "#mk24sh{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}" +
+    P + "#mk24sh .mk-sq{gap:9px!important}" + P + "#mk24sh .mk-sq span{border-radius:16px!important;padding:11px 6px!important}" +
+    P + "#mk24sh .mk-cv{border-radius:20px!important}" + P + "#mk24sh .mk-sb button{border-radius:16px!important;min-height:50px}" +
+    P + "#mk24sh .mk-sb button.pri{background:linear-gradient(135deg,#2563eb,#5b4fe8)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 14px 22px -14px rgba(79,70,229,.95)}" +
+    /* ㉚ 🔻 새 돈이면 펼친 칸 */
+    P + ".pb-fn{margin-top:16px!important}" + P + ".pb-fa{gap:8px!important}" + P + ".pb-fa button," + P + ".pb-stp button{border-radius:14px!important;min-height:44px}" +
+    P + ".pb-fa button.on," + P + ".pb-stp button.on{background:linear-gradient(135deg,#1e2a78,#4f46e5 75%)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 18px -10px rgba(79,70,229,.9)}" +
+    P + ".pb-stp button.on small{color:rgba(255,255,255,.82)!important}" +
+    P + ".pb-fh{font-size:20px!important;line-height:1.38!important;letter-spacing:-.5px;margin:14px 0 10px!important;text-wrap:balance}" +
+    P + ".pb-fb{height:14px!important;border-radius:99px!important;overflow:hidden}" +
+    P + ".pb-mr>div{border-radius:16px!important;padding:13px 14px!important}" + P + ".pb-mr{gap:9px!important}" +
+    P + ".pb-fsend{border-radius:16px!important;padding:14px 12px!important;background:linear-gradient(135deg,#2563eb,#5b4fe8)!important;color:#fff!important;box-shadow:0 14px 22px -14px rgba(79,70,229,.95);font-size:16px!important}" +
+    P + ".pb-fsend small{opacity:.9!important;font-size:12.5px!important}" +
     /* ⑤ 아래 탭 */
     P + "#bnav button .i{width:58px;height:30px!important;border-radius:999px;margin:0 auto;transition:background-color .25s ease,transform .22s cubic-bezier(.3,1.5,.6,1)}" +
     L + "#bnav button.on .i{background:rgba(49,130,246,.14);color:#1b64da}" + L + "#bnav button.on{color:#1b64da!important;font-weight:800!important}" +
@@ -405,6 +430,54 @@
       p.appendChild(g); p.classList.add("wv-on");
     }
   }
+
+  /* ㉗ 읽은 만큼 선 — 머리줄 아래 가는 선(머리줄은 원래부터 내려가면 숨고 올리면 나옴 · 그 장치는 건드리지 않음) */
+  (function(){
+    var prog = null, tk = false;
+    function on(){ tk = false; var hd = D.querySelector("header"); if (!hd) return;
+      if (!prog) { prog = D.createElement("i"); prog.id = "wvprog"; prog.setAttribute("aria-hidden", "true"); hd.appendChild(prog); }
+      var y = W.pageYOffset || H.scrollTop || 0, max = Math.max(1, H.scrollHeight - W.innerHeight); prog.style.transform = "scaleX(" + Math.max(0, Math.min(1, y / max)).toFixed(4) + ")"; }
+    W.addEventListener("scroll", function(){ if (!tk) { tk = true; requestAnimationFrame(on); } }, {passive: true});
+  })();
+
+  /* ㉛ 옆으로 밀어 옆 탭으로(위 작은 탭: 13곳 ↔ 시황 ↔ 시장 흐름 ↔ 피드 …) — 옆으로 미는 줄·그림·창 안에서는 안 함 · 화면 가장자리(아이폰 뒤로 가기)는 건드리지 않음 */
+  (function(){
+    var x0 = 0, y0 = 0, t0 = 0, okS = false;
+    function blocked(t){
+      for (var n = t; n && n !== D.body && n !== H; n = n.parentNode) {
+        if (n.nodeType !== 1) continue; var tag = n.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "CANVAS" || tag === "svg" || tag === "SVG" || tag === "HEADER" || tag === "NAV") return true;
+        if (n.id === "main") continue;
+        var cs = getComputedStyle(n); if (cs.position === "fixed") return true;
+        if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && n.scrollWidth > n.clientWidth + 4) return true;
+      }
+      return false;
+    }
+    D.addEventListener("touchstart", function(e){ okS = false; if (e.touches.length !== 1) return; var t = e.touches[0];
+      if (t.clientX < 30 || t.clientX > W.innerWidth - 30) return; if (D.body.classList.contains("sheet-open")) return; if (blocked(e.target)) return;
+      x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); okS = true; }, {passive: true});
+    D.addEventListener("touchend", function(e){ if (!okS) return; okS = false; var t = e.changedTouches && e.changedTouches[0]; if (!t) return;
+      var dx = t.clientX - x0, dy = t.clientY - y0; if (Date.now() - t0 > 600 || Math.abs(dx) < 84 || Math.abs(dx) < Math.abs(dy) * 2.6) return;
+      var sel = W.getSelection && String(W.getSelection()); if (sel) return;
+      var tabs = D.getElementById("tabs"); if (!tabs || tabs.classList.contains("none")) return;
+      var list = [].slice.call(tabs.querySelectorAll(".tab:not(.tab-lab)")), i = -1; for (var k = 0; k < list.length; k++) if (list[k].classList.contains("on")) i = k;
+      if (i < 0) return; var to = list[i + (dx < 0 ? 1 : -1)]; if (!to) return;
+      try { to.click(); } catch(x) {} }, {passive: true});
+    D.addEventListener("touchcancel", function(){ okS = false; }, {passive: true});
+  })();
+
+  /* ㉙ 시장 한 장 창 — 맨 위에서 아래로 밀면 따라 내려오고 110px 넘기면 닫힘(✕ 를 누른 것과 같음) */
+  (function(){
+    var sh = null, y0 = 0, dy = 0, live = false;
+    D.addEventListener("touchstart", function(e){ live = false; var b = e.target && e.target.closest && e.target.closest("#mk24sh .mk-shb"); if (!b || e.touches.length !== 1 || b.scrollTop > 0) return; sh = b; y0 = e.touches[0].clientY; dy = 0; live = true; }, {passive: true});
+    D.addEventListener("touchmove", function(e){ if (!live || !sh) return; dy = e.touches[0].clientY - y0;
+      if (dy <= 0 || sh.scrollTop > 0) { if (dy < -6) live = false; sh.style.transition = ""; sh.style.transform = ""; return; }
+      sh.style.transition = "none"; sh.style.transform = "translateY(" + Math.round(dy * 0.9) + "px)"; }, {passive: true});
+    function end(){ if (!live || !sh) return; live = false; var b = sh; b.style.transition = "";
+      if (dy > 110) { var x = D.querySelector("#mk24sh [data-mk24x]"); b.style.transform = ""; if (x) try { x.click(); } catch(er) {} }
+      else b.style.transform = ""; }
+    D.addEventListener("touchend", end, {passive: true}); D.addEventListener("touchcancel", end, {passive: true});
+  })();
   var st = 0;
   function run(){ st = 0; try { hero(); } catch(e) {} try { mkt(); } catch(e) {} try { tiles(); } catch(e) {} try { big(); } catch(e) {} try { chips(); } catch(e) {} try { pri(); } catch(e) {} try { count(); } catch(e) {} }
   function later(){ if (!st) st = setTimeout(run, 60); }

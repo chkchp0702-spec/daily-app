@@ -21,7 +21,8 @@
   var P = "html[data-pro2] ", L = "html[data-pro2][data-ui=light] ", K = "html[data-pro2][data-ui=dark] ";
   var css =
     /* ⑦ 가로 넘침 */
-    "html[data-pro2]{overflow-x:clip}" +
+    /* 🩹 12/27 저녁: 처음엔 html{overflow-x:clip} 로 막았는데, 그러면 body 가 따로 스크롤 칸이 돼 머리줄(sticky)이 안 따라와 「올리면 머리줄 다시 나옴」이 죽음 → 뺌. 대신 들어오는 움직임을 옆(16px) 말고 아래(8px)에서 */
+    "@keyframes proPg{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}" + P + "#main.pg-in{animation-name:proPg!important}" +
     /* ⑦-2 🎲 이익 확률 줄: 큰 % 숫자가 46px 칸보다 넓어 7px 삐져나오던 것(글자 크기 따라 넓어지게) */
     P + ".fp-r{grid-template-columns:104px minmax(0,1fr) minmax(46px,max-content)!important}" +
     /* ⑧ 불러오는 동안 안내문 */
