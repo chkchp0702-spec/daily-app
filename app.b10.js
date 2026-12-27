@@ -1155,6 +1155,7 @@ __bk(114);
    2회차(사용자 「지금부터 넓혀」) ⑥ 🌐 시장 맨 위 카드: 새벽 바다색 장면 + 오른 곳·내린 곳 비율 띠(칩 숫자 그대로) ⑦ 🛍 상품 숫자 칸: 첫 칸 장면·큰 숫자·올라오는 숫자 ⑧ 📝 제안서: 「고객이 이렇게 물으면」 보라 띠 · 단계 표시
    3회차(사용자 「넓히고 디자인 두배 더 좋게」) ⑨ 바탕 빛 번짐·상표·위 탭 ⑩ 카드 한 벌(둥글기 22·깊은 그림자) ⑪ 13곳 타일 광택 ⑫ 주문서 단추·입구 아이콘 ⑬ 시황 맨 위 저녁 장면 ⑭ 시장 흐름 묶음 아이콘 ⑮ 종목 머리 띠 ⑯ 연구실·메뉴 찾기 ⑰ 색 단추 한 벌
    4회차(사용자 「남은 것들도 다 진행해」) ⑱ 파란 큰 단추 한 벌 ⑲ 수급 숫자 칸 ⑳ 세무계산기·배당비교 ㉑ 찾기·설명·전체 화면 창 ㉒ 입력칸 ㉓ 떠 있는 뒤로·접기 단추 유리
+   5회차(사용자 「전체적인 디자인, 레이아웃도 고퀄리티로」) ㉔ 오늘·시장·종목 여백을 나머지 화면 값으로 ㉕ 주문서 큰 한마디·담는 곳/쉬는 곳 칩·보내기 단추 가로 가득 ㉖ 종목 줄 여백
    움직임 줄이기(prefers-reduced-motion) 켜진 기기에서는 전부 멈춘 그림. */
 (function(){
   "use strict";
@@ -1365,6 +1366,32 @@ __bk(114);
     /* ㉓ 떠 있는 뒤로·접기 단추 — 유리 */
     L + "#backbtn," + L + "#foldbtn{background:rgba(255,255,255,.8)!important;border-color:rgba(20,28,60,.07)!important;box-shadow:0 12px 26px -12px rgba(30,40,90,.5)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}" +
     K + "#backbtn," + K + "#foldbtn{background:rgba(26,32,44,.78)!important;border-color:rgba(255,255,255,.12)!important;box-shadow:0 12px 26px -12px rgba(0,0,0,.9)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}" +
+    /* ───────── 5회차(사용자 「전체적인 디자인, 레이아웃도 고퀄리티로」) — 짜임 ─────────
+       먼저 잰 것(18화면): 가장자리 16|16 전부 같음 · 카드 안 여백 20/20 이 52칸인데 🏠 오늘·🌐 시장·🔍 종목만 11~15px · 카드 사이 14px 이 34곳인데 그 셋만 8·12·16 섞임 */
+    /* ㉔ 🏠·🌐·🔍 여백을 나머지 화면과 같은 값으로 */
+    P + "#sayhero{gap:14px!important}" + P + ".pb3{gap:12px!important}" + P + ".pb3>.pb-fold{margin:0!important}" +
+    P + ".pb3>.pb-c.pb-or{padding:20px 18px 18px!important}" + P + ".pb3>.pb-c.pb-q{padding:15px 18px!important}" + P + ".pb-fold>summary{padding:16px 18px!important;min-height:56px;align-items:center}" +
+    P + "#mk24{gap:14px!important}" + P + "#mk24>.mk-card:not(.mk-top){padding:20px 18px 18px!important}" +
+    P + "#saylist," + P + ".say-sh{padding:18px 18px 10px!important}" + P + ".say-why{padding:18px 18px 12px!important}" +
+    P + "#hpgo," + P + "#msbar," + P + "#x18home," + P + "#mk24," + P + "#saylist," + P + "#ezmore{margin-bottom:14px!important}" +
+    P + "#hpgo button{min-height:76px;padding:15px 18px!important;gap:14px!important}" + P + "#hpgo .hg-t b{font-size:17px!important;letter-spacing:-.3px}" + P + "#hpgo .hg-t span{font-size:14px!important}" +
+    P + "#msbar{padding:15px 18px!important;min-height:56px}" +
+    /* ㉕ 오늘의 주문서 — 큰 한마디 · 담는 곳/쉬는 곳을 칩으로 */
+    P + ".pb-or>.pb-hd{margin-bottom:10px!important;align-items:center}" + P + ".pb-or>.pb-hd span{font-size:13px!important}" +
+    P + ".pb-or .pb-o0{font-size:24px!important;letter-spacing:-.7px;line-height:1.25;margin:2px 0 14px!important}" + P + ".pb-or .pb-o0 small{font-size:15px!important;margin-top:6px!important;font-weight:600;letter-spacing:-.2px}" +
+    P + ".pb-or .pb-ol{padding:14px 0!important}" + P + ".pb-or .pb-ol.up>span," + P + ".pb-or .pb-ol.dn>span{font-size:16.5px!important}" +
+    P + ".pb-or .pb-ol.wv-on{display:block!important}" + P + ".pb-or .pb-ol.wv-on>i{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:rgba(250,204,21,.22);font-size:13.5px!important;margin-bottom:10px}" +
+    P + ".pb-or .pb-ol.wv-on>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}" +
+    ".wv-cg{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:12px;align-items:start}" +
+    ".wv-cg>b{font-size:14px;font-weight:800;color:var(--text);white-space:nowrap;padding-top:6px}" +
+    ".wv-cg>div{display:flex;flex-wrap:wrap;gap:6px}" +
+    ".wv-cg span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 11px;border-radius:999px;background:var(--panel2);color:var(--sub);font-size:13.5px;font-weight:600;line-height:1.35;white-space:nowrap}" +
+    ".wv-cg .in span{background:rgba(240,68,82,.10);color:var(--text);font-weight:700}" + ".wv-cg .in span em{font-style:normal;font-weight:900;color:var(--up,#d42a38)}" +
+    P + ".pb-or .pb-onx{padding-top:12px!important;margin-top:0!important;font-size:13.5px!important;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}" +
+    P + ".pb-or .at-box{margin-top:12px}" + P + ".pb-or .pb-tg{margin-top:14px!important}" +
+    P + "#sayhero>.say-cta{width:100%!important;padding:16px!important;border-radius:18px!important;font-size:17px!important}" +
+    /* ㉖ 🔍 종목 */
+    P + "#pickbox{padding:10px 16px 14px!important}" + P + "#pickbox .pk-r{padding:14px 15px!important;margin-top:10px}" +
     /* ⑤ 아래 탭 */
     P + "#bnav button .i{width:58px;height:30px!important;border-radius:999px;margin:0 auto;transition:background-color .25s ease,transform .22s cubic-bezier(.3,1.5,.6,1)}" +
     L + "#bnav button.on .i{background:rgba(49,130,246,.14);color:#1b64da}" + L + "#bnav button.on{color:#1b64da!important;font-weight:800!important}" +
@@ -1498,12 +1525,39 @@ __bk(114);
       var cs = getComputedStyle(b); var m = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(cs.backgroundColor), blue = BLUE[cs.backgroundColor] || (m && +m[3] >= 200 && +m[1] <= 70 && +m[2] >= 85 && +m[2] <= 150);
       if (blue && cs.backgroundImage === "none") b.classList.add("wv-pri"); }
   }
+
+  /* ㉕ 주문서 「담는 곳 · 쉬는 곳」 → 칩 (글은 그대로 두고 보이는 모양만 · 못 읽으면 원래대로) */
+  function chips(){
+    var l = D.querySelectorAll("#main .pb-or .pb-ol.keep");
+    for (var i = 0; i < l.length; i++) {
+      var p = l[i], sp = p.querySelector(":scope > span"); if (!sp) continue;
+      var sig = sp.textContent, old = p.querySelector(":scope > .wv-cg");
+      if (old && old.getAttribute("data-s") === sig) continue; if (old) old.remove(); p.classList.remove("wv-on");
+      var rows = [], ok = true, cur = null;
+      [].forEach.call(sp.childNodes, function(n){
+        if (n.nodeType === 1 && n.tagName === "B") { cur = {k: n.textContent.trim(), v: ""}; rows.push(cur); }
+        else if (n.nodeType === 1 && n.tagName === "BR") { cur = null; }
+        else if (n.nodeType === 3) { if (cur) cur.v += n.nodeValue; else if (n.nodeValue.trim()) ok = false; }
+        else ok = false;
+      });
+      if (!ok || !rows.length) continue;
+      var g = D.createElement("div"); g.className = "wv-cg"; g.setAttribute("data-s", sig); g.setAttribute("aria-hidden", "true");
+      for (var r = 0; r < rows.length && ok; r++) {
+        var items = rows[r].v.split("·").map(function(x){ return x.trim(); }).filter(Boolean); if (!items.length || items.some(function(x){ return x.length > 14; })) { ok = false; break; }
+        var b = D.createElement("b"); b.textContent = rows[r].k; var d = D.createElement("div"); if (/담/.test(rows[r].k)) d.className = "in";
+        items.forEach(function(t){ var c = D.createElement("span"), m = /^(.*?)\s+(\d+(?:\.\d+)?%)$/.exec(t); if (m) { c.appendChild(D.createTextNode(m[1])); var e = D.createElement("em"); e.textContent = m[2]; c.appendChild(e); } else c.textContent = t; d.appendChild(c); });
+        g.appendChild(b); g.appendChild(d);
+      }
+      if (!ok) continue;
+      p.appendChild(g); p.classList.add("wv-on");
+    }
+  }
   var st = 0;
-  function run(){ st = 0; try { hero(); } catch(e) {} try { mkt(); } catch(e) {} try { tiles(); } catch(e) {} try { big(); } catch(e) {} try { pri(); } catch(e) {} try { count(); } catch(e) {} }
+  function run(){ st = 0; try { hero(); } catch(e) {} try { mkt(); } catch(e) {} try { tiles(); } catch(e) {} try { big(); } catch(e) {} try { chips(); } catch(e) {} try { pri(); } catch(e) {} try { count(); } catch(e) {} }
   function later(){ if (!st) st = setTimeout(run, 60); }
   function boot(){
     later();
-    try { new MutationObserver(function(ms){ for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t && t.nodeType === 1 && t.closest && t.closest(".wv-g,.wv-sp,.wv-bg,.wv-br,.ez-ic[data-wvi]")) continue; later(); return; } }).observe(D.getElementById("main") || D.body, {childList: true, subtree: true}); } catch(e) {}
+    try { new MutationObserver(function(ms){ for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t && t.nodeType === 1 && t.closest && t.closest(".wv-g,.wv-sp,.wv-bg,.wv-br,.wv-cg,.ez-ic[data-wvi]")) continue; later(); return; } }).observe(D.getElementById("main") || D.body, {childList: true, subtree: true}); } catch(e) {}
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); else boot();
 })();
