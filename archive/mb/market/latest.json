@@ -1,5 +1,5 @@
 {
- "fetched_kst": "2026-12-27 06:15",
+ "fetched_kst": "2026-12-28 06:15",
  "items": {
   "sp500": {
    "value": 7430.93,
@@ -17,10 +17,10 @@
    "prev": 25028.96,
    "change": 158.19,
    "change_pct": 0.63,
-   "asof_utc": "2026-12-24T14:30:00+00:00",
-   "asof_kst": "12/24 23:30",
-   "market_state": null,
-   "src": "Yahoo Finance ^IXIC",
+   "asof_utc": "2026-12-24",
+   "asof_kst": "12/24/26 EST",
+   "market_state": "REG_MKT",
+   "src": "CNBC .IXIC",
    "name": "나스닥"
   },
   "dow": {
@@ -101,10 +101,10 @@
    "name": "달러지수"
   },
   "wti": {
-   "value": 80.63,
-   "prev": 81.29,
-   "change": -0.66,
-   "change_pct": -0.81,
+   "value": 80.93,
+   "prev": 80.93,
+   "change": 0.0,
+   "change_pct": 0.0,
    "asof_utc": "2026-12-25",
    "asof_kst": "12/25/26 EST",
    "market_state": "REG_MKT",
@@ -123,10 +123,10 @@
    "name": "브렌트"
   },
   "gold": {
-   "value": 3651.5,
-   "prev": 3618.6,
-   "change": 32.9,
-   "change_pct": 0.91,
+   "value": 3646.7,
+   "prev": 3646.7,
+   "change": 0.0,
+   "change_pct": 0.0,
    "asof_utc": "2026-12-25",
    "asof_kst": "12/25/26 EST",
    "market_state": "REG_MKT",
@@ -135,9 +135,9 @@
   },
   "kospi": {
    "value": 5246.43,
-   "prev": 5223.44,
-   "change": 22.99,
-   "change_pct": 0.44,
+   "prev": 5246.43,
+   "change": 0.0,
+   "change_pct": 0.0,
    "asof_utc": "2026-12-24",
    "asof_kst": "12/24/26 JST",
    "market_state": "REG_MKT",
@@ -146,9 +146,9 @@
   },
   "kosdaq": {
    "value": 737.23,
-   "prev": 740.53,
-   "change": -3.3,
-   "change_pct": -0.45,
+   "prev": 737.23,
+   "change": 0.0,
+   "change_pct": 0.0,
    "asof_utc": "2026-12-24",
    "asof_kst": "12/24/26 JST",
    "market_state": "REG_MKT",
@@ -251,6 +251,7 @@
  },
  "errors": {
   "yahoo ^GSPC": "HTTP Error 429: Too Many Requests",
+  "yahoo ^IXIC": "HTTP Error 429: Too Many Requests",
   "yahoo ^DJI": "HTTP Error 429: Too Many Requests",
   "yahoo ^VIX": "HTTP Error 429: Too Many Requests",
   "yahoo ^TNX": "HTTP Error 429: Too Many Requests",
