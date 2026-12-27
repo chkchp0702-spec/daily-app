@@ -1,55 +1,16 @@
-=== src/lab/k1227_c_cn.py 2026-12-27 06:39:10 KST
-받음 92 / 92
-발표일 파일 cn 종목 83
-cn 계산 시작 MB 163
-cn 계산 끝 MB 188
-cn 끝
-cn 2011-08-31 서프라이즈 종목 83 합격 [] 지금 {'asof': '2026-12-25', 'k2pos0': ['600018.SS', '601398.SS', '601816.SS', '601857.SS', '603259.SS'], 'k2pos5': ['600018.SS', '601398.SS', '601857.SS'], 'n_ev': 64, 'n_k2': 21}
-   ev      n 662 k 43.4 up 67 54 71 avg 8.6 8.0 8.8 bad10 -10.4 | 63: 62  None
-   pos5    n 578 k 17.9 up 71 63 74 avg 10.5 12.2 9.8 bad10 -11.2 | 63: 63 기준 미달 0.025
-   pos2    n 490 k 11.5 up 68 66 68 avg 11.9 21.6 9.2 bad10 -9.3 | 63: 65 기준 미달 0.458
-   neg     n 632 k 25.7 up 64 50 69 avg 8.0 6.6 8.5 bad10 -11.8 | 63: 60  None
-   k2      n 616 k 20.6 up 70 69 71 avg 11.1 15.8 9.4 bad10 -10.2 | 63: 62  None
-   k2pos5  n 278 k 9.3 up 74 59 77 avg 13.7 25.2 11.7 bad10 -8.7 | 63: 68 기준 미달 0.617
-   k2pos0  n 304 k 10.6 up 74 61 77 avg 13.2 24.4 11.3 bad10 -9.6 | 63: 71 기준 미달 0.692
-   k2neg   n 293 k 9.5 up 72 67 73 avg 12.5 19.9 10.8 bad10 -11.5 | 63: 64  None
-=== 끝 코드=0
-=== src/lab/k1227_g_k2.py 2026-12-27 06:40:02 KST
-099320.KQ: No earnings dates found, symbol may be delisted
-100790.KQ: No earnings dates found, symbol may be delisted
-115180.KQ: No earnings dates found, symbol may be delisted
-131290.KQ: No earnings dates found, symbol may be delisted
-140410.KQ: No earnings dates found, symbol may be delisted
-160190.KQ: No earnings dates found, symbol may be delisted
-195940.KQ: No earnings dates found, symbol may be delisted
-226950.KQ: No earnings dates found, symbol may be delisted
-229640.KS: No earnings dates found, symbol may be delisted
-237690.KQ: No earnings dates found, symbol may be delisted
-257720.KQ: No earnings dates found, symbol may be delisted
-267250.KS: No earnings dates found, symbol may be delisted
-277810.KQ: No earnings dates found, symbol may be delisted
-279570.KS: No earnings dates found, symbol may be delisted
-280360.KS: No earnings dates found, symbol may be delisted
-281820.KS: No earnings dates found, symbol may be delisted
-298020.KS: No earnings dates found, symbol may be delisted
-298380.KQ: No earnings dates found, symbol may be delisted
-300720.KS: No earnings dates found, symbol may be delisted
-310210.KQ: No earnings dates found, symbol may be delisted
-319400.KQ: No earnings dates found, symbol may be delisted
-323280.KQ: No earnings dates found, symbol may be delisted
-328130.KQ: No earnings dates found, symbol may be delisted
-347700.KQ: No earnings dates found, symbol may be delisted
-347850.KQ: No earnings dates found, symbol may be delisted
-356860.KQ: No earnings dates found, symbol may be delisted
-415640.KS: No earnings dates found, symbol may be delisted
-437730.KQ: No earnings dates found, symbol may be delisted
-439260.KS: No earnings dates found, symbol may be delisted
-450080.KS: No earnings dates found, symbol may be delisted
-456160.KQ: No earnings dates found, symbol may be delisted
-457190.KS: No earnings dates found, symbol may be delisted
-476830.KQ: No earnings dates found, symbol may be delisted
-489790.KS: No earnings dates found, symbol may be delisted
-491000.KQ: No earnings dates found, symbol may be delisted
-950260.KQ: No earnings dates found, symbol may be delisted
-발표일 kr 180 300 받음 77 / 113 실패 36 초 57
+=== src/lab/k1227_c_kr2.py 2026-12-27 06:57:10 KST
+받음 293 / 295
+발표일 파일 kr 종목 235
+kr 계산 시작 MB 256
+kr 계산 끝 MB 360
+kr 끝
+kr 2005-01-18 서프라이즈 종목 234 합격 [] 지금 {'asof': '2026-12-24', 'k2pos0': ['028050.KS', '192820.KS'], 'k2pos5': ['028050.KS', '192820.KS'], 'n_ev': 140, 'n_k2': 15}
+   ev      n 1054 k 87.7 up 64 65 63 avg 8.1 9.2 7.0 bad10 -10.0 | 63: 62  None
+   pos5    n 1028 k 33.1 up 64 64 63 avg 8.4 9.9 6.8 bad10 -12.6 | 63: 59  None
+   pos2    n 998 k 19.3 up 65 67 63 avg 9.3 10.2 8.3 bad10 -13.0 | 63: 60  None
+   neg     n 1050 k 50.7 up 63 64 62 avg 7.7 8.5 6.9 bad10 -9.7 | 63: 62  None
+   k2      n 1027 k 48.1 up 74 77 70 avg 12.5 11.7 13.3 bad10 -9.3 | 63: 67  None
+   k2pos5  n 748 k 13.2 up 66 68 65 avg 11.7 14.1 9.4 bad10 -12.2 | 63: 62  None
+   k2pos0  n 797 k 14.5 up 65 67 64 avg 10.6 12.5 8.8 bad10 -11.3 | 63: 62  None
+   k2neg   n 744 k 12.7 up 65 66 64 avg 10.1 10.9 9.3 bad10 -10.2 | 63: 62  None
 === 끝 코드=0

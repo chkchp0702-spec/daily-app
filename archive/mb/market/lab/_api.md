@@ -136,8 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1218_epsgrow.json
-- market/lab/k1218_nfshare.json
 - market/lab/k1218_reltilt.json
 - market/lab/k1218_semihalf.json
 - market/lab/k1220_pickrank.json
@@ -187,7 +185,9 @@
 - market/lab/k1227_ev_jp.json
 - market/lab/k1227_ev_kr0.json
 - market/lab/k1227_ev_kr1.json
+- market/lab/k1227_ev_kr2.json
 - market/lab/k1227_ok.json
+- market/lab/k1227_sue_cn.json
 - market/lab/k1227_sue_hk.json
 - market/lab/k1227_sue_jp.json
 - market/lab/kr_flow_hist.json
