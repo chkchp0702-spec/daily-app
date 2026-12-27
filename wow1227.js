@@ -73,11 +73,13 @@
     P + ".say-ts>div.wv-t small{font-size:13px!important;font-weight:700}" +
     P + ".say-ts>div.wv-t p{margin-top:3px!important}" + P + ".say-ts>div.wv-t b{font-size:clamp(22px,7vw,27px)!important;letter-spacing:-.6px}" +
     P + ".say-ts>div.wv-t em{font-size:14px!important}" +
-    ".wv-sp{display:block;width:calc(100% + 30px);height:46px;margin:6px -15px 18px}" +
-    ".wv-sp .ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:wvDraw 1.3s cubic-bezier(.3,.7,.2,1) .2s forwards}" +
+    ".wv-sp{display:block;width:calc(100% + 30px);height:46px;margin:6px -15px 26px}" +
+    ".wv-sp .ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0;animation:wvFade .7s ease .15s forwards}" +   /* 12/27: 「선 그리기」 효과(pathLength + non-scaling-stroke)는 아이폰 사파리에서 선이 3분의 2쯤에서 끊긴 채 남아(사용자 화면) 서서히 나타나기로 바꿈 */
+    ".wv-sp .l2{fill:none;stroke:var(--sub);stroke-width:1.4;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;opacity:.6}" +
+    ".wv-cap u{display:inline-block;width:14px;height:0;border-top:1.5px dashed var(--sub);vertical-align:middle;margin-right:3px;text-decoration:none}" +
     ".wv-sp .ar{opacity:0;animation:wvFade .8s ease 1s forwards}" +
     "@keyframes wvDraw{to{stroke-dashoffset:0}}@keyframes wvFade{to{opacity:1}}" +
-    ".wv-cap{position:absolute;left:15px;bottom:7px;z-index:1;font-style:normal;font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:-.2px;opacity:.85}" +
+    ".wv-cap{position:absolute;left:15px;right:10px;bottom:6px;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;font-style:normal;font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:-.2px;opacity:.85}" +
     ".wv-end{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;opacity:0;animation:wvFade .4s ease 1.4s forwards}" +
     ".wv-end:after{content:'';position:absolute;left:-2px;top:-2px;right:-2px;bottom:-2px;border-radius:50%;border:2px solid var(--wvc);will-change:transform,opacity;animation:wvRing 2.4s ease-out 1.6s infinite;opacity:0}" +
     /* ④ 차례로 떠오름(처음 한 번) */
@@ -282,7 +284,7 @@
     L + "#bnav button.on .i{background:rgba(49,130,246,.14);color:#1b64da}" + L + "#bnav button.on{color:#1b64da!important;font-weight:800!important}" +
     K + "#bnav button.on .i{background:rgba(120,160,255,.20);color:#9ec0ff}" + K + "#bnav button.on{color:#9ec0ff!important;font-weight:800!important}" +
     P + "#bnav button.on .i{transform:none!important}" +
-    "@media (prefers-reduced-motion:reduce){.wv-bg i,.wv-l,.wv-gm:after,.wv-end:after{animation:none!important}.wv-dr{opacity:1}.wv-sp .ln{animation:none!important;stroke-dashoffset:0}.wv-sp .ar,.wv-end{opacity:1!important;animation:none!important}" +
+    "@media (prefers-reduced-motion:reduce){.wv-bg i,.wv-l,.wv-gm:after,.wv-end:after{animation:none!important}.wv-dr{opacity:1}.wv-sp .ln{animation:none!important;opacity:1}.wv-sp .ar,.wv-end{opacity:1!important;animation:none!important}" +
       ".wv-gf,.wv-gm,.wv-gx.now{transition:none!important}html.wv-first #sayhero>*{animation:none!important}}";
   function put(){
     var s = D.getElementById("wow1227css");
@@ -338,35 +340,51 @@
     histP = fetch("archive/mb/market/history.csv?" + Math.floor(Date.now() / 1800000)).then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(txt){
       var rows = txt.trim().split(/\r?\n/), head = rows[0].split(","), out = {};
       head.forEach(function(h){ out[h] = []; });
-      for (var i = 1; i < rows.length; i++) { var c = rows[i].split(","); for (var j = 1; j < head.length; j++) { var v = parseFloat(c[j]); if (isFinite(v) && v > 0) out[head[j]].push(v); } }
+      /* 12/27 사용자 「이거 30일 차트야?」 — history.csv 는 달력 날짜(주말·휴일은 앞 값 그대로)라 「30일」이 실제론 22거래일쯤이었음 → 토·일 줄과 앞 값과 똑같은 줄은 빼서 거래일만 남김 */
+      for (var i = 1; i < rows.length; i++) { var c = rows[i].split(","), wd = new Date(c[0] + "T00:00:00Z").getUTCDay(); if (wd === 0 || wd === 6) continue;
+        for (var j = 1; j < head.length; j++) { var v = parseFloat(c[j]), a = out[head[j]]; if (isFinite(v) && v > 0 && a[a.length - 1] !== v) a.push(v); } }
       HIST = out; return out;
     }).catch(function(){ histP = null; return null; });
     return histP;
   }
-  function spark(vals, up){
-    var n = vals.length, lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), sp = (hi - lo) || 1, Wd = 100, Ht = 40, pts = [];
+  /* 12/27 타일 차트를 「석 달(60거래일) + 그 시장이 실제로 보는 기준선(50일선·200일선)」으로 — 아래 큰 카드가 「50일선까지 1.0%」라고 말하는데 차트는 30일 값만 보여 주던 것을 같은 말로 맞춤.
+     자료: archive/mb/market/bear.json markets[].meet.lines[0].hist = [종가, 기준선] 60거래일(서버가 매일 계산). 없으면(코스닥 등) history.csv 거래일 60개 · 선 없이. */
+  var BEARL = null, bearP = null, BK = {kospi: "kospi", kosdaq: "kosdaq", sp500: "sp500", nasdaq: "nasdaq"};
+  function bearL(){
+    if (bearP) return bearP;
+    bearP = fetch("archive/mb/market/bear.json?" + Math.floor(Date.now() / 1800000)).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(o){
+      var m = {}; ((o && o.markets) || []).forEach(function(x){ var l = x && x.meet && x.meet.lines && x.meet.lines[0]; if (x && x.key && l && l.hist && l.hist.length >= 20 && l.n) m[x.key] = {n: l.n, h: l.hist}; });
+      BEARL = m; return m; }).catch(function(){ BEARL = {}; return BEARL; });
+    return bearP;
+  }
+  function spark(vals, up, line){
+    var all = line ? vals.concat(line) : vals, n = vals.length, lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), sp = (hi - lo) || 1, Wd = 100, Ht = 40, pts = [], d2 = "";
+    if (line) for (var q = 0; q < line.length; q++) d2 += (q ? " L" : "M") + ((q / (line.length - 1)) * 95).toFixed(2) + " " + (5 + (1 - (line[q] - lo) / sp) * (Ht - 12)).toFixed(2);
     for (var i = 0; i < n; i++) pts.push([(i / (n - 1)) * 95, 5 + (1 - (vals[i] - lo) / sp) * (Ht - 12)]);
     var d = "M" + pts[0][0].toFixed(2) + " " + pts[0][1].toFixed(2);
     for (var k = 1; k < n; k++) { var a = pts[k - 1], b = pts[k], mx = (a[0] + b[0]) / 2; d += " C" + mx.toFixed(2) + " " + a[1].toFixed(2) + " " + mx.toFixed(2) + " " + b[1].toFixed(2) + " " + b[0].toFixed(2) + " " + b[1].toFixed(2); }
     var c = up ? "var(--up,#d42a38)" : "var(--down,#1b64da)", id = "wvg" + (up ? "u" : "d");
     return {svg: '<svg class="wv-sp" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + (up ? "#f04452" : "#3182f6") + '" stop-opacity=".30"/><stop offset="1" stop-color="' + (up ? "#f04452" : "#3182f6") + '" stop-opacity="0"/></linearGradient></defs>' +
-      '<path class="ar" d="' + d + ' L95 40 L0 40 Z" fill="url(#' + id + ')"/><path class="ln" pathLength="1" d="' + d + '" style="stroke:' + c + '"/></svg>', y: pts[n - 1][1], c: c};
+      '<path class="ar" d="' + d + ' L95 40 L0 40 Z" fill="url(#' + id + ')"/>' + (d2 ? '<path class="l2" d="' + d2 + '"/>' : '') + '<path class="ln" d="' + d + '" style="stroke:' + c + '"/></svg>', y: pts[n - 1][1], c: c};
   }
   function tiles(){
     var list = D.querySelectorAll("#main .say-ts > div"); if (!list.length) return;
     if (!HIST) { hist().then(function(h){ if (h) later(); }); return; }
+    if (!BEARL) { bearL().then(function(){ later(); }); return; }
     for (var i = 0; i < list.length; i++) {
       var el = list[i], sm = el.querySelector("small"), b = el.querySelector("b"); if (!sm || !b) continue;
       var name = String(sm.textContent || ""), col = null; for (var k in COL) if (name.indexOf(k) >= 0) { col = COL[k]; break; }
-      var arr = col && HIST[col]; if (!arr || arr.length < 12) continue;
-      var vals = arr.slice(-30), up = b.classList.contains("up") || (!b.classList.contains("dn") && vals[vals.length - 1] >= vals[vals.length - 2]);
-      var sig = col + ":" + vals.length + ":" + vals[vals.length - 1] + ":" + up;
+      var arr = col && HIST[col], BL = col && BEARL[BK[col]], line = null; if (!BL && (!arr || arr.length < 12)) continue;
+      var vals = BL ? BL.h.slice(-60).map(function(x){ return x[0]; }) : arr.slice(-60); if (BL) line = BL.h.slice(-60).map(function(x){ return x[1]; });
+      if (vals.some(function(v){ return !(v > 0); }) || (line && line.some(function(v){ return !(v > 0); }))) { line = null; if (!arr || arr.length < 12) continue; vals = arr.slice(-60); }
+      var up = b.classList.contains("up") || (!b.classList.contains("dn") && vals[vals.length - 1] >= vals[vals.length - 2]);
+      var sig = col + ":" + vals.length + ":" + vals[vals.length - 1] + ":" + up + ":" + (line ? line[line.length - 1] : "");
       if (el.getAttribute("data-wvs") === sig && el.querySelector(".wv-sp")) continue;
       [].forEach.call(el.querySelectorAll(".wv-sp,.wv-cap,.wv-end"), function(x){ x.remove(); });
-      var s = spark(vals, up); el.classList.add("wv-t"); el.setAttribute("data-wvs", sig);
-      el.insertAdjacentHTML("beforeend", '<i class="wv-cap" aria-hidden="true">최근 ' + vals.length + '일</i>' + s.svg);
+      var s = spark(vals, up, line); el.classList.add("wv-t"); el.setAttribute("data-wvs", sig);
+      el.insertAdjacentHTML("beforeend", '<i class="wv-cap" aria-hidden="true">' + (vals.length >= 55 ? "최근 석 달" : "최근 " + vals.length + "거래일") + (line ? ' · <u></u>' + BL.n + '일선' : '') + '</i>' + s.svg);
       var sv = el.querySelector(".wv-sp"), dot = D.createElement("i"); dot.className = "wv-end"; dot.setAttribute("aria-hidden", "true");
-      dot.style.cssText = "left:95%;margin:0 0 0 -4px;bottom:" + Math.max(0, 18 + (40 - s.y) / 40 * 46 - 4).toFixed(1) + "px;background:" + s.c + ";--wvc:" + (up ? "rgba(240,68,82,.55)" : "rgba(49,130,246,.55)");
+      dot.style.cssText = "left:95%;margin:0 0 0 -4px;bottom:" + Math.max(0, 26 + (40 - s.y) / 40 * 46 - 4).toFixed(1) + "px;background:" + s.c + ";--wvc:" + (up ? "rgba(240,68,82,.55)" : "rgba(49,130,246,.55)");
       el.appendChild(dot);
     }
   }
