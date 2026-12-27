@@ -1189,15 +1189,16 @@ __bk(114);
     P + ".say-head.ez .ez-hd{gap:14px;align-items:center;margin-bottom:14px}" +
     P + ".say-head.ez .say-h1{font-size:21.5px!important;line-height:1.3!important;font-weight:900;letter-spacing:-.5px;text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,20,.35)}" +
     P + ".say-head.ez .ez-h2{margin-top:6px;font-size:16px;line-height:1.42;letter-spacing:-.2px;text-wrap:pretty}" +
-    P + ".say-head.ez .ez-ic[data-wvi]{font-size:0;width:64px;height:64px;flex:0 0 64px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,30,.35))}" +
-    ".wv-sv{width:64px;height:64px;display:block;overflow:visible}" +
-    ".wv-sv .ray{transform-origin:24px 24px;animation:wvSpin 22s linear infinite}" +
-    ".wv-sv .sunc{transform-origin:24px 24px;animation:wvPulse 4.2s ease-in-out infinite}" +
-    ".wv-sv .cl{animation:wvDrift 6.5s ease-in-out infinite alternate}" +
-    ".wv-sv .dr{animation:wvRain 1.25s linear infinite}.wv-sv .dr.d2{animation-delay:.42s}.wv-sv .dr.d3{animation-delay:.84s}" +
-    "@keyframes wvSpin{to{transform:rotate(360deg)}}@keyframes wvPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}" +
+    /* 🩹 12/27 저녁 종합 검사: 날씨 그림을 SVG 안에서 움직였더니 가만히 둬도 1초에 60번 화면 계산(LayoutCount 15초 900회 · 일 1.2초 — 끄면 0.12초) → 그림은 그대로 두고 「겹친 HTML 조각」을 통째로 움직이게(계산 없이 합성만) · 깜빡이는 점도 그림자 대신 고리 조각 · 단추 빛 지나가기는 뺌 · 화면 밖이면 멈춤 */
+    P + ".say-head.ez .ez-ic[data-wvi]{font-size:0;width:64px;height:64px;flex:0 0 64px;display:block;position:relative;filter:drop-shadow(0 6px 14px rgba(0,0,30,.35))}" +
+    ".wv-l{position:absolute;display:block;will-change:transform}.wv-l svg{display:block;width:100%;height:100%;overflow:visible}" +
+    ".wv-sun{left:0;top:0;width:64px;height:64px;animation:wvSpin 26s linear infinite}" + ".wv-sun.sm{left:-3px;top:-5px;width:46px;height:46px}" +
+    ".wv-cld{left:10px;top:24px;width:52px;height:36px;animation:wvDrift 6.5s ease-in-out infinite alternate}" + ".wv-cld.hi{left:6px;top:6px}" +
+    ".wv-dr{width:3.5px;height:10px;border-radius:3px;background:#8fd0ff;top:42px;animation:wvRain 1.25s linear infinite;opacity:0}.wv-dr.d1{left:20px}.wv-dr.d2{left:32px;animation-delay:.42s}.wv-dr.d3{left:44px;animation-delay:.84s}" +
+    "@keyframes wvSpin{to{transform:rotate(360deg)}}" +
     "@keyframes wvDrift{0%{transform:translateX(-2.5px)}100%{transform:translateX(3px)}}" +
-    "@keyframes wvRain{0%{transform:translate(0,-3px);opacity:0}25%{opacity:1}100%{transform:translate(-3px,11px);opacity:0}}" +
+    "@keyframes wvRain{0%{transform:translate(0,-3px) rotate(14deg);opacity:0}25%{opacity:1}100%{transform:translate(-3px,13px) rotate(14deg);opacity:0}}" +
+    ".wv-off .wv-bg i,.wv-off .wv-l,.wv-off .wv-gm:after,.wv-off~* .wv-end:after{animation-play-state:paused!important}" +
     P + ".say-head.ez .say-bd{gap:9px;margin-top:2px}" +
     P + ".say-head.ez .say-bd b{font-size:13.5px!important;padding:5px 13px!important;box-shadow:0 4px 14px -4px rgba(0,0,0,.5)}" +
     P + ".say-head.ez .say-bd span{font-size:13px!important;color:rgba(226,232,255,.82)!important}" +
@@ -1207,10 +1208,10 @@ __bk(114);
     ".wv-gf{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.08),#ffe27a);width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1) .25s}" +
     ".wv-g.over .wv-gf{background:linear-gradient(90deg,rgba(255,255,255,.08),#7dffb0)}" +
     ".wv-gl{position:absolute;top:-7px;bottom:-7px;width:2px;margin-left:-1px;border-radius:2px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8)}" +
-    ".wv-gm{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ffe27a;border:3px solid #fff;box-shadow:0 0 0 0 rgba(255,226,122,.7);left:0;transition:left 1.1s cubic-bezier(.2,.8,.2,1) .25s;animation:wvDot 2s ease-out infinite}" +
-    ".wv-g.over .wv-gm{background:#7dffb0;animation-name:wvDotG}" +
-    "@keyframes wvDot{0%{box-shadow:0 0 0 0 rgba(255,226,122,.65)}100%{box-shadow:0 0 0 12px rgba(255,226,122,0)}}" +
-    "@keyframes wvDotG{0%{box-shadow:0 0 0 0 rgba(125,255,176,.65)}100%{box-shadow:0 0 0 12px rgba(125,255,176,0)}}" +
+    ".wv-gm{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ffe27a;border:3px solid #fff;left:0;transition:left 1.1s cubic-bezier(.2,.8,.2,1) .25s}" +
+    ".wv-gm:after{content:'';position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border-radius:50%;border:2px solid #ffe27a;will-change:transform,opacity;animation:wvRing 2s ease-out infinite}" +
+    ".wv-g.over .wv-gm{background:#7dffb0}.wv-g.over .wv-gm:after{border-color:#7dffb0}" +
+    "@keyframes wvRing{0%{transform:scale(.7);opacity:.85}100%{transform:scale(2.3);opacity:0}}" +
     ".wv-gx{position:absolute;font-size:12px;line-height:1;font-weight:800;white-space:nowrap;color:#fff;letter-spacing:-.2px}" +
     ".wv-gx.now{top:0;transform:translateX(-50%);color:#ffe9a3;left:0;transition:left 1.1s cubic-bezier(.2,.8,.2,1) .25s}.wv-g.over .wv-gx.now{color:#b7ffd2}" +
     ".wv-gx.ln{bottom:-2px;transform:translateX(-50%);color:rgba(255,255,255,.92)}" +
@@ -1225,8 +1226,8 @@ __bk(114);
     ".wv-sp .ar{opacity:0;animation:wvFade .8s ease 1s forwards}" +
     "@keyframes wvDraw{to{stroke-dashoffset:0}}@keyframes wvFade{to{opacity:1}}" +
     ".wv-cap{position:absolute;left:15px;bottom:7px;z-index:1;font-style:normal;font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:-.2px;opacity:.85}" +
-    ".wv-end{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;opacity:0;animation:wvFade .4s ease 1.4s forwards,wvEnd 2s ease-out 1.6s infinite}" +
-    "@keyframes wvEnd{0%{box-shadow:0 0 0 0 var(--wvc)}100%{box-shadow:0 0 0 9px transparent}}" +
+    ".wv-end{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;opacity:0;animation:wvFade .4s ease 1.4s forwards}" +
+    ".wv-end:after{content:'';position:absolute;left:-2px;top:-2px;right:-2px;bottom:-2px;border-radius:50%;border:2px solid var(--wvc);will-change:transform,opacity;animation:wvRing 2.4s ease-out 1.6s infinite;opacity:0}" +
     /* ④ 차례로 떠오름(처음 한 번) */
     "@keyframes wvUp{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}" +
     "html.wv-first #sayhero>.say-ts{animation:wvUp .5s cubic-bezier(.2,.8,.2,1) .02s both}" +
@@ -1234,9 +1235,7 @@ __bk(114);
     "html.wv-first #sayhero>.pb3{animation:wvUp .55s cubic-bezier(.2,.8,.2,1) .20s both}" +
     /* ④-2 「이 화면 고객에게 한 장」 단추 — 빛이 지나가는 그라데이션 */
     P + "#sayhero>.say-cta{background-image:linear-gradient(110deg,#2563eb 0%,#4f46e5 38%,#7c6cff 50%,#4f46e5 62%,#2563eb 100%)!important;background-size:240% 100%!important;background-position:100% 0;border-color:transparent!important;color:#fff!important;" +
-      "box-shadow:0 14px 26px -14px rgba(79,70,229,.9)!important;animation:wvShine 5.5s ease-in-out infinite}" +
-    "@keyframes wvShine{0%,55%{background-position:100% 0}100%{background-position:-20% 0}}" +
-    "@media (prefers-reduced-motion:reduce){" + P + "#sayhero>.say-cta{animation:none}}" +
+      "box-shadow:0 14px 26px -14px rgba(79,70,229,.9)!important}" +
     /* ⑥ 🌐 시장 맨 위 카드 — 새벽 바다색 장면 */
     P + "#mk24 .mk-card.mk-top{position:relative;overflow:hidden;isolation:isolate;border:0!important;border-radius:26px!important;padding:20px 18px 14px!important;color:#fff!important;" +
       "background:linear-gradient(155deg,#041c2c 0%,#0a4466 50%,#1668a8 100%)!important;box-shadow:0 22px 44px -22px rgba(12,80,140,.8),0 2px 0 rgba(255,255,255,.10) inset,0 0 0 1px rgba(255,255,255,.07) inset!important}" +
@@ -1300,6 +1299,12 @@ __bk(114);
     /* ⑪ 13곳 타일 — 유리 광택 · 깊이 */
     L + ".mk-t{background-image:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,0) 55%)!important;box-shadow:0 0 0 1px rgba(255,255,255,.55) inset,0 12px 20px -14px rgba(30,40,90,.45)!important;border-radius:18px!important}" +
     K + ".mk-t{background-image:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 58%)!important;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 12px 20px -14px rgba(0,0,0,.8)!important;border-radius:18px!important}" +
+    /* 🩹 종합 검사: 「선에 걸친 곳」 타일 깜빡임이 테두리 색을 1초에 60번 다시 칠함(시장 탭 가만히 15초에 계산 900번) → 같은 깜빡임을 겹친 조각의 투명도로(합성만) */
+    P + ".mk-t.edge{animation:none!important;outline:0!important;position:relative}" +
+    L + ".mk-t.edge:after{border:1.5px dashed rgba(25,31,40,.62)}" + K + ".mk-t.edge:after{border:1.5px dashed rgba(238,241,246,.7)}" +
+    P + ".mk-t.edge:after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;pointer-events:none;will-change:opacity;animation:wvBlink 1.8s ease-in-out infinite}" +
+    "@keyframes wvBlink{0%,100%{opacity:1}50%{opacity:.3}}" +
+    "@media (prefers-reduced-motion:reduce){" + P + ".mk-t.edge:after{animation:none}}" +
     P + ".mk-t b{letter-spacing:-.6px}" + P + ".mk-t:active{transform:scale(.97)}" + P + ".mk-t{transition:transform .14s ease}" +
     /* ⑫ 🏠 오늘의 주문서 — 제목·단추 */
         P + ".pb-or>.pb-hd b{font-size:18.5px!important;letter-spacing:-.4px}" +
@@ -1418,12 +1423,14 @@ __bk(114);
     P + ".pb-mr>div{border-radius:16px!important;padding:13px 14px!important}" + P + ".pb-mr{gap:9px!important}" +
     P + ".pb-fsend{border-radius:16px!important;padding:14px 12px!important;background:linear-gradient(135deg,#2563eb,#5b4fe8)!important;color:#fff!important;box-shadow:0 14px 22px -14px rgba(79,70,229,.95);font-size:16px!important}" +
     P + ".pb-fsend small{opacity:.9!important;font-size:12.5px!important}" +
+    /* 🩹 종합 검사: pro1226 이 누름 영역을 옆으로 4px 넓힌 단추(바꾸기·같이 보내기·선 층 보기)가 칸 넘침 +4px 로 잡힘 → 위아래로만 */
+    P + ".lv-go:after," + P + ".at-go:after," + P + ".x23-lk:after{left:0!important;right:0!important}" +
     /* ⑤ 아래 탭 */
     P + "#bnav button .i{width:58px;height:30px!important;border-radius:999px;margin:0 auto;transition:background-color .25s ease,transform .22s cubic-bezier(.3,1.5,.6,1)}" +
     L + "#bnav button.on .i{background:rgba(49,130,246,.14);color:#1b64da}" + L + "#bnav button.on{color:#1b64da!important;font-weight:800!important}" +
     K + "#bnav button.on .i{background:rgba(120,160,255,.20);color:#9ec0ff}" + K + "#bnav button.on{color:#9ec0ff!important;font-weight:800!important}" +
     P + "#bnav button.on .i{transform:none!important}" +
-    "@media (prefers-reduced-motion:reduce){.wv-bg i,.wv-sv *,.wv-gm,.wv-end{animation:none!important}.wv-sp .ln{animation:none!important;stroke-dashoffset:0}.wv-sp .ar,.wv-end{opacity:1!important;animation:none!important}" +
+    "@media (prefers-reduced-motion:reduce){.wv-bg i,.wv-l,.wv-gm:after,.wv-end:after{animation:none!important}.wv-dr{opacity:1}.wv-sp .ln{animation:none!important;stroke-dashoffset:0}.wv-sp .ar,.wv-end{opacity:1!important;animation:none!important}" +
       ".wv-gf,.wv-gm,.wv-gx.now{transition:none!important}html.wv-first #sayhero>*{animation:none!important}}";
   function put(){
     var s = D.getElementById("wow1227css");
@@ -1433,23 +1440,25 @@ __bk(114);
   put(); if (D.readyState !== "complete") W.addEventListener("load", function(){ setTimeout(put, 1400); });
   if (!CALM) { H.classList.add("wv-first"); setTimeout(function(){ H.classList.remove("wv-first"); }, 2600); }
 
-  /* 날씨 그림 */
-  var SUN = '<g class="ray" stroke="#ffd95e" stroke-width="2.6" stroke-linecap="round"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M9.9 38.1l3.5-3.5M34.6 13.4l3.5-3.5"/></g>' +
-            '<circle class="sunc" cx="24" cy="24" r="10.5" fill="url(#wvs)"/>';
-  var CLOUD = function(x, y, s, cls){ return '<g class="' + (cls || "cl") + '"><path transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M12 30c-6 0-10-4.2-10-9.2 0-4.6 3.3-8.3 7.8-9C11.400 5.600 16.800 2 23 2c7.300 0 13.300 5.100 14.500 12 5.100.500 8.500 4.200 8.500 8.400C46 27 42.200 30 37.500 30z" fill="url(#wvc)"/></g>'; };
+  /* 날씨 그림 — 겹친 조각(해 · 구름 · 빗방울) */
   var DEFS = '<defs><radialGradient id="wvs" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff6c2"/><stop offset=".55" stop-color="#ffd24a"/><stop offset="1" stop-color="#ff9f1a"/></radialGradient>' +
              '<linearGradient id="wvc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd9f2"/></linearGradient></defs>';
+  var SUNS = '<svg viewBox="0 0 48 48" aria-hidden="true">' + DEFS + '<g stroke="#ffd95e" stroke-width="2.6" stroke-linecap="round"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M9.9 38.1l3.5-3.5M34.6 13.4l3.5-3.5"/></g><circle cx="24" cy="24" r="10.5" fill="url(#wvs)"/></svg>';
+  var CLDS = '<svg viewBox="0 0 48 32" aria-hidden="true">' + DEFS + '<path d="M12 30c-6 0-10-4.200-10-9.200 0-4.600 3.300-8.300 7.800-9C11.400 5.600 16.800 2 23 2c7.300 0 13.300 5.100 14.500 12 5.100.500 8.500 4.200 8.500 8.400C46 27 42.200 30 37.500 30z" fill="url(#wvc)"/></svg>';
   var ICON = {
-    sun: '<svg class="wv-sv" viewBox="0 0 48 48" aria-hidden="true">' + DEFS + SUN + '</svg>',
-    part: '<svg class="wv-sv" viewBox="0 0 64 64" aria-hidden="true">' + DEFS + '<g transform="translate(-1 -3) scale(.86)">' + SUN + '</g>' + CLOUD(12, 26, 1.02) + '</svg>',
-    rain: '<svg class="wv-sv" viewBox="0 0 64 64" aria-hidden="true">' + DEFS + CLOUD(8, 6, 1.02) +
-          '<g stroke="#8fd0ff" stroke-width="3" stroke-linecap="round"><path class="dr" d="M22 44l-2 7"/><path class="dr d2" d="M33 44l-2 7"/><path class="dr d3" d="M44 44l-2 7"/></g></svg>'
+    sun: '<i class="wv-l wv-sun">' + SUNS + '</i>',
+    part: '<i class="wv-l wv-sun sm">' + SUNS + '</i><i class="wv-l wv-cld">' + CLDS + '</i>',
+    rain: '<i class="wv-l wv-cld hi">' + CLDS + '</i><i class="wv-l wv-dr d1"></i><i class="wv-l wv-dr d2"></i><i class="wv-l wv-dr d3"></i>'
   };
   function kind(t){ t = String(t || ""); if (t.indexOf("☀") >= 0) return "sun"; if (t.indexOf("🌧") >= 0 || t.indexOf("⛈") >= 0) return "rain"; if (t.indexOf("⛅") >= 0 || t.indexOf("🌤") >= 0 || t.indexOf("☁") >= 0) return "part"; return ""; }
 
+  /* 화면 밖이면 움직임 멈춤 */
+  var io = null; try { io = new IntersectionObserver(function(es){ for (var i = 0; i < es.length; i++) es[i].target.classList.toggle("wv-off", !es[i].isIntersecting); }, {rootMargin: "80px"}); } catch(e) {}
+  function watch(el){ if (io && !el.__wvio) { el.__wvio = 1; try { io.observe(el); } catch(e) {} } }
+
   /* ① ② 판정 카드 */
   function hero(){
-    var hd = D.querySelector("#main .say-head.ez"); if (!hd) return;
+    var hd = D.querySelector("#main .say-head.ez"); if (!hd) return; watch(hd);
     if (!hd.querySelector(":scope > .wv-bg")) { var bg = D.createElement("i"); bg.className = "wv-bg"; bg.setAttribute("aria-hidden", "true"); bg.innerHTML = "<u></u><i class='a'></i><i class='b'></i><i class='c'></i>"; hd.insertBefore(bg, hd.firstChild); }
     var ic = hd.querySelector(".ez-ic");
     if (ic && !ic.getAttribute("data-wvi")) { var k = kind(ic.textContent); if (k) { ic.setAttribute("data-wvi", k); ic.setAttribute("data-wve", ic.textContent); ic.innerHTML = ICON[k]; } }
@@ -1513,7 +1522,7 @@ __bk(114);
 
   /* ⑥ 시장 맨 위 카드 — 빛 + 오른 곳·내린 곳 비율 띠(칩 숫자 그대로) */
   function mkt(){
-    var c = D.querySelector("#mk24 .mk-card.mk-top"); if (!c) return;
+    var c = D.querySelector("#mk24 .mk-card.mk-top"); if (!c) return; watch(c);
     if (!c.querySelector(":scope > .wv-bg")) { var bg = D.createElement("i"); bg.className = "wv-bg"; bg.setAttribute("aria-hidden", "true"); bg.innerHTML = "<u></u><i class='a'></i><i class='b'></i><i class='c'></i>"; c.insertBefore(bg, c.firstChild); }
     var ch = c.querySelector(".mk-ch"); if (!ch) return;
     var ub = ch.querySelector("span.up b"), db = ch.querySelector("span.dn b"), u = ub ? parseInt(ub.textContent, 10) : NaN, d = db ? parseInt(db.textContent, 10) : NaN, br = c.querySelector(":scope > .wv-br");
