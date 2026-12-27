@@ -156,11 +156,16 @@ def fill(E, cols, cal, T, rng=None):
 
 
 def run():
+    # 12/27: 3분 넘는 요청이 서버에서 결과 없이 사라져, 공시 숫자는 받기 조각(k1227_g_f*.py)이 미리 받아 둔 파일(market/lab/k1227_ev_fund*.json)에서 읽음
+    import glob
+    if not glob.glob("market/lab/k1227_ev_fund*.json"):
+        return {"err": "받아 둔 공시 파일 없음 — 계산 건너뜀(받기 조각을 먼저 돌릴 것)"}
+    import k1227_lib as L
+    E = L.load_fund()
     D = U.load("us")
     if D is None:
         return {"err": "지수 자료 없음"}
     C, cal = D["C"], D["cal"]; T = len(cal); dates = [str(x.date()) for x in cal]; cols = list(C.columns)
-    E = load_events(cols)
     out = {"name": D["name"], "n_stock": len(cols), "n_fund": len(E), "n_events": int(sum(len(v) for v in E.values()))}
     if len(E) < 40:
         out["err"] = "공시 숫자 있는 종목 %d개 — 40개 미만" % len(E); return out
