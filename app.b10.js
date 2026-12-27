@@ -1152,6 +1152,7 @@ __bk(114);
    ③ 코스피·코스닥 칸: 최근 30거래일 종가 흐름 선(archive/mb/market/history.csv · 시황 저장소가 매일 쌓는 종가) — 그려지며 나타남
    ④ 등락 % 숫자가 0에서 올라오며 멈춤(처음 한 번) · 카드가 차례로 떠오름(처음 한 번)
    ⑤ 아래 탭: 지금 탭 아이콘 뒤 알약 모양 표시
+   2회차(사용자 「지금부터 넓혀」) ⑥ 🌐 시장 맨 위 카드: 새벽 바다색 장면 + 오른 곳·내린 곳 비율 띠(칩 숫자 그대로) ⑦ 🛍 상품 숫자 칸: 첫 칸 장면·큰 숫자·올라오는 숫자 ⑧ 📝 제안서: 「고객이 이렇게 물으면」 보라 띠 · 단계 표시
    움직임 줄이기(prefers-reduced-motion) 켜진 기기에서는 전부 멈춘 그림. */
 (function(){
   "use strict";
@@ -1231,6 +1232,51 @@ __bk(114);
       "box-shadow:0 14px 26px -14px rgba(79,70,229,.9)!important;animation:wvShine 5.5s ease-in-out infinite}" +
     "@keyframes wvShine{0%,55%{background-position:100% 0}100%{background-position:-20% 0}}" +
     "@media (prefers-reduced-motion:reduce){" + P + "#sayhero>.say-cta{animation:none}}" +
+    /* ⑥ 🌐 시장 맨 위 카드 — 새벽 바다색 장면 */
+    P + "#mk24 .mk-card.mk-top{position:relative;overflow:hidden;isolation:isolate;border:0!important;border-radius:26px!important;padding:20px 18px 14px!important;color:#fff!important;" +
+      "background:linear-gradient(155deg,#041c2c 0%,#0a4466 50%,#1668a8 100%)!important;box-shadow:0 22px 44px -22px rgba(12,80,140,.8),0 2px 0 rgba(255,255,255,.10) inset,0 0 0 1px rgba(255,255,255,.07) inset!important}" +
+    P + "#mk24 .mk-top>*:not(.wv-bg){position:relative;z-index:1}" +
+    P + "#mk24 .mk-top .wv-bg i.a{background:#2fd6c4}" + P + "#mk24 .mk-top .wv-bg i.b{background:#5a8cff;opacity:.55}" + P + "#mk24 .mk-top .wv-bg i.c{background:#ffd37a;opacity:.18}" +
+    P + "#mk24 .mk-top .mk-when{color:rgba(220,236,255,.78)!important;font-size:13px}" +
+    P + "#mk24 .mk-top .mk-h1{color:#fff!important;font-size:21.5px!important;line-height:1.34!important;letter-spacing:-.5px;text-wrap:balance;text-shadow:0 1px 12px rgba(0,10,30,.4)}" +
+    P + "#mk24 .mk-top .mk-h2{color:#ffe9a3!important;font-size:15px!important;font-weight:700;margin-top:8px!important;text-wrap:pretty}" +
+    P + "#mk24 .mk-top .mk-ch{gap:7px!important;margin:10px 0 12px!important}" +
+    P + "#mk24 .mk-top .mk-ch span{background:rgba(255,255,255,.12)!important;color:rgba(232,242,255,.9)!important;border-radius:14px!important;padding:9px 4px 8px!important;font-size:12.5px!important;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}" +
+    P + "#mk24 .mk-top .mk-ch span b{color:#fff!important;font-size:23px!important;line-height:1.15;letter-spacing:-.5px}" +
+    P + "#mk24 .mk-top .mk-ch span.up b{color:#ff9aa2!important}" + P + "#mk24 .mk-top .mk-ch span.dn b{color:#9cc8ff!important}" + P + "#mk24 .mk-top .mk-ch span.hot b{color:#ffd37a!important}" +
+    P + "#mk24 .mk-top .mk-ch span.hot{background:rgba(255,190,90,.18)!important}" +
+    P + "#mk24 .mk-top .mk-rl{border-top-color:rgba(255,255,255,.14)!important;padding-top:12px!important}" +
+    P + "#mk24 .mk-top .mk-rs em{color:#fff!important;font-size:13px}" + P + "#mk24 .mk-top .mk-rs small{color:rgba(220,236,255,.7)!important}" + P + "#mk24 .mk-top .mk-ra{color:rgba(220,236,255,.5)!important}" +
+    P + "#mk24 .mk-top .mk-rs b{font-size:14px}" + P + "#mk24 .mk-top .mk-rs b.up{color:#ff9aa2!important}" + P + "#mk24 .mk-top .mk-rs b.dn{color:#9cc8ff!important}" + P + "#mk24 .mk-top .mk-rs b i{color:rgba(220,236,255,.7)!important}" +
+    P + "#mk24 .mk-top .mk-rs.on{background:rgba(80,230,150,.18)!important}" + P + "#mk24 .mk-top .mk-rs.on small{color:#8ff0b8!important}" +
+    ".wv-br{display:flex;gap:3px;height:10px;margin:14px 0 0;border-radius:99px;overflow:hidden}" +
+    ".wv-br i{display:block;height:100%;flex:0 0 0;border-radius:3px;transition:flex-basis 1.1s cubic-bezier(.2,.8,.2,1) .2s}" +
+    ".wv-br i.u{background:linear-gradient(90deg,#ff6b78,#ff9aa2)}.wv-br i.d{background:linear-gradient(90deg,#6aa5ff,#9cc8ff)}.wv-br i.z{background:rgba(255,255,255,.25)}" +
+    /* ⑦ 🛍 상품 숫자 칸 — 첫 칸은 장면, 나머지는 색 띠 */
+    P + ".mg-kv{gap:10px!important}" +
+    P + ".mg-kv>div{position:relative;overflow:hidden;border-radius:20px!important;padding:14px 14px 13px!important}" +
+    P + ".mg-kv>div b{display:block;margin:2px 0 3px;line-height:1.3}" + P + ".mg-kv>div b.wv-n{font-size:25px!important;letter-spacing:-.7px;line-height:1.25}" +
+    P + ".mg-kv>div small{font-size:13px!important;font-weight:700}" +
+    P + ".mg-kv>div:before{content:'';position:absolute;right:-34px;top:-34px;width:96px;height:96px;border-radius:50%;background:var(--wvk,#3182f6);opacity:.13;pointer-events:none}" +
+    P + ".mg-kv>div:nth-child(2){--wvk:#12b886}" + P + ".mg-kv>div:nth-child(3){--wvk:#7c5cff}" + P + ".mg-kv>div:nth-child(4){--wvk:#f59f00}" +
+    P + ".mg-kv>div:first-child{border-color:transparent!important;color:#fff;background:radial-gradient(120px 90px at 100% 0%,rgba(120,150,255,.75),transparent 70%),radial-gradient(140px 110px at 0% 110%,rgba(176,107,255,.5),transparent 70%),linear-gradient(150deg,#0a1230,#1a2670 70%,#2a2f8f)!important;" +
+      "box-shadow:0 18px 34px -20px rgba(30,40,140,.85),0 0 0 1px rgba(255,255,255,.08) inset!important}" +
+    P + ".mg-kv>div:first-child:before{display:none}" +
+    P + ".mg-kv>div:first-child small{color:rgba(226,232,255,.85)!important}" + P + ".mg-kv>div:first-child em{color:rgba(226,232,255,.72)!important}" +
+    P + "#main .mg-kv>div:first-child b," + P + "#main .mg-kv>div:first-child b.up," + P + "#main .mg-kv>div:first-child b.dn," + P + "#main .mg-kv>div:first-child b.down{color:#ffe27a!important;text-shadow:0 2px 14px rgba(255,226,122,.35)}" +
+    P + ".mg-kv>div:first-child .ez-term{color:inherit!important}" +
+    /* ⑧ 📝 제안서 — 「고객이 이렇게 물으면」 띠 · 단계 표시 */
+    P + "#qaprop.qa-prop{position:relative;overflow:hidden;border:0!important;border-radius:22px!important;padding:16px 44px 16px 18px!important;color:#fff!important;font-size:17px!important;font-weight:800!important;line-height:1.35;" +
+      "background:radial-gradient(150px 100px at 100% 0%,rgba(255,255,255,.28),transparent 70%),linear-gradient(120deg,#4f46e5 0%,#7c3aed 55%,#c026d3 100%)!important;box-shadow:0 18px 32px -18px rgba(124,58,237,.9)!important}" +
+    P + "#qaprop.qa-prop small{display:block;margin-top:4px;color:rgba(255,255,255,.86)!important;font-size:13.5px!important;font-weight:600}" +
+    P + "#qaprop.qa-prop:after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-54%);font-size:26px;font-weight:400;color:rgba(255,255,255,.9)}" +
+    P + ".ezw-s{gap:7px!important}" +
+    P + ".ezw-s button span{white-space:nowrap;letter-spacing:-.4px}" + P + ".ezw-s button{border-radius:16px!important;padding:9px 1px 8px!important;font-size:12.5px!important;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}" +
+    P + ".ezw-s button b{width:26px!important;height:26px!important;font-size:14px!important}" +
+    P + ".ezw-s button.on{border-color:transparent!important;color:#fff!important;background:linear-gradient(135deg,#2563eb,#6d5cff)!important;box-shadow:0 12px 22px -12px rgba(79,70,229,.95)!important;transform:translateY(-2px)}" +
+    P + ".ezw-s button.on b{background:#fff!important;color:#2f55e6!important}" +
+    P + ".ezw-s button.ok{border-color:rgba(46,204,113,.5)!important}" +
+    "@media (prefers-reduced-motion:reduce){.wv-br i{transition:none!important}}" +
     /* ⑤ 아래 탭 */
     P + "#bnav button .i{width:58px;height:30px!important;border-radius:999px;margin:0 auto;transition:background-color .25s ease,transform .22s cubic-bezier(.3,1.5,.6,1)}" +
     L + "#bnav button.on .i{background:rgba(49,130,246,.14);color:#1b64da}" + L + "#bnav button.on{color:#1b64da!important;font-weight:800!important}" +
@@ -1323,27 +1369,43 @@ __bk(114);
     }
   }
 
+
+  /* ⑥ 시장 맨 위 카드 — 빛 + 오른 곳·내린 곳 비율 띠(칩 숫자 그대로) */
+  function mkt(){
+    var c = D.querySelector("#mk24 .mk-card.mk-top"); if (!c) return;
+    if (!c.querySelector(":scope > .wv-bg")) { var bg = D.createElement("i"); bg.className = "wv-bg"; bg.setAttribute("aria-hidden", "true"); bg.innerHTML = "<u></u><i class='a'></i><i class='b'></i><i class='c'></i>"; c.insertBefore(bg, c.firstChild); }
+    var ch = c.querySelector(".mk-ch"); if (!ch) return;
+    var ub = ch.querySelector("span.up b"), db = ch.querySelector("span.dn b"), u = ub ? parseInt(ub.textContent, 10) : NaN, d = db ? parseInt(db.textContent, 10) : NaN, br = c.querySelector(":scope > .wv-br");
+    if (!(u >= 0) || !(d >= 0) || u + d === 0) { if (br) br.remove(); return; }
+    var sig = u + ":" + d; if (br && br.getAttribute("data-s") === sig) return; if (br) br.remove();
+    br = D.createElement("div"); br.className = "wv-br"; br.setAttribute("data-s", sig); br.setAttribute("aria-hidden", "true"); br.innerHTML = '<i class="u"></i><i class="d"></i>';
+    c.insertBefore(br, ch);
+    var set = function(){ var a = br.children; a[0].style.flexBasis = (u / (u + d) * 100) + "%"; a[1].style.flexBasis = (d / (u + d) * 100) + "%"; };
+    if (CALM) set(); else requestAnimationFrame(function(){ requestAnimationFrame(set); });
+  }
+
   /* ④ 등락 숫자 올라오기 — 처음 본 글자만 · 끝나면 원래 글자 그대로 */
   var seen = {};
   function count(){
     if (CALM) return;
-    var list = D.querySelectorAll("#main .say-ts b");
+    var list = D.querySelectorAll("#main .say-ts b,#main .mg-kv>div>b,#mk24 .mk-top .mk-ch b");
     for (var i = 0; i < list.length; i++) (function(b){
-      var raw = b.textContent, m = /^([+−-]?)(\d+(?:\.\d+)?)%$/.exec(raw.trim()); if (!m || seen[raw] || b.__wv) return;
+      if (b.children.length) return; var raw = b.textContent, m = /^([+−-]?)(\d+(?:\.\d+)?)(%|개|곳)?$/.exec(raw.trim()); if (!m || seen[raw] || b.__wv) return; var sfx = m[3] || "";
       seen[raw] = 1; b.__wv = 1;
       var to = parseFloat(m[2]), dec = (m[2].split(".")[1] || "").length, t0 = 0, dur = 750;
       function step(ts){ if (!t0) t0 = ts; if (!b.isConnected) return; var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-        if (p >= 1) { b.textContent = raw; b.__wv = 0; return; } b.textContent = m[1] + (to * e).toFixed(dec) + "%"; requestAnimationFrame(step); }
+        if (p >= 1) { b.textContent = raw; b.__wv = 0; return; } b.textContent = m[1] + (to * e).toFixed(dec) + sfx; requestAnimationFrame(step); }
       requestAnimationFrame(step);
     })(list[i]);
   }
 
+  function big(){ var l = D.querySelectorAll('#main .mg-kv>div>b:not(.wv-n)'); for (var i = 0; i < l.length; i++) if (String(l[i].textContent || '').trim().length <= 8) l[i].classList.add('wv-n'); }
   var st = 0;
-  function run(){ st = 0; try { hero(); } catch(e) {} try { tiles(); } catch(e) {} try { count(); } catch(e) {} }
+  function run(){ st = 0; try { hero(); } catch(e) {} try { mkt(); } catch(e) {} try { tiles(); } catch(e) {} try { big(); } catch(e) {} try { count(); } catch(e) {} }
   function later(){ if (!st) st = setTimeout(run, 60); }
   function boot(){
     later();
-    try { new MutationObserver(function(ms){ for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t && t.nodeType === 1 && t.closest && t.closest(".wv-g,.wv-sp,.wv-bg,.ez-ic[data-wvi]")) continue; later(); return; } }).observe(D.getElementById("main") || D.body, {childList: true, subtree: true}); } catch(e) {}
+    try { new MutationObserver(function(ms){ for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t && t.nodeType === 1 && t.closest && t.closest(".wv-g,.wv-sp,.wv-bg,.wv-br,.ez-ic[data-wvi]")) continue; later(); return; } }).observe(D.getElementById("main") || D.body, {childList: true, subtree: true}); } catch(e) {}
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); else boot();
 })();
