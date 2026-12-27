@@ -36,37 +36,53 @@ CAND = {"pos5": ("ev", "neg"), "pos2": ("ev", "neg"), "k2pos5": ("k2", "k2neg"),
 BUD = {"us": 300, "kr": 330, "jp": 130, "hk": 130, "cn": 130}
 
 
-MARKETS = ("us",); LIMIT = 700      # 12/26 20:55 — 5개 시장을 한 번에 돌린 첫 요청(19:38)이 70분 넘게 결과 없이 멈춤 → 시장별로 쪼개고(k1226_sue_kr · k1226_sue_as 가 이 파일을 불러 씀) 종목마다 8초 제한
+T0 = time.time(); MARKETS = ("us",); LIMIT = 700      # 12/26 20:55 — 5개 시장을 한 번에 돌린 첫 요청(19:38)이 70분 넘게 결과 없이 멈춤 → 시장별로 쪼개고(k1226_sue_kr · k1226_sue_as 가 이 파일을 불러 씀) 종목마다 8초 제한
 
 
 def earn_dates(tks, budget=300):
-    """{종목: [(날짜, 서프라이즈%)]} — 종목마다 따로 실(thread)로 받아 8초 넘으면 건너뜀(멈춤 방지)"""
-    import threading
+    """{종목: [(날짜, 서프라이즈%)]} — 12/27 고침: 실(thread)을 쓰던 방식이 서버에서 결과 없이 사라져(메모리로 짐작) 12/23 k1223_egap 처럼 한 줄로 차례차례 받음 · 종목마다 12초 알람으로 멈춤 방지"""
+    import gc
     import yfinance as yf
     out = {}; t0 = time.time(); bad = 0
-    def one(t, box):
-        try:
-            e = yf.Ticker(t).get_earnings_dates(limit=100)
-            if e is None or len(e) == 0:
-                return
-            idx = pd.to_datetime(e.index); idx = idx.tz_localize(None) if getattr(idx, "tz", None) is not None else idx
-            sc = [c for c in e.columns if "urprise" in c]
-            sp = e[sc[0]].values if sc else [np.nan] * len(e)
-            box.append([(pd.Timestamp(d).normalize(), (float(s) if s == s else np.nan)) for d, s in zip(idx, sp)])
-        except Exception:
-            pass
-    for i, t in enumerate(tks):
-        if time.time() - t0 > budget:
-            print("발표일 시간 예산 끝 — %d번째에서 멈춤" % i, flush=True); break
-        box = []; th = threading.Thread(target=one, args=(t, box), daemon=True); th.start(); th.join(8)
-        if box:
-            out[t] = box[0]
-        else:
-            bad += 1
-        if i % 40 == 0:
-            print("발표일", i, "/", len(tks), "받음", len(out), "초", round(time.time() - t0), flush=True)
-    print("발표일 받음", len(out), "/", len(tks), "실패", bad, "초", round(time.time() - t0), flush=True)
+
+    class _TO(Exception):
+        pass
+
+    def _h(*_):
+        raise _TO()
+    old = signal.signal(signal.SIGALRM, _h)
+    try:
+        for i, t in enumerate(tks):
+            if time.time() - t0 > budget:
+                print("발표일 시간 예산 끝 — %d번째에서 멈춤" % i, flush=True); break
+            try:
+                signal.alarm(12)
+                e = yf.Ticker(t).get_earnings_dates(limit=100)
+                signal.alarm(0)
+                if e is not None and len(e):
+                    idx = pd.to_datetime(e.index); idx = idx.tz_localize(None) if getattr(idx, "tz", None) is not None else idx
+                    sc = [c for c in e.columns if "urprise" in c]
+                    sp = e[sc[0]].values if sc else [np.nan] * len(e)
+                    out[t] = [(pd.Timestamp(d).normalize(), (float(x) if x == x else np.nan)) for d, x in zip(idx, sp)]
+                else:
+                    bad += 1
+                del e
+            except Exception:
+                signal.alarm(0); bad += 1
+            if i % 40 == 0:
+                gc.collect(); print("발표일", i, "/", len(tks), "받음", len(out), "초", round(time.time() - t0), "MB", _mb(), flush=True)
+    finally:
+        signal.alarm(0); signal.signal(signal.SIGALRM, old)
+    print("발표일 받음", len(out), "/", len(tks), "실패", bad, "초", round(time.time() - t0), "MB", _mb(), flush=True)
     return out
+
+
+def _mb():
+    try:
+        import resource
+        return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
+    except Exception:
+        return -1
 
 
 def st(xs):
@@ -103,6 +119,11 @@ def run(key):
         return {"err": "지수 자료 없음"}
     C, cal, reg = D["C"], D["cal"], D["reg"]; T = len(cal); dates = [str(x.date()) for x in cal]; cols = list(C.columns)
     E = earn_dates(cols, budget=BUD.get(key, 150))
+    try:
+        signal.signal(signal.SIGALRM, _bye); signal.alarm(max(60, int(LIMIT - (time.time() - T0))))
+    except Exception:
+        pass
+    print(key, "계산 시작 MB", _mb(), flush=True)
     nS = sum(1 for t in cols if any(s == s for _, s in E.get(t, [])))
     out = {"name": D["name"], "n_stock": len(cols), "n_earn": len(E), "n_with_surprise": nS}
     if nS < 40:
@@ -114,7 +135,7 @@ def run(key):
     if t0 is None:
         out["err"] = "서프라이즈가 40종목↑ 쌓인 날이 없음"; return out
     smp = [t for t in range(t0, T - 2 - HS[0], STEP)]
-    fw = {h: np.full((T, len(cols)), np.nan) for h in HS}
+    fw = {h: np.full((T, len(cols)), np.nan, dtype=np.float32) for h in HS}
     for h in HS:
         for t in smp:
             if t + 1 + h < T:
@@ -139,7 +160,7 @@ def run(key):
             tab[h] = {"all": st([q[1] for q in rows]), "a": st([q[1] for q in A]), "b": st([q[1] for q in B]), "k": round(float(np.mean([q[2] for q in rows])), 1) if rows else 0}
         TAB[r] = tab
     rng = np.random.default_rng(21); PL = {r: [] for r in CAND}; t1 = time.time()
-    for _ in range(200):
+    for _ in range(120):
         if time.time() - t1 > 45:
             break
         l2, p2 = fill(E, cols, cal, T, rng); c2 = conds(l2, p2)
@@ -162,6 +183,7 @@ def run(key):
             if ok:
                 out["pass"].append(r)
         out["rule"][r] = {"tab": tab, "ok": ok, "why": why, "p": p}
+    print(key, "계산 끝 MB", _mb(), flush=True)
     t = T - 1; nm = lambda c: [cols[j] for j in np.flatnonzero(c[t])][:12]
     out["now"] = {"asof": dates[t], "k2pos0": nm(CC["k2pos0"]), "k2pos5": nm(CC["k2pos5"]), "n_ev": int(CC["ev"][t].sum()), "n_k2": int(CC["k2"][t].sum())}
     return out
