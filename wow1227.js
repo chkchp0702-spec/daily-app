@@ -6,6 +6,7 @@
    ④ 등락 % 숫자가 0에서 올라오며 멈춤(처음 한 번) · 카드가 차례로 떠오름(처음 한 번)
    ⑤ 아래 탭: 지금 탭 아이콘 뒤 알약 모양 표시
    2회차(사용자 「지금부터 넓혀」) ⑥ 🌐 시장 맨 위 카드: 새벽 바다색 장면 + 오른 곳·내린 곳 비율 띠(칩 숫자 그대로) ⑦ 🛍 상품 숫자 칸: 첫 칸 장면·큰 숫자·올라오는 숫자 ⑧ 📝 제안서: 「고객이 이렇게 물으면」 보라 띠 · 단계 표시
+   3회차(사용자 「넓히고 디자인 두배 더 좋게」) ⑨ 바탕 빛 번짐·상표·위 탭 ⑩ 카드 한 벌(둥글기 22·깊은 그림자) ⑪ 13곳 타일 광택 ⑫ 주문서 단추·입구 아이콘 ⑬ 시황 맨 위 저녁 장면 ⑭ 시장 흐름 묶음 아이콘 ⑮ 종목 머리 띠 ⑯ 연구실·메뉴 찾기 ⑰ 색 단추 한 벌
    움직임 줄이기(prefers-reduced-motion) 켜진 기기에서는 전부 멈춘 그림. */
 (function(){
   "use strict";
@@ -130,6 +131,60 @@
     P + ".ezw-s button.on b{background:#fff!important;color:#2f55e6!important}" +
     P + ".ezw-s button.ok{border-color:rgba(46,204,113,.5)!important}" +
     "@media (prefers-reduced-motion:reduce){.wv-br i{transition:none!important}}" +
+    /* ───────── 3회차(사용자 「넓히고 디자인 두배 더 좋게」) — 앱 전체 한 벌 ───────── */
+    /* ⑨ 바탕: 맨 위에 옅은 빛 번짐 · 머리줄 상표 그라데이션 · 위 작은 탭 */
+    L + "body{background-image:radial-gradient(820px 360px at 8% -90px,rgba(99,102,241,.20),transparent 70%),radial-gradient(640px 320px at 105% -60px,rgba(56,189,248,.18),transparent 70%)!important;background-repeat:no-repeat!important}" +
+    K + "body{background-image:radial-gradient(820px 380px at 8% -90px,rgba(99,102,241,.34),transparent 70%),radial-gradient(640px 340px at 105% -60px,rgba(34,211,238,.16),transparent 70%)!important;background-repeat:no-repeat!important}" +
+    L + "header{background:rgba(244,246,252,.72)!important}" +
+    L + "header .brand{background:linear-gradient(90deg,#0f172a 30%,#4338ca);-webkit-background-clip:text;background-clip:text;color:transparent}" +
+    K + "header .brand{background:linear-gradient(90deg,#ffffff 30%,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}" +
+    P + ".tabs .tab{border-radius:999px!important;font-weight:700;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,transform .12s ease}" +
+    P + "header .tabs.sub .tab.on," + P + ".tabs .tab.on{background:linear-gradient(135deg,#1e2a78,#4f46e5 70%,#7c6cff)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 18px -10px rgba(79,70,229,.9)!important}" +
+    P + "#main .hero h1{font-size:27px!important;font-weight:900!important;letter-spacing:-.8px}" +
+    /* ⑩ 카드 한 벌 — 더 둥글게 · 깊이 있는 그림자 · 제목 또렷하게 */
+    L + "{--pro-sh:0 1px 1px rgba(20,28,60,.03),0 14px 32px -16px rgba(40,50,120,.22);--pro-sh2:0 2px 3px rgba(20,28,60,.05),0 22px 44px -18px rgba(40,50,120,.34)}" +
+    P + "#main .card:not(.mn-c)," + P + ".mk-card:not(.mk-why):not(.mk-top)," + P + ".say-sh," + P + "#saylist," + P + "#hpgo," + P + ".pb3>.pb-c," + P + ".pb3>.pb-fold," + P + ".ez-open," + P + "#msbar," + P + "#pickbox," + P + "#mnbox>section.mn-c{border-radius:22px!important}" +
+    K + "#main .card:not(.mn-c)," + K + ".mk-card:not(.mk-top)," + K + "#hpgo," + K + ".pb3>.pb-c," + K + ".pb3>.pb-fold," + K + "#saylist," + K + "#pickbox," + K + "#msbar{border-color:rgba(255,255,255,.07)!important;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 18px 36px -24px rgba(0,0,0,.8)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 120px)}" +
+    P + "#main .card>h3," + P + "#main h3.tt-h," + P + ".mk-card>.mk-hd b," + P + ".mk-card h3{letter-spacing:-.4px;font-weight:900}" +
+    /* ⑪ 13곳 타일 — 유리 광택 · 깊이 */
+    L + ".mk-t{background-image:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,0) 55%)!important;box-shadow:0 0 0 1px rgba(255,255,255,.55) inset,0 12px 20px -14px rgba(30,40,90,.45)!important;border-radius:18px!important}" +
+    K + ".mk-t{background-image:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 58%)!important;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 12px 20px -14px rgba(0,0,0,.8)!important;border-radius:18px!important}" +
+    P + ".mk-t b{letter-spacing:-.6px}" + P + ".mk-t:active{transform:scale(.97)}" + P + ".mk-t{transition:transform .14s ease}" +
+    /* ⑫ 🏠 오늘의 주문서 — 제목·단추 */
+        P + ".pb-or>.pb-hd b{font-size:18.5px!important;letter-spacing:-.4px}" +
+    P + ".pb-or .pb-tg{gap:10px!important}" +
+    P + ".pb-or .pb-tg button{border-radius:16px!important;min-height:50px;font-weight:800!important;transition:transform .12s ease,box-shadow .2s ease}" +
+    P + ".pb-or .pb-tg button:first-child{background:linear-gradient(135deg,#2563eb,#6d5cff)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 14px 22px -14px rgba(79,70,229,.95)!important}" +
+    P + "#hpgo button .hg-i{width:44px;height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:22px!important;background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(99,102,241,.22))}" +
+    P + "#hpgo button:nth-child(2) .hg-i{background:linear-gradient(135deg,rgba(52,211,153,.24),rgba(250,204,21,.22))}" +
+    /* ⑬ 🌐 시황 맨 위 카드 — 보랏빛 저녁 장면 */
+    P + ".hero2.mk-strip{position:relative;overflow:hidden;border:0!important;border-radius:26px!important;padding:20px 18px 16px!important;color:#fff!important;" +
+      "background:radial-gradient(240px 170px at 100% 0%,rgba(255,150,210,.42),transparent 70%),radial-gradient(260px 200px at 0% 110%,rgba(110,120,255,.5),transparent 70%),linear-gradient(150deg,#170a33 0%,#3a1870 55%,#6d2aa3 100%)!important;" +
+      "box-shadow:0 22px 44px -22px rgba(90,40,160,.85),0 2px 0 rgba(255,255,255,.10) inset,0 0 0 1px rgba(255,255,255,.07) inset!important}" +
+    P + ".mk-strip .hero2-t," + P + ".mk-strip .hero2-t b," + P + ".mk-strip .hero2-t .ez-term{color:#fff!important}" +
+    P + ".mk-strip .hero2-t{letter-spacing:-.5px!important;text-shadow:0 1px 12px rgba(10,0,30,.4)}" +
+    P + ".mk-strip .hero2-t .ez-term{text-decoration-color:rgba(255,255,255,.55)!important;border-bottom-color:rgba(255,255,255,.55)!important}" +
+    P + ".mk-strip .hero2-t em{background:rgba(255,255,255,.13)!important;border-left-color:#ffe27a!important;color:#fff!important;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}" +
+    P + ".mk-strip .hero2-k," + P + ".mk-strip .hero2-k span{color:rgba(232,224,255,.78)!important}" +
+    P + ".hero2.mk-strip>.clp-btn{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.2)!important;color:#fff!important}" +
+    /* ⑭ 🧭 시장 흐름 — 묶음 머리 아이콘 */
+    P + ".cg-h .cg-i{width:50px!important;height:50px!important;flex:0 0 50px;display:flex!important;align-items:center;justify-content:center;border-radius:17px!important;font-size:25px!important;border:0!important;" +
+      "background:linear-gradient(135deg,#ffd76a,#ff9f43)!important;box-shadow:0 14px 22px -14px rgba(255,159,67,.95),0 1px 0 rgba(255,255,255,.5) inset!important}" +
+    P + ".cg-h~.cg-h .cg-i{background:linear-gradient(135deg,#5eead4,#22a6f2)!important;box-shadow:0 14px 22px -14px rgba(34,166,242,.95),0 1px 0 rgba(255,255,255,.5) inset!important}" +
+    P + ".cg-h~.cg-h~.cg-h .cg-i{background:linear-gradient(135deg,#a5b4fc,#7c3aed)!important;box-shadow:0 14px 22px -14px rgba(124,58,237,.95),0 1px 0 rgba(255,255,255,.5) inset!important}" +
+    P + ".cg-chip{border-radius:999px!important;font-weight:700}" + L + ".cg-chip{box-shadow:0 8px 16px -12px rgba(40,50,120,.45)}" +
+    /* ⑮ 🔍 종목 — 「오늘 눈여겨볼 종목」 머리 띠 */
+    P + "#pickbox{padding-top:10px!important}" +
+    P + "#pickbox>.pk-h{position:relative;overflow:hidden;border:0!important;border-radius:18px!important;padding:15px 16px!important;margin:0 0 6px!important;color:#fff!important;" +
+      "background:radial-gradient(170px 110px at 100% 0%,rgba(190,255,170,.4),transparent 70%),linear-gradient(120deg,#06281f 0%,#0b5a45 55%,#12936a 100%)!important;box-shadow:0 16px 28px -18px rgba(12,120,90,.95)!important}" +
+    P + "#pickbox>.pk-h{flex-wrap:wrap;row-gap:4px}" + P + "#pickbox>.pk-h b{flex:1 1 100%;white-space:nowrap;color:#fff!important;font-size:17.5px!important;letter-spacing:-.4px}" + P + "#pickbox>.pk-h span{text-align:left!important;color:rgba(230,255,244,.88)!important}" + P + "#pickbox>.pk-h i{color:#fff!important}" +
+    P + "#pickbox .pk-r{border-radius:16px!important}" +
+    /* ⑯ 🔬 연구실 · 메뉴 찾기 */
+    P + "#msbar{border:0!important;background-image:linear-gradient(var(--panel),var(--panel)),linear-gradient(120deg,#60a5fa,#a78bfa,#f472b6)!important;background-origin:border-box!important;background-clip:padding-box,border-box!important;border:1.5px solid transparent!important}" +
+    P + ".hub-c .hub-h{font-size:17px!important;font-weight:900!important;letter-spacing:-.4px}" +
+    P + ".hub-c .hub-l button{border-radius:14px;transition:background-color .15s ease}" + P + ".hub-c .hub-l button:active{background:var(--panel2)}" +
+    /* ⑰ 색 단추 한 벌 */
+    P + "#main .go," + P + "#sheet .go," + P + ".mk-ft button," + P + ".bo-one{background:linear-gradient(135deg,#2563eb,#5b4fe8)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 14px 22px -14px rgba(79,70,229,.95)!important}" +
     /* ⑤ 아래 탭 */
     P + "#bnav button .i{width:58px;height:30px!important;border-radius:999px;margin:0 auto;transition:background-color .25s ease,transform .22s cubic-bezier(.3,1.5,.6,1)}" +
     L + "#bnav button.on .i{background:rgba(49,130,246,.14);color:#1b64da}" + L + "#bnav button.on{color:#1b64da!important;font-weight:800!important}" +
