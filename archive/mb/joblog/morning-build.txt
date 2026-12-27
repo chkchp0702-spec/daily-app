@@ -1,12 +1,12 @@
-20261226T223604Z.log
-▶ 검산 data/2026-12-27.json
-⚔️ 1:1 대결 새로움 OK — 천리바이 (대만 ADATA 회장) vs BNP파리바 (메모리 리서치)
+20261227T215204Z.log
+▶ 검산 data/2026-12-28.json
+⚔️ 1:1 대결 새로움 OK — 국신증권 (中 전략) vs 국금증권 (中 전략)
 
 🎯 예고 규칙: 통과
 💬 고객 질문 답 26개 OK
 항목                입력                 수집                           차이         판정
 S&P500            7,431              7,431 (12/24/26 EST)         +0         OK
-나스닥 / 美 반도체       25,187             25,187 (12/24 23:30)         -0         OK
+나스닥 / 美 반도체       25,187             25,187 (12/24/26 EST)        -0         OK
 美 10년 금리          5.04%              5.04 (2026-12-24)            +0.00      OK
 코스피 / 코스닥         5,246              5,246 (12/24/26 JST)         -0         OK
 외국인 코스피 (12/24)   −3,987억            -3,987 (2026-12-24)          +0         OK
@@ -15,34 +15,10 @@ VIX / 원·달러 / 브렌트  14.8               14.8 (12/24/26 EST)          -
 어긋남 0건 — 통과
 집중: 사이버보안 / 통신·미디어 · 나라 1위 한국 · 성적 43/91
 ▶ 리포트 만들기
-[Market_Strategy_Report_2026_12_27_WK] pages=8 p1:+236px p2:+220px p3:+117px p4:+45px p5:+203px p6:+275px p7:+75px p8:+42px
-[Market_Strategy_Summary_2026_12_27_WK] pages=1 p1:+225px
-장부 갱신: ledger/ledger.json (2026-12-27)
-완료 → /srv/msr/runs/morning-build.hqEEWi/repo/reports/2026-12-27_WK
-완료 → /srv/msr/runs/morning-build.hqEEWi/repo/docs/index.html (2026-12-27 WK)
-/srv/msr/runs/morning-build.hqEEWi/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-/srv/msr/runs/morning-build.hqEEWi/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-포트 -3.97% vs S&P -2.79% · 59거래일 · 빠진 시세 []
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CFLT"}}}
-$CFLT: possibly delisted; no timezone found
-$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-26)
-
-2 Failed downloads:
-['CFLT']: possibly delisted; no timezone found
-['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-26)
-기본 -3.97% · 킥 -7.95% · 슬리브 -13.32% · 거래 13 · 들고 있는 것 0
-🗓 빈 종가 채움 0칸 · []
-/srv/msr/runs/morning-build.hqEEWi/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  x = d + pd.Timedelta(days=1)
-/srv/msr/runs/morning-build.hqEEWi/repo/src/conc_port.py:124: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  x += pd.Timedelta(days=1)
-🎯 집중 🔴 아님(S&P 200일선 +0.5%) · -3.31% vs S&P -2.79% · 기본 -3.97 · 킥 -7.95
-홈 · 성적표 7줄 · 신호 색인 188종목 · 단타 오늘 0건
-push.sh: 올림 (1번째)
-보냄 ☕ 12/27 오늘 한 줄 · 주간판 | ⚡ 칩 법안 주간 — S&P +1.8%로 200일선 위, 같은 주 美 반도체 −4.4%·과창판50 −8.1%
-🎯 한국 자동차·IT서비스 · 美 CIBR 20일 +25.7%(참고만)
-🎯 어제 예고 보류 보류 보류 — 앱에서 결과 보기
-아침 알림 보냄
-✅ 리포트 올림: reports/2026-12-27_WK
+[Market_Strategy_Report_2026_12_28_AM] pages=8 p1:+236px p2:+192px p3:-7px p4:-15px p5:+101px p6:+257px p7:+75px p8:-7px
+  !! page 3: content bottom 3328 vs footer 3321 (여유 -7px < 40)
+  !! page 4: content bottom 4459 vs footer 4444 (여유 -15px < 40)
+  !! page 8: content bottom 8941 vs footer 8934 (여유 -7px < 40)
+[Market_Strategy_Summary_2026_12_28_AM] pages=1 p1:+219px
+빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
+✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
