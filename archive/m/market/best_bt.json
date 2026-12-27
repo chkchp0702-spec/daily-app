@@ -1,17 +1,17 @@
 {
- "at": "2026-12-20 07:41",
+ "at": "2026-12-27 07:41",
  "rules": "─ 시장: 🇰🇷 코스피(^KS11) · 코스닥(^KQ11) — 가격지수 · 현금 연 2% / 🇺🇸 S&P500(SPY) · 나스닥100(QQQ) — 배당 포함 · 현금 = 3개월 국채\n     바꿀 때 0.1% · 그날 종가 신호 → 다음 날 비중 · 1999~ (대리 버블 시계가 생기는 날부터)\n  ─ 방식 = 들어가기 × 나오기 × 옮기는 몫 × 피난처\n     들어가기: 고점 −10% · −15% · −20% · 200일선 아래 · 버블 시계 4.5시 · 6시(순서 문 없는 대리 시계) · 신용 경보+200일선 아래\n     나오기  : 판정 풀림(고점 −10% 위 + 200일선 위) · 바닥 신호 3개(신저가 뒤) · 바닥 ①④(신저가 뒤) · 200일선 위로 · 들어가기 신호 꺼짐\n               (바닥 신호로 나오는 판: 신저가 없이 판정 풀림이 먼저 오면 그때 나옴 · 나온 뒤 −10% 아래에서 신저가가 또 나오면 다시 들어감)\n     옮기는 몫: 50% · 100%     피난처: 현금 · (🇺🇸만) 중기국채(VFITX)\n     + 그냥 들고 있기 · 지금 규칙(코스피 K100+신용 경보 / S&P500 B50 / 나스닥 OFF / 코스닥 REF)\n  ─ 고르는 법 (사용자 기준 「수익률 제일 좋았던」 + 우연 거르기)\n     ① 앞(~2012)·뒤(2013~) 둘 다 그냥 들고 있기보다 연수익이 높은 방식만 후보\n     ② 후보 중 전체 기간 연수익 1등을 채택 · 후보가 없으면 「그냥 들고 있기」가 그 시장의 최선",
  "markets": [
   {
    "key": "kospi",
    "name": "코스피",
    "n": 141,
-   "n_cand": 48,
+   "n_cand": 45,
    "hold": {
-    "cagr": 8.54,
+    "cagr": 8.61,
     "mdd": -55.7,
     "front": 9.87,
-    "back": 7.09
+    "back": 7.23
    },
    "current": {
     "front": {
@@ -22,16 +22,16 @@
      "sw_y": 1.3
     },
     "back": {
-     "cagr": 9.07,
+     "cagr": 9.06,
      "mdd": -26.9,
-     "hold_cagr": 7.09,
+     "hold_cagr": 7.23,
      "hold_mdd": -48.5,
      "sw_y": 1.1
     },
     "full": {
-     "cagr": 9.63,
+     "cagr": 9.62,
      "mdd": -28.7,
-     "hold_cagr": 8.54,
+     "hold_cagr": 8.61,
      "hold_mdd": -55.7,
      "sw_y": 1.2
     }
@@ -50,16 +50,16 @@
      "sw_y": 2.0
     },
     "back": {
-     "cagr": 7.88,
+     "cagr": 7.87,
      "mdd": -25.8,
-     "hold_cagr": 7.09,
+     "hold_cagr": 7.23,
      "hold_mdd": -48.5,
      "sw_y": 2.0
     },
     "full": {
      "cagr": 10.62,
      "mdd": -25.8,
-     "hold_cagr": 8.54,
+     "hold_cagr": 8.61,
      "hold_mdd": -55.7,
      "sw_y": 2.0
     },
@@ -81,16 +81,16 @@
       "sw_y": 2.0
      },
      "back": {
-      "cagr": 7.88,
+      "cagr": 7.87,
       "mdd": -25.8,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.0
      },
      "full": {
       "cagr": 10.62,
       "mdd": -25.8,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 2.0
      },
@@ -111,48 +111,18 @@
       "sw_y": 2.2
      },
      "back": {
-      "cagr": 8.11,
+      "cagr": 8.1,
       "mdd": -25.8,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.0
      },
      "full": {
-      "cagr": 10.46,
+      "cagr": 10.45,
       "mdd": -25.8,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 2.1
-     },
-     "cand": true,
-     "now_on": true
-    },
-    {
-     "id": "clock4.5|off|cash|100",
-     "ent": "clock4.5",
-     "exit": "off",
-     "alt": "cash",
-     "frac": 1.0,
-     "front": {
-      "cagr": 13.39,
-      "mdd": -48.3,
-      "hold_cagr": 9.87,
-      "hold_mdd": -55.7,
-      "sw_y": 2.9
-     },
-     "back": {
-      "cagr": 7.15,
-      "mdd": -38.6,
-      "hold_cagr": 7.09,
-      "hold_mdd": -48.5,
-      "sw_y": 2.7
-     },
-     "full": {
-      "cagr": 10.31,
-      "mdd": -48.3,
-      "hold_cagr": 8.54,
-      "hold_mdd": -55.7,
-      "sw_y": 2.8
      },
      "cand": true,
      "now_on": true
@@ -171,16 +141,16 @@
       "sw_y": 3.2
      },
      "back": {
-      "cagr": 7.28,
+      "cagr": 7.42,
       "mdd": -38.6,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.8
      },
      "full": {
-      "cagr": 10.27,
+      "cagr": 10.34,
       "mdd": -57.7,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 3.0
      },
@@ -201,16 +171,16 @@
       "sw_y": 2.4
      },
      "back": {
-      "cagr": 8.51,
+      "cagr": 8.5,
       "mdd": -24.6,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.2
      },
      "full": {
       "cagr": 10.18,
       "mdd": -25.8,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 2.3
      },
@@ -231,16 +201,16 @@
       "sw_y": 2.0
      },
      "back": {
-      "cagr": 8.7,
+      "cagr": 8.69,
       "mdd": -26.1,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.0
      },
      "full": {
-      "cagr": 10.14,
+      "cagr": 10.13,
       "mdd": -26.1,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 2.0
      },
@@ -261,16 +231,16 @@
       "sw_y": 2.5
      },
      "back": {
-      "cagr": 8.63,
+      "cagr": 8.62,
       "mdd": -24.6,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.2
      },
      "full": {
-      "cagr": 10.1,
+      "cagr": 10.09,
       "mdd": -25.8,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 2.3
      },
@@ -291,16 +261,16 @@
       "sw_y": 2.0
      },
      "back": {
-      "cagr": 9.45,
+      "cagr": 9.44,
       "mdd": -26.9,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
-      "sw_y": 1.3
+      "sw_y": 1.2
      },
      "full": {
       "cagr": 9.97,
       "mdd": -28.7,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 1.6
      },
@@ -321,16 +291,16 @@
       "sw_y": 2.6
      },
      "back": {
-      "cagr": 8.91,
+      "cagr": 8.9,
       "mdd": -26.5,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.2
      },
      "full": {
-      "cagr": 9.96,
+      "cagr": 9.95,
       "mdd": -26.5,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 2.4
      },
@@ -351,46 +321,16 @@
       "sw_y": 1.6
      },
      "back": {
-      "cagr": 9.52,
+      "cagr": 9.51,
       "mdd": -26.9,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
-      "sw_y": 1.3
+      "sw_y": 1.2
      },
      "full": {
       "cagr": 9.95,
       "mdd": -28.7,
-      "hold_cagr": 8.54,
-      "hold_mdd": -55.7,
-      "sw_y": 1.4
-     },
-     "cand": true,
-     "now_on": true
-    },
-    {
-     "id": "credit200|release|cash|100",
-     "ent": "credit200",
-     "exit": "release",
-     "alt": "cash",
-     "frac": 1.0,
-     "front": {
-      "cagr": 12.16,
-      "mdd": -27.1,
-      "hold_cagr": 9.87,
-      "hold_mdd": -55.7,
-      "sw_y": 1.5
-     },
-     "back": {
-      "cagr": 7.47,
-      "mdd": -39.1,
-      "hold_cagr": 7.09,
-      "hold_mdd": -48.5,
-      "sw_y": 1.4
-     },
-     "full": {
-      "cagr": 9.87,
-      "mdd": -39.1,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 1.4
      },
@@ -411,18 +351,48 @@
       "sw_y": 2.3
      },
      "back": {
-      "cagr": 9.45,
+      "cagr": 9.44,
       "mdd": -26.9,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
-      "sw_y": 1.3
+      "sw_y": 1.2
      },
      "full": {
       "cagr": 9.87,
       "mdd": -28.7,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 1.8
+     },
+     "cand": true,
+     "now_on": true
+    },
+    {
+     "id": "credit200|release|cash|100",
+     "ent": "credit200",
+     "exit": "release",
+     "alt": "cash",
+     "frac": 1.0,
+     "front": {
+      "cagr": 12.16,
+      "mdd": -27.1,
+      "hold_cagr": 9.87,
+      "hold_mdd": -55.7,
+      "sw_y": 1.5
+     },
+     "back": {
+      "cagr": 7.46,
+      "mdd": -39.1,
+      "hold_cagr": 7.23,
+      "hold_mdd": -48.5,
+      "sw_y": 1.4
+     },
+     "full": {
+      "cagr": 9.86,
+      "mdd": -39.1,
+      "hold_cagr": 8.61,
+      "hold_mdd": -55.7,
+      "sw_y": 1.4
      },
      "cand": true,
      "now_on": true
@@ -441,16 +411,16 @@
       "sw_y": 3.1
      },
      "back": {
-      "cagr": 7.21,
+      "cagr": 7.28,
       "mdd": -38.6,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.6
      },
      "full": {
-      "cagr": 9.82,
+      "cagr": 9.85,
       "mdd": -56.0,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 2.8
      },
@@ -471,21 +441,21 @@
       "sw_y": 2.9
      },
      "back": {
-      "cagr": 7.3,
+      "cagr": 7.33,
       "mdd": -38.6,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
-      "sw_y": 2.7
-     },
-     "full": {
-      "cagr": 9.81,
-      "mdd": -49.6,
-      "hold_cagr": 8.54,
-      "hold_mdd": -55.7,
       "sw_y": 2.8
      },
+     "full": {
+      "cagr": 9.83,
+      "mdd": -49.6,
+      "hold_cagr": 8.61,
+      "hold_mdd": -55.7,
+      "sw_y": 2.9
+     },
      "cand": true,
-     "now_on": true
+     "now_on": false
     },
     {
      "id": "current+clock6|release|cash|50",
@@ -501,21 +471,51 @@
       "sw_y": 2.1
      },
      "back": {
-      "cagr": 9.26,
+      "cagr": 9.25,
       "mdd": -26.9,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 1.4
      },
      "full": {
       "cagr": 9.81,
       "mdd": -28.7,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 1.8
      },
      "cand": true,
      "now_on": true
+    },
+    {
+     "id": "clock4.5|floor3|cash|50",
+     "ent": "clock4.5",
+     "exit": "floor3",
+     "alt": "cash",
+     "frac": 0.5,
+     "front": {
+      "cagr": 12.0,
+      "mdd": -56.0,
+      "hold_cagr": 9.87,
+      "hold_mdd": -55.7,
+      "sw_y": 3.2
+     },
+     "back": {
+      "cagr": 7.5,
+      "mdd": -38.6,
+      "hold_cagr": 7.23,
+      "hold_mdd": -48.5,
+      "sw_y": 2.8
+     },
+     "full": {
+      "cagr": 9.8,
+      "mdd": -56.0,
+      "hold_cagr": 8.61,
+      "hold_mdd": -55.7,
+      "sw_y": 3.0
+     },
+     "cand": true,
+     "now_on": false
     }
    ],
    "top_full": [
@@ -533,16 +533,16 @@
       "sw_y": 2.0
      },
      "back": {
-      "cagr": 7.88,
+      "cagr": 7.87,
       "mdd": -25.8,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.0
      },
      "full": {
       "cagr": 10.62,
       "mdd": -25.8,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 2.0
      },
@@ -563,16 +563,16 @@
       "sw_y": 2.2
      },
      "back": {
-      "cagr": 8.11,
+      "cagr": 8.1,
       "mdd": -25.8,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.0
      },
      "full": {
-      "cagr": 10.46,
+      "cagr": 10.45,
       "mdd": -25.8,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 2.1
      },
@@ -593,50 +593,20 @@
       "sw_y": 3.1
      },
      "back": {
-      "cagr": 6.98,
+      "cagr": 6.97,
       "mdd": -38.6,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.6
      },
      "full": {
       "cagr": 10.44,
       "mdd": -57.7,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 2.8
      },
      "cand": false,
-     "now_on": true
-    },
-    {
-     "id": "clock4.5|off|cash|100",
-     "ent": "clock4.5",
-     "exit": "off",
-     "alt": "cash",
-     "frac": 1.0,
-     "front": {
-      "cagr": 13.39,
-      "mdd": -48.3,
-      "hold_cagr": 9.87,
-      "hold_mdd": -55.7,
-      "sw_y": 2.9
-     },
-     "back": {
-      "cagr": 7.15,
-      "mdd": -38.6,
-      "hold_cagr": 7.09,
-      "hold_mdd": -48.5,
-      "sw_y": 2.7
-     },
-     "full": {
-      "cagr": 10.31,
-      "mdd": -48.3,
-      "hold_cagr": 8.54,
-      "hold_mdd": -55.7,
-      "sw_y": 2.8
-     },
-     "cand": true,
      "now_on": true
     },
     {
@@ -653,16 +623,16 @@
       "sw_y": 3.2
      },
      "back": {
-      "cagr": 7.28,
+      "cagr": 7.42,
       "mdd": -38.6,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.8
      },
      "full": {
-      "cagr": 10.27,
+      "cagr": 10.34,
       "mdd": -57.7,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 3.0
      },
@@ -670,34 +640,34 @@
      "now_on": false
     },
     {
-     "id": "credit200|ma200up|cash|100",
-     "ent": "credit200",
-     "exit": "ma200up",
+     "id": "clock4.5|off|cash|100",
+     "ent": "clock4.5",
+     "exit": "off",
      "alt": "cash",
      "frac": 1.0,
      "front": {
-      "cagr": 13.31,
-      "mdd": -31.5,
+      "cagr": 13.39,
+      "mdd": -48.3,
       "hold_cagr": 9.87,
       "hold_mdd": -55.7,
-      "sw_y": 2.2
+      "sw_y": 2.9
      },
      "back": {
-      "cagr": 6.98,
-      "mdd": -39.1,
-      "hold_cagr": 7.09,
+      "cagr": 7.07,
+      "mdd": -38.6,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
-      "sw_y": 2.0
+      "sw_y": 2.8
      },
      "full": {
-      "cagr": 10.18,
-      "mdd": -39.1,
-      "hold_cagr": 8.54,
+      "cagr": 10.26,
+      "mdd": -48.3,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
-      "sw_y": 2.1
+      "sw_y": 2.9
      },
      "cand": false,
-     "now_on": true
+     "now_on": false
     },
     {
      "id": "current+clock4.5|floor14|cash|50",
@@ -713,20 +683,50 @@
       "sw_y": 2.4
      },
      "back": {
-      "cagr": 8.51,
+      "cagr": 8.5,
       "mdd": -24.6,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.2
      },
      "full": {
       "cagr": 10.18,
       "mdd": -25.8,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 2.3
      },
      "cand": true,
+     "now_on": true
+    },
+    {
+     "id": "credit200|ma200up|cash|100",
+     "ent": "credit200",
+     "exit": "ma200up",
+     "alt": "cash",
+     "frac": 1.0,
+     "front": {
+      "cagr": 13.31,
+      "mdd": -31.5,
+      "hold_cagr": 9.87,
+      "hold_mdd": -55.7,
+      "sw_y": 2.2
+     },
+     "back": {
+      "cagr": 6.97,
+      "mdd": -39.1,
+      "hold_cagr": 7.23,
+      "hold_mdd": -48.5,
+      "sw_y": 2.0
+     },
+     "full": {
+      "cagr": 10.17,
+      "mdd": -39.1,
+      "hold_cagr": 8.61,
+      "hold_mdd": -55.7,
+      "sw_y": 2.1
+     },
+     "cand": false,
      "now_on": true
     },
     {
@@ -743,16 +743,16 @@
       "sw_y": 2.0
      },
      "back": {
-      "cagr": 8.7,
+      "cagr": 8.69,
       "mdd": -26.1,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.0
      },
      "full": {
-      "cagr": 10.14,
+      "cagr": 10.13,
       "mdd": -26.1,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 2.0
      },
@@ -773,16 +773,16 @@
       "sw_y": 2.5
      },
      "back": {
-      "cagr": 8.63,
+      "cagr": 8.62,
       "mdd": -24.6,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
       "sw_y": 2.2
      },
      "full": {
-      "cagr": 10.1,
+      "cagr": 10.09,
       "mdd": -25.8,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 2.3
      },
@@ -803,16 +803,16 @@
       "sw_y": 2.0
      },
      "back": {
-      "cagr": 9.45,
+      "cagr": 9.44,
       "mdd": -26.9,
-      "hold_cagr": 7.09,
+      "hold_cagr": 7.23,
       "hold_mdd": -48.5,
-      "sw_y": 1.3
+      "sw_y": 1.2
      },
      "full": {
       "cagr": 9.97,
       "mdd": -28.7,
-      "hold_cagr": 8.54,
+      "hold_cagr": 8.61,
       "hold_mdd": -55.7,
       "sw_y": 1.6
      },
@@ -827,10 +827,10 @@
    "n": 70,
    "n_cand": 12,
    "hold": {
-    "cagr": -0.58,
+    "cagr": -0.63,
     "mdd": -72.3,
     "front": -4.54,
-    "back": 2.97
+    "back": 2.87
    },
    "current": {
     "front": {
@@ -841,16 +841,16 @@
      "sw_y": 0.0
     },
     "back": {
-     "cagr": 2.97,
+     "cagr": 2.87,
      "mdd": -53.8,
-     "hold_cagr": 2.97,
+     "hold_cagr": 2.87,
      "hold_mdd": -53.8,
      "sw_y": 0.0
     },
     "full": {
-     "cagr": -0.58,
+     "cagr": -0.63,
      "mdd": -72.3,
-     "hold_cagr": -0.58,
+     "hold_cagr": -0.63,
      "hold_mdd": -72.3,
      "sw_y": 0.0
     }
@@ -869,16 +869,16 @@
      "sw_y": 1.5
     },
     "back": {
-     "cagr": 4.42,
+     "cagr": 4.32,
      "mdd": -47.4,
-     "hold_cagr": 2.97,
+     "hold_cagr": 2.87,
      "hold_mdd": -53.8,
      "sw_y": 1.2
     },
     "full": {
-     "cagr": 4.69,
+     "cagr": 4.63,
      "mdd": -50.8,
-     "hold_cagr": -0.58,
+     "hold_cagr": -0.63,
      "hold_mdd": -72.3,
      "sw_y": 1.3
     },
@@ -900,16 +900,16 @@
       "sw_y": 1.5
      },
      "back": {
-      "cagr": 4.42,
+      "cagr": 4.32,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 1.2
      },
      "full": {
-      "cagr": 4.69,
+      "cagr": 4.63,
       "mdd": -50.8,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 1.3
      },
@@ -930,16 +930,16 @@
       "sw_y": 1.5
      },
      "back": {
-      "cagr": 4.26,
+      "cagr": 4.15,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 1.2
      },
      "full": {
-      "cagr": 4.6,
+      "cagr": 4.54,
       "mdd": -50.8,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 1.3
      },
@@ -962,14 +962,14 @@
      "back": {
       "cagr": 3.58,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 0.8
      },
      "full": {
       "cagr": 3.08,
       "mdd": -54.5,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 1.2
      },
@@ -990,16 +990,16 @@
       "sw_y": 1.5
      },
      "back": {
-      "cagr": 3.86,
+      "cagr": 3.75,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 1.2
      },
      "full": {
-      "cagr": 2.33,
+      "cagr": 2.27,
       "mdd": -58.5,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 1.3
      },
@@ -1020,16 +1020,16 @@
       "sw_y": 1.5
      },
      "back": {
-      "cagr": 3.77,
+      "cagr": 3.66,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 1.2
      },
      "full": {
-      "cagr": 2.28,
+      "cagr": 2.23,
       "mdd": -58.5,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 1.3
      },
@@ -1050,16 +1050,16 @@
       "sw_y": 1.7
      },
      "back": {
-      "cagr": 3.45,
+      "cagr": 3.4,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 0.8
      },
      "full": {
-      "cagr": 1.61,
+      "cagr": 1.59,
       "mdd": -59.8,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 1.2
      },
@@ -1080,16 +1080,16 @@
       "sw_y": 1.8
      },
      "back": {
-      "cagr": 3.04,
+      "cagr": 2.93,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 1.3
      },
      "full": {
-      "cagr": 1.21,
+      "cagr": 1.16,
       "mdd": -59.4,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 1.6
      },
@@ -1112,14 +1112,14 @@
      "back": {
       "cagr": 3.0,
       "mdd": -29.7,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
-      "sw_y": 9.1
+      "sw_y": 9.0
      },
      "full": {
       "cagr": 0.69,
       "mdd": -50.7,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 9.1
      },
@@ -1142,14 +1142,14 @@
      "back": {
       "cagr": 3.0,
       "mdd": -29.7,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
-      "sw_y": 9.1
+      "sw_y": 9.0
      },
      "full": {
       "cagr": 0.69,
       "mdd": -50.7,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 9.1
      },
@@ -1170,16 +1170,16 @@
       "sw_y": 9.1
      },
      "back": {
-      "cagr": 3.49,
+      "cagr": 3.44,
       "mdd": -40.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
-      "sw_y": 9.1
+      "sw_y": 9.0
      },
      "full": {
-      "cagr": 0.59,
+      "cagr": 0.56,
       "mdd": -51.6,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 9.1
      },
@@ -1200,16 +1200,16 @@
       "sw_y": 9.1
      },
      "back": {
-      "cagr": 3.49,
+      "cagr": 3.44,
       "mdd": -40.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
-      "sw_y": 9.1
+      "sw_y": 9.0
      },
      "full": {
-      "cagr": 0.59,
+      "cagr": 0.56,
       "mdd": -51.6,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 9.1
      },
@@ -1230,16 +1230,16 @@
       "sw_y": 5.9
      },
      "back": {
-      "cagr": 3.29,
+      "cagr": 3.23,
       "mdd": -37.9,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
-      "sw_y": 6.3
+      "sw_y": 6.2
      },
      "full": {
-      "cagr": -0.02,
+      "cagr": -0.05,
       "mdd": -49.6,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 6.1
      },
@@ -1262,16 +1262,16 @@
       "sw_y": 2.2
      },
      "back": {
-      "cagr": 0.53,
+      "cagr": 0.43,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 2.6
      },
      "full": {
-      "cagr": 5.43,
+      "cagr": 5.37,
       "mdd": -47.4,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 2.4
      },
@@ -1292,16 +1292,16 @@
       "sw_y": 2.2
      },
      "back": {
-      "cagr": 0.23,
+      "cagr": 0.13,
       "mdd": -48.8,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 2.8
      },
      "full": {
-      "cagr": 5.25,
+      "cagr": 5.19,
       "mdd": -48.8,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 2.5
      },
@@ -1322,16 +1322,16 @@
       "sw_y": 1.5
      },
      "back": {
-      "cagr": 4.42,
+      "cagr": 4.32,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 1.2
      },
      "full": {
-      "cagr": 4.69,
+      "cagr": 4.63,
       "mdd": -50.8,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 1.3
      },
@@ -1352,16 +1352,16 @@
       "sw_y": 1.5
      },
      "back": {
-      "cagr": 4.26,
+      "cagr": 4.15,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 1.2
      },
      "full": {
-      "cagr": 4.6,
+      "cagr": 4.54,
       "mdd": -50.8,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 1.3
      },
@@ -1382,21 +1382,21 @@
       "sw_y": 2.5
      },
      "back": {
-      "cagr": 0.71,
+      "cagr": 0.48,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
-      "sw_y": 2.7
+      "sw_y": 2.8
      },
      "full": {
-      "cagr": 3.94,
+      "cagr": 3.81,
       "mdd": -47.4,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
-      "sw_y": 2.6
+      "sw_y": 2.7
      },
      "cand": false,
-     "now_on": true
+     "now_on": false
     },
     {
      "id": "clock6|ma200up|cash|100",
@@ -1414,14 +1414,14 @@
      "back": {
       "cagr": 3.58,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 0.8
      },
      "full": {
       "cagr": 3.08,
       "mdd": -54.5,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 1.2
      },
@@ -1442,16 +1442,16 @@
       "sw_y": 2.2
      },
      "back": {
-      "cagr": 1.98,
+      "cagr": 1.88,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 2.6
      },
      "full": {
-      "cagr": 2.78,
+      "cagr": 2.73,
       "mdd": -52.6,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 2.4
      },
@@ -1472,16 +1472,16 @@
       "sw_y": 2.2
      },
      "back": {
-      "cagr": 1.81,
+      "cagr": 1.71,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 2.8
      },
      "full": {
-      "cagr": 2.69,
+      "cagr": 2.64,
       "mdd": -52.6,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 2.5
      },
@@ -1502,16 +1502,16 @@
       "sw_y": 1.8
      },
      "back": {
-      "cagr": 2.83,
+      "cagr": 2.73,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 1.3
      },
      "full": {
-      "cagr": 2.4,
+      "cagr": 2.34,
       "mdd": -55.7,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 1.6
      },
@@ -1532,16 +1532,16 @@
       "sw_y": 1.5
      },
      "back": {
-      "cagr": 3.86,
+      "cagr": 3.75,
       "mdd": -47.4,
-      "hold_cagr": 2.97,
+      "hold_cagr": 2.87,
       "hold_mdd": -53.8,
       "sw_y": 1.2
      },
      "full": {
-      "cagr": 2.33,
+      "cagr": 2.27,
       "mdd": -58.5,
-      "hold_cagr": -0.58,
+      "hold_cagr": -0.63,
       "hold_mdd": -72.3,
       "sw_y": 1.3
      },
@@ -1556,10 +1556,10 @@
    "n": 211,
    "n_cand": 2,
    "hold": {
-    "cagr": 8.47,
+    "cagr": 8.53,
     "mdd": -55.2,
     "front": 2.9,
-    "back": 14.13
+    "back": 14.25
    },
    "current": {
     "front": {
@@ -1570,16 +1570,16 @@
      "sw_y": 4.7
     },
     "back": {
-     "cagr": 14.0,
+     "cagr": 14.04,
      "mdd": -21.9,
-     "hold_cagr": 14.13,
+     "hold_cagr": 14.25,
      "hold_mdd": -33.7,
-     "sw_y": 2.2
+     "sw_y": 2.3
     },
     "full": {
-     "cagr": 8.95,
+     "cagr": 8.97,
      "mdd": -42.0,
-     "hold_cagr": 8.47,
+     "hold_cagr": 8.53,
      "hold_mdd": -55.2,
      "sw_y": 3.5
     }
@@ -1598,21 +1598,21 @@
      "sw_y": 5.2
     },
     "back": {
-     "cagr": 14.44,
+     "cagr": 14.48,
      "mdd": -21.9,
-     "hold_cagr": 14.13,
+     "hold_cagr": 14.25,
      "hold_mdd": -33.7,
      "sw_y": 2.4
     },
     "full": {
-     "cagr": 9.21,
+     "cagr": 9.23,
      "mdd": -42.1,
-     "hold_cagr": 8.47,
+     "hold_cagr": 8.53,
      "hold_mdd": -55.2,
      "sw_y": 3.8
     },
     "cand": true,
-    "now_on": true
+    "now_on": false
    },
    "cands": [
     {
@@ -1629,21 +1629,21 @@
       "sw_y": 5.2
      },
      "back": {
-      "cagr": 14.44,
+      "cagr": 14.48,
       "mdd": -21.9,
-      "hold_cagr": 14.13,
+      "hold_cagr": 14.25,
       "hold_mdd": -33.7,
       "sw_y": 2.4
      },
      "full": {
-      "cagr": 9.21,
+      "cagr": 9.23,
       "mdd": -42.1,
-      "hold_cagr": 8.47,
+      "hold_cagr": 8.53,
       "hold_mdd": -55.2,
       "sw_y": 3.8
      },
      "cand": true,
-     "now_on": true
+     "now_on": false
     },
     {
      "id": "current+clock6|floor14|bond|50",
@@ -1659,16 +1659,16 @@
       "sw_y": 5.2
      },
      "back": {
-      "cagr": 14.36,
+      "cagr": 14.41,
       "mdd": -21.9,
-      "hold_cagr": 14.13,
+      "hold_cagr": 14.25,
       "hold_mdd": -33.7,
       "sw_y": 2.4
      },
      "full": {
-      "cagr": 9.17,
+      "cagr": 9.2,
       "mdd": -42.1,
-      "hold_cagr": 8.47,
+      "hold_cagr": 8.53,
       "hold_mdd": -55.2,
       "sw_y": 3.8
      },
@@ -1691,21 +1691,21 @@
       "sw_y": 3.8
      },
      "back": {
-      "cagr": 11.89,
+      "cagr": 11.94,
       "mdd": -25.2,
-      "hold_cagr": 14.13,
+      "hold_cagr": 14.25,
       "hold_mdd": -33.7,
-      "sw_y": 3.2
+      "sw_y": 3.3
      },
      "full": {
-      "cagr": 10.89,
+      "cagr": 10.91,
       "mdd": -25.2,
-      "hold_cagr": 8.47,
+      "hold_cagr": 8.53,
       "hold_mdd": -55.2,
-      "sw_y": 3.5
+      "sw_y": 3.6
      },
      "cand": false,
-     "now_on": true
+     "now_on": false
     },
     {
      "id": "clock6|off|bond|100",
@@ -1721,16 +1721,16 @@
       "sw_y": 1.6
      },
      "back": {
-      "cagr": 11.22,
+      "cagr": 11.35,
       "mdd": -28.8,
-      "hold_cagr": 14.13,
+      "hold_cagr": 14.25,
       "hold_mdd": -33.7,
       "sw_y": 1.3
      },
      "full": {
-      "cagr": 10.34,
+      "cagr": 10.4,
       "mdd": -28.8,
-      "hold_cagr": 8.47,
+      "hold_cagr": 8.53,
       "hold_mdd": -55.2,
       "sw_y": 1.4
      },
@@ -1751,51 +1751,21 @@
       "sw_y": 3.3
      },
      "back": {
-      "cagr": 13.49,
+      "cagr": 13.53,
       "mdd": -21.9,
-      "hold_cagr": 14.13,
+      "hold_cagr": 14.25,
       "hold_mdd": -33.7,
-      "sw_y": 2.5
+      "sw_y": 2.6
      },
      "full": {
-      "cagr": 10.22,
+      "cagr": 10.25,
       "mdd": -30.4,
-      "hold_cagr": 8.47,
+      "hold_cagr": 8.53,
       "hold_mdd": -55.2,
       "sw_y": 2.9
      },
      "cand": false,
-     "now_on": true
-    },
-    {
-     "id": "current+clock4.5|off|bond|100",
-     "ent": "current+clock4.5",
-     "exit": "off",
-     "alt": "bond",
-     "frac": 1.0,
-     "front": {
-      "cagr": 8.61,
-      "mdd": -18.0,
-      "hold_cagr": 2.9,
-      "hold_mdd": -55.2,
-      "sw_y": 4.2
-     },
-     "back": {
-      "cagr": 10.61,
-      "mdd": -19.8,
-      "hold_cagr": 14.13,
-      "hold_mdd": -33.7,
-      "sw_y": 3.5
-     },
-     "full": {
-      "cagr": 9.71,
-      "mdd": -19.8,
-      "hold_cagr": 8.47,
-      "hold_mdd": -55.2,
-      "sw_y": 3.8
-     },
-     "cand": false,
-     "now_on": true
+     "now_on": false
     },
     {
      "id": "clock6|off|bond|50",
@@ -1811,18 +1781,48 @@
       "sw_y": 1.6
      },
      "back": {
-      "cagr": 12.81,
+      "cagr": 12.93,
       "mdd": -26.3,
-      "hold_cagr": 14.13,
+      "hold_cagr": 14.25,
       "hold_mdd": -33.7,
       "sw_y": 1.3
      },
      "full": {
-      "cagr": 9.68,
+      "cagr": 9.74,
       "mdd": -33.9,
-      "hold_cagr": 8.47,
+      "hold_cagr": 8.53,
       "hold_mdd": -55.2,
       "sw_y": 1.4
+     },
+     "cand": false,
+     "now_on": false
+    },
+    {
+     "id": "current+clock4.5|off|bond|100",
+     "ent": "current+clock4.5",
+     "exit": "off",
+     "alt": "bond",
+     "frac": 1.0,
+     "front": {
+      "cagr": 8.61,
+      "mdd": -18.0,
+      "hold_cagr": 2.9,
+      "hold_mdd": -55.2,
+      "sw_y": 4.2
+     },
+     "back": {
+      "cagr": 10.62,
+      "mdd": -19.8,
+      "hold_cagr": 14.25,
+      "hold_mdd": -33.7,
+      "sw_y": 3.7
+     },
+     "full": {
+      "cagr": 9.71,
+      "mdd": -19.8,
+      "hold_cagr": 8.53,
+      "hold_mdd": -55.2,
+      "sw_y": 3.9
      },
      "cand": false,
      "now_on": false
@@ -1841,21 +1841,21 @@
       "sw_y": 3.4
      },
      "back": {
-      "cagr": 12.68,
+      "cagr": 12.72,
       "mdd": -21.9,
-      "hold_cagr": 14.13,
+      "hold_cagr": 14.25,
       "hold_mdd": -33.7,
-      "sw_y": 3.2
-     },
-     "full": {
-      "cagr": 9.68,
-      "mdd": -28.5,
-      "hold_cagr": 8.47,
-      "hold_mdd": -55.2,
       "sw_y": 3.3
      },
+     "full": {
+      "cagr": 9.7,
+      "mdd": -28.5,
+      "hold_cagr": 8.53,
+      "hold_mdd": -55.2,
+      "sw_y": 3.4
+     },
      "cand": false,
-     "now_on": true
+     "now_on": false
     },
     {
      "id": "clock6|off|cash|100",
@@ -1871,16 +1871,16 @@
       "sw_y": 1.6
      },
      "back": {
-      "cagr": 11.69,
+      "cagr": 11.82,
       "mdd": -23.8,
-      "hold_cagr": 14.13,
+      "hold_cagr": 14.25,
       "hold_mdd": -33.7,
       "sw_y": 1.3
      },
      "full": {
-      "cagr": 9.53,
+      "cagr": 9.59,
       "mdd": -32.4,
-      "hold_cagr": 8.47,
+      "hold_cagr": 8.53,
       "hold_mdd": -55.2,
       "sw_y": 1.4
      },
@@ -1901,21 +1901,21 @@
       "sw_y": 4.3
      },
      "back": {
-      "cagr": 11.87,
+      "cagr": 11.91,
       "mdd": -29.3,
-      "hold_cagr": 14.13,
+      "hold_cagr": 14.25,
       "hold_mdd": -33.7,
-      "sw_y": 2.4
+      "sw_y": 2.5
      },
      "full": {
-      "cagr": 9.53,
+      "cagr": 9.56,
       "mdd": -29.3,
-      "hold_cagr": 8.47,
+      "hold_cagr": 8.53,
       "hold_mdd": -55.2,
       "sw_y": 3.4
      },
      "cand": false,
-     "now_on": true
+     "now_on": false
     },
     {
      "id": "current+dd20|ma200up|bond|50",
@@ -1931,21 +1931,21 @@
       "sw_y": 4.0
      },
      "back": {
-      "cagr": 13.43,
+      "cagr": 13.47,
       "mdd": -22.5,
-      "hold_cagr": 14.13,
+      "hold_cagr": 14.25,
       "hold_mdd": -33.7,
-      "sw_y": 2.2
+      "sw_y": 2.3
      },
      "full": {
-      "cagr": 9.45,
+      "cagr": 9.47,
       "mdd": -34.2,
-      "hold_cagr": 8.47,
+      "hold_cagr": 8.53,
       "hold_mdd": -55.2,
-      "sw_y": 3.1
+      "sw_y": 3.2
      },
      "cand": false,
-     "now_on": true
+     "now_on": false
     },
     {
      "id": "clock4.5|off|bond|100",
@@ -1961,21 +1961,21 @@
       "sw_y": 2.9
      },
      "back": {
-      "cagr": 10.39,
+      "cagr": 10.45,
       "mdd": -19.8,
-      "hold_cagr": 14.13,
+      "hold_cagr": 14.25,
       "hold_mdd": -33.7,
       "sw_y": 2.7
      },
      "full": {
-      "cagr": 9.26,
+      "cagr": 9.29,
       "mdd": -22.3,
-      "hold_cagr": 8.47,
+      "hold_cagr": 8.53,
       "hold_mdd": -55.2,
       "sw_y": 2.8
      },
      "cand": false,
-     "now_on": true
+     "now_on": false
     }
    ]
   },
@@ -1985,10 +1985,10 @@
    "n": 140,
    "n_cand": 0,
    "hold": {
-    "cagr": 10.46,
+    "cagr": 10.48,
     "mdd": -83.0,
     "front": 2.22,
-    "back": 19.0
+    "back": 19.03
    },
    "current": {
     "front": {
@@ -1999,16 +1999,16 @@
      "sw_y": 0.0
     },
     "back": {
-     "cagr": 19.0,
+     "cagr": 19.03,
      "mdd": -35.1,
-     "hold_cagr": 19.0,
+     "hold_cagr": 19.03,
      "hold_mdd": -35.1,
      "sw_y": 0.0
     },
     "full": {
-     "cagr": 10.46,
+     "cagr": 10.48,
      "mdd": -83.0,
-     "hold_cagr": 10.46,
+     "hold_cagr": 10.48,
      "hold_mdd": -83.0,
      "sw_y": 0.0
     }
@@ -2030,16 +2030,16 @@
       "sw_y": 0.4
      },
      "back": {
-      "cagr": 13.77,
+      "cagr": 13.81,
       "mdd": -37.8,
-      "hold_cagr": 19.0,
+      "hold_cagr": 19.03,
       "hold_mdd": -35.1,
       "sw_y": 0.7
      },
      "full": {
-      "cagr": 14.04,
+      "cagr": 14.06,
       "mdd": -37.8,
-      "hold_cagr": 10.46,
+      "hold_cagr": 10.48,
       "hold_mdd": -83.0,
       "sw_y": 0.6
      },
@@ -2060,16 +2060,16 @@
       "sw_y": 0.4
      },
      "back": {
-      "cagr": 13.11,
+      "cagr": 13.14,
       "mdd": -38.7,
-      "hold_cagr": 19.0,
+      "hold_cagr": 19.03,
       "hold_mdd": -35.1,
       "sw_y": 0.7
      },
      "full": {
-      "cagr": 13.71,
+      "cagr": 13.72,
       "mdd": -38.7,
-      "hold_cagr": 10.46,
+      "hold_cagr": 10.48,
       "hold_mdd": -83.0,
       "sw_y": 0.6
      },
@@ -2090,16 +2090,16 @@
       "sw_y": 1.3
      },
      "back": {
-      "cagr": 15.08,
+      "cagr": 15.05,
       "mdd": -33.6,
-      "hold_cagr": 19.0,
+      "hold_cagr": 19.03,
       "hold_mdd": -35.1,
       "sw_y": 1.1
      },
      "full": {
-      "cagr": 13.69,
+      "cagr": 13.67,
       "mdd": -33.6,
-      "hold_cagr": 10.46,
+      "hold_cagr": 10.48,
       "hold_mdd": -83.0,
       "sw_y": 1.2
      },
@@ -2120,16 +2120,16 @@
       "sw_y": 1.6
      },
      "back": {
-      "cagr": 15.26,
+      "cagr": 15.29,
       "mdd": -40.4,
-      "hold_cagr": 19.0,
+      "hold_cagr": 19.03,
       "hold_mdd": -35.1,
       "sw_y": 1.3
      },
      "full": {
-      "cagr": 13.41,
+      "cagr": 13.43,
       "mdd": -60.6,
-      "hold_cagr": 10.46,
+      "hold_cagr": 10.48,
       "hold_mdd": -83.0,
       "sw_y": 1.4
      },
@@ -2150,16 +2150,16 @@
       "sw_y": 1.2
      },
      "back": {
-      "cagr": 14.01,
+      "cagr": 13.98,
       "mdd": -34.6,
-      "hold_cagr": 19.0,
+      "hold_cagr": 19.03,
       "hold_mdd": -35.1,
       "sw_y": 1.1
      },
      "full": {
-      "cagr": 13.18,
+      "cagr": 13.17,
       "mdd": -34.6,
-      "hold_cagr": 10.46,
+      "hold_cagr": 10.48,
       "hold_mdd": -83.0,
       "sw_y": 1.1
      },
@@ -2180,16 +2180,16 @@
       "sw_y": 2.2
      },
      "back": {
-      "cagr": 13.7,
+      "cagr": 13.67,
       "mdd": -33.8,
-      "hold_cagr": 19.0,
+      "hold_cagr": 19.03,
       "hold_mdd": -35.1,
-      "sw_y": 1.7
+      "sw_y": 1.6
      },
      "full": {
-      "cagr": 13.14,
+      "cagr": 13.13,
       "mdd": -36.5,
-      "hold_cagr": 10.46,
+      "hold_cagr": 10.48,
       "hold_mdd": -83.0,
       "sw_y": 1.9
      },
@@ -2210,16 +2210,16 @@
       "sw_y": 0.4
      },
      "back": {
-      "cagr": 14.08,
+      "cagr": 14.12,
       "mdd": -31.7,
-      "hold_cagr": 19.0,
+      "hold_cagr": 19.03,
       "hold_mdd": -35.1,
       "sw_y": 0.7
      },
      "full": {
-      "cagr": 12.98,
+      "cagr": 13.0,
       "mdd": -31.7,
-      "hold_cagr": 10.46,
+      "hold_cagr": 10.48,
       "hold_mdd": -83.0,
       "sw_y": 0.6
      },
@@ -2240,16 +2240,16 @@
       "sw_y": 0.4
      },
      "back": {
-      "cagr": 16.54,
+      "cagr": 16.57,
       "mdd": -35.8,
-      "hold_cagr": 19.0,
+      "hold_cagr": 19.03,
       "hold_mdd": -35.1,
       "sw_y": 0.7
      },
      "full": {
-      "cagr": 12.85,
+      "cagr": 12.87,
       "mdd": -53.6,
-      "hold_cagr": 10.46,
+      "hold_cagr": 10.48,
       "hold_mdd": -83.0,
       "sw_y": 0.6
      },
@@ -2272,14 +2272,14 @@
      "back": {
       "cagr": 17.27,
       "mdd": -33.5,
-      "hold_cagr": 19.0,
+      "hold_cagr": 19.03,
       "hold_mdd": -35.1,
       "sw_y": 1.1
      },
      "full": {
       "cagr": 12.73,
       "mdd": -52.2,
-      "hold_cagr": 10.46,
+      "hold_cagr": 10.48,
       "hold_mdd": -83.0,
       "sw_y": 1.2
      },
@@ -2287,34 +2287,34 @@
      "now_on": true
     },
     {
-     "id": "credit200|ma200up|bond|100",
-     "ent": "credit200",
-     "exit": "ma200up",
-     "alt": "bond",
+     "id": "dd20|release|cash|100",
+     "ent": "dd20",
+     "exit": "release",
+     "alt": "cash",
      "frac": 1.0,
      "front": {
-      "cagr": 10.85,
-      "mdd": -36.5,
+      "cagr": 11.63,
+      "mdd": -30.5,
       "hold_cagr": 2.22,
       "hold_mdd": -83.0,
-      "sw_y": 3.0
+      "sw_y": 0.4
      },
      "back": {
-      "cagr": 14.34,
-      "mdd": -33.8,
-      "hold_cagr": 19.0,
+      "cagr": 13.54,
+      "mdd": -32.8,
+      "hold_cagr": 19.03,
       "hold_mdd": -35.1,
-      "sw_y": 1.9
+      "sw_y": 0.7
      },
      "full": {
-      "cagr": 12.72,
-      "mdd": -36.5,
-      "hold_cagr": 10.46,
+      "cagr": 12.71,
+      "mdd": -32.8,
+      "hold_cagr": 10.48,
       "hold_mdd": -83.0,
-      "sw_y": 2.5
+      "sw_y": 0.6
      },
      "cand": false,
-     "now_on": true
+     "now_on": false
     }
    ]
   }
