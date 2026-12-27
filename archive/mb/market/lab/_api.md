@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1220_pickrank.json
 - market/lab/k1220_thincross.json
 - market/lab/k1221_epsfix.json
 - market/lab/k1221_redist.json
@@ -185,6 +184,7 @@
 - market/lab/k1227_ev_kr1.json
 - market/lab/k1227_ev_kr2.json
 - market/lab/k1227_ok.json
+- market/lab/k1227_plan_kr.json
 - market/lab/k1227_plan_us.json
 - market/lab/k1227_sue_cn.json
 - market/lab/k1227_sue_hk.json
