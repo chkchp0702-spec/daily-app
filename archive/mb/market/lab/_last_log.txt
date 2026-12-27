@@ -1,33 +1,55 @@
-=== src/lab/k1227_c_hk.py 2026-12-27 06:33:10 KST
-받음 89 / 93
-발표일 파일 hk 종목 76
-hk 계산 시작 MB 158
-hk 계산 끝 MB 189
-hk 끝
-hk 2019-05-10 서프라이즈 종목 51 합격 [] 지금 {'asof': '2026-12-24', 'k2pos0': ['1288.HK', '1398.HK'], 'k2pos5': ['1288.HK'], 'n_ev': 22, 'n_k2': 17}
-   ev      n 350 k 23.8 up 65 None 65 avg 9.8 None 9.8 bad10 -11.7 | 63: 59  None
-   pos5    n 301 k 11.6 up 72 None 72 avg 11.4 None 11.4 bad10 -8.7 | 63: 63 앞 구간(~2015) 표본 부족 — 합격 판정 못 함 0.017
-   pos2    n 266 k 9.4 up 60 None 60 avg 7.5 None 7.5 bad10 -11.0 | 63: 55 앞 구간(~2015) 표본 부족 — 합격 판정 못 함 0.817
-   neg     n 280 k 12.7 up 67 None 67 avg 10.6 None 10.6 bad10 -11.6 | 63: 60  None
-   k2      n 329 k 18.9 up 77 None 77 avg 14.5 None 14.5 bad10 -6.0 | 63: 68  None
-   k2pos5  n 87 k 7.0 up 74 None 74 avg 9.9 None 9.9 bad10 -7.0 | 63: 55 표본 부족 0.551
-   k2pos0  n 110 k 7.5 up 73 None 73 avg 9.9 None 9.9 bad10 -8.1 | 63: 57 표본 부족 0.692
-   k2neg   n 49 k 5.9 up 67 None 67 avg 11.9 None 11.9 bad10 -12.0 | 63: 55  None
+=== src/lab/k1227_c_cn.py 2026-12-27 06:39:10 KST
+받음 92 / 92
+발표일 파일 cn 종목 83
+cn 계산 시작 MB 163
+cn 계산 끝 MB 188
+cn 끝
+cn 2011-08-31 서프라이즈 종목 83 합격 [] 지금 {'asof': '2026-12-25', 'k2pos0': ['600018.SS', '601398.SS', '601816.SS', '601857.SS', '603259.SS'], 'k2pos5': ['600018.SS', '601398.SS', '601857.SS'], 'n_ev': 64, 'n_k2': 21}
+   ev      n 662 k 43.4 up 67 54 71 avg 8.6 8.0 8.8 bad10 -10.4 | 63: 62  None
+   pos5    n 578 k 17.9 up 71 63 74 avg 10.5 12.2 9.8 bad10 -11.2 | 63: 63 기준 미달 0.025
+   pos2    n 490 k 11.5 up 68 66 68 avg 11.9 21.6 9.2 bad10 -9.3 | 63: 65 기준 미달 0.458
+   neg     n 632 k 25.7 up 64 50 69 avg 8.0 6.6 8.5 bad10 -11.8 | 63: 60  None
+   k2      n 616 k 20.6 up 70 69 71 avg 11.1 15.8 9.4 bad10 -10.2 | 63: 62  None
+   k2pos5  n 278 k 9.3 up 74 59 77 avg 13.7 25.2 11.7 bad10 -8.7 | 63: 68 기준 미달 0.617
+   k2pos0  n 304 k 10.6 up 74 61 77 avg 13.2 24.4 11.3 bad10 -9.6 | 63: 71 기준 미달 0.692
+   k2neg   n 293 k 9.5 up 72 67 73 avg 12.5 19.9 10.8 bad10 -11.5 | 63: 64  None
 === 끝 코드=0
-=== src/lab/k1227_g_k1.py 2026-12-27 06:33:43 KST
-022100.KS: No earnings dates found, symbol may be delisted
-026960.KS: No earnings dates found, symbol may be delisted
-028300.KQ: No earnings dates found, symbol may be delisted
-031210.KS: No earnings dates found, symbol may be delisted
-032820.KQ: No earnings dates found, symbol may be delisted
-043260.KQ: No earnings dates found, symbol may be delisted
-058610.KQ: No earnings dates found, symbol may be delisted
-060370.KQ: No earnings dates found, symbol may be delisted
-068760.KQ: No earnings dates found, symbol may be delisted
-082920.KQ: No earnings dates found, symbol may be delisted
-085620.KS: No earnings dates found, symbol may be delisted
-087010.KQ: No earnings dates found, symbol may be delisted
-089970.KQ: No earnings dates found, symbol may be delisted
-093370.KS: No earnings dates found, symbol may be delisted
-발표일 kr 90 180 받음 76 / 90 실패 14 초 53
+=== src/lab/k1227_g_k2.py 2026-12-27 06:40:02 KST
+099320.KQ: No earnings dates found, symbol may be delisted
+100790.KQ: No earnings dates found, symbol may be delisted
+115180.KQ: No earnings dates found, symbol may be delisted
+131290.KQ: No earnings dates found, symbol may be delisted
+140410.KQ: No earnings dates found, symbol may be delisted
+160190.KQ: No earnings dates found, symbol may be delisted
+195940.KQ: No earnings dates found, symbol may be delisted
+226950.KQ: No earnings dates found, symbol may be delisted
+229640.KS: No earnings dates found, symbol may be delisted
+237690.KQ: No earnings dates found, symbol may be delisted
+257720.KQ: No earnings dates found, symbol may be delisted
+267250.KS: No earnings dates found, symbol may be delisted
+277810.KQ: No earnings dates found, symbol may be delisted
+279570.KS: No earnings dates found, symbol may be delisted
+280360.KS: No earnings dates found, symbol may be delisted
+281820.KS: No earnings dates found, symbol may be delisted
+298020.KS: No earnings dates found, symbol may be delisted
+298380.KQ: No earnings dates found, symbol may be delisted
+300720.KS: No earnings dates found, symbol may be delisted
+310210.KQ: No earnings dates found, symbol may be delisted
+319400.KQ: No earnings dates found, symbol may be delisted
+323280.KQ: No earnings dates found, symbol may be delisted
+328130.KQ: No earnings dates found, symbol may be delisted
+347700.KQ: No earnings dates found, symbol may be delisted
+347850.KQ: No earnings dates found, symbol may be delisted
+356860.KQ: No earnings dates found, symbol may be delisted
+415640.KS: No earnings dates found, symbol may be delisted
+437730.KQ: No earnings dates found, symbol may be delisted
+439260.KS: No earnings dates found, symbol may be delisted
+450080.KS: No earnings dates found, symbol may be delisted
+456160.KQ: No earnings dates found, symbol may be delisted
+457190.KS: No earnings dates found, symbol may be delisted
+476830.KQ: No earnings dates found, symbol may be delisted
+489790.KS: No earnings dates found, symbol may be delisted
+491000.KQ: No earnings dates found, symbol may be delisted
+950260.KQ: No earnings dates found, symbol may be delisted
+발표일 kr 180 300 받음 77 / 113 실패 36 초 57
 === 끝 코드=0
