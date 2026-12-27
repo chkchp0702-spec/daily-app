@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1214_bigw.json
 - market/lab/k1214_linegap.json
 - market/lab/k1214_slowjudge.json
 - market/lab/k1215_nonlin.json
@@ -188,6 +187,7 @@
 - market/lab/k1226_probe.json
 - market/lab/k1226_score.json
 - market/lab/k1226_sec.json
+- market/lab/k1226_sue.json
 - market/lab/k1226_weak.json
 - market/lab/k1227_ok.json
 - market/lab/kr_flow_hist.json
