@@ -136,8 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1216_tsmom.json
-- market/lab/k1217_offlight.json
 - market/lab/k1217_simple3.json
 - market/lab/k1218_dipshift.json
 - market/lab/k1218_epsgrow.json
@@ -189,7 +187,9 @@
 - market/lab/k1227_ev_fund2.json
 - market/lab/k1227_ev_hk.json
 - market/lab/k1227_ev_jp.json
+- market/lab/k1227_ev_kr0.json
 - market/lab/k1227_ok.json
+- market/lab/k1227_sue_jp.json
 - market/lab/kr_flow_hist.json
 - market/lab/nt_shadow.json
 - market/lab/pick_shadow.json
