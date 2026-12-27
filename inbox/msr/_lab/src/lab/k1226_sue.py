@@ -39,8 +39,9 @@ BUD = {"us": 300, "kr": 330, "jp": 130, "hk": 130, "cn": 130}
 T0 = time.time(); MARKETS = ("us",); LIMIT = 700      # 12/26 20:55 — 5개 시장을 한 번에 돌린 첫 요청(19:38)이 70분 넘게 결과 없이 멈춤 → 시장별로 쪼개고(k1226_sue_kr · k1226_sue_as 가 이 파일을 불러 씀) 종목마다 8초 제한
 
 
-def earn_dates(tks, budget=300):
-    """{종목: [(날짜, 서프라이즈%)]} — 12/27 고침: 실(thread)을 쓰던 방식이 서버에서 결과 없이 사라져(메모리로 짐작) 12/23 k1223_egap 처럼 한 줄로 차례차례 받음 · 종목마다 12초 알람으로 멈춤 방지"""
+def _earn_chunk(arg):
+    tks, budget = arg
+    """12/27 고침: 실(thread)을 쓰던 방식이 서버에서 결과 없이 사라져(메모리로 짐작) 12/23 k1223_egap 처럼 한 줄로 차례차례 받음 · 종목마다 12초 알람으로 멈춤 방지"""
     import gc
     import yfinance as yf
     out = {}; t0 = time.time(); bad = 0
@@ -69,11 +70,27 @@ def earn_dates(tks, budget=300):
                 del e
             except Exception:
                 signal.alarm(0); bad += 1
-            if i % 40 == 0:
-                gc.collect(); print("발표일", i, "/", len(tks), "받음", len(out), "초", round(time.time() - t0), "MB", _mb(), flush=True)
     finally:
         signal.alarm(0); signal.signal(signal.SIGALRM, old)
-    print("발표일 받음", len(out), "/", len(tks), "실패", bad, "초", round(time.time() - t0), "MB", _mb(), flush=True)
+    return out
+
+
+def earn_dates(tks, budget=300):
+    """{종목: [(날짜, 서프라이즈%)]} — 12/27 13:10 고침: 야후 발표일 받기가 종목당 1MB쯤씩 메모리를 쌓아(미국 180종목 482MB 는 통과 · 한국 261종목은 결과 없이 사라짐)
+    40종목씩 「따로 띄운 일꾼」에서 받고 일꾼을 끝내 메모리를 돌려받음"""
+    import multiprocessing as mp
+    tks = list(tks); out = {}; t0 = time.time(); chunks = [tks[i:i + 40] for i in range(0, len(tks), 40)]
+    ctx = mp.get_context("fork")
+    for i, ch in enumerate(chunks):
+        left = budget - (time.time() - t0)
+        if left < 10:
+            print("발표일 시간 예산 끝 — %d번째 묶음에서 멈춤" % i, flush=True); break
+        with ctx.Pool(1) as pool:
+            try:
+                out.update(pool.apply_async(_earn_chunk, ((ch, min(left, 90)),)).get(timeout=min(left, 90) + 20))
+            except Exception as ex:
+                print("발표일 묶음 실패", i, repr(ex)[:100], flush=True)
+        print("발표일 묶음", i + 1, "/", len(chunks), "받음", len(out), "초", round(time.time() - t0), "MB", _mb(), flush=True)
     return out
 
 
@@ -94,7 +111,7 @@ def st(xs):
 
 def fill(E, cols, cal, T, rng=None):
     """(최근 서프라이즈, 그 전 서프라이즈) [T, 종목] — 발표 다음 거래일부터 WIN 거래일 동안"""
-    last = np.full((T, len(cols)), np.nan); prev = np.full((T, len(cols)), np.nan); cv = cal.values
+    last = np.full((T, len(cols)), np.nan, dtype=np.float32); prev = np.full((T, len(cols)), np.nan, dtype=np.float32); cv = cal.values
     for j, t in enumerate(cols):
         ev = sorted((d, s) for d, s in E.get(t, []) if s == s)
         if not ev:
