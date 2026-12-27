@@ -1154,6 +1154,7 @@ __bk(114);
    ⑤ 아래 탭: 지금 탭 아이콘 뒤 알약 모양 표시
    2회차(사용자 「지금부터 넓혀」) ⑥ 🌐 시장 맨 위 카드: 새벽 바다색 장면 + 오른 곳·내린 곳 비율 띠(칩 숫자 그대로) ⑦ 🛍 상품 숫자 칸: 첫 칸 장면·큰 숫자·올라오는 숫자 ⑧ 📝 제안서: 「고객이 이렇게 물으면」 보라 띠 · 단계 표시
    3회차(사용자 「넓히고 디자인 두배 더 좋게」) ⑨ 바탕 빛 번짐·상표·위 탭 ⑩ 카드 한 벌(둥글기 22·깊은 그림자) ⑪ 13곳 타일 광택 ⑫ 주문서 단추·입구 아이콘 ⑬ 시황 맨 위 저녁 장면 ⑭ 시장 흐름 묶음 아이콘 ⑮ 종목 머리 띠 ⑯ 연구실·메뉴 찾기 ⑰ 색 단추 한 벌
+   4회차(사용자 「남은 것들도 다 진행해」) ⑱ 파란 큰 단추 한 벌 ⑲ 수급 숫자 칸 ⑳ 세무계산기·배당비교 ㉑ 찾기·설명·전체 화면 창 ㉒ 입력칸 ㉓ 떠 있는 뒤로·접기 단추 유리
    움직임 줄이기(prefers-reduced-motion) 켜진 기기에서는 전부 멈춘 그림. */
 (function(){
   "use strict";
@@ -1332,6 +1333,38 @@ __bk(114);
     P + ".hub-c .hub-l button{border-radius:14px;transition:background-color .15s ease}" + P + ".hub-c .hub-l button:active{background:var(--panel2)}" +
     /* ⑰ 색 단추 한 벌 */
     P + "#main .go," + P + "#sheet .go," + P + ".mk-ft button," + P + ".bo-one{background:linear-gradient(135deg,#2563eb,#5b4fe8)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 14px 22px -14px rgba(79,70,229,.95)!important}" +
+    /* ───────── 4회차(사용자 「남은 것들도 다 진행해」) ───────── */
+    /* ⑱ 파란 큰 단추는 어디서든 같은 그라데이션(진단하기·생일 넣기·그동안 시황 보기 … — 색으로 찾아 표시) */
+    P + ".wv-pri{background:linear-gradient(135deg,#2563eb,#5b4fe8)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 14px 22px -14px rgba(79,70,229,.95)!important;border-radius:16px!important}" +
+    /* ⑲ 🧲 수급 */
+    P + ".fl-mk .fl-say{font-size:17px!important;font-weight:800!important;line-height:1.45;letter-spacing:-.3px}" +
+    P + ".fl-m3{gap:9px!important}" + P + ".fl-m3 .fl-m{border-radius:16px!important;padding:11px 6px 10px!important;border:0!important}" +
+    P + ".fl-m3 .fl-m b{font-size:clamp(15px,4.7vw,19px)!important;letter-spacing:-.7px;white-space:nowrap}" +
+    P + ".fl-m3 .fl-m:has(b.up){background:linear-gradient(180deg,rgba(240,68,82,.13),rgba(240,68,82,.05))!important}" +
+    P + ".fl-m3 .fl-m:has(b.dn){background:linear-gradient(180deg,rgba(49,130,246,.14),rgba(49,130,246,.05))!important}" +
+    /* ⑳ 🧾 세무계산기 · 💰 배당비교 */
+    P + ".tx-pick{gap:10px!important}" + P + ".tx-pick button{border-radius:20px!important;padding:14px 13px 13px!important;transition:transform .12s ease,box-shadow .2s ease}" +
+    L + ".tx-pick button{box-shadow:0 12px 22px -16px rgba(40,50,120,.4)}" +
+    P + ".tx-pick button>span:first-child{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:15px;font-size:24px;margin-bottom:8px;background:linear-gradient(135deg,rgba(255,120,120,.28),rgba(255,190,90,.28))}" +
+    P + ".tx-pick button:nth-child(2)>span:first-child{background:linear-gradient(135deg,rgba(96,165,250,.3),rgba(129,140,248,.3))}" +
+    P + ".tx-pick button:nth-child(3)>span:first-child{background:linear-gradient(135deg,rgba(45,212,191,.3),rgba(56,189,248,.3))}" +
+    P + ".tx-pick button:nth-child(4)>span:first-child{background:linear-gradient(135deg,rgba(250,204,21,.32),rgba(251,146,60,.28))}" +
+    P + ".tx-pick button:nth-child(5)>span:first-child{background:linear-gradient(135deg,rgba(74,222,128,.3),rgba(34,197,94,.22))}" +
+    P + ".tx-pick button:nth-child(6)>span:first-child{background:linear-gradient(135deg,rgba(192,132,252,.32),rgba(244,114,182,.28))}" +
+    P + ".tx-pick button b{font-size:17px!important;letter-spacing:-.4px}" +
+    P + ".dv-ns{gap:8px!important}" + P + ".dv-ns button{border-radius:14px!important;min-height:48px;font-weight:800!important;font-size:16.5px!important}" +
+    P + ".dv-ex button{border-radius:18px!important;padding:13px 14px!important}" + L + ".dv-ex button{box-shadow:0 10px 20px -16px rgba(40,50,120,.4)}" +
+    /* ㉑ 찾기 창 · 조이 설명 창 · 전체 화면 창 */
+    P + "#gsq," + P + "#gdq{-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}" +
+    P + "#gsq .gs-box{border-radius:26px!important;box-shadow:0 30px 60px -20px rgba(0,0,20,.6)!important;border-color:transparent!important}" +
+    P + "#gdq .gd-sh{border-radius:28px 28px 0 0!important;box-shadow:0 -20px 50px -20px rgba(0,0,20,.5)!important}" +
+    P + "#sheet .sh-top b{font-size:18px!important;font-weight:900;letter-spacing:-.4px}" + P + "#sheet .sh-x{width:38px!important;height:38px!important}" +
+    /* ㉒ 입력칸 */
+    P + "#main input[type=text]," + P + "#main input[type=search]," + P + "#main input:not([type])," + P + "#gsq input{border-radius:15px!important;min-height:48px;transition:border-color .15s ease,box-shadow .15s ease}" +
+    P + "#main input[type=text]:focus," + P + "#main input[type=search]:focus," + P + "#main input:not([type]):focus," + P + "#gsq input:focus{border-color:#6d5cff!important;box-shadow:0 0 0 4px rgba(109,92,255,.2)!important;outline:none!important}" +
+    /* ㉓ 떠 있는 뒤로·접기 단추 — 유리 */
+    L + "#backbtn," + L + "#foldbtn{background:rgba(255,255,255,.8)!important;border-color:rgba(20,28,60,.07)!important;box-shadow:0 12px 26px -12px rgba(30,40,90,.5)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}" +
+    K + "#backbtn," + K + "#foldbtn{background:rgba(26,32,44,.78)!important;border-color:rgba(255,255,255,.12)!important;box-shadow:0 12px 26px -12px rgba(0,0,0,.9)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}" +
     /* ⑤ 아래 탭 */
     P + "#bnav button .i{width:58px;height:30px!important;border-radius:999px;margin:0 auto;transition:background-color .25s ease,transform .22s cubic-bezier(.3,1.5,.6,1)}" +
     L + "#bnav button.on .i{background:rgba(49,130,246,.14);color:#1b64da}" + L + "#bnav button.on{color:#1b64da!important;font-weight:800!important}" +
@@ -1455,8 +1488,18 @@ __bk(114);
   }
 
   function big(){ var l = D.querySelectorAll('#main .mg-kv>div>b:not(.wv-n)'); for (var i = 0; i < l.length; i++) if (String(l[i].textContent || '').trim().length <= 8) l[i].classList.add('wv-n'); }
+
+  /* ⑱ 파란 큰 단추 찾기 — 배경이 파랑 한 색이고 폭 120·높이 40 넘는 단추만 */
+  var BLUE = {"rgb(49, 130, 246)": 1, "rgb(37, 99, 235)": 1, "rgb(47, 111, 223)": 1, "rgb(47, 111, 228)": 1, "rgb(27, 100, 218)": 1, "rgb(36, 104, 224)": 1, "rgb(59, 125, 221)": 1};
+  function pri(){
+    var l = D.querySelectorAll("#main button:not(.wv-pri):not([data-wvp]),#sheet button:not(.wv-pri):not([data-wvp])"), n = 0;
+    for (var i = 0; i < l.length && n < 500; i++) { var b = l[i]; n++; b.setAttribute("data-wvp", "1");
+      if (b.offsetWidth < 120 || b.offsetHeight < 40) continue;
+      var cs = getComputedStyle(b); var m = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(cs.backgroundColor), blue = BLUE[cs.backgroundColor] || (m && +m[3] >= 200 && +m[1] <= 70 && +m[2] >= 85 && +m[2] <= 150);
+      if (blue && cs.backgroundImage === "none") b.classList.add("wv-pri"); }
+  }
   var st = 0;
-  function run(){ st = 0; try { hero(); } catch(e) {} try { mkt(); } catch(e) {} try { tiles(); } catch(e) {} try { big(); } catch(e) {} try { count(); } catch(e) {} }
+  function run(){ st = 0; try { hero(); } catch(e) {} try { mkt(); } catch(e) {} try { tiles(); } catch(e) {} try { big(); } catch(e) {} try { pri(); } catch(e) {} try { count(); } catch(e) {} }
   function later(){ if (!st) st = setTimeout(run, 60); }
   function boot(){
     later();
