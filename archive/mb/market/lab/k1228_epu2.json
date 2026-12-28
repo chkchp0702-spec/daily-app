@@ -1,0 +1,1620 @@
+{
+ "at": "2026-12-28 21:27",
+ "skip": {
+  "FRED USEPUINDXM": "HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+  "FRED CHIEPUINDXM": "FRED 건너뜀(앞서 시간 초과)",
+  "FRED CHNEPUINDXM": "FRED 건너뜀(앞서 시간 초과)",
+  "FRED CHINAEPUINDXM": "FRED 건너뜀(앞서 시간 초과)",
+  "FRED KOREPUINDXM": "FRED 건너뜀(앞서 시간 초과)",
+  "FRED KOREAEPUINDXM": "FRED 건너뜀(앞서 시간 초과)",
+  "FRED KREPUINDXM": "FRED 건너뜀(앞서 시간 초과)",
+  "FRED JPNEPUINDXM": "FRED 건너뜀(앞서 시간 초과)",
+  "FRED JPEPUINDXM": "FRED 건너뜀(앞서 시간 초과)"
+ },
+ "caution": "EPU 는 신문 기사 수로 만든 값(가끔 다시 계산됨) · 중국·홍콩 7곳이 중국 한 줄을 같이 씀",
+ "data": {
+  "USA": {
+   "src": "policyuncertainty.com US",
+   "from": "1985-03-01",
+   "to": "2026-11-01",
+   "n": 501,
+   "last": 5.35,
+   "c1_now": -0.107,
+   "c2_now": 0.571
+  },
+  "CHN": {
+   "src": "policyuncertainty.com China",
+   "from": "1997-03-01",
+   "to": "2026-11-01",
+   "n": 357,
+   "last": 5.71,
+   "c1_now": 0.006,
+   "c2_now": 0.436
+  },
+  "KOR": {
+   "src": "policyuncertainty.com Korea",
+   "from": "1990-03-01",
+   "to": "2026-11-01",
+   "n": 441,
+   "last": 5.97,
+   "c1_now": 0.112,
+   "c2_now": 0.166
+  },
+  "JPN": {
+   "src": "policyuncertainty.com Japan",
+   "from": "1987-03-01",
+   "to": "2026-11-01",
+   "n": 477,
+   "last": 4.57,
+   "c1_now": -0.204,
+   "c2_now": 0.365
+  }
+ },
+ "t_fetch": 57,
+ "C1": {
+  "h63": {
+   "front": {
+    "n": 2493,
+    "years": 25,
+    "auc": 0.538,
+    "q": [
+     53,
+     54,
+     47,
+     46,
+     66
+    ],
+    "diff": 13,
+    "base": 53
+   },
+   "back": {
+    "n": 1426,
+    "years": 12,
+    "auc": 0.548,
+    "q": [
+     52,
+     42,
+     44,
+     60,
+     56
+    ],
+    "diff": 4,
+    "base": 51
+   },
+   "pass": false
+  },
+  "h126": {
+   "front": {
+    "n": 2493,
+    "years": 25,
+    "auc": 0.564,
+    "q": [
+     49,
+     46,
+     58,
+     46,
+     66
+    ],
+    "diff": 17,
+    "base": 53
+   },
+   "back": {
+    "n": 1371,
+    "years": 12,
+    "auc": 0.615,
+    "q": [
+     46,
+     36,
+     47,
+     70,
+     62
+    ],
+    "diff": 16,
+    "base": 52
+   },
+   "pass": true
+  },
+  "alike30_h63": {
+   "front": {
+    "n": 1209,
+    "years": 18,
+    "auc": 0.553,
+    "q": [
+     62,
+     49,
+     48,
+     46,
+     84
+    ],
+    "diff": 22,
+    "base": 58
+   },
+   "back": {
+    "n": 509,
+    "years": 11,
+    "auc": 0.609,
+    "q": [
+     52,
+     46,
+     54,
+     61,
+     80
+    ],
+    "diff": 28,
+    "base": 59
+   },
+   "pass": true
+  },
+  "alike30_h126": {
+   "front": {
+    "n": 1209,
+    "years": 18,
+    "auc": 0.612,
+    "q": [
+     49,
+     54,
+     57,
+     49,
+     86
+    ],
+    "diff": 37,
+    "base": 59
+   },
+   "back": {
+    "n": 488,
+    "years": 11,
+    "auc": 0.702,
+    "q": [
+     30,
+     45,
+     53,
+     57,
+     87
+    ],
+    "diff": 57,
+    "base": 54
+   },
+   "pass": true
+  },
+  "offsets_h63": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "by5y_h63": {
+   "1990": {
+    "n": 127,
+    "auc": 0.456
+   },
+   "1995": {
+    "n": 234,
+    "auc": 0.356
+   },
+   "2000": {
+    "n": 1061,
+    "auc": 0.548
+   },
+   "2005": {
+    "n": 774,
+    "auc": 0.683
+   },
+   "2010": {
+    "n": 283,
+    "auc": 0.489
+   },
+   "2015": {
+    "n": 504,
+    "auc": 0.612
+   },
+   "2020": {
+    "n": 804,
+    "auc": 0.499
+   },
+   "2025": {
+    "n": 118,
+    "auc": 0.586
+   }
+  },
+  "groups_h63": {
+   "한국": {
+    "front": {
+     "n": 445,
+     "years": 13,
+     "auc": 0.578,
+     "q": [
+      53,
+      47,
+      45,
+      57,
+      72
+     ],
+     "diff": 19,
+     "base": 55
+    },
+    "back": {
+     "n": 156,
+     "years": 9,
+     "auc": 0.372,
+     "q": [
+      75,
+      74,
+      58,
+      16,
+      55
+     ],
+     "diff": -20,
+     "base": 56
+    },
+    "pass": false
+   },
+   "일본": {
+    "front": {
+     "n": 407,
+     "years": 17,
+     "auc": 0.547,
+     "q": [
+      35,
+      51,
+      51,
+      46,
+      50
+     ],
+     "diff": 15,
+     "base": 46
+    },
+    "back": {
+     "n": 23,
+     "years": 3
+    },
+    "pass": false
+   },
+   "중국·홍콩": {
+    "front": {
+     "n": 909,
+     "years": 15,
+     "auc": 0.531,
+     "q": [
+      54,
+      52,
+      56,
+      47,
+      65
+     ],
+     "diff": 11,
+     "base": 55
+    },
+    "back": {
+     "n": 1119,
+     "years": 12,
+     "auc": 0.546,
+     "q": [
+      51,
+      34,
+      41,
+      52,
+      56
+     ],
+     "diff": 5,
+     "base": 47
+    },
+    "pass": false
+   },
+   "미국": {
+    "front": {
+     "n": 732,
+     "years": 20,
+     "auc": 0.514,
+     "q": [
+      67,
+      53,
+      36,
+      49,
+      67
+     ],
+     "diff": 0,
+     "base": 54
+    },
+    "back": {
+     "n": 128,
+     "years": 10,
+     "auc": 0.709,
+     "q": [
+      54,
+      40,
+      77,
+      92,
+      88
+     ],
+     "diff": 34,
+     "base": 70
+    },
+    "pass": false
+   }
+  }
+ },
+ "C2": {
+  "h63": {
+   "front": {
+    "n": 2717,
+    "years": 26,
+    "auc": 0.505,
+    "q": [
+     48,
+     57,
+     56,
+     58,
+     51
+    ],
+    "diff": 3,
+    "base": 54
+   },
+   "back": {
+    "n": 1426,
+    "years": 12,
+    "auc": 0.411,
+    "q": [
+     62,
+     60,
+     39,
+     55,
+     38
+    ],
+    "diff": -24,
+    "base": 51
+   },
+   "pass": false
+  },
+  "h126": {
+   "front": {
+    "n": 2717,
+    "years": 26,
+    "auc": 0.532,
+    "q": [
+     47,
+     54,
+     58,
+     62,
+     54
+    ],
+    "diff": 7,
+    "base": 55
+   },
+   "back": {
+    "n": 1371,
+    "years": 12,
+    "auc": 0.359,
+    "q": [
+     71,
+     65,
+     42,
+     49,
+     34
+    ],
+    "diff": -37,
+    "base": 52
+   },
+   "pass": false
+  },
+  "alike30_h63": {
+   "front": {
+    "n": 1336,
+    "years": 20,
+    "auc": 0.518,
+    "q": [
+     54,
+     59,
+     61,
+     58,
+     57
+    ],
+    "diff": 3,
+    "base": 58
+   },
+   "back": {
+    "n": 509,
+    "years": 11,
+    "auc": 0.349,
+    "q": [
+     77,
+     71,
+     44,
+     68,
+     34
+    ],
+    "diff": -43,
+    "base": 59
+   },
+   "pass": false
+  },
+  "alike30_h126": {
+   "front": {
+    "n": 1336,
+    "years": 20,
+    "auc": 0.517,
+    "q": [
+     61,
+     57,
+     62,
+     69,
+     55
+    ],
+    "diff": -6,
+    "base": 61
+   },
+   "back": {
+    "n": 488,
+    "years": 11,
+    "auc": 0.272,
+    "q": [
+     81,
+     69,
+     51,
+     43,
+     28
+    ],
+    "diff": -53,
+    "base": 54
+   },
+   "pass": false
+  },
+  "offsets_h63": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "by5y_h63": {
+   "1990": {
+    "n": 132,
+    "auc": 0.556
+   },
+   "1995": {
+    "n": 389,
+    "auc": 0.594
+   },
+   "2000": {
+    "n": 1081,
+    "auc": 0.47
+   },
+   "2005": {
+    "n": 774,
+    "auc": 0.522
+   },
+   "2010": {
+    "n": 283,
+    "auc": 0.589
+   },
+   "2015": {
+    "n": 504,
+    "auc": 0.355
+   },
+   "2020": {
+    "n": 804,
+    "auc": 0.492
+   },
+   "2025": {
+    "n": 118,
+    "auc": 0.114
+   }
+  },
+  "groups_h63": {
+   "한국": {
+    "front": {
+     "n": 445,
+     "years": 13,
+     "auc": 0.388,
+     "q": [
+      74,
+      52,
+      51,
+      61,
+      37
+     ],
+     "diff": -37,
+     "base": 55
+    },
+    "back": {
+     "n": 156,
+     "years": 9,
+     "auc": 0.481,
+     "q": [
+      50,
+      52,
+      71,
+      68,
+      39
+     ],
+     "diff": -11,
+     "base": 56
+    },
+    "pass": false
+   },
+   "일본": {
+    "front": {
+     "n": 412,
+     "years": 17,
+     "auc": 0.463,
+     "q": [
+      40,
+      55,
+      44,
+      61,
+      36
+     ],
+     "diff": -4,
+     "base": 47
+    },
+    "back": {
+     "n": 23,
+     "years": 3
+    },
+    "pass": false
+   },
+   "중국·홍콩": {
+    "front": {
+     "n": 1084,
+     "years": 17,
+     "auc": 0.55,
+     "q": [
+      40,
+      62,
+      54,
+      55,
+      64
+     ],
+     "diff": 24,
+     "base": 55
+    },
+    "back": {
+     "n": 1119,
+     "years": 12,
+     "auc": 0.417,
+     "q": [
+      67,
+      48,
+      30,
+      50,
+      39
+     ],
+     "diff": -28,
+     "base": 47
+    },
+    "pass": false
+   },
+   "미국": {
+    "front": {
+     "n": 776,
+     "years": 21,
+     "auc": 0.491,
+     "q": [
+      51,
+      47,
+      77,
+      54,
+      52
+     ],
+     "diff": 1,
+     "base": 56
+    },
+    "back": {
+     "n": 128,
+     "years": 10,
+     "auc": 0.532,
+     "q": [
+      69,
+      40,
+      92,
+      76,
+      73
+     ],
+     "diff": 4,
+     "base": 70
+    },
+    "pass": false
+   }
+  }
+ },
+ "pick": "C1",
+ "us_only_C1": {
+  "h63": {
+   "front": {
+    "n": 2937,
+    "years": 27,
+    "auc": 0.52,
+    "q": [
+     59,
+     49,
+     44,
+     47,
+     64
+    ],
+    "diff": 5,
+    "base": 53
+   },
+   "back": {
+    "n": 1426,
+    "years": 12,
+    "auc": 0.538,
+    "q": [
+     42,
+     44,
+     56,
+     65,
+     46
+    ],
+    "diff": 4,
+    "base": 51
+   },
+   "pass": false
+  },
+  "h126": {
+   "front": {
+    "n": 2937,
+    "years": 27,
+    "auc": 0.515,
+    "q": [
+     57,
+     46,
+     59,
+     39,
+     63
+    ],
+    "diff": 6,
+    "base": 53
+   },
+   "back": {
+    "n": 1371,
+    "years": 12,
+    "auc": 0.596,
+    "q": [
+     42,
+     36,
+     59,
+     65,
+     61
+    ],
+    "diff": 19,
+    "base": 52
+   },
+   "pass": false
+  }
+ },
+ "robust": {
+  "dd16": {
+   "front": {
+    "n": 3205,
+    "years": 26,
+    "auc": 0.523,
+    "q": [
+     54,
+     53,
+     51,
+     50,
+     61
+    ],
+    "diff": 7,
+    "base": 54
+   },
+   "back": {
+    "n": 1946,
+    "years": 12,
+    "auc": 0.541,
+    "q": [
+     49,
+     42,
+     46,
+     53,
+     55
+    ],
+    "diff": 6,
+    "base": 49
+   },
+   "pass": false
+  },
+  "dd24": {
+   "front": {
+    "n": 1846,
+    "years": 24,
+    "auc": 0.551,
+    "q": [
+     54,
+     57,
+     50,
+     44,
+     75
+    ],
+    "diff": 21,
+    "base": 56
+   },
+   "back": {
+    "n": 1007,
+    "years": 12,
+    "auc": 0.555,
+    "q": [
+     54,
+     37,
+     53,
+     65,
+     59
+    ],
+    "diff": 5,
+    "base": 54
+   },
+   "pass": false
+  },
+  "lag3m": {
+   "front": {
+    "n": 2480,
+    "years": 25,
+    "auc": 0.536,
+    "q": [
+     52,
+     53,
+     51,
+     45,
+     65
+    ],
+    "diff": 13,
+    "base": 53
+   },
+   "back": {
+    "n": 1426,
+    "years": 12,
+    "auc": 0.559,
+    "q": [
+     44,
+     44,
+     51,
+     66,
+     48
+    ],
+    "diff": 4,
+    "base": 51
+   },
+   "pass": false
+  },
+  "w24": {
+   "front": {
+    "n": 2597,
+    "years": 26,
+    "auc": 0.516,
+    "q": [
+     57,
+     51,
+     51,
+     52,
+     60
+    ],
+    "diff": 3,
+    "base": 54
+   },
+   "back": {
+    "n": 1426,
+    "years": 12,
+    "auc": 0.566,
+    "q": [
+     49,
+     38,
+     51,
+     49,
+     66
+    ],
+    "diff": 17,
+    "base": 51
+   },
+   "pass": false
+  },
+  "w48": {
+   "front": {
+    "n": 2390,
+    "years": 24,
+    "auc": 0.555,
+    "q": [
+     55,
+     50,
+     42,
+     50,
+     69
+    ],
+    "diff": 14,
+    "base": 53
+   },
+   "back": {
+    "n": 1426,
+    "years": 12,
+    "auc": 0.536,
+    "q": [
+     55,
+     31,
+     55,
+     56,
+     57
+    ],
+    "diff": 2,
+    "base": 51
+   },
+   "pass": false
+  }
+ },
+ "fake": {
+  "n": 100,
+  "pass_rate": 0.02,
+  "front_beats_pct": 79,
+  "back_beats_pct": 84
+ },
+ "t_score": 65,
+ "methods": {
+  "Tq_100": {
+   "front": {
+    "sharpe_wins": [
+     0,
+     11
+    ],
+    "cagr": [
+     9.46,
+     11.36
+    ],
+    "mdd": [
+     -62.1,
+     -41.3
+    ],
+    "sharpe": [
+     0.514,
+     0.668
+    ],
+    "six_wins": [
+     3,
+     10
+    ],
+    "dip_diff": -6.4,
+    "six_gain": -1.0,
+    "checks": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "ok": false
+   },
+   "back": {
+    "sharpe_wins": [
+     10,
+     13
+    ],
+    "cagr": [
+     5.74,
+     4.12
+    ],
+    "mdd": [
+     -37.3,
+     -37.3
+    ],
+    "sharpe": [
+     0.368,
+     0.304
+    ],
+    "six_wins": [
+     11,
+     13
+    ],
+    "dip_diff": -0.1,
+    "six_gain": 2.4,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   }
+  },
+  "Tq_50": {
+   "front": {
+    "sharpe_wins": [
+     1,
+     11
+    ],
+    "cagr": [
+     10.62,
+     11.36
+    ],
+    "mdd": [
+     -48.8,
+     -41.3
+    ],
+    "sharpe": [
+     0.608,
+     0.668
+    ],
+    "six_wins": [
+     3,
+     10
+    ],
+    "dip_diff": -2.8,
+    "six_gain": -0.4,
+    "checks": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "ok": false
+   },
+   "back": {
+    "sharpe_wins": [
+     12,
+     13
+    ],
+    "cagr": [
+     4.99,
+     4.12
+    ],
+    "mdd": [
+     -36.5,
+     -37.3
+    ],
+    "sharpe": [
+     0.344,
+     0.304
+    ],
+    "six_wins": [
+     11,
+     13
+    ],
+    "dip_diff": 0.2,
+    "six_gain": 1.2,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   }
+  },
+  "grad": {
+   "front": {
+    "sharpe_wins": [
+     2,
+     11
+    ],
+    "cagr": [
+     10.13,
+     11.36
+    ],
+    "mdd": [
+     -57.6,
+     -41.3
+    ],
+    "sharpe": [
+     0.549,
+     0.668
+    ],
+    "six_wins": [
+     3,
+     10
+    ],
+    "dip_diff": -5.9,
+    "six_gain": -0.7,
+    "checks": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "ok": false
+   },
+   "back": {
+    "sharpe_wins": [
+     11,
+     13
+    ],
+    "cagr": [
+     5.4,
+     4.12
+    ],
+    "mdd": [
+     -37.7,
+     -37.3
+    ],
+    "sharpe": [
+     0.365,
+     0.304
+    ],
+    "six_wins": [
+     11,
+     13
+    ],
+    "dip_diff": -0.7,
+    "six_gain": 1.7,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   }
+  },
+  "always": {
+   "front": {
+    "sharpe_wins": [
+     1,
+     11
+    ],
+    "cagr": [
+     9.24,
+     11.36
+    ],
+    "mdd": [
+     -64.2,
+     -41.3
+    ],
+    "sharpe": [
+     0.479,
+     0.668
+    ],
+    "six_wins": [
+     3,
+     10
+    ],
+    "dip_diff": -10.4,
+    "six_gain": -1.3,
+    "checks": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "ok": false
+   },
+   "back": {
+    "sharpe_wins": [
+     7,
+     13
+    ],
+    "cagr": [
+     4.2,
+     4.12
+    ],
+    "mdd": [
+     -46.4,
+     -37.3
+    ],
+    "sharpe": [
+     0.322,
+     0.304
+    ],
+    "six_wins": [
+     9,
+     13
+    ],
+    "dip_diff": -5.4,
+    "six_gain": 2.7,
+    "checks": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "ok": false
+   }
+  }
+ },
+ "share_pick": "Tq_50",
+ "share_knobs": {
+  "dd16": {
+   "front": {
+    "sharpe_wins": [
+     1,
+     11
+    ],
+    "cagr": [
+     10.68,
+     11.36
+    ],
+    "mdd": [
+     -49.2,
+     -41.3
+    ],
+    "sharpe": [
+     0.606,
+     0.668
+    ],
+    "six_wins": [
+     3,
+     10
+    ],
+    "dip_diff": -2.8,
+    "six_gain": -0.4,
+    "checks": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "ok": false
+   },
+   "back": {
+    "sharpe_wins": [
+     11,
+     13
+    ],
+    "cagr": [
+     4.88,
+     4.12
+    ],
+    "mdd": [
+     -36.6,
+     -37.3
+    ],
+    "sharpe": [
+     0.344,
+     0.304
+    ],
+    "six_wins": [
+     11,
+     13
+    ],
+    "dip_diff": 0.4,
+    "six_gain": 1.6,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   }
+  },
+  "dd24": {
+   "front": {
+    "sharpe_wins": [
+     1,
+     11
+    ],
+    "cagr": [
+     10.67,
+     11.36
+    ],
+    "mdd": [
+     -48.2,
+     -41.3
+    ],
+    "sharpe": [
+     0.613,
+     0.668
+    ],
+    "six_wins": [
+     2,
+     10
+    ],
+    "dip_diff": -2.6,
+    "six_gain": -0.4,
+    "checks": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "ok": false
+   },
+   "back": {
+    "sharpe_wins": [
+     10,
+     13
+    ],
+    "cagr": [
+     4.77,
+     4.12
+    ],
+    "mdd": [
+     -36.2,
+     -37.3
+    ],
+    "sharpe": [
+     0.336,
+     0.304
+    ],
+    "six_wins": [
+     10,
+     13
+    ],
+    "dip_diff": 0.4,
+    "six_gain": 1.1,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   }
+  },
+  "q48": {
+   "front": {
+    "sharpe_wins": [
+     1,
+     11
+    ],
+    "cagr": [
+     10.73,
+     11.36
+    ],
+    "mdd": [
+     -48.3,
+     -41.3
+    ],
+    "sharpe": [
+     0.61,
+     0.668
+    ],
+    "six_wins": [
+     3,
+     10
+    ],
+    "dip_diff": -3.0,
+    "six_gain": -0.2,
+    "checks": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "ok": false
+   },
+   "back": {
+    "sharpe_wins": [
+     12,
+     13
+    ],
+    "cagr": [
+     5.17,
+     4.12
+    ],
+    "mdd": [
+     -36.2,
+     -37.3
+    ],
+    "sharpe": [
+     0.353,
+     0.304
+    ],
+    "six_wins": [
+     11,
+     13
+    ],
+    "dip_diff": 0.1,
+    "six_gain": 1.1,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   }
+  },
+  "q72": {
+   "front": {
+    "sharpe_wins": [
+     1,
+     11
+    ],
+    "cagr": [
+     10.81,
+     11.36
+    ],
+    "mdd": [
+     -47.7,
+     -41.3
+    ],
+    "sharpe": [
+     0.617,
+     0.668
+    ],
+    "six_wins": [
+     3,
+     10
+    ],
+    "dip_diff": -2.7,
+    "six_gain": -0.6,
+    "checks": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "ok": false
+   },
+   "back": {
+    "sharpe_wins": [
+     8,
+     13
+    ],
+    "cagr": [
+     4.58,
+     4.12
+    ],
+    "mdd": [
+     -37.2,
+     -37.3
+    ],
+    "sharpe": [
+     0.323,
+     0.304
+    ],
+    "six_wins": [
+     11,
+     13
+    ],
+    "dip_diff": -0.0,
+    "six_gain": 0.6,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   }
+  },
+  "lag3m": {
+   "front": {
+    "sharpe_wins": [
+     0,
+     11
+    ],
+    "cagr": [
+     10.54,
+     11.36
+    ],
+    "mdd": [
+     -48.6,
+     -41.3
+    ],
+    "sharpe": [
+     0.604,
+     0.668
+    ],
+    "six_wins": [
+     3,
+     10
+    ],
+    "dip_diff": -3.0,
+    "six_gain": -0.7,
+    "checks": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "ok": false
+   },
+   "back": {
+    "sharpe_wins": [
+     10,
+     13
+    ],
+    "cagr": [
+     4.7,
+     4.12
+    ],
+    "mdd": [
+     -36.8,
+     -37.3
+    ],
+    "sharpe": [
+     0.332,
+     0.304
+    ],
+    "six_wins": [
+     11,
+     13
+    ],
+    "dip_diff": -0.1,
+    "six_gain": 0.6,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   }
+  }
+ },
+ "share_alike30": {
+  "front": {
+   "sharpe_wins": [
+    1,
+    11
+   ],
+   "six_wins": [
+    3,
+    10
+   ],
+   "six_gain": 0.4,
+   "dip_diff": -3.3
+  },
+  "back": {
+   "sharpe_wins": [
+    12,
+    13
+   ],
+   "six_wins": [
+    8,
+    10
+   ],
+   "six_gain": 1.6,
+   "dip_diff": 0.7
+  }
+ },
+ "share_fake": {
+  "n": 30,
+  "front_pass": 1,
+  "back_pass": 14
+ },
+ "verdict": {
+  "score_pick": "C1",
+  "score_main": false,
+  "score_robust": {
+   "dd16": false,
+   "dd24": false,
+   "lag3m": false,
+   "w24": false,
+   "w48": false
+  },
+  "score_fake_rate": 0.02,
+  "score_pass": false,
+  "share_pick": "Tq_50",
+  "share_front": false,
+  "share_back": true,
+  "share_robust": {
+   "dd16": false,
+   "dd24": false,
+   "q48": false,
+   "q72": false,
+   "lag3m": false
+  },
+  "share_fake_back_rate": 0.47,
+  "share_pass": false,
+  "mark_score": "❌",
+  "mark_share": "🟡"
+ },
+ "today": {
+  "kospi": {
+   "last": "2026-12-28",
+   "cc": "KOR",
+   "dd": -43.6,
+   "score": -0.067,
+   "pct": 30,
+   "now": 0.0,
+   "m": 0.0
+  },
+  "kosdaq": {
+   "last": "2026-12-28",
+   "cc": "KOR",
+   "dd": -39.8,
+   "score": -0.067,
+   "pct": 30,
+   "now": 100.0,
+   "m": 100.0
+  },
+  "nikkei": {
+   "last": "2026-12-28",
+   "cc": "JPN",
+   "dd": -17.2,
+   "score": -0.213,
+   "pct": 14,
+   "now": 0.0,
+   "m": 0.0
+  },
+  "shanghai": {
+   "last": "2026-12-28",
+   "cc": "CHN",
+   "dd": -16.2,
+   "score": -0.023,
+   "pct": 35,
+   "now": 0.0,
+   "m": 0.0
+  },
+  "shenzhen": {
+   "last": "2026-12-28",
+   "cc": "CHN",
+   "dd": -37.2,
+   "score": -0.023,
+   "pct": 35,
+   "now": 0.0,
+   "m": 0.0
+  },
+  "hsi": {
+   "last": "2026-12-28",
+   "cc": "CHN",
+   "dd": -20.0,
+   "score": -0.023,
+   "pct": 35,
+   "now": 0.0,
+   "m": 0.0
+  },
+  "hscei": {
+   "last": "2026-12-28",
+   "cc": "CHN",
+   "dd": -20.3,
+   "score": -0.023,
+   "pct": 35,
+   "now": 0.0,
+   "m": 0.0
+  },
+  "star50": {
+   "last": "2026-12-28",
+   "cc": "CHN",
+   "dd": -45.3,
+   "score": -0.023,
+   "pct": 35,
+   "now": 0.0,
+   "m": 0.0
+  },
+  "chinext": {
+   "last": "2026-12-28",
+   "cc": "CHN",
+   "dd": -49.6,
+   "score": -0.023,
+   "pct": 35,
+   "now": 0.0,
+   "m": 0.0
+  },
+  "hstech": {
+   "last": "2026-12-28",
+   "cc": "CHN",
+   "dd": -40.7,
+   "score": -0.023,
+   "pct": 35,
+   "now": 0.0,
+   "m": 0.0
+  },
+  "sox": {
+   "last": "2026-12-24",
+   "cc": "USA",
+   "dd": -33.4,
+   "score": -0.056,
+   "pct": 31,
+   "now": 0.0,
+   "m": 0.0
+  },
+  "sp500": {
+   "last": "2026-12-24",
+   "cc": "USA",
+   "dd": -5.0,
+   "score": -0.056,
+   "pct": 31,
+   "now": 100.0,
+   "m": 100.0
+  },
+  "nasdaq": {
+   "last": "2026-12-24",
+   "cc": "USA",
+   "dd": -10.3,
+   "score": -0.056,
+   "pct": 31,
+   "now": 0.0,
+   "m": 0.0
+  }
+ },
+ "shadow": {
+  "graded63": 0,
+  "hi55": [
+   0,
+   0
+  ],
+  "lo45": [
+   0,
+   0
+  ],
+  "days": 7
+ },
+ "t_total": 74
+}
