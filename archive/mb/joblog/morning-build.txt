@@ -1,48 +1,28 @@
-20261227T222705Z.log
-▶ 검산 data/2026-12-28.json
-⚔️ 1:1 대결 새로움 OK — 국신증권 (中 전략) vs 국금증권 (中 전략)
+20261228T220105Z.log
+▶ 검산 data/2026-12-29.json
+⚔️ 1:1 대결 새로움 OK — 크리스티안 올레센 (올레센 밸류펀드) vs 모건스탠리 (美 이코노미스트)
 
 🎯 예고 규칙: 통과
 💬 고객 질문 답 26개 OK
-항목                입력                 수집                           차이         판정
-S&P500            7,431              7,431 (12/24/26 EST)         +0         OK
-나스닥 / 美 반도체       25,187             25,187 (12/24/26 EST)        -0         OK
-美 10년 금리          5.04%              5.04 (2026-12-24)            +0.00      OK
-코스피 / 코스닥         5,246              5,246 (12/24/26 JST)         -0         OK
-외국인 코스피 (12/24)   −3,987억            -3,987 (2026-12-24)          +0         OK
-VIX / 원·달러 / 브렌트  14.8               14.8 (12/24/26 EST)          -0.0       OK
+항목                               입력                 수집                           차이         판정
+S&P500                           7,419              7,419 (4:15 PM EST)          +0         OK
+나스닥 / 美 반도체                      25,091             25,091 (4:15 PM EST)         +0         OK
+美 10년 금리                         5.04%              5.04 (2026-12-28)            +0.00      OK
+코스피 / 코스닥                        5,139              5,139 (12/28/26 JST)         -0         OK
+외국인 코스피 (12/28)                  +5,294억            5,294 (2026-12-28)           +0         OK
+VIX / 원·달러 / 금                   15.4               15.4 (4:15 PM EST)           -0.0       OK
+series foreign_kospi 2026-12-28  5294               5,294 (2026-12-28)           +0         OK
+series us10y 2026-12-28          5.04               5.04 (2026-12-28)            +0.00      OK
 
 어긋남 0건 — 통과
-집중: 사이버보안 / 통신·미디어 · 나라 1위 한국 · 성적 43/91
+집중: 사이버보안 / 통신·미디어 · 나라 1위 미국 · 성적 44/95
 ▶ 리포트 만들기
-[Market_Strategy_Report_2026_12_28_AM] pages=8 p1:+236px p2:+220px p3:+91px p4:+45px p5:+158px p6:+257px p7:+75px p8:+42px
-[Market_Strategy_Summary_2026_12_28_AM] pages=1 p1:+232px
-장부 갱신: ledger/ledger.json (2026-12-28)
-완료 → /srv/msr/runs/morning-build.5am0eq/repo/reports/2026-12-28_AM
-완료 → /srv/msr/runs/morning-build.5am0eq/repo/docs/index.html (2026-12-28 AM)
-/srv/msr/runs/morning-build.5am0eq/repo/src/port.py:407: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-/srv/msr/runs/morning-build.5am0eq/repo/src/port.py:458: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  rw = rules_on(e, d0, (d1 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), vol_on(d1))[0]
-포트 -3.97% vs S&P -2.79% · 59거래일 · 빠진 시세 []
-$CWAN: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-27)
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CFLT"}}}
-$CFLT: possibly delisted; no timezone found
-
-2 Failed downloads:
-['CWAN']: possibly delisted; no price data found  (1d 2026-05-25 -> 2026-12-27)
-['CFLT']: possibly delisted; no timezone found
-기본 -3.97% · 킥 -7.95% · 슬리브 -13.32% · 거래 13 · 들고 있는 것 0
-🗓 빈 종가 채움 0칸 · []
-/srv/msr/runs/morning-build.5am0eq/repo/src/conc_port.py:122: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  x = d + pd.Timedelta(days=1)
-/srv/msr/runs/morning-build.5am0eq/repo/src/conc_port.py:124: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-  x += pd.Timedelta(days=1)
-🎯 집중 🔴 아님(S&P 200일선 +0.5%) · -3.31% vs S&P -2.79% · 기본 -3.97 · 킥 -7.95
-홈 · 성적표 7줄 · 신호 색인 188종목 · 단타 오늘 0건
-push.sh: 올림 (1번째)
-보냄 ☕ 12/28 오늘 한 줄 · 아침판 | ⚡ 메모리 수출 +333%(12/1~20 하루 평균)인데 SK하이닉스는 1년 고점보다 −59.7% · 외국인 20일 −2조8,2…
-🎯 韓 자동차 5일 +21%·소프트웨어 추세 1위(참고만)
-🎯 어제 예고 보류 보류 보류 — 앱에서 결과 보기
-아침 알림 보냄
-✅ 리포트 올림: reports/2026-12-28_AM
+📰 새 틀 넘침 p1:+110px p2:+75px p3:+11px p4:+82px — 예전 틀로 되돌림
+[Market_Strategy_Report_2026_12_29_AM] pages=8 p1:+239px p2:+294px p3:+8px p4:+7px p5:+11px p6:+257px p7:+75px p8:-70px
+  !! page 3: content bottom 3313 vs footer 3321 (여유 8px < 40)
+  !! page 4: content bottom 4437 vs footer 4444 (여유 7px < 40)
+  !! page 5: content bottom 5555 vs footer 5566 (여유 11px < 40)
+  !! page 8: content bottom 9004 vs footer 8934 (여유 -70px < 40)
+[Market_Strategy_Summary_2026_12_29_AM] pages=1 p1:+161px
+빌드 실패: 넘침. data 파일의 글을 줄이거나 템플릿을 조정하세요.
+✗ build_report 실패 코드 2 (2 = 쪽 넘침 — 글을 줄여 다시)
