@@ -1265,9 +1265,9 @@ __bk(95);
     var h = wlHtml() + ordHtml(), V = voices(), O = oddAll(); QP = qPick(); TR = trig();
     /* 🧱 12/11 냉정 분석 10차 C15 「첫 화면 4칸」 — 12/1~12/11 누른 횟수: 주문서(새 돈 21·힘 순서 17) · 질문 TOP 3(15+) ≫ 딱 하나 다른 것 2 · 두 목소리 0(대부분 날 「규칙만」)
        → 덜 쓰인 두 칸은 한 줄로 접음(누르면 그대로 펼쳐짐 · 지운 것 없음). 두 목소리는 🟢 같은 쪽·🟠 엇갈림이 있는 날엔 저절로 펼쳐져 나옴 */
-    var low = "";
+    var low = "";   /* ✂️ 12/28 비우기 — 🤝 두 목소리 뺌(사용자 「일단 빼고」 · 아래 if (0 && V) 를 if (V) 로 되돌리면 다시 나옴) */
     var vNews = V && V.rows.some(function(r){ return r.st !== "rule"; });
-    if (V) low += '<details class="pb-fold"' + (vNews ? " open" : "") + '><summary><b>🤝 두 목소리</b><span>' + e(V.sum) + '</span><i>▾</i></summary><div class="pb-v"><div class="pb-hd"><b>🤝 두 목소리</b><span>' + e(V.sum) + '</span></div>' + V.rows.map(function(r){
+    if (0 && V) low += '<details class="pb-fold"' + (vNews ? " open" : "") + '><summary><b>🤝 두 목소리</b><span>' + e(V.sum) + '</span><i>▾</i></summary><div class="pb-v"><div class="pb-hd"><b>🤝 두 목소리</b><span>' + e(V.sum) + '</span></div>' + V.rows.map(function(r){
       return '<p class="pb-vr"><b>' + e(r.name) + '</b><span>길게: 규칙 ' + e(r.rule) + '</span><span>짧게: ' + e(r.stxt) + '</span><em class="pb-' + r.st + '">' + VI[r.st] + '</em></p>'; }).join("") + '</div></details>';
     if (O && O.length){ var o = O[0], top = o.tail <= 5, af = oddAfter(o);
       low += '<details class="pb-fold"><summary><b>🔦 오늘 딱 하나 다른 것</b><span>' + e(oddHead(o)) + '</span><i>▾</i></summary><button type="button" class="pb-c pb-odd" data-pbgo="mkt"><span class="pb-hd"><b>🔦 오늘 딱 하나 다른 것</b><span>' + (top ? (o.m === "hi" || o.m === "lo" ? "1년 중 드문 자리" : "1년 중 드문 움직임") : "오늘은 크게 튀는 곳 없음") + (o.asof !== today() ? " · " + (grp(o.k) === "us" ? "미국 " : "") + md(o.asof) + " 종가" : o.live ? " · 실시간" : "") + '</span></span>' +
