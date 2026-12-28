@@ -996,6 +996,22 @@ def score(hist, H, res, vol=None):
         c = c[~c.index.duplicated(keep="first")]
         if x["mk"] in cut:
             c = c[c.index < cut[x["mk"]]]
+        # 🩹 12/28 12시: 휴장일 「가짜 봉」 — 야후가 한국·홍콩 12/25(성탄 휴장)에 전날과 똑같은 종가 봉을 넣어,
+        #   12/24 기준 행이 −0.00% 로 채점돼 둘 다 「틀림」이 됨(진짜 다음 장은 12/28). 전날 종가와 똑같은 봉은 휴장 봉으로 보고 빼며,
+        #   이미 그 봉으로 채점된 행은 채점을 지워 진짜 다음 장 종가로 다시 채점(12/24 「날짜 기록」 막이가 잘못된 채점을 굳히지 않게).
+        flat = c[(c / c.shift(1) - 1).abs() < 1e-7]
+        if len(flat):
+            fd = {str(t.date()) for t in flat.index}
+            c = c.drop(flat.index)
+            if x.get("d1") in fd:
+                for k_ in ("r1", "hit1", "y1", "hit1m", "d1"):
+                    x.pop(k_, None)
+            if x.get("d5") and any(x["base_date"] < d_ <= x["d5"] for d_ in fd):
+                for k_ in ("r5", "hit5", "y5", "d5"):
+                    x.pop(k_, None)
+        if x.get("d1") and x.get("r1") is not None and abs(x["r1"]) < 0.005 and x["d1"] not in {str(t.date()) for t in c.index}:
+            for k_ in ("r1", "hit1", "y1", "hit1m", "d1"):  # 가짜 봉이 나중에 사라져도 0.00% 채점이 굳지 않게
+                x.pop(k_, None)
         after = c[c.index > pd.Timestamp(x["base_date"])]
         # 🩹 12/2 14시: 장중엔 야후 일봉의 「어제 봉」 종가가 잠깐 틀리게 옴(12/2 오전 일본 12/1 +0.47% → 0.0%, 중국 −0.58% → −0.0%, 홍콩 −0.22% → +0.23%)
         #   → 아침판 적중이 70~73% 로 잘못 보였음. 그 시장이 장중이면 이미 채점된 행은 건드리지 않고(마감 뒤 실행이 확정 종가로 다시 채점), 새 행만 채점.
