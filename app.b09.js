@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/10 (pick.js … ux1225.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js"],[4, 186, 243, 456, 1589, 1778, 1927, 2108, 2265, 2440, 2553, 2638, 2716]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js"],[4, 186, 243, 457, 1590, 1779, 1928, 2109, 2266, 2441, 2554, 2639, 2717]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -412,6 +412,7 @@ __bk(94);
   }
   var T = 0;
   function tick(){
+    return;   /* ✂️ 12/28 비우기 — 👯 같은 기초자산 형제 칸 뺌 */
     clearTimeout(T); T = setTimeout(function(){
       var pb = document.getElementById("pdbody"); if (!pb || !onOpen()) return;
       if (document.getElementById("sbcard")) return;
@@ -1352,7 +1353,7 @@ __bk(95);
   }
   function lenHtml(R){
     var S3 = (R && R.summary && R.summary.three_lines) || [], dl = R && R.summary && R.summary.decision_line;
-    var tabs = [["s", "30초", "세 줄"], ["m", "3분", "카드 5장"], ["f", "30분", "풀버전"]];
+    var tabs = [["s", "30초", "세 줄"], ["m", "3분", "카드 4장"], ["f", "30분", "풀버전"]];
     var h = '<div class="pb-len" role="tablist">' + tabs.map(function(t){ return '<button type="button" role="tab" aria-selected="' + (LEN === t[0]) + '" class="' + (LEN === t[0] ? "on" : "") + '" data-pblen="' + t[0] + '"><b>' + t[1] + '</b><small>' + t[2] + '</small></button>'; }).join("") + '</div>';
     if (LEN === "s" && (S3.length || dl)) h += '<div class="pb-30">' + S3.slice(0, 3).map(function(l, i){ return '<p><i>' + (i + 1) + '</i><span>' + e(strip(l)) + '</span></p>'; }).join("") + (dl ? '<p class="pb-dl"><i>✔</i><span>' + e(strip(dl)) + '</span></p>' : '') + '</div>';
     if (LEN === "m" && !D.getElementById("mo19") && R) h += '<div class="pb-30">' + [R.kick && R.kick.title, R.leaders && R.leaders.title, R.decision && R.decision.badges && R.decision.badges[0], R.story && R.story.lead, R.schedule && R.schedule[0] && (R.schedule[0].when + " " + R.schedule[0].what + " → " + R.schedule[0].then)].filter(Boolean).slice(0, 5).map(function(l, i){ return '<p><i>' + (i + 1) + '</i><span>' + e(strip(l)) + '</span></p>'; }).join("") + '</div>';
@@ -1368,7 +1369,7 @@ __bk(95);
       var top = D.getElementById("pbm");
       if (!top){ top = D.createElement("section"); top.id = "pbm"; top.className = "card pb-m no-clp"; top.setAttribute("data-noemo", "1"); top.setAttribute("data-cz", "done"); top.setAttribute("data-xc", "1"); /* 세 길이 단추는 접지 않음 · 사슬·달력 카드는 11/05 규칙대로 접힘 */ }
       if (top.previousElementSibling !== mh2){ var n2 = Date.now(); MV = MV.filter(function(t){ return n2 - t < 2000; }); if (MV.length < 3 || !top.parentNode){ MV.push(n2); mh2.parentNode.insertBefore(top, mh2.nextSibling); } }
-      var h = mirrorHtml(R) + lenHtml(R); if (top.__h !== h){ top.innerHTML = h; top.__h = h; }
+      var h = lenHtml(R);   /* ✂️ 12/28 비우기 — 🪞 어제 한 말 → 결과 뺌 */  if (top.__h !== h){ top.innerHTML = h; top.__h = h; }
       var bot = D.getElementById("pbm2");
       var h2 = chainHtml() + calHtml();
       if (!h2){ if (bot) bot.remove(); return; }

@@ -2425,13 +2425,13 @@ __bk(33);
     {k: "home",  ic: "🏠", t: "오늘",   tabs: ["home"]},
     {k: "mkt",   ic: "🌐", t: "시장",   tabs: ["mkt", "market", "sector", "feed"]},
     {k: "stock", ic: "🔍", t: "종목",   tabs: ["stk", "onepager", "flow"]},
-    {k: "prop",  ic: "📝", t: "제안서", tabs: ["prop", "send", "diag"]},   // 🩻 11/16 포트 진단 한 장(ux1116.js)
+    {k: "prop",  ic: "📝", t: "제안서", tabs: ["prop", "send"]}   /* ✂️ 12/28 비우기 */,   // 🩻 11/16 포트 진단 한 장(ux1116.js)
     {k: "prod",  ic: "🛍️", t: "상품",   tabs: ["bond", "fund", "els", "divc"]},
     {k: "lab",   ic: "🔬", t: "연구실", tabs: ["lab"], hide: true},
-    {k: "inv",   ic: "💼", t: "포트",   tabs: ["port", "score"], hide: true, lab: 1},
+    {k: "inv",   ic: "💼", t: "포트",   tabs: ["port"], hide: true, lab: 1},
     /* 🧊 11/16 냉정 분석 5차 — 큰손·컵·갭·오를 확률을 「신호 한눈에」(sigall · ux1116.js) 한 화면으로 합침. 네 화면은 지우지 않고 그 안 「전체 보기」로 */
     {k: "sig",   ic: "🎯", t: "신호",   tabs: ["sigall", "screen", "sigmore"], hide: true, lab: 1},
-    {k: "sigd",  ic: "🎯", t: "신호 상세", tabs: ["whale", "cup", "gap", "prob"], hide: true, lab: 1, up: "sigall", upt: "신호"},
+    {k: "sigd",  ic: "🎯", t: "신호 상세", tabs: ["whale", "cup", "gap"], hide: true, lab: 1, up: "sigall", upt: "신호"},
     {k: "luck",  ic: "🔮", t: "운세",   tabs: ["luck", "saju", "tarot", "lotto"], hide: true, lab: 1},
     {k: "tax",   ic: "🧾", t: "세무계산기", tabs: ["tax"], hide: true, lab: 1},   // 🧾 11/16 tax.js
     {k: "tm",    ic: "📼", t: "타임머신", tabs: ["tm"], hide: true, lab: 1}   // 📼 12/11 tm.js

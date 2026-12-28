@@ -61,12 +61,12 @@
     if (has("review.md")) tail += '<section class="card md" id="mrev">…</section>';
     if (txt) tail += card("카톡 요약", '<div class="txt" id="mtxt">…</div>');
     tail += pdfs.map(function(f){ return fold(/Summary/i.test(f) ? "요약본 PDF" : "전체 리포트 PDF", file("market", it.id, f) + "?v=" + encodeURIComponent((window.M && M.updated) || Math.floor(Date.now() / 600000))); }).join("");   // 🌅 11/19 같은 날 PDF 를 다시 만들면 옛 저장본이 보이던 것 — 갱신 시각을 꼬리로
-    tail += '<button class="fold" id="dashbtn">📊 전략 대시보드 펼치기</button><div id="dash"></div>';
+    /* ✂️ 12/28 비우기 — 📊 전략 대시보드 뺌 */
     el.innerHTML = '<div id="mhead"></div><div id="live"></div><div id="mbody"></div>' + tail;
     marketBoard($("live"));
     if (txt) getText(file("market", it.id, txt)).then(function(t){ $("mtxt") && ($("mtxt").textContent = t); }).catch(function(){ var x = $("mtxt"); if (x) x.innerHTML = '<span class="mut">잠깐 못 불러왔어요 — 새로고침하면 다시 받아요.</span>'; });
     if (has("review.md")) getText(file("market", it.id, "review.md")).then(function(t){ mdInto($("mrev"), t); }).catch(function(){ var x = $("mrev"); if (x) x.innerHTML = '<span class="mut">잠깐 못 불러왔어요 — 새로고침하면 다시 받아요.</span>'; });
-    $("dashbtn").onclick = function(){
+    if ($("dashbtn")) $("dashbtn").onclick = function(){
       $("dashbtn").remove(); $("dash").innerHTML = '<div class="loading">여는 중…</div>';
       getText(RAW + "market-strategy-report/main/docs/index.html").then(function(t){
         if (!$("dash")) return;   // 🛡 11/19 받는 사이 탭을 옮기면 칸 없음

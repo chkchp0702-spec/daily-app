@@ -896,7 +896,7 @@
   }
   function lenHtml(R){
     var S3 = (R && R.summary && R.summary.three_lines) || [], dl = R && R.summary && R.summary.decision_line;
-    var tabs = [["s", "30초", "세 줄"], ["m", "3분", "카드 5장"], ["f", "30분", "풀버전"]];
+    var tabs = [["s", "30초", "세 줄"], ["m", "3분", "카드 4장"], ["f", "30분", "풀버전"]];
     var h = '<div class="pb-len" role="tablist">' + tabs.map(function(t){ return '<button type="button" role="tab" aria-selected="' + (LEN === t[0]) + '" class="' + (LEN === t[0] ? "on" : "") + '" data-pblen="' + t[0] + '"><b>' + t[1] + '</b><small>' + t[2] + '</small></button>'; }).join("") + '</div>';
     if (LEN === "s" && (S3.length || dl)) h += '<div class="pb-30">' + S3.slice(0, 3).map(function(l, i){ return '<p><i>' + (i + 1) + '</i><span>' + e(strip(l)) + '</span></p>'; }).join("") + (dl ? '<p class="pb-dl"><i>✔</i><span>' + e(strip(dl)) + '</span></p>' : '') + '</div>';
     if (LEN === "m" && !D.getElementById("mo19") && R) h += '<div class="pb-30">' + [R.kick && R.kick.title, R.leaders && R.leaders.title, R.decision && R.decision.badges && R.decision.badges[0], R.story && R.story.lead, R.schedule && R.schedule[0] && (R.schedule[0].when + " " + R.schedule[0].what + " → " + R.schedule[0].then)].filter(Boolean).slice(0, 5).map(function(l, i){ return '<p><i>' + (i + 1) + '</i><span>' + e(strip(l)) + '</span></p>'; }).join("") + '</div>';
@@ -912,7 +912,7 @@
       var top = D.getElementById("pbm");
       if (!top){ top = D.createElement("section"); top.id = "pbm"; top.className = "card pb-m no-clp"; top.setAttribute("data-noemo", "1"); top.setAttribute("data-cz", "done"); top.setAttribute("data-xc", "1"); /* 세 길이 단추는 접지 않음 · 사슬·달력 카드는 11/05 규칙대로 접힘 */ }
       if (top.previousElementSibling !== mh2){ var n2 = Date.now(); MV = MV.filter(function(t){ return n2 - t < 2000; }); if (MV.length < 3 || !top.parentNode){ MV.push(n2); mh2.parentNode.insertBefore(top, mh2.nextSibling); } }
-      var h = mirrorHtml(R) + lenHtml(R); if (top.__h !== h){ top.innerHTML = h; top.__h = h; }
+      var h = lenHtml(R);   /* ✂️ 12/28 비우기 — 🪞 어제 한 말 → 결과 뺌 */  if (top.__h !== h){ top.innerHTML = h; top.__h = h; }
       var bot = D.getElementById("pbm2");
       var h2 = chainHtml() + calHtml();
       if (!h2){ if (bot) bot.remove(); return; }

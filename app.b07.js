@@ -2604,9 +2604,9 @@ __bk(78);
   /* ───────── B·C. 📨 보내기 · 🔬 연구실 화면 ───────── */
   var QA = null;
   var LABS = [
-    ["💼 내 포트", [["port", "💼", "포트", "지금 뭘 얼마나 담나"], ["score", "📊", "성적표", "맞았나 틀렸나"]]],
+    ["💼 내 포트", [["port", "💼", "포트", "지금 뭘 얼마나 담나"]] ],
     ["🎯 신호", [["sigall", "🎯", "신호 한눈에", "큰손 · 컵 · 갭 · 오를 확률 한 화면"], ["screen", "🔎", "종목 찾기", "매일 아침 거름망"], ["sigmore", "🗂", "더 보기", "예측 채점 · 상세"]]],
-    ["🧪 연구", [["@bubble", "🕰", "버블 시계 · 하락장 계기판", "오늘 탭 「자세히 보기」 안"], ["@season", "🧭", "계절 시계", "5개국 지수 흐름 · 3개월 뒤 확률"], ["@analog", "🔁", "닮은 장 백테스트", "지금과 닮았던 때 12번 · 그 뒤 2년"], ["@sigprob", "🎯", "신호 확률판", "경고·바닥 신호가 켜지면 실제로 몇 %"], ["@bt40", "📏", "40주선 백테스트", "지수·대표 주식"]]],
+    ["🧪 연구", [["@bubble", "🕰", "버블 시계 · 하락장 계기판", "오늘 탭 「자세히 보기」 안"], ["@season", "🧭", "계절 시계", "5개국 지수 흐름 · 3개월 뒤 확률"], ["@analog", "🔁", "닮은 장 백테스트", "지금과 닮았던 때 12번 · 그 뒤 2년"], ["@sigprob", "🎯", "신호 확률판", "경고·바닥 신호가 켜지면 실제로 몇 %"]]],
     ["📼 지나온 기록", [["tm", "📼", "타임머신 · 저울 · 확률 성적표", "그날 앱이 한 말 → 그 뒤 실제"]]],
     ["🧾 세금", [["tax", "🧾", "세무계산기", "금융소득·건보료 · 연금 · 퇴직 · 해외주식 · ISA"]]],
     ["🔮 재미", [["luck", "🔮", "오늘의 운세", "생일만 넣으면"], ["saju", "📜", "사주 리포트", "PDF 저장"], ["tarot", "🃏", "타로", "질문 → 카드"], ["lotto", "🎱", "로또", "번호 분석"]]],
@@ -2616,14 +2616,14 @@ __bk(78);
     if (key === "lab") return '<div id="hub" class="hub hub-lab" data-noemo="1">' + LABS.map(function(g){
       return '<section class="card hub-c" data-cz="done"><p class="hub-h">' + g[0] + '</p><div class="hub-l">' + g[1].map(function(x){
         return '<button type="button" data-hub="' + x[0] + '"><span>' + x[1] + '</span><b>' + x[2] + '</b><small>' + x[3] + '</small><i>›</i></button>'; }).join("") + '</div></section>'; }).join("") +
-      '<p class="hub-n">깊이 보는 화면을 한곳에 모았어요 · 지운 것은 없어요</p></div>';
+      '<p class="hub-n">깊이 보는 화면을 한곳에 모았어요</p></div>';
     return '<div id="hub" class="hub hub-send" data-noemo="1">' +
       '<section class="card hub-c" data-cz="done"><p class="hub-h">고객에게 한 장</p><p class="hub-p" id="hubone">오늘 시장을 그림 한 장으로 — 받는 분 이름을 넣으면 그 고객만을 위한 한 장이 돼요.</p>' +
         '<button type="button" class="hub-cta" data-hub="@one">📨 고객에게 한 장 보내기</button></section>' +
       '<section class="card hub-c" data-cz="done"><p class="hub-h">고객이 이렇게 물으면 <small id="hubqn"></small></p><div class="hub-q" id="hubq"><p class="hub-p">불러오는 중…</p></div>' +
         '<button type="button" class="hub-sub" data-hub="@qa">질문 전부 보기 ›</button></section>' +
       '<section class="card hub-c" data-cz="done"><p class="hub-h">다른 것도 한 장으로</p><div class="hub-l">' +
-        [["diag", "🩻", "포트 진단 한 장", "고객 보유 종목 → 쏠림 · 배당 · 고점 대비"], ["tax", "🧾", "연말 절세 한 장", "세무계산기 결과 → 그림 한 장 (금융소득·건보료·연금·퇴직·해외주식)"], ["bond", "🏦", "채권 전망도 한 장", "국고채 · 미국채 · 브라질국채"], ["prop", "📝", "제안서", "성향 → 상품 → 금액 → PDF·PPT"], ["onepager", "🔍", "종목 한 장", "종목을 찾아 위 📨 누르기"]].map(function(x){
+        [["tax", "🧾", "연말 절세 한 장", "세무계산기 결과 → 그림 한 장 (금융소득·건보료·연금·퇴직·해외주식)"], ["bond", "🏦", "채권 전망도 한 장", "국고채 · 미국채 · 브라질국채"], ["prop", "📝", "제안서", "성향 → 상품 → 금액 → PDF·PPT"], ["onepager", "🔍", "종목 한 장", "종목을 찾아 위 📨 누르기"]].map(function(x){
           return '<button type="button" data-hub="' + x[0] + '"><span>' + x[1] + '</span><b>' + x[2] + '</b><small>' + x[3] + '</small><i>›</i></button>'; }).join("") + '</div>' +
         '<p class="hub-n">어느 화면에서든 맨 위 📨 를 누르면 그 화면이 한 장이 돼요</p></section></div>';
   };

@@ -334,7 +334,7 @@
   function sigView(){
     return '<div id="sga" data-noemo="1">' +
       [["prob", "오를 확률", "5개 시장 · 오늘 장"], ["whale", "큰손", "기관·유명 투자자가 담는 종목"], ["cup", "컵 차트", "돌파 후보"], ["gap", "갭 상승", "갭 뒤 버티는 종목"]].map(function(s){
-        return '<section class="card hub-c sgx-c" data-cz="done" id="sg-' + s[0] + '"><p class="hub-h ez-no">' + s[1] + ' <small>' + s[2] + '</small></p><div class="sgx-b"><div class="loading">불러오는 중…</div></div><button type="button" class="hub-sub ez-no" data-sgall="' + s[0] + '">' + s[1] + ' 전체 보기 ›</button></section>'; }).join("") +
+        return '<section class="card hub-c sgx-c" data-cz="done" id="sg-' + s[0] + '"><p class="hub-h ez-no">' + s[1] + ' <small>' + s[2] + '</small></p><div class="sgx-b"><div class="loading">불러오는 중…</div></div>' + (s[0] === "prob" ? '' : '<button type="button" class="hub-sub ez-no" data-sgall="' + s[0] + '">' + s[1] + ' 전체 보기 ›</button>') + '</section>'; }).join("") +
       '<p class="hub-n">신호는 살펴볼 후보예요 · 사라는 뜻이 아니에요</p></div>'; }
   function put(k, html, sub){ var b = D.querySelector("#sg-" + k + " .sgx-b"); if (b) b.innerHTML = html || '<p class="dg-e">오늘 자료가 아직 없어요</p>'; if (sub){ var s = D.querySelector("#sg-" + k + " .hub-h small"); if (s) s.textContent = sub; } }
   function row(sym, name, mid, right, cls){ return '<button type="button" class="sgx-r" data-sgop="' + e(sym) + '"><span class="sgx-n"><b>' + e(name) + '</b>' + (isUS(sym) ? '<small>' + e(sym) + '</small>' : '') + '</span><span class="sgx-m">' + e(mid || "") + '</span><em class="' + (cls || "") + '">' + e(right || "") + '</em></button>'; }

@@ -21,7 +21,7 @@ MSR = "https://168-110-49-71.sslip.io/"
 SS = "https://raw.githubusercontent.com/chkchp0702-spec/stock-screener/main/"
 DA = "https://raw.githubusercontent.com/chkchp0702-spec/daily-app/main/"
 OUT = Path(os.environ.get("HEALTH_OUT", "archive/x/health.json"))
-TABS = ["home", "market", "port", "score", "whale", "cup", "gap", "sector", "accum", "onepager", "danta", "alarm", "idea", "feed"]
+TABS = ["home", "market", "port", "whale", "cup", "gap", "sector", "accum", "onepager", "danta", "alarm", "idea", "feed"]
 SHOTS = Path(os.environ.get("HEALTH_SHOTS", "shots"))      # 🩺 10/29 탭마다 첫 두 화면 사진 → health-shots 브랜치 (자가 업그레이드가 눈으로 봄)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
 import deep_check as DC   # noqa: E402
@@ -205,8 +205,8 @@ def app_checks():
             pg.close()
         # 🔗 누르면 제 화면으로 가나 (10/10: 클릭이 엉뚱한 곳으로 가로채이던 사고 뒤 추가)
         # 10/21: 홈 첫 화면 정리(673f9cd 「🧹 홈 더 줄임」)로 킥·성적표·종목 칸 모양이 바뀜 → 새 칸으로
-        for start, sel, want in [("home", '#hmbody [data-goto="port~pokick"]', ("port", "pokick")), ("home", '#hmbody a[data-goto="score"]', ("score", None)),
-                                 ("home", '#hmbody [data-op]', ("onepager", None)), ("score", '.sc-c[data-goto="market~mkfo"] .sc-h b', ("market", "mkfo")),
+        for start, sel, want in [("home", '#hmbody [data-goto="port~pokick"]', ("port", "pokick")),   # ✂️ 12/28 성적표 화면 뺌 — 성적표 클릭 검사 2개도 뺌
+                                 ("home", '#hmbody [data-op]', ("onepager", None)),
                                  ("home", '#bnav button[data-g="prod"]', (("bond", "fund", "els", "divc"), None)), ("market", '#tabs .tab[data-k="sector"]', ("sector", None)), ("home", '.hm-big [data-goto="port~poconc"]', ("port", "poconc"))]:
             pg = ctx.new_page(); pg.on("dialog", lambda d: d.dismiss())
             try:

@@ -54,7 +54,7 @@
     var who = ST.who, per = ST.per, buy = ST.side === "buy", by = ST.sort;
     var L = uni().filter(function(s){ return val(s, who, per) != null && (by === "amt" || s.mc); });
     L.sort(function(a, b){ var x = by === "amt" ? val(a, who, per) : inten(a, who, per), y = by === "amt" ? val(b, who, per) : inten(b, who, per); return buy ? y - x : x - y; });
-    L = L.filter(function(s){ return buy ? val(s, who, per) > 0 : val(s, who, per) < 0; }).slice(0, 10);
+    L = L.filter(function(s){ return buy ? val(s, who, per) > 0 : val(s, who, per) < 0; }).slice(0, 5);
     var nm = who === "f" ? "외국인" : "기관";
     return '<section class="card" id="flrank"><h3>' + (who === "f" ? "🌍" : "🏛") + ' ' + nm + ' 집중 ' + (buy ? "매수" : "매도") + ' <span class="mut">' + (per === "1" ? "하루" : per + "일 합계") + ' · ' + md(D.day) + ' 마감</span></h3>' +
       '<div class="fl-cr">' + chips("who", [["f", "외국인"], ["i", "기관"]]) + chips("side", [["buy", "많이 산"], ["sell", "많이 판"]]) + '</div>' +
@@ -118,7 +118,7 @@
     var el = document.getElementById("flbody"); if (!el) return;
     if (!D || !D.stocks || !D.stocks.length){ el.innerHTML = '<section class="card"><p class="note" style="margin:0">수급 자료가 아직 안 올라왔어요 — 장 마감 뒤 저녁·다음 날 아침에 채워져요.</p></section>'; return; }
     el.innerHTML = '<div class="fl-top">' + chips("mk", [["A", "전체"], ["P", "코스피"], ["Q", "코스닥"]]) + '<button type="button" id="flcopy">📋 한 줄 복사</button></div>' +
-      mktCard() + wlCard() + secCard() + rankCard() + bothCard() + streakCard() + honest() +
+      mktCard() + wlCard() + secCard() + rankCard() +   /* ✂️ 12/28 비우기 — 같이 산·연속 매수·먼저 알고 보세요 뺌 · 순위는 5줄 */
       '<p class="fl-src">시총 상위 ' + D.n + '종목 · ' + md(D.day) + ' 마감 기준(종목별 자료는 그날 밤에 나와요) · 금액은 순매수 수량 × 종가로 어림 · 자료: 다음 금융</p>';
     [].forEach.call(el.querySelectorAll("[data-fk]"), function(b){ b.onclick = function(){ var y = b.getBoundingClientRect().top; ST[b.dataset.fk] = b.dataset.fv; keep(); draw();
       var n = document.querySelector('[data-fk="' + b.dataset.fk + '"][data-fv="' + b.dataset.fv + '"]'); if (n) window.scrollBy(0, n.getBoundingClientRect().top - y); }; });

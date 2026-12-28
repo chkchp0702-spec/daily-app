@@ -531,7 +531,7 @@
     var B = window.__ezBrief ? __ezBrief() : null, kp = S.markets[0] || {}, hit = "", bub = "";
     try { var r = B && B._sc && (B._sc.rows || []).filter(function(x){ return x.k === "report"; })[0]; if (r && r.n) hit = "예고 적중 " + r.rate + "%"; } catch(x) {}
     try { var CK = B && B._bub && window.__bubClock ? __bubClock(B._bub) : null; if (CK) bub = "버블 시계 " + CK.label; } catch(x) {}
-    var R = [["hero", "판정 자세히 · 언제 다시 사나", kp.line ? kp.line_name + " " + n0(kp.line) : ""], ["mo", "오늘 아침 30초", "카드 5장"], ["rows", "오늘 한 줄씩", hit || "뉴스 · 달라진 것"], ["more", "하락장 계기판 · 버블 시계 · 확률판", bub || "자세히"], ["jm", "할 수 있는 일 · 섹터 지도 · 연구실", "아래 탭과 같아요"]];
+    var R = [["hero", "판정 자세히 · 언제 다시 사나", kp.line ? kp.line_name + " " + n0(kp.line) : ""], ["mo", "오늘 아침 30초", "카드 4장"], ["rows", "오늘 한 줄씩", hit || "뉴스 · 달라진 것"], ["more", "하락장 계기판 · 버블 시계 · 확률판", bub || "자세히"], ["jm", "할 수 있는 일 · 섹터 지도 · 연구실", "아래 탭과 같아요"]];
     return '<div class="say-shh"><b>근거 더 보기</b><span>누르면 그 자리에서 열려요</span></div>' + R.filter(function(x){ return x[0] !== "mo" || document.getElementById("mo19"); }).map(function(x){
       return '<button type="button" class="say-l' + (OPEN[x[0]] ? " on" : "") + '" data-saytog="' + x[0] + '" aria-expanded="' + (OPEN[x[0]] ? "true" : "false") + '"><b>' + x[1] + '</b><span>' + e(x[2]) + '</span><i>' + (OPEN[x[0]] ? "▴" : "›") + '</i></button>'; }).join("");
   }

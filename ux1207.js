@@ -169,6 +169,7 @@
   }
   var T = 0;
   function tick(){
+    return;   /* ✂️ 12/28 비우기 — 👯 같은 기초자산 형제 칸 뺌 */
     clearTimeout(T); T = setTimeout(function(){
       var pb = document.getElementById("pdbody"); if (!pb || !onOpen()) return;
       if (document.getElementById("sbcard")) return;

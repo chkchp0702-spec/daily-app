@@ -1,6 +1,6 @@
 /* 📦 app.b08.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 8/10 (ux1113.js … say.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(8,83,["ux1113.js", "ux1122.js", "ux1116.js", "tax.js", "ux1118.js", "ux1119.js", "ux1123.js", "ux1124.js", "ux1124b.js", "say.js"],[4, 98, 142, 542, 1000, 1378, 1602, 1731, 2047, 2142]);
+__bs(8,83,["ux1113.js", "ux1122.js", "ux1116.js", "tax.js", "ux1118.js", "ux1119.js", "ux1123.js", "ux1124.js", "ux1124b.js", "say.js"],[4, 98, 142, 542, 1000, 1378, 1589, 1718, 2034, 2129]);
 /* ======== ux1113.js ======== */
 /* 📏 11/13 A11/13-1 「선이 내려오는 날 — 가격이 가만히 있어도 50일선·장기선이 지금 값에 닿는 날짜」 (사용자 「진행」)
    규칙의 기준선(50일선·200일선)은 지난 n개 종가의 평균이라 옛 종가가 하루씩 빠지며 스스로 움직임 →
@@ -476,7 +476,7 @@ __bk(84);
   function sigView(){
     return '<div id="sga" data-noemo="1">' +
       [["prob", "오를 확률", "5개 시장 · 오늘 장"], ["whale", "큰손", "기관·유명 투자자가 담는 종목"], ["cup", "컵 차트", "돌파 후보"], ["gap", "갭 상승", "갭 뒤 버티는 종목"]].map(function(s){
-        return '<section class="card hub-c sgx-c" data-cz="done" id="sg-' + s[0] + '"><p class="hub-h ez-no">' + s[1] + ' <small>' + s[2] + '</small></p><div class="sgx-b"><div class="loading">불러오는 중…</div></div><button type="button" class="hub-sub ez-no" data-sgall="' + s[0] + '">' + s[1] + ' 전체 보기 ›</button></section>'; }).join("") +
+        return '<section class="card hub-c sgx-c" data-cz="done" id="sg-' + s[0] + '"><p class="hub-h ez-no">' + s[1] + ' <small>' + s[2] + '</small></p><div class="sgx-b"><div class="loading">불러오는 중…</div></div>' + (s[0] === "prob" ? '' : '<button type="button" class="hub-sub ez-no" data-sgall="' + s[0] + '">' + s[1] + ' 전체 보기 ›</button>') + '</section>'; }).join("") +
       '<p class="hub-n">신호는 살펴볼 후보예요 · 사라는 뜻이 아니에요</p></div>'; }
   function put(k, html, sub){ var b = D.querySelector("#sg-" + k + " .sgx-b"); if (b) b.innerHTML = html || '<p class="dg-e">오늘 자료가 아직 없어요</p>'; if (sub){ var s = D.querySelector("#sg-" + k + " .hub-h small"); if (s) s.textContent = sub; } }
   function row(sym, name, mid, right, cls){ return '<button type="button" class="sgx-r" data-sgop="' + e(sym) + '"><span class="sgx-n"><b>' + e(name) + '</b>' + (isUS(sym) ? '<small>' + e(sym) + '</small>' : '') + '</span><span class="sgx-m">' + e(mid || "") + '</span><em class="' + (cls || "") + '">' + e(right || "") + '</em></button>'; }
@@ -1431,7 +1431,7 @@ __bk(87);
       (c.hit && c.hit.n ? '<span class="ht ' + (c.hit.rate < 40 ? "bad" : c.hit.rate >= 60 ? "ok" : "") + '">이 칸 조언 ' + Math.round(c.hit.n * c.hit.rate / 100) + '/' + c.hit.n + ' 맞음' + (c.small ? ' → 작게' : '') + '</span>' : '') + '</div>'; }
   function deck(M){
     var C = M.changes || {}, A = M.actions || {}, F = M.flowmap || {}, P = (M.persona || {}).items || [], pi = pIdx(), p = P[pi] || {};
-    var ttl = function(n, t, s){ return '<div class="m19k"><span>' + n + '/5</span>' + t + (s ? '<small>' + s + '</small>' : '') + '</div>'; };
+    var ttl = function(n, t, s){ return '<div class="m19k"><span>' + n + '/4</span>' + t + (s ? '<small>' + s + '</small>' : '') + '</div>'; };
     var c1 = '<div class="m19c c1">' + ttl(1, "오늘의 결론", M.edition ? e(md(M.date) + " " + M.edition) : "") +
       '<p class="m19big">' + e((M.cards && M.cards[0] && M.cards[0].t) || "") + '</p>' +
       ((M.cards && M.cards[0] && M.cards[0].s) ? '<p class="m19so">→ ' + e(M.cards[0].s) + '</p>' : '') + '<p class="m19sw">옆으로 넘기면 달라진 것 · 돈의 흐름 · 할 일 ›</p></div>';
@@ -1445,28 +1445,15 @@ __bk(87);
       '<div class="m19dv">' + (F["in"] || []).slice(0, 4).concat((F.out || []).slice(0, 3)).map(function(r){ var w = Math.abs(r.rs5) / mx * 50;
         return '<div><span>' + (r.rs5 >= 0 ? "🔥 " : "🧊 ") + e(r.name) + '</span><i><s style="' + (r.rs5 >= 0 ? "left:50%;background:var(--up,#d6453d)" : "right:50%;background:var(--down,#2f6fdd)") + ';width:' + w.toFixed(1) + '%"></s></i><b class="' + cl(r.rs5) + '">' + (r.rs5 > 0 ? "+" : "") + r.rs5.toFixed(1) + '</b></div>'; }).join("") +
       '</div><p class="m19n">미국 섹터·테마 5일 S&amp;P500 대비(%p) · 🇰🇷 어제 업종: ' + (F.kr_in || []).slice(0, 2).map(function(x){ return e(x.name) + " " + sg(x.r1); }).join(" · ") + '</p></div>';
-    var c4 = '<div class="m19c">' + ttl(4, "오늘 할 일", "") +
-      '<div class="m19pp">' + P.map(function(x, i){ return '<button type="button" data-mo19p="' + i + '" class="' + (i === pi ? "on" : "") + '">' + e(x.ic + " " + x.k) + '</button>'; }).join("") + '</div>' +
-      (p.k ? '<div class="m19bar">' + [["stock", "주식", "#d6453d"], ["bond", "채권", "#2f6fdd"], ["gold", "금", "#c99a2e"], ["cash", "현금", "#8a94a8"]].map(function(k){ return p[k[0]] > 0 ? '<i style="flex:' + p[k[0]] + ';background:' + k[2] + '">' + (p[k[0]] >= 12 ? k[1] + " " + p[k[0]] : "") + '</i>' : ''; }).join("") + '</div>' +
-        '<p class="m19n">' + e(p.chg) + ' · ' + e(p.kr) + '</p>' : '') +
-      '<div class="m19g"><p class="u">늘릴 것</p>' + ((A.up || []).map(acCard).join("") || '<p class="m19e">오늘은 없음</p>') +
-      '<p class="d">줄일 · 피할 것</p>' + ((A.down || []).map(acCard).join("") || '<p class="m19e">오늘은 없음</p>') +
-      '<p class="h">그대로 둘 것</p>' + (A.hold || []).slice(0, 2).map(acCard).join("") + '</div>' +
-      '<button type="button" class="m19go" data-mo19go="diag">🩻 내 고객 포트에 대입해 보기 ›</button></div>';
+    /* ✂️ 12/28 비우기 — 4/5 성향별 할 일 · 조언 성적표 · 반론 뺌 (카드 4장) */
     var OV = M.overnight || {}, T = (M.triggers || []).slice(0, 4).map(fixT);
-    var c5 = '<div class="m19c">' + ttl(5, "오늘 장 준비", "") +
+    var c5 = '<div class="m19c">' + ttl(4, "오늘 장 준비", "") +
       T.map(function(t){ return '<div class="m19t' + (t.near ? " nr" : "") + '"><div><b>' + e(t.signal) + '</b><small>→ ' + e(t.claim) + '</small></div><i><s style="width:' + Math.round((t.fill || 0) * 100) + '%"></s></i><em>' + e(t.dist) + '</em></div>'; }).join("") +
       '<p class="m19s">밤사이 미국 → 오늘 한국</p>' + (OV.up || []).slice(0, 2).concat((OV.down || []).slice(0, 1)).map(function(x){
         return '<div class="m19o"><b>' + (x.r1 > 0 ? "🔥" : "🧊") + ' ' + e(x.name) + ' <span class="' + cl(x.r1) + '">' + sg(x.r1, 2) + '</span></b><small>' + (x.kr || []).slice(0, 3).map(function(k){ return e(k.name); }).join(" · ") + '</small></div>'; }).join("") +
       '<div class="m19tm">' + (OV.times || []).slice(0, 3).map(function(t){ return '<span><b>' + e(t.t) + '</b>' + e(t.what) + '</span>'; }).join("") + '</div></div>';
-    var S = M.score || {}, SA = S.all || {}, CW = M.counter || {};
-    var tail = '<details class="m19d"><summary>📊 우리 조언 성적표 <b>' + (SA.win || 0) + '/' + (SA.n || 0) + '</b> <small>5거래일 뒤 S&amp;P500 대비 · 대기 ' + (S.pending || 0) + '</small></summary>' +
-      '<div class="m19sc">' + (S.by_list || []).map(function(v){ return '<span class="' + (v.rate >= 60 ? "ok" : v.rate < 40 ? "bad" : "") + '">' + e(v.name) + ' <b>' + v.win + '/' + v.n + '</b></span>'; }).join("") + '</div>' +
-      '<p class="m19n">' + ((S.weak || []).length ? '⚠️ ' + e(S.weak.join(", ")) + ' 칸은 적중 40% 아래 — 이 칸 조언은 작게 · ' : '') + e(S.rule || "") + '</p></details>' +
-      '<details class="m19d"><summary>🗣 우리가 틀렸다면 <small>가장 강한 반론 1개</small></summary><p class="m19cw">' + e(CW.claim || "") + '</p>' +
-      (CW.watch ? '<p class="m19n">📏 가장 가까운 「틀렸다」 신호: <b>' + e(CW.watch.signal) + '</b> · 남은 거리 <b>' + e(CW.watch.dist) + '</b></p>' : '') + '</details>';
     return '<p class="m19h">🌅 오늘 아침 30초 <small>' + e(md(M.date)) + ' ' + e(M.edition || "") + ' · 옆으로 넘겨 보기</small></p>' +
-      '<div class="m19w" id="m19w">' + c1 + c2 + c3 + c4 + c5 + '</div><div class="m19dot" id="m19dot">' + [0, 1, 2, 3, 4].map(function(i){ return '<i data-mo19d="' + i + '"' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join("") + '</div>' + tail;
+      '<div class="m19w" id="m19w">' + c1 + c2 + c3 + c5 + '</div><div class="m19dot" id="m19dot">' + [0, 1, 2, 3].map(function(i){ return '<i data-mo19d="' + i + '"' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join("") + '</div>';
   }
   function place(){
     var k = cur(), box = D.getElementById("mo19"), anchor = null, where = "after";
@@ -2673,7 +2660,7 @@ __bk(91);
     var B = window.__ezBrief ? __ezBrief() : null, kp = S.markets[0] || {}, hit = "", bub = "";
     try { var r = B && B._sc && (B._sc.rows || []).filter(function(x){ return x.k === "report"; })[0]; if (r && r.n) hit = "예고 적중 " + r.rate + "%"; } catch(x) {}
     try { var CK = B && B._bub && window.__bubClock ? __bubClock(B._bub) : null; if (CK) bub = "버블 시계 " + CK.label; } catch(x) {}
-    var R = [["hero", "판정 자세히 · 언제 다시 사나", kp.line ? kp.line_name + " " + n0(kp.line) : ""], ["mo", "오늘 아침 30초", "카드 5장"], ["rows", "오늘 한 줄씩", hit || "뉴스 · 달라진 것"], ["more", "하락장 계기판 · 버블 시계 · 확률판", bub || "자세히"], ["jm", "할 수 있는 일 · 섹터 지도 · 연구실", "아래 탭과 같아요"]];
+    var R = [["hero", "판정 자세히 · 언제 다시 사나", kp.line ? kp.line_name + " " + n0(kp.line) : ""], ["mo", "오늘 아침 30초", "카드 4장"], ["rows", "오늘 한 줄씩", hit || "뉴스 · 달라진 것"], ["more", "하락장 계기판 · 버블 시계 · 확률판", bub || "자세히"], ["jm", "할 수 있는 일 · 섹터 지도 · 연구실", "아래 탭과 같아요"]];
     return '<div class="say-shh"><b>근거 더 보기</b><span>누르면 그 자리에서 열려요</span></div>' + R.filter(function(x){ return x[0] !== "mo" || document.getElementById("mo19"); }).map(function(x){
       return '<button type="button" class="say-l' + (OPEN[x[0]] ? " on" : "") + '" data-saytog="' + x[0] + '" aria-expanded="' + (OPEN[x[0]] ? "true" : "false") + '"><b>' + x[1] + '</b><span>' + e(x[2]) + '</span><i>' + (OPEN[x[0]] ? "▴" : "›") + '</i></button>'; }).join("");
   }

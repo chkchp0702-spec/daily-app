@@ -74,6 +74,7 @@
     }).catch(function(){});
   }
   function weekReview(el, open){
+    return;   /* ✂️ 12/28 비우기 — 🗓️ 이번 주 숫자 복기 뺌 */
     var t = P.today(), from = P.dAdd(t, -7);
     Promise.all([getJSON("archive/market/ledger.json?" + (M.updated || "")).catch(function(){ return null; }), X("perf_cup.json"), X("perf_gap.json"), X("perf_accum.json"), X("danta_stats.json"), X("push_log.json"), P.compassNow()]).then(function(r){
       var L = r[0], h = "";
