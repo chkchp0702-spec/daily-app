@@ -13,6 +13,27 @@
   - `inbox/msr/` 의 다른 칸(맨 위 = 두뇌, `_bt`, `_misc`)은 건드리지 않는다. `git add` 는 `inbox/msr/_morning` 만.
 - 이 세션에서 **돌리지 않는 것**(서버가 함): pip install · python -m src.* 전부 · playwright · 저장소 push. 서버 06:15 `fetch`(포트·킥·집중 포트·섹터·집중) 와 06:24 `morning-pre`(섹터·집중·킥 후보)가 아침마다 스스로 돈다.
 
+## 📰 12/28 「어떤 아침 리포트보다 뛰어나게」 — 바꿔치기 15 (사용자 「오키 그럼 다 진행」 · 매 회차 · 아래 12/23 절·3~4번 옛 문장과 다르면 이 절이 먼저)
+원칙 셋: ① **얹지 않고 바꾼다** — 새 줄 하나가 들어가면 옛 줄 하나가 나간다(글자 수는 12/24 판보다 늘지 않게) ② 1쪽만 읽어도 결론이 끝난다 ③ 쉬어 가는 날은 짧게 쓴다(억지로 채우지 않음). 쪽 수(8→4쪽)·그림·열지도는 서버 틀을 고친 뒤 — 지금은 **글만**.
+
+**0. 글 쓰기 전에 한 번** (sparse-checkout 에 `/tools/morning_gate.py /archive/x/trend.json /archive/x/live_ix.json` 추가): daily-app 루트에서 `python3 tools/morning_gate.py` → 🚦 등급 재료 · 📏 놀람 크기 · 🎯 정상 범위 · 🎵 주도주 차트 · 🔁 두 곳 대조가 나온다. 아래 1~8의 숫자는 **이 출력 그대로**(지어내지 않음 · 「자료 없음」이면 그 줄을 쓰지 않음).
+
+1. **🚦 오늘의 등급** — one_liner 맨 앞 · decision.badges[0] 맨 앞 · summary.decision_line 맨 앞 · kakao.lines 첫 줄에 **같은 낱말**로. (🟢/🔴 는 이미 상승장 판정에 쓰므로 등급은 아래 세 기호만.)
+   - `🚨 움직이는 날` = 오늘 리포트로 💼 포트나 13곳 중 어느 시장의 주식 몫이 **실제로 바뀜**(say.json·ledger 기준).
+   - `👀 지켜보는 날` = 몫은 그대로지만 ㉠ 어느 시장이 바뀌는 선까지 1% 안 ㉡ 오늘·오늘 밤 큰 일정(FOMC·CPI·PCE·고용·대형 실적) ㉢ 평소의 2배 넘게 움직인 것이 있음 — 셋 중 하나. 무엇 때문인지 한 구절을 붙인다(「👀 지켜보는 날 — S&P 200일선 2일째」).
+   - `☕ 쉬어 가는 날` = 위 어느 것도 아님. 이날은 「오늘은 30초면 됩니다」로 시작하고 story.lead 두 문장 · counter 1개 · quotes 0~1개 · focus.why 한 문장으로 **짧게**.
+2. **📰 1쪽 = 신문 1면**: one_liner 첫 줄은 등급 + 제목 하나(숫자 2개까지 · 「·」로 세 가지를 잇지 않음). 둘째 줄 「고객께:」 한 문장은 그대로. decision.reasons 는 4줄 → **3줄**(① 오늘 할 일/안 할 일 ② 규칙이 지켜 준 것·놓친 것 ③ 포트 성적·지수 몫 한 목소리).
+3. **📺 연속극** — story.lead 를 네 마디로: 「**지난 줄거리:** (어제 리포트 킥·결론을 12자 안) → **오늘:** 무슨 일·왜(한 문장) → **그래서:** (한 문장) → **다음 회:** 판가름 나는 날짜와 선·일정(한 구절)」. 12/23 절 6번의 「무슨 일→왜→그래서」를 이것으로 바꿈. 어제와 줄거리가 안 바뀌었으면 「지난 줄거리 그대로 — n일째」.
+4. **🗣 남들 말 vs 우리 말** — counter 첫 줄을 이것으로 바꾼다(반론은 3개 → 2개): 「<b>남들 말:</b> (어젯밤~오늘 아침 피드·증권사·기사 **3곳 이상**이 같은 방향으로 한 말 한 구절 · 출처 이름) <b>우리 말:</b> (우리 규칙·숫자가 같게/다르게 보는 점 한 구절)」. 재료 = 🧠 brain/log 의 「🗣 남들 말」 줄 · 📰 피드 · 웹. 3곳이 안 모이면 「남들 말: 오늘은 한목소리 없음」이라고 쓴다(지어내지 않음). 일부러 다르게 말하려 하지 말 것 — 같으면 「같은 생각」.
+5. **📏 놀람 크기** — kpis[].change 끝에 평소의 1.5배 이상일 때만 「(평소의 n배)」. 2배 이상인 것은 one_liner 나 kick 에 반드시 나와야 한다. 2배 넘는 게 없으면 story.lead 「오늘」에 「밤사이 평소 범위 안」 한 구절.
+6. **🎯 오늘의 정상 범위** — story.korea 첫 줄(규칙 줄 다음)에 한 줄: 「오늘 정상 범위: 코스피 a~b(±x%) · 오늘 밤 S&P c~d(±y%) — 이 밖으로 나가면 그게 뉴스」. 코스피는 옵션 값이 아니라 최근 20일 실제 흔들림이라는 걸 「(최근 20일 기준)」으로 밝힌다. 대신 story.korea 의 다른 줄 하나를 뺀다.
+7. **🎵 주도주 차트** — leaders.korea 를 순위표 말투로(최대 3줄): 「🇺🇸 1위 ○○(티커) ▲n · 2위 … NEW」 「🇰🇷 추세 1위 ○○ 계속 n일째/NEW」 + 돈이 들어오는 다른 나라 한 줄. ▲▼·NEW 는 morning_gate 출력 그대로(NEW = 10위 밖에서 5위 안으로 · 또는 어제 리포트에 없던 이름). leaders.short 도 「1위 ○○ ▲n」 꼴. 쉬는 시장 「(참고만)」·「담기」 금지는 그대로.
+8. **💬 오늘 고객이 물을 질문 3개** — qa.items 1·2번을 **오늘 뉴스에서 나올 질문**으로 새로 쓰고(3번 고정 질문은 그대로), 세 답 모두 **첫 두 문장만 읽어도 답이 끝나게**. story.korea 마지막 줄을 「오늘 많이 물을 질문: ① … ② … ③ 한국 반도체」로 바꾼다.
+9. **🏷 근거 딱지** — kick.so · leaders.so · story.lead 의 「그래서」 · decision.reasons 첫 줄 끝에 셋 중 하나: `〔검증〕`(RULES·p70.json 에서 통과한 규칙·숫자) · `〔지켜봄〕`(그림자 채점 중·표본 부족) · `〔의견〕`(해설·전략가 말). 헷갈리면 낮은 쪽을 붙인다.
+10. **🔁 숫자 두 곳 대조** — morning_gate 「두 곳 대조」에 ⚠ 가 뜬 값(코스피·코스닥·삼성전자·SK하이닉스·S&P500·나스닥)은 날짜·장중 여부를 따져 맞는 쪽을 쓰고 basis 에 기준을 적는다. 두 곳이 같은 날짜인데 0.3% 넘게 다르면 웹에서 한 번 더 확인하고, 못 가리면 범위로 쓴다(틀린 종가 하나가 리포트 전체 믿음을 깎는다 — 12/23 삼성전자·하이닉스).
+11. **🕳 빠진 것 검사** — 「보내기 1(검산)」 **전에** `python3 tools/morning_gate.py inbox/msr/_morning/data/YYYY-MM-DD.json`. 🕳 줄(평소의 2배 넘게 움직인 것 · 미국 5일 순위 3위 안 · 하루 ±3% · 나라별 추세 1위 · 중국·홍콩 지수 ±2%)이 나오면 leaders.korea·kpis·story 중 맞는 자리에 **한 구절**로 넣거나, 뺄 이유가 있으면 missing 에 「○○ 뺌 — 이유」. 🕳 0 이 될 때까지(최대 2번). 마지막 답변에 「🕳 빠진 것 a → 0」 한 줄.
+12. 아직 글로 못 하는 것(서버 틀): 쪽 수 줄이기 · 🖼 오늘의 그림 한 장 · 🗺 13곳 열지도 · 주도주 차트 그림 · 개장 10분 전 갱신판 — 하려 들지 말고 그대로 둔다.
+
 ## 🧊 12/23 냉정 분석 12차 — 글 쓰는 법 고침 (사용자 「다 진행해」 · 매 회차 · 아래 3~4번의 옛 문장과 다르면 이 절이 먼저)
 근거: 프로젝트 문서 「🧊 냉정 분석 12차 — 아침 시황리포트 전체 점검 2026-12-23」. 숫자는 맞았지만 「그래서 뭘 하나」가 적고, 성적 나쁜 칸에 지면을 가장 많이 썼다.
 1. **🧭 섹터 비율은 얼린다** (RULES 1-E 🧊): 섹터 칸 실제 비중이 0%인 동안 ledger.sector_views pct 를 바꾸지 않는다 · 배지·행동 카드에 「🧭 a→b」를 내지 않는다(→ 1쪽 머리가 「오늘은 바꿀 것 없음」이 되게). 돈이 돌아온 뒤에도 하루 예고 결과로는 안 바꾸고 5~20거래일 증거로만. 3-C 3번의 「약함 이틀·집중 사흘」 규칙은 섹터 칸에 돈이 있을 때만. ※ 12/23 아침판 예고에 걸어 둔 약속(에너지 9→7 · 필수소비재 6→7 · 반도체 0→1)은 얼리기가 먼저라 **실행하지 않고**, 12/24 판 채점 글에 「약속했던 비율 변경은 12/23 사용자 결정(얼리기)으로 하지 않음」 한 줄을 적는다.
@@ -27,7 +48,7 @@
 10. 서버 프로그램을 고쳐야 하는 것(쪽 틀·그림 글자 겹침·요약본 줄 잘림·끝난 조건 줄·삼성/하이닉스 수집 값·대시보드 링크)은 이 작업이 못 고친다 — 보이면 missing 에 적지 말고 마지막 답변 「검산 메모」에만 한 줄.
 
 ## 1. 준비
-1. add_repo 로 chkchp0702-spec/daily-app 을 push 권한으로 붙이고 `git clone -q --depth 1 --filter=blob:none --sparse https://github.com/chkchp0702-spec/daily-app /home/claude/daily-app && git -C /home/claude/daily-app sparse-checkout set --no-cone /archive/mb/ /inbox/ /ops/ /archive/x/live_kr.json /archive/x/live_us_pre.json /archive/x/live_us.json /archive/x/flow_kr.json /archive/x/wl_live.json`. `M=/home/claude/daily-app/archive/mb`.
+1. add_repo 로 chkchp0702-spec/daily-app 을 push 권한으로 붙이고 `git clone -q --depth 1 --filter=blob:none --sparse https://github.com/chkchp0702-spec/daily-app /home/claude/daily-app && git -C /home/claude/daily-app sparse-checkout set --no-cone /archive/mb/ /inbox/ /ops/ /tools/morning_gate.py /tools/ledger_guard.py /archive/x/trend.json /archive/x/live_ix.json /archive/x/live_kr.json /archive/x/live_us_pre.json /archive/x/live_us.json /archive/x/flow_kr.json /archive/x/wl_live.json`. `M=/home/claude/daily-app/archive/mb`.
 2. `$M/_pulled.json` 의 at 이 30분보다 오래됐으면 위 live.yml 을 한 번 켜고 3~4분 뒤 pull. `$M/market/sectors.json`·`focus.json`·`kick_candidates.json` 이 오늘 아침 것이 아니면 manifest `{"jobs":[{"name":"morning-pre"}]}` 로 한 번 시키고(2~3분) live.yml 을 다시 켜 받는다. 그래도 낡았으면 있는 것으로 진행하고 그 사실을 적는다.
 3. **$M 의 RULES.md, README.md, ledger/ledger.json, 가장 최근 data/YYYY-MM-DD.json, data/_template.json, market/latest.json, market/sectors.json, market/focus.json, market/port.json(💼 포트), market/kick.json(⚡ 킥), market/conc.json(🎯 집중·상승장 판정), feeds/my_feed_recent.json(📰 내 피드 — 최근 36시간) 을 먼저 다 읽는다.** 누적 점수·조건 카운트·20일 그림·어제 예고(forecasts)는 전부 장부에서 가져온다. 기억으로 숫자를 이어 붙이지 않는다. **RULES.md 「1-A. 킥」「1-B. 🔥 주도 섹터·테마」「1-C. 🎯 오늘의 집중」「1-D. 📰 내 피드」「1-E. 💼 포트 수익률」「1-F. 🎯 예고 규칙」「1-G. 🧠 시황 두뇌」「3. 전략가 패널(기록만)」「3-A. ⚔️ 1:1 대결」를 특히 꼼꼼히 읽는다.**
 4. (조건 발동 알림 Issue 확인은 서버 구조에선 없음 — 장부 conditions 는 market/latest.json·bear.json 숫자로 직접 본다.)
