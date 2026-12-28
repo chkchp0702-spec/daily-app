@@ -64,9 +64,9 @@ __bs(1,0,["views.js", "ixchart.js", "compass.js", "problive.js", "prob.js", "flo
     var tail = "";
     if (has("review.md")) tail += '<section class="card md" id="mrev">…</section>';
     if (txt) tail += card("카톡 요약", '<div class="txt" id="mtxt">…</div>');
-    tail += pdfs.map(function(f){ return fold(/Summary/i.test(f) ? "요약본 PDF" : "전체 리포트 PDF", file("market", it.id, f) + "?v=" + encodeURIComponent((window.M && M.updated) || Math.floor(Date.now() / 600000))); }).join("");   // 🌅 11/19 같은 날 PDF 를 다시 만들면 옛 저장본이 보이던 것 — 갱신 시각을 꼬리로
+    var pdfTop = pdfs.filter(function(f){ return !/Summary/i.test(f); }).map(function(f){ return fold(/Summary/i.test(f) ? "요약본 PDF" : "전체 리포트 PDF", file("market", it.id, f) + "?v=" + encodeURIComponent((window.M && M.updated) || Math.floor(Date.now() / 600000))); }).join("");   // 🌅 11/19 같은 날 PDF 를 다시 만들면 옛 저장본이 보이던 것 — 갱신 시각을 꼬리로
     /* ✂️ 12/28 비우기 — 📊 전략 대시보드 뺌 */
-    el.innerHTML = '<div id="mhead"></div><div id="live"></div><div id="mbody"></div>' + tail;
+    el.innerHTML = '<div id="mhead"></div><div id="live"></div>' + pdfTop + '<div id="mbody"></div>' + tail;   /* ✂️ 12/28 전체 리포트 PDF 를 맨 아래 서랍에서 위로 · 요약본 PDF 뺌 */
     marketBoard($("live"));
     if (txt) getText(file("market", it.id, txt)).then(function(t){ $("mtxt") && ($("mtxt").textContent = t); }).catch(function(){ var x = $("mtxt"); if (x) x.innerHTML = '<span class="mut">잠깐 못 불러왔어요 — 새로고침하면 다시 받아요.</span>'; });
     if (has("review.md")) getText(file("market", it.id, "review.md")).then(function(t){ mdInto($("mrev"), t); }).catch(function(){ var x = $("mrev"); if (x) x.innerHTML = '<span class="mut">잠깐 못 불러왔어요 — 새로고침하면 다시 받아요.</span>'; });

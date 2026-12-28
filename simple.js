@@ -4,6 +4,7 @@
    종목 카드의 이름을 누르면 종목리포트로 간다. */
 (function(){
   // 탭별로 바로 보여줄 카드 (제목에 이 말이 들어가면). 제목 없는 카드(킥·미국장 등)는 항상 보임.
+  var DROP_MK = /오늘 할 일|지금 자산 배분|오늘의 판단|새 규칙 오늘|그날 샀다면|지난 시황 검색|앞으로의 경우의 수|최근 흐름|규칙 발동 체크|어제 예측|다가오는 일정|이러면 틀린 것|시황 맞힌 비율|시나리오별 내 대응표|리포트대로 굴렸다면|금리 한 장 지도|공격 되감기|밤사이 가장 크게 움직인/;
   var KEEP = {
     market: /오늘 할 일|자산 배분|오늘의 판단/,
     whale:  /TOP 10|오늘의 신호|함께 든 종목/,
@@ -60,9 +61,15 @@
     var d = null;
     if (cur === "sector"){ groupScan(body, cards); return; }
     [].forEach.call(cards, function(c){
+      if (cur === "market" && c.dataset.xs === "keep") delete c.dataset.xs;   // ✂️ 12/28 시황은 제목이 늦게 채워지는 칸이 있어 매번 다시 봄(30칸쯤 · 가벼움)
       if (c.dataset.xs || c.id === "xs-more" || c.closest("#xs-more")) return;
       if (c.parentElement && c.parentElement.closest(".card")) { c.dataset.xs = "in"; return; }   // 카드 안의 카드는 그대로
       var ti = titleOf(c);
+      /* ✂️ 12/28 비우기 3 — 🌐 시황 「더 보기」 서랍 없앰(사용자 「네 추천대로 진행」): 겹치는 칸·채점/되감기·연구용 18칸은 안 그리고(trim-x), 나머지는 서랍 없이 본문에 접힌 한 줄로 */
+      if (cur === "market"){   // 제목은 「처음엔 접어 두기」(calm.js)가 h3 를 .cz-h 안으로 옮긴 뒤에도 읽히게 · 제목이 아직 없으면 다음 번에 다시 봄
+        var hx = c.querySelector(":scope > h3, :scope > summary, :scope > .cz-h"), tx = ti ? ti.t : (hx ? hx.textContent : "");
+        if (tx && DROP_MK.test(tx)){ c.dataset.xs = "gone"; c.classList.add("trim-x"); }
+        return; }
       if (!ti || re.test(ti.t)){ c.dataset.xs = "keep"; return; }
       c.dataset.xs = "hide"; c.classList.add("xs-hid");
       d = d || drawer(body);

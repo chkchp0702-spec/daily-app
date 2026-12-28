@@ -1820,7 +1820,7 @@ __bk(72);
   }
 
   /* ── ⑥ 쉬운 화면: 카드 5개 상한 · 첫 카드 열기 ── */
-  var NOCAP = {home: 1, divc: 1, prop: 1, luck: 1, saju: 1, tarot: 1, lotto: 1, onepager: 1, alarm: 1, idea: 1};
+  var NOCAP = {market: 1 /* ✂️ 12/28 시황은 칸을 줄여서 「＋n개 더 보기」 없이 다 보임 */, home: 1, divc: 1, prop: 1, luck: 1, saju: 1, tarot: 1, lotto: 1, onepager: 1, alarm: 1, idea: 1};
   var CAP = 5, MORE = {};
   try { MORE = JSON.parse(sessionStorage.getItem("ezcapmore") || "{}") || {}; } catch(x) {}
   function blocks(root){

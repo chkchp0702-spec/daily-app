@@ -54,10 +54,13 @@
     bar.dataset.sig = sig;
     var seen = {};
     // 10/15: 칩은 안쪽 스크롤 칸(.mk-tsc)에 — 오른쪽 「📖 전체 펼치기」가 칩을 덮지 않게
-    bar.innerHTML = '<div class="mk-tsc">' + secs.map(function(s, i){ var l = label(s); if (seen[l]) return ""; seen[l] = 1;
+    var pdfB = [].filter.call(body.querySelectorAll("button.fold"), function(x){ return /전체 리포트 PDF/.test(x.textContent); })[0];   /* ✂️ 12/28 가장 많이 누르는 전체 리포트 PDF 를 맨 앞 칩으로 */
+    bar.innerHTML = '<div class="mk-tsc">' + (pdfB ? '<button data-pdf="1">📄 리포트 PDF</button>' : '') + secs.map(function(s, i){ var l = label(s); if (seen[l]) return ""; seen[l] = 1;
       if (!s.id) s.id = "mkt" + i; return '<button data-j="' + e(s.id) + '">' + e(l) + '</button>'; }).join("") + '</div>';
     var sc = bar.querySelector(".mk-tsc");
     [].forEach.call(sc.querySelectorAll("button"), function(bt){ bt.onclick = function(){
+      if (bt.dataset.pdf){ var pb = [].filter.call(document.querySelectorAll("#body button.fold"), function(x){ return /전체 리포트 PDF/.test(x.textContent); })[0];
+        if (pb){ window.scrollTo({top: Math.max(0, pb.getBoundingClientRect().top + window.scrollY - (hh() + bar.offsetHeight + 8)), behavior: "smooth"}); pb.click(); } return; }
       var el = document.getElementById(bt.dataset.j); if (!el) return;
       if (window.unclamp) try { unclamp(el.querySelector(".xs-clamp") || el); } catch(x) {}
       [].forEach.call(sc.children, function(x){ x.classList.toggle("on", x === bt); }); sc.scrollLeft = bt.offsetLeft - sc.offsetLeft - 60;

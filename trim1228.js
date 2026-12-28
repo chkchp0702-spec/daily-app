@@ -21,6 +21,6 @@
   if (document.readyState === "complete") setTimeout(fix, 0); else window.addEventListener("load", function(){ setTimeout(fix, 0); });
   var GONE = ["povoice", "poconc", "potl", "poviews", "popeers", "poct", "podt", "ldsec", "xrsec", "drsec", "potm"];
   var css = GONE.map(function(i){ return "#" + i + ",.fold-jump [data-j=" + i + "]"; }).join(",") +
-    ",#pobody .po-inf,#pobody .po-vw,#pobody #potl + .sec,#pobody .fold-jump [data-ldj]{display:none!important}";
+    ",.trim-x,#pobody .po-inf,#pobody .po-vw,#pobody #potl + .sec,#pobody .fold-jump [data-ldj]{display:none!important}";
   var st = document.createElement("style"); st.id = "trim1228"; st.textContent = css; document.head.appendChild(st);
 })();

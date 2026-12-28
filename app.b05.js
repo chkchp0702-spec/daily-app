@@ -1,6 +1,6 @@
 /* 📦 app.b05.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 5/10 (vvfix.js … ux1022.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(5,35,["vvfix.js", "clamp.js", "ticker.js", "ux1013.js", "story.js", "ux1014.js", "ux1014b.js", "ux1014c.js", "ux1015.js", "ux1015b.js", "ux1015c.js", "ux1019.js", "ux1019b.js", "port_design.js", "twin.js", "threeway.js", "tidy.js", "smooth.js", "calm.js", "ux1022.js"],[4, 54, 135, 197, 426, 494, 653, 801, 973, 1115, 1362, 1502, 1722, 1808, 2577, 2700, 2827, 2961, 3110, 3337]);
+__bs(5,35,["vvfix.js", "clamp.js", "ticker.js", "ux1013.js", "story.js", "ux1014.js", "ux1014b.js", "ux1014c.js", "ux1015.js", "ux1015b.js", "ux1015c.js", "ux1019.js", "ux1019b.js", "port_design.js", "twin.js", "threeway.js", "tidy.js", "smooth.js", "calm.js", "ux1022.js"],[4, 54, 135, 197, 429, 497, 656, 804, 976, 1118, 1365, 1505, 1725, 1811, 2580, 2703, 2830, 2964, 3113, 3340]);
 /* ======== vvfix.js ======== */
 /* 📱 11/02 사용자 「밑에 메뉴 화면이 왜 고정 안 되고 떠 있니」
    iOS 26 사파리·홈 화면 앱 버그: 글자 칸(검색·제안서 입력 등)에서 키보드를 열었다 닫으면 visualViewport.offsetTop 이 0으로 안 돌아와
@@ -251,10 +251,13 @@ __bk(37);
     bar.dataset.sig = sig;
     var seen = {};
     // 10/15: 칩은 안쪽 스크롤 칸(.mk-tsc)에 — 오른쪽 「📖 전체 펼치기」가 칩을 덮지 않게
-    bar.innerHTML = '<div class="mk-tsc">' + secs.map(function(s, i){ var l = label(s); if (seen[l]) return ""; seen[l] = 1;
+    var pdfB = [].filter.call(body.querySelectorAll("button.fold"), function(x){ return /전체 리포트 PDF/.test(x.textContent); })[0];   /* ✂️ 12/28 가장 많이 누르는 전체 리포트 PDF 를 맨 앞 칩으로 */
+    bar.innerHTML = '<div class="mk-tsc">' + (pdfB ? '<button data-pdf="1">📄 리포트 PDF</button>' : '') + secs.map(function(s, i){ var l = label(s); if (seen[l]) return ""; seen[l] = 1;
       if (!s.id) s.id = "mkt" + i; return '<button data-j="' + e(s.id) + '">' + e(l) + '</button>'; }).join("") + '</div>';
     var sc = bar.querySelector(".mk-tsc");
     [].forEach.call(sc.querySelectorAll("button"), function(bt){ bt.onclick = function(){
+      if (bt.dataset.pdf){ var pb = [].filter.call(document.querySelectorAll("#body button.fold"), function(x){ return /전체 리포트 PDF/.test(x.textContent); })[0];
+        if (pb){ window.scrollTo({top: Math.max(0, pb.getBoundingClientRect().top + window.scrollY - (hh() + bar.offsetHeight + 8)), behavior: "smooth"}); pb.click(); } return; }
       var el = document.getElementById(bt.dataset.j); if (!el) return;
       if (window.unclamp) try { unclamp(el.querySelector(".xs-clamp") || el); } catch(x) {}
       [].forEach.call(sc.children, function(x){ x.classList.toggle("on", x === bt); }); sc.scrollLeft = bt.offsetLeft - sc.offsetLeft - 60;
