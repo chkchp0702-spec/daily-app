@@ -134,6 +134,22 @@ AUTO_W = {}
 ERRS = []
 
 
+
+def next_open(mk, today):
+    """🩹 12/28 14시: 화면 「M/D · 오를 확률」 날짜 — 영업일(BDay)만 보면 성탄 휴장 뒤에도 12/25 로 찍힘.
+    그 나라 공휴일·주말을 건너뛴 다음 거래일(표시용만 · 계절성 칸의 요일 계산은 그대로)."""
+    nd = today + pd.Timedelta(days=1)
+    try:
+        import holidays as _hol
+        hd = _hol.financial_holidays({"KR": "XKRX", "JP": "JPX", "CN": "XSHG", "HK": "XHKG", "US": "NYSE"}.get(mk, "NYSE"), years=[nd.year, nd.year + 1])
+    except Exception:
+        hd = {}
+    for _ in range(15):
+        if nd.dayofweek < 5 and nd.date() not in hd:
+            break
+        nd = nd + pd.Timedelta(days=1)
+    return nd.strftime("%Y-%m-%d")
+
 def get(url, timeout=30):
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8"))
@@ -954,7 +970,7 @@ def market(mk, H, brain, events, G=None, ext=None, breadth=None):
     return {"mk": mk, "name": cfg["name"], "flag": cfg["flag"], "ixn": ixn, "base_date": base_date, "open_now": open_now, "filled": PATCHED.get(mk), "intra_chg": INTRA_CHG[0], "ic": IC[0],
             "last": r2(last["c"]), "chg": r2(last["r"] * 100), "p1": r2(p1, 3), "p5": r2(p5, 3), "tone1": tone1, "tone5": tone5,
             "band1": band1, "band5": band5, "m5": r2(m5), "widen": widen, "state": state, "methods": M,
-            "next_day": nxt.strftime("%Y-%m-%d"), "n_hist": int(len(d)),
+            "next_day": next_open(mk, today), "n_hist": int(len(d)),
             "pb1": r2(pb1, 3), "pb5": r2(pb5, 3), "e1": r2((p1 - pb1) * 100, 1), "e5": r2((p5 - pb5) * 100, 1),
             "votes": votes, "agree": r2(agree * 100, 0), "strength": strength, "tail": tail, "sig_now": r2(s1), "sig_norm": r2(sn1),
             "comb": INFO, "research": research}
