@@ -1053,7 +1053,10 @@ def score(hist, H, res, vol=None):
             d0_ = str(after.index[0].date())
             if x.get("d1") and d0_ > x["d1"]:
                 frz = True
-            elif x.get("r1") is None and after.index[0] > pd.Timestamp(x["base_date"]) + pd.offsets.BDay(1) and len(after) < 2:
+            # 🩹 12/28 16시: 「다음 영업일」을 거래소 휴장표로 셈(next_open) — 전엔 BDay 만 봐서 성탄 휴장(12/25) 뒤 12/28 봉을
+            #   「빠진 봉」으로 오해해 한국·홍콩·미국 12/24 행 채점이 하루 늦어졌음(12/29 봉까지 기다림). 휴장표를 못 읽으면 예전처럼 BDay.
+            elif x.get("r1") is None and after.index[0] > max(pd.Timestamp(x["base_date"]) + pd.offsets.BDay(1),
+                                                              pd.Timestamp(next_open(x["mk"], pd.Timestamp(x["base_date"])))) and len(after) < 2:
                 frz = True
         if len(after) >= 1 and not frz:
             x["d1"] = str(after.index[0].date())
