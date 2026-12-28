@@ -273,8 +273,22 @@ def patch_live(H):
             #   live 의 「지금 값 ÷ (1+등락률)」 = 어제 종가 → 빠진 어제 봉을 채움 (오늘 장중 봉은 그대로 두고 prob 이 장중 닻으로 씀)
             pc = float(ix["last"]) / (1 + float(ix["chg"]) / 100)
             pd_ = (pd.Timestamp(d) - pd.offsets.BDay(1))
+            # 🩹 12/28 12시: 영업일(BDay)만 보고 휴장일을 몰라서 12/28 장중에 한국·홍콩 12/25(성탄 휴장) 봉을 live 어제 종가(= 12/24 종가)로
+            #   만들어 넣음 → 12/24 기준 아침판 행이 −0.00% 로 채점돼 「틀림」 2건이 됨. 그 나라 공휴일은 건너뛰고,
+            #   채울 값이 마지막 봉 종가와 사실상 같으면(0.01% 안) 어제가 휴장이었던 것으로 보고 채우지 않음.
+            try:
+                import holidays as _hol
+                _hd = _hol.country_holidays({"KR": "KR", "JP": "JP", "CN": "CN", "HK": "HK", "US": "US"}[mk], years=[pd_.year - 1, pd_.year])
+            except Exception:
+                _hd = {}
+            for _ in range(10):
+                if pd_.dayofweek < 5 and pd_.date() not in _hd:
+                    break
+                pd_ = pd_ - pd.Timedelta(days=1)
             bars = set(px.index.strftime("%Y-%m-%d"))
-            if pd_.strftime("%Y-%m-%d") not in bars and pd_ > px[px.index < pd.Timestamp(d)].index[-1]:
+            _prev = px[px.index < pd.Timestamp(d)]
+            _same = len(_prev) and abs(pc / float(_prev["Close"].iloc[-1]) - 1) < 1e-4
+            if pd_.strftime("%Y-%m-%d") not in bars and pd_ > _prev.index[-1] and not _same:
                 H[cfg["ix"]] = pd.concat([px, pd.DataFrame({"Open": [pc], "Close": [pc]}, index=[pd_])]).sort_index()
                 PATCHED[mk] = pd_.strftime("%Y-%m-%d")
                 print(f"📅 {mk} 장중 — 빠진 어제 봉 채움: {pd_.date()} {pc:.2f} (live 지금 {ix['last']} · {ix['chg']:+.2f}%)")
