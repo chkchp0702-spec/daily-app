@@ -1659,7 +1659,7 @@ __bk(45);
     var one = th ? th.t : (B && B.summary ? String(B.summary).split(/ — |\. /)[0] : "");
     if (one.length > 60) one = one.slice(0, 58) + "…";
     var nowH = safeNow(P, L, LV, lv), look = nowH || focusBlock(LV.HF);
-    return '<section class="card pl ' + w1.c + '" data-goto="prob" role="button">' +
+    return '<section class="card pl ' + w1.c + '" data-goto="sigall" role="button">' +
       '<div class="pl-top"><span class="pl-ic">🎲</span><div class="pl-h"><small>오늘 한 줄 · ' + e(lv ? lv.t : (P.t || "")) + stale + '</small><div class="pl-head">' + head + '</div></div><span class="pl-go">자세히 ›</span></div>' +
       (reg || one ? '<div class="pl-one">' + (reg ? '<span class="pl-reg">' + e(reg) + '</span>' : '') + e(one) + '</div>' : '') +
       look +

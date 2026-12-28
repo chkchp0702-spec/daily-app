@@ -256,8 +256,16 @@ def main():
     if ref_d:
         # 🔧 12/21: 기준일 바로 앞 「거래일(평일)」보다 옛 근거만 묵음 — 월요일에 금요일 종가 근거를 묵음으로 잡던 주말 가짜 경보 · 달·해 넘김도 날짜로 비교
         ref = dt.date(int(ref_d[:4]), int(ref_d[5:7]), int(ref_d[8:10]))
+        # 🔧 12/28 자가 업그레이드: 주말뿐 아니라 한국 거래소 휴장일도 건너뜀 — 성탄 휴장(12/25 금) 뒤 월요일에 12/24(바로 앞 거래일) 근거를 묵음으로 잡던 가짜 경보
+        #    holidays 패키지가 있으면 XKRX 휴장표, 없으면 양력 고정 휴장일만(음력·대체휴일은 빠짐 → 경보가 덜 나는 쪽)
+        try:
+            import holidays as _hol
+            _kh = _hol.financial_holidays("XKRX", years=[ref.year - 1, ref.year])
+            _closed = lambda d: d in _kh
+        except Exception:
+            _closed = lambda d: (d.month, d.day) in {(1, 1), (3, 1), (5, 1), (5, 5), (6, 6), (8, 15), (10, 3), (10, 9), (12, 25), (12, 31)}
         prev = ref - dt.timedelta(days=1)
-        while prev.weekday() >= 5:
+        while prev.weekday() >= 5 or _closed(prev):
             prev -= dt.timedelta(days=1)
 
         def _d(a, b):

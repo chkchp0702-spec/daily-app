@@ -955,7 +955,7 @@
         '<div>① 현금 = 국면 「' + e(R.quad || "") + '」 → <b>' + R.cash + '%</b>' + (cashN ? ' <span class="mut">(리포트 ' + P0[cashN] + '%)</span>' : '') + '</div>' +
         '<div>② 🐋 고래 바스켓 <b>' + Math.round((R.whale_sleeve || 0) * 100) + '%</b> <span class="mut">(전 6%)</span> · 돌파 ' + Math.round(((K.rules || {}).sleeve || 0) * 100) + '%</div>' +
         '<div class="mut">③ 강한 칸 기울이기 · ④ 추세 브레이크는 2008년~ 검증에서 효과가 없어 꺼 둠 · 📊 실적 갭은 그림자 채점부터</div>' +
-        '<div class="po-rl" data-goto="score~scrbt">검증 결과 보기 ›</div></div>';
+        '</div>';   /* ✂️ 12/28 자가 업그레이드: 비우기로 없어진 탭(#score·#prob)·숨긴 칸(poct·poconc)으로 가던 단추 → 있는 곳으로 */
     }
     // 🛑 10/22 신호별 손실 한도 — 정상이면 아무것도 안 보임, 걸렸을 때만 작은 꼬리표
     var GN = (K.guard || {}).now || {}, GR = (K.guard || {}).rule || {};

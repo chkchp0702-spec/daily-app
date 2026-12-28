@@ -1119,7 +1119,7 @@ __bk(28);
         '<div>① 현금 = 국면 「' + e(R.quad || "") + '」 → <b>' + R.cash + '%</b>' + (cashN ? ' <span class="mut">(리포트 ' + P0[cashN] + '%)</span>' : '') + '</div>' +
         '<div>② 🐋 고래 바스켓 <b>' + Math.round((R.whale_sleeve || 0) * 100) + '%</b> <span class="mut">(전 6%)</span> · 돌파 ' + Math.round(((K.rules || {}).sleeve || 0) * 100) + '%</div>' +
         '<div class="mut">③ 강한 칸 기울이기 · ④ 추세 브레이크는 2008년~ 검증에서 효과가 없어 꺼 둠 · 📊 실적 갭은 그림자 채점부터</div>' +
-        '<div class="po-rl" data-goto="score~scrbt">검증 결과 보기 ›</div></div>';
+        '</div>';   /* ✂️ 12/28 자가 업그레이드: 비우기로 없어진 탭(#score·#prob)·숨긴 칸(poct·poconc)으로 가던 단추 → 있는 곳으로 */
     }
     // 🛑 10/22 신호별 손실 한도 — 정상이면 아무것도 안 보임, 걸렸을 때만 작은 꼬리표
     var GN = (K.guard || {}).now || {}, GR = (K.guard || {}).rule || {};
@@ -2057,7 +2057,7 @@ __bk(32);
     C.port = card("port~pohero", "💼", "내 포트", md(P.start) + "부터 · " + md(P.asof) + " 미국 종가",
       '<div class="hm-big"><div data-goto="port~pohero"><small>기본</small><b class="' + cls(P.base) + '" data-num="' + P.base + '" data-k="base">' + sg(P.base, 1) + '</b></div>' +
         '<div data-goto="port~pokick"><small>공격(킥)</small><b class="' + cls(P.kick) + '" data-num="' + P.kick + '" data-k="kick">' + sg(P.kick, 1) + '</b></div>' +
-        (P.conc != null ? '<div data-goto="port~poconc"><small>집중</small><b class="' + cls(P.conc) + '" data-num="' + P.conc + '" data-k="conc">' + sg(P.conc, 1) + '</b></div>' : '') + '</div>' +
+        (P.conc != null ? '<div data-goto="port~pohero"><small>집중</small><b class="' + cls(P.conc) + '" data-num="' + P.conc + '" data-k="conc">' + sg(P.conc, 1) + '</b></div>' : '') + '</div>' +
       '<div class="hm-l">S&amp;P500 <b class="' + cls(P.spy) + '">' + sg(P.spy, 1) + '</b> · <a data-goto="port~pocmp" class="hm-nw">시장 ' + P.n_bench + '곳 중 <b>' + P.beat_kick + '</b>곳 앞섬 <small>(공격)</small> ›</a></div>' +
       '<div class="hm-sp">' + spark + '</div>' +
       (P.change ? '<div class="hm-alert" data-goto="port~pofollow">🔁 ' + md(P.change.date) + ' 비중·상품 바뀜 — <b>따라하기에서 맞추기 ›</b></div>' : '') + kickLine, "포트");
@@ -2072,12 +2072,12 @@ __bk(32);
     var bnAge = Bn.at ? Math.round((Date.now() - Date.parse(String(Bn.at).replace(" ", "T") + ":00+09:00")) / 60000) : null;
     if (Bn.summary) C.brain = card("feed~fdbrain", "🧠", "지금 생각", (Bn.regime || "") + " · " + md(Bn.at) + " " + String(Bn.at || "").slice(11, 16) + (bnAge != null && bnAge >= 0 ? (bnAge < 60 ? " · " + bnAge + "분 전" : ' · <b class="dn">⏳ ' + (bnAge < 120 ? bnAge + "분" : Math.round(bnAge / 60) + "시간") + ' 전 생각</b>') : ""),
       (bnAge != null && bnAge >= 60 ? '<div class="hm-l" id="hmbrlive"><small class="mut">그 뒤 시장 불러오는 중…</small></div>' : '') +
-      '<div class="hm-l">' + e(Bn.summary) + '</div>' + ((Bn.ideas || []).length ? '<div class="hm-chips">' + Bn.ideas.map(function(x){ var t = typeof x === "string" ? x : ((x["칸"] || x.box || "") + " " + (x["제안"] || x.idea || "")); return t.trim() ? '<span class="hm-chip" data-goto="port~poct">💡 ' + e(t) + '</span>' : ''; }).join("") + '</div>' : ''), "피드");
+      '<div class="hm-l">' + e(Bn.summary) + '</div>' + ((Bn.ideas || []).length ? '<div class="hm-chips">' + Bn.ideas.map(function(x){ var t = typeof x === "string" ? x : ((x["칸"] || x.box || "") + " " + (x["제안"] || x.idea || "")); return t.trim() ? '<span class="hm-chip" data-goto="feed~fdbrain">💡 ' + e(t) + '</span>' : ''; }).join("") + '</div>' : ''), "피드");
     // 📊 성적
-    C.score = card("score", "📊", "성적 한 줄", "무엇이 이기고 지나",
+    C.score = card("port~pohero", "📊", "성적 한 줄", "무엇이 이기고 지나",
       '<div class="hm-l">' + ((S.good || []).length ? '✅ ' + e(S.good.join(" · ")) : '') + ((S.bad || []).length ? '<br>❌ ' + e(S.bad.join(" · ")) : '') + (!(S.good || []).length && !(S.bad || []).length ? '표본이 쌓이는 중' : '') + '</div>', "성적표");
     h += (C.port || "") + chgH + (wkH || "") +
-      '<div class="hm-more"><a data-goto="sector">🧭 나침반</a><a data-goto="sigmore">🗂 예고 채점·두뇌 논지</a><a data-goto="score">📊 성적표</a><a data-goto="feed~fdbrain">🧠 지금 생각</a><a data-gloss="1">📖 용어 풀이</a></div>';
+      '<div class="hm-more"><a data-goto="sector">🧭 나침반</a><a data-goto="sigmore">🗂 예고 채점·두뇌 논지</a><a data-goto="feed~fdbrain">🧠 지금 생각</a><a data-gloss="1">📖 용어 풀이</a></div>';
     b.innerHTML = h;
     HSH = H;
     if (document.getElementById("hmbrlive")) getJSON("archive/x/live_kr.json?" + Math.floor(Date.now() / 120000), {ttl: 120000}).then(function(L){
@@ -2202,7 +2202,7 @@ __bk(32);
     var b = document.getElementById("scbody"); if (!b) return;
     /* 🎲 10/21: 홈 첫 카드의 「아직 동전보다 못함」 경고·적중률은 여기로 (전면엔 말로만) */
     var d1 = PB && PB.score && PB.score.all && PB.score.all.d1 || {}, okN = d1.n ? Math.round(d1.hit / 100 * d1.n) : 0, proven = (d1.n || 0) >= 20 && (d1.hit || 0) >= 55;
-    var pcard = d1.n ? '<section class="card sc-c" data-goto="prob"><div class="sc-h"><span class="hm-i">🎲</span><div><b>시장확률 — 다음 날 방향</b><small>홈 「오늘 한 줄」이 얼마나 맞나 · 5개 시장 합산</small></div>' +
+    var pcard = d1.n ? '<section class="card sc-c" data-goto="sigall"><div class="sc-h"><span class="hm-i">🎲</span><div><b>시장확률 — 다음 날 방향</b><small>홈 「오늘 한 줄」이 얼마나 맞나 · 5개 시장 합산</small></div>' +
       '<div class="sc-rate ' + (d1.hit >= 55 ? "up" : d1.hit < 45 ? "dn" : "") + '">' + Math.round(d1.hit) + '%<small>맞음</small></div><span class="hm-go">보기 ›</span></div>' + bar(okN, d1.n - okN) +
       '<p class="note">' + d1.n + '번 중 ' + okN + '번 맞음. ' + (proven ? '20번 넘게 채점해 55%를 넘어서, 홈에서 「세게」 말해요.' : '<b>아직 동전보다 확실히 낫지 않아요</b> — 20번 넘게 채점해 55%를 넘기 전까지 홈에서는 「약간 오를 쪽」처럼 약하게만 말해요. 이 숫자로 사고팔지 마세요.') + '</p></section>' : '';
     /* 📊 10/31 B9 「번 돈÷잃은 돈 1.6 (비용 뺀 36건)」 글자 벽 → 막대 그림 — 가운데 선 = 본전(1배), 오른쪽 초록 = 버는 쪽, 왼쪽 빨강 = 잃는 쪽 */
@@ -2230,7 +2230,7 @@ __bk(32);
         return '<tr><td>' + e(x.k) + '<small>' + (x.n || 0) + '건 ' + sg(x.avg) + '</small></td>' + ["09시", "10시", "11~12시", "13시 이후"].map(function(s){ var c = (x.slots || {})[s] || {};
           return '<td><b class="st-' + e(c.st) + '">' + e({"강함": "⭐", "켬": "켬", "관찰": "👀", "닫힘": "닫힘"}[c.st] || "–") + '</b><small>' + (c.n ? c.n + "건 " + sg(c.avg, 1) : "") + '</small></td>'; }).join("") + '</tr>'; }).join("") + '</table>';
       if (r.k === "picks" && r.rows) body += r.rows.map(function(x){ return '<div class="sc-li">' + e(x.name) + ' · ' + e((x.picks || []).join("·")) + (x.edge != null ? ' <b class="' + cls(x.edge) + '">' + (x.edge >= 0 ? "앞섬 " : "뒤짐 ") + sg(x.edge, 1).replace("%", "p") + '</b>' : ' <span class="mut">채점 대기</span>') + '</div>'; }).join("");
-      var GO = {report: "market", bets: "feed~fdbrain", kick: "port~pokick", picks: "port~poct", focus: "market~mkfo", port: "port~pocmp", whale: "port~pokick"}[r.k];
+      var GO = {report: "market", bets: "feed~fdbrain", kick: "port~pokick", picks: "port~pocmp", focus: "market~mkfo", port: "port~pocmp", whale: "port~pokick"}[r.k];
       h += '<section class="card sc-c"' + (GO ? ' data-goto="' + GO + '"' : '') + '>' + top.replace('</div></div>', '</div><span class="hm-go">보기 ›</span></div>') + body + '</section>';
     });
     b.innerHTML = h + '<div id="scrbt"></div>';
