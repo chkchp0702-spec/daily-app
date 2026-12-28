@@ -45,9 +45,15 @@ def num(v):
 
 # ---------- 시황 ----------
 def market():
+    try:   # 📰 12/28 Claude 가 새 틀로 직접 만들어 올린 판은 서버 것으로 덮어쓰지 않음 (archive/market/_local_keep.json)
+        KEEP = set(json.load(open(os.path.join(ARC, "market", "_local_keep.json"), encoding="utf-8")).get("days") or [])
+    except Exception:
+        KEEP = set()
     for folder in glob.glob(src("market-strategy-report", "reports", "*")):
         day = os.path.basename(folder)
         if not DATE_RE.match(day):
+            continue
+        if day in KEEP:
             continue
         for f in os.listdir(folder):
             if f.endswith((".pdf", ".txt")):
