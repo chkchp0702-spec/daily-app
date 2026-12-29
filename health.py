@@ -207,7 +207,7 @@ def app_checks():
         # 10/21: 홈 첫 화면 정리(673f9cd 「🧹 홈 더 줄임」)로 킥·성적표·종목 칸 모양이 바뀜 → 새 칸으로
         for start, sel, want in [("home", '#hmbody [data-goto="port~pokick"]', ("port", "pokick")),   # ✂️ 12/28 성적표 화면 뺌 — 성적표 클릭 검사 2개도 뺌
                                  ("home", '#hmbody [data-op]', ("onepager", None)),
-                                 ("home", '#bnav button[data-g="prod"]', (("bond", "fund", "els", "divc"), None)), ("market", '#tabs .tab[data-k="sector"]', ("sector", None)), ("home", '.hm-big [data-goto="port~poconc"]', ("port", "poconc"))]:
+                                 ("home", '#bnav button[data-g="prod"]', (("bond", "fund", "els", "divc"), None)), ("market", '#tabs .tab[data-k="sector"]', ("sector", None)), ("home", '.hm-big [data-goto="port~pohero"]', ("port", None))]:   # 🔧 12/29: 12/28 비우기로 집중 숫자 → port~pohero(숨긴 poconc 칸 없음)
             pg = ctx.new_page(); pg.on("dialog", lambda d: d.dismiss())
             try:
                 pg.goto(APP + "?h=" + str(int(time.time())) + "#" + start, wait_until="domcontentloaded", timeout=45000)

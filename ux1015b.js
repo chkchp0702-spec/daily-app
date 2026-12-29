@@ -120,8 +120,10 @@
         [].forEach.call(sm.childNodes, function(n){ if (n.nodeType !== 3) return; var t = n.textContent.trim();
           SHORT.forEach(function(p){ if (p[0].test(t)){ sm.title = t; n.textContent = p[1]; } }); });
       }
-      var b = kv.querySelector("b"); if (!b || b.dataset.a103 === b.textContent) return;
-      b.dataset.a103 = b.textContent; b.style.fontSize = "";
+      /* 🔧 12/29 자가 업그레이드: 숨은 동안(너비 0)·다른 너비에서 맞춘 뒤 「끝났음」 표시가 남아 하이닉스 1,157,000 이 9px 넘치던 것 → 너비까지 같이 기억, 너비 0 이면 나중에 */
+      var b = kv.querySelector("b"); if (!b || !b.clientWidth) return;
+      var key = b.textContent + "|" + kv.clientWidth + "|" + (document.fonts ? document.fonts.status : ""); if (b.dataset.a103 === key) return;   // 글꼴이 늦게 들어오면 숫자가 넓어짐 → 다시 맞춤
+      b.dataset.a103 = key; b.dataset.wfs = "1"; b.style.fontSize = "";   // wfs: wow.js 「인라인 글자 한 단계 키우기」가 줄인 숫자를 다시 +1.5px 키우던 것 막음
       var fs = parseFloat(getComputedStyle(b).fontSize) || 14, n = 0;
       while (b.scrollWidth > b.clientWidth + 1 && fs > 11 && n++ < 8){ fs -= 1; b.style.fontSize = fs + "px"; }
     });
@@ -235,6 +237,9 @@
   var T = null;
   function run(){ T = null; if (window.cur !== "market") return; decorateDates(); decorateTodo(); fixNumbers(); placeNow(); }
   function kick(){ if (!T) T = setTimeout(run, 250); }
+  /* 🔧 12/29: 접힌 칸(calm.js .cz)을 펼칠 땐 글자 추가(childList)가 없어 숫자 맞추기가 안 돌았음 → 펼친 뒤 한 번 더 */
+  document.addEventListener("click", function(ev){ if (ev.target.closest && ev.target.closest(".cz-h, .sec")) setTimeout(kick, 60); }, true);
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(kick, 100); }); } catch (e) {}
   function start(){
     var main = document.getElementById("main"); if (!main){ setTimeout(start, 300); return; }
     new MutationObserver(kick).observe(main, {childList: true, subtree: true});

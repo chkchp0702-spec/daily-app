@@ -1,6 +1,6 @@
 /* 📦 app.b05.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 5/10 (vvfix.js … ux1022.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(5,35,["vvfix.js", "clamp.js", "ticker.js", "ux1013.js", "story.js", "ux1014.js", "ux1014b.js", "ux1014c.js", "ux1015.js", "ux1015b.js", "ux1015c.js", "ux1019.js", "ux1019b.js", "port_design.js", "twin.js", "threeway.js", "tidy.js", "smooth.js", "calm.js", "ux1022.js"],[4, 54, 135, 197, 429, 497, 656, 804, 976, 1118, 1365, 1505, 1725, 1811, 2580, 2703, 2830, 2964, 3113, 3340]);
+__bs(5,35,["vvfix.js", "clamp.js", "ticker.js", "ux1013.js", "story.js", "ux1014.js", "ux1014b.js", "ux1014c.js", "ux1015.js", "ux1015b.js", "ux1015c.js", "ux1019.js", "ux1019b.js", "port_design.js", "twin.js", "threeway.js", "tidy.js", "smooth.js", "calm.js", "ux1022.js"],[4, 54, 135, 197, 429, 497, 656, 804, 976, 1118, 1370, 1510, 1730, 1816, 2585, 2708, 2835, 2969, 3118, 3345]);
 /* ======== vvfix.js ======== */
 /* 📱 11/02 사용자 「밑에 메뉴 화면이 왜 고정 안 되고 떠 있니」
    iOS 26 사파리·홈 화면 앱 버그: 글자 칸(검색·제안서 입력 등)에서 키보드를 열었다 닫으면 visualViewport.offsetTop 이 0으로 안 돌아와
@@ -1238,8 +1238,10 @@ __bk(43);
         [].forEach.call(sm.childNodes, function(n){ if (n.nodeType !== 3) return; var t = n.textContent.trim();
           SHORT.forEach(function(p){ if (p[0].test(t)){ sm.title = t; n.textContent = p[1]; } }); });
       }
-      var b = kv.querySelector("b"); if (!b || b.dataset.a103 === b.textContent) return;
-      b.dataset.a103 = b.textContent; b.style.fontSize = "";
+      /* 🔧 12/29 자가 업그레이드: 숨은 동안(너비 0)·다른 너비에서 맞춘 뒤 「끝났음」 표시가 남아 하이닉스 1,157,000 이 9px 넘치던 것 → 너비까지 같이 기억, 너비 0 이면 나중에 */
+      var b = kv.querySelector("b"); if (!b || !b.clientWidth) return;
+      var key = b.textContent + "|" + kv.clientWidth + "|" + (document.fonts ? document.fonts.status : ""); if (b.dataset.a103 === key) return;   // 글꼴이 늦게 들어오면 숫자가 넓어짐 → 다시 맞춤
+      b.dataset.a103 = key; b.dataset.wfs = "1"; b.style.fontSize = "";   // wfs: wow.js 「인라인 글자 한 단계 키우기」가 줄인 숫자를 다시 +1.5px 키우던 것 막음
       var fs = parseFloat(getComputedStyle(b).fontSize) || 14, n = 0;
       while (b.scrollWidth > b.clientWidth + 1 && fs > 11 && n++ < 8){ fs -= 1; b.style.fontSize = fs + "px"; }
     });
@@ -1353,6 +1355,9 @@ __bk(43);
   var T = null;
   function run(){ T = null; if (window.cur !== "market") return; decorateDates(); decorateTodo(); fixNumbers(); placeNow(); }
   function kick(){ if (!T) T = setTimeout(run, 250); }
+  /* 🔧 12/29: 접힌 칸(calm.js .cz)을 펼칠 땐 글자 추가(childList)가 없어 숫자 맞추기가 안 돌았음 → 펼친 뒤 한 번 더 */
+  document.addEventListener("click", function(ev){ if (ev.target.closest && ev.target.closest(".cz-h, .sec")) setTimeout(kick, 60); }, true);
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(kick, 100); }); } catch (e) {}
   function start(){
     var main = document.getElementById("main"); if (!main){ setTimeout(start, 300); return; }
     new MutationObserver(kick).observe(main, {childList: true, subtree: true});
