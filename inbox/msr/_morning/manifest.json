@@ -1,34 +1,16 @@
 {
- "id": "20261230-0650-1",
- "at": "2026-12-30 06:50",
+ "id": "20261230-0720-2",
+ "at": "2026-12-30 07:20",
  "files": [
-  "data/2026-12-30.json",
-  "ledger/ledger.json",
-  "feeds/used.json"
+  "data/2026-12-30.json"
  ],
- "jobs": [],
- "fcbase": [
-  [
-   "^GSPC",
-   "above",
-   "7388",
-   "--days",
-   "2"
-  ],
-  [
-   "CIBR",
-   "beat",
-   "SPY",
-   "--days",
-   "3"
-  ],
-  [
-   "^KS11",
-   "above",
-   "5223.44",
-   "--days",
-   "2"
-  ]
+ "jobs": [
+  {
+   "name": "morning-build",
+   "args": {
+    "day": "data/2026-12-30.json"
+   }
+  }
  ],
- "note": "아침판 12/30 검산 · 장부 美 단계 되돌림(장중 판정 착오)"
+ "fcbase": []
 }
