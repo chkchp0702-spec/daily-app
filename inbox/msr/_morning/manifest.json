@@ -1,12 +1,16 @@
 {
- "id": "20261230-0705-3",
- "at": "2026-12-30 07:05",
+ "id": "20261230-0725-4",
+ "at": "2026-12-30 07:25",
  "files": [],
  "jobs": [
   {
-   "name": "bear-fast"
+   "name": "morning-build",
+   "args": {
+    "day": "data/2026-12-30.json",
+    "only": "force"
+   }
   }
  ],
  "fcbase": [],
- "note": "장부 되돌림(down_all) 뒤 say.json 다시 — 美 100% 표시 바로잡기"
+ "note": "say 바로잡힌 뒤 다시 만들기(13곳 표 美 100%→0%)"
 }
