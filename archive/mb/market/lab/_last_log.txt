@@ -1,20 +1,5 @@
-=== src/lab/k1229_quality.py 2026-12-29 14:51:11 KST
-CUR {'cagr': 14.04, 'mdd': -20.4, 'sharpe': 1.03, 'yrs': 10.0} F0 {'cagr': 14.04, 'mdd': -20.4, 'sharpe': 1.03, 'yrs': 10.0} 9
-SPHQ|0.5|C {'cagr': 13.95, 'mdd': -20.1, 'sharpe': 1.028, 'yrs': 10.0} 248.0 9
-SPHQ|0.5|always {'cagr': 13.99, 'mdd': -20.1, 'sharpe': 1.032, 'yrs': 10.0} 207.0 9
-SPHQ|1.0|C {'cagr': 13.74, 'mdd': -20.0, 'sharpe': 1.015, 'yrs': 10.0} 373.0 9
-SPHQ|1.0|always {'cagr': 13.94, 'mdd': -19.9, 'sharpe': 1.03, 'yrs': 10.0} 207.0 9
-RSP|0.5|C {'cagr': 13.68, 'mdd': -19.8, 'sharpe': 1.028, 'yrs': 10.0} 248.0 9
-RSP|0.5|always {'cagr': 13.58, 'mdd': -20.3, 'sharpe': 1.022, 'yrs': 10.0} 207.0 9
-RSP|1.0|C {'cagr': 13.19, 'mdd': -19.8, 'sharpe': 1.011, 'yrs': 10.0} 373.0 9
-RSP|1.0|always {'cagr': 13.11, 'mdd': -20.7, 'sharpe': 1.007, 'yrs': 10.0} 207.0 9
-QUAL|0.5|C {'cagr': 13.95, 'mdd': -21.0, 'sharpe': 1.028, 'yrs': 10.0} 248.0 9
-QUAL|0.5|always {'cagr': 13.96, 'mdd': -21.0, 'sharpe': 1.028, 'yrs': 10.0} 207.0 10
-QUAL|1.0|C {'cagr': 13.74, 'mdd': -21.9, 'sharpe': 1.017, 'yrs': 10.0} 373.0 10
-QUAL|1.0|always {'cagr': 13.88, 'mdd': -21.8, 'sharpe': 1.025, 'yrs': 10.0} 207.0 10
-MTUM|0.5|C {'cagr': 13.82, 'mdd': -21.6, 'sharpe': 0.971, 'yrs': 10.0} 248.0 10
-MTUM|0.5|always {'cagr': 13.95, 'mdd': -21.5, 'sharpe': 0.98, 'yrs': 10.0} 207.0 10
-MTUM|1.0|C {'cagr': 13.44, 'mdd': -23.6, 'sharpe': 0.899, 'yrs': 10.0} 373.0 10
-MTUM|1.0|always {'cagr': 13.81, 'mdd': -23.3, 'sharpe': 0.92, 'yrs': 10.0} 207.0 10
-S&P {'cagr': 14.5, 'mdd': -33.7, 'sharpe': 0.834, 'yrs': 10.0} | 지금 {'cagr': 14.04, 'mdd': -20.4, 'sharpe': 1.03, 'yrs': 10.0} | 고른 RSP|1.0|always {'cagr': 13.11, 'mdd': -20.7, 'sharpe': 1.007, 'yrs': 10.0} | reject shake_ok False secs 11
+=== src/lab/k1211_shelter.py 2026-12-30 01:27:11 KST
+/tmp/tmp.TvhIi1aGid/r/src/lab/k1211_shelter.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  R = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "ok": False, "steps": []}
+{"at": "2026-12-30 01:27 UTC", "ok": true, "steps": [["clone", 0, "dating files:  97% (201/207)\nUpdating files:  98% (203/207)\nUpdating files:  99% (205/207)\nUpdating files: 100% (207/207)\nUpdating files: 100% (207/207), done.\n"], ["sparse", 0, ""]], "free_gb": 41.6, "sha": "622cd29", "files": 1923, "mb": 109.8, "ver": "20261229a"}
 === 끝 코드=0
