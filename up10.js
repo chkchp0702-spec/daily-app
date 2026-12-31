@@ -224,6 +224,9 @@
     if (window.hmAfter) try { hmAfter(H); } catch(x) { if (window.console) console.warn("hmAfter", x); }   // 10/15 A9-1·3·4 (ux1015.js)
   }
   /* 🎯 어제 예고 → 오늘 결과 — 10/21부터 홈이 아니라 🎯 신호 › 🗂 더 보기(sigmore)에 */
+  /* 🔧 12/31 자가 업그레이드: 채점 한 줄 끝 「(focus)」 같은 서버 자료 이름이 그대로 보이던 것(건강검진 「#sigmore 영어 내부 이름 그대로: focus」) → 한글 출처로, 모르는 이름은 뺌 */
+  var SRC_KO = {focus: "집중", trend: "추세", whale: "고래", cup: "컵", gap: "갭", prob: "확률", accum: "매집", lead: "선행", flow: "수급", say: "정본", bear: "바닥 점검", port: "포트"};
+  function srcKo(s){ return String(s == null ? "" : s).replace(/\s*\(([a-z][a-z0-9]*(?:_[a-z0-9]+)*)\)/g, function(m, w){ return SRC_KO[w] ? " (" + SRC_KO[w] + " 자료)" : ""; }); }
   function gradeCard(H){
     var G = H && H.grade; if (!G || !(G.items || []).length) return "";
       var ok = G.items.filter(function(x){ return x.cls === "ok"; }).length, no = G.items.filter(function(x){ return x.cls === "no"; }).length;
@@ -235,7 +238,7 @@
         G.items.map(function(x, i){ var r = GV.rows[i] || {};
           return '<div class="hm-gr ' + e(x.cls || "") + '"><span>' + e(x.mark || "·") + '</span><div><b>' + e(x.t) +
             (r.v ? ' <span class="hm-me ' + (r.r === true ? "ok" : r.r === false ? "no" : "") + '">나 ' + (r.v > 0 ? "👍" : "👎") + (r.r === true ? " ✓" : r.r === false ? " ✗" : "") + '</span>' : '') +
-            '</b>' + trail(x.tr, true) + '<small>' + e(x.x) + '</small></div></div>'; }).join("") + cum + voices(G.voices) +
+            '</b>' + trail(x.tr, true) + '<small>' + e(srcKo(x.x)) + '</small></div></div>'; }).join("") + cum + voices(G.voices) +
         ((G.next || []).length ? '<div class="hm-wn"><small>🔮 오늘의 예고 — 내일 아침 채점 · 👍👎 로 내 표도</small>' + G.next.map(function(x, i){
           return '<div class="hm-nx">' + (x.p != null ? '<span class="hm-pb" title="앱이 보는 확률 ' + Math.round(x.p * 100) + '%"><i style="width:' + Math.round(x.p * 100) + '%"></i><b>' + Math.round(x.p * 100) + '%</b></span>' : '') +
             '<span class="hm-nxt">' + e(x.t) + trail(x.tr, false) + '</span>' + (G.date ? voteBtns(G.date, i + 1) : '') + '</div>'; }).join("") + '</div>' : '') +
