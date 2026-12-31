@@ -537,9 +537,24 @@
           if (tot){ sm.unshift("🗺 " + okN + "/" + tot); rk.unshift(sx("p7p" + k, ln("🗺 " + pre + "70%가 되는 방법 — 시장·업종·종목", "", hd.join(" · "), okN + "/" + tot, ""),
             '<div class="pb-fr"><p class="pb-f2">「무엇을 고르나」로는 70%가 안 됐어요. 그래서 「얼마나 오래 드나 · 나눠 사나 · 목표에 파나 · 지수가 평균선 위일 때만 사나」를 층마다 다 재서(' + e(PL.first) + '년~ · 비용 0.3% · ' + md(PL.at) + ' 검증), 미리 정한 기준(전체 70%↑ · 앞·뒤 구간 65%↑ · 평균 +)을 넘은 것 중 가장 단순하고 짧은 방법 하나씩만 적었어요. 칩은 한 번에 사서 끝까지 들었을 때 기간별 숫자예요.</p>' + body +
             '<p class="pb-f2">시장(지수)은 실제 지수 그대로라 믿을 만하고, 업종·종목은 오늘 목록에 살아남은 종목으로 만든 숫자라 실제보다 좋게 나와요(기간이 길수록 더). 2~3년 숫자는 서로 겹치지 않는 구간이 7~10번뿐이에요. 과거에 그랬다는 뜻이지 앞으로의 약속이 아니에요.</p></div>')); } }
-        if (many && rk.length) rows.push(sx("p7m" + k, ln(o.name, "", sm.join(" · "), "", ""), '<div class="pb-sxl">' + rk.join("") + '</div>')); else rows = rows.concat(rk); });
+        if (many && rk.length) rows.push(sx("p7m" + k, ln(o.name, "", smSay(sm), "", ""), '<div class="pb-sxl">' + rk.join("") + '</div>')); else rows = rows.concat(rk); });
       if (!rows.length) return "";
       return grpH("🎯 이 시장의 솔직한 확률", at + " 검증 · 통과·미달 그대로 · 빨강 = 기준 통과 · 과거 빈도일 뿐 보장 아님") + '<div class="pb-sxl">' + rows.join("") + '</div>'; } catch(z) { return ""; } }
+  /* 🩹 12/31 사용자 「이건 대체 뭔 설명이야? 그림으로 업종을 설명한겨?」 — 시장 줄 요약이 「🗺 2/4 · 🚀 39% · 🌀 40% …」 그림+숫자뿐이라 뜻을 알 수 없었음
+     → 말로: 「70% 되는 방법 4가지 중 2가지 합격 · 가장 높은 건 센 업종 3곳 73% · 가장 낮은 건 급반전 뒤 39% · 눌러서 8가지 다 보기」 (숫자는 그대로 · 새 계산 없음) */
+  var SMN = {"🚀": "시장 급반전 뒤", "🌀": "코폭 신호 뒤", "🪂": "급락 반등", "🧺": "강한 종목 묶음", "🏭": "센 업종 3곳", "🧮": "조건 점수판", "📣": "실적 좋은 종목", "📑": "매출 크는 회사", "🎒": "추세 종목 5개"};
+  function smSay(sm){
+    var plan = "", L = [];
+    (sm || []).forEach(function(t){ var m = /^(\S+)\s+(.+)$/.exec(String(t)); if (!m) return;
+      if (m[1] === "🗺"){ var q = /^(\d+)\/(\d+)$/.exec(m[2]); plan = q ? "70% 되는 방법 " + q[2] + "가지 중 " + q[1] + "가지 합격" : ""; return; }
+      var v = parseFloat(m[2]); if (isNaN(v) || !SMN[m[1]]) return; L.push({n: SMN[m[1]], v: v, t: m[2]}); });
+    var out = []; if (plan) out.push(plan);
+    if (L.length){ var hi = L.slice().sort(function(a, b){ return b.v - a.v; })[0], lo = L.slice().sort(function(a, b){ return a.v - b.v; })[0];
+      out.push("가장 높은 건 " + hi.n + " " + hi.t);
+      if (L.length > 1 && lo !== hi) out.push("가장 낮은 건 " + lo.n + " " + lo.t); }
+    out.push("눌러서 " + (L.length + (plan ? 1 : 0)) + "가지 다 보기");
+    return e(out.join(" · "));
+  }
   function trendStkHtml(c, H, NB, sx, ln, grpH){
     var h = "";
     TMK.forEach(function(M){ if (M[3] !== c) return; var m = trM(M[0]); if (!m) return;
@@ -1094,6 +1109,7 @@
     ".pb-fc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:5px 0 4px!important}.pb-fc3 span{border-radius:9px;padding:4px 7px;font-size:13.5px;font-weight:900;white-space:nowrap;background:var(--panel)}.pb-fc3 span small{display:block;font-size:10.5px;font-weight:700;color:var(--sub)}.pb-fc3 span.up{color:var(--up,#e03131);background:rgba(224,49,49,.08)}.pb-fc3 span.dn{color:var(--down,#1971c2);background:rgba(25,113,194,.08)}@media (max-width:359px){.pb-fc3 span{padding:4px 5px;font-size:12.5px}.pb-fc3 span small{font-size:10px;letter-spacing:-.3px}}" +
     ".pb-fo{flex-wrap:nowrap!important}.pb-fo span{flex:1 1 0!important}" +
     ".pb-fn.tb .pb-fs>i,.pb-fn.tb .pb-fs>b{display:none}.pb-fn.tb .pb-fs{margin-top:2px}" +
+    ".pb-sx[data-sx^=p7m]>summary{flex-wrap:nowrap!important;align-items:center!important}.pb-sx[data-sx^=p7m]>summary>strong{display:none!important}.pb-sx[data-sx^=p7m]>summary>i{margin-left:auto}.pb-sx[data-sx^=p7m] .sx-n small{display:block;margin-top:3px;line-height:1.45}" +   /* 🩹 12/31 시장 줄: 빈 숫자 칸 빼고 ▾ 는 오른쪽 */
     ".pb-sxl{display:grid;gap:6px}.pb-sx{background:var(--panel2);border-radius:12px;min-width:0}.pb-sx>summary{display:flex;align-items:center;gap:8px;padding:9px 11px;list-style:none;cursor:pointer;min-height:44px;box-sizing:border-box}.pb-sx>summary::-webkit-details-marker{display:none}" +
     ".pb-sx .sx-n{flex:1 1 auto;min-width:0;line-height:1.25}.pb-sx .sx-n b{font-size:15px;font-weight:900;word-break:keep-all}.pb-sx .sx-n small{display:block;margin-top:1px;font-size:12px;font-weight:700;color:var(--sub);word-break:keep-all}.pb-sx .sx-n small em,.pb-sx .sx-n small .sm{font-style:normal;white-space:nowrap}.pb-sx .sx-n small b{font-weight:900}.pb-sx .sx-n small b.up{color:var(--up,#e03131)}.pb-sx .sx-n small b.dn{color:var(--down,#1971c2)}" +
     ".pb-sx .sx-m{flex:0 1 auto;font-size:12px;color:var(--sub);font-weight:700;white-space:nowrap;text-align:right}.pb-sx .sx-m b{font-weight:900}.pb-sx .sx-m b.up{color:var(--up,#e03131)}.pb-sx .sx-m b.dn{color:var(--down,#1971c2)}" +
