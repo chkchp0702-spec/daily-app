@@ -1,8 +1,8 @@
 {
- "id": "20270101-0645-1",
- "at": "2027-01-01 06:45",
- "files": [],
- "jobs": [{"name": "review", "args": {"only": "monthly"}}],
- "fcbase": [["XLE","beat","SPY","--days","5"], ["GLD","beat","SPY","--days","5"], ["^TNX","above","5.1","--days","5"], ["^GSPC","above","7239.48","--days","5"], ["^HSCE","above","7734.8","--days","5"]],
- "note": "1/1 휴장판 — 기저율 재기 + 12월 회고 골격"
+ "id": "20270101-0700-2",
+ "at": "2027-01-01 07:00",
+ "files": ["data/2027-01-01.json", "feeds/used.json"],
+ "jobs": [],
+ "fcbase": [],
+ "note": "1/1 휴장판 검산"
 }
