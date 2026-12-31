@@ -382,8 +382,17 @@
     var cpGet = function(id){ return getJSON(file("sector", id, "compass.json")); };
     var cpPrev = (M.cats.sector || []).filter(function(x){ return x.id < it.id && x.files.indexOf("compass.json") >= 0; })[0];
     var cpNote = "";
+    /* ⚡ 12/31 14차 「한 번만 그리기」 — 전엔 화면을 먼저 그린 뒤 맨 위 두 카드(⚡ 장중 시장 흐름 · 🧭 장 분위기판)가 각자 자료를 받아 늦게 끼어들어 아래 칸을 두 번 밀어냈음(묶음 머리도 그때마다 자리 옮김)
+       → 나침반 자료를 받는 동안 그 두 카드의 자료도 같이 받아 두고(같은 파일은 30초 안에 다시 안 받음) 다 오면 한 번에 그림. 1.2초 넘게 안 오면 예전처럼 먼저 그림. */
+    var cpWarm = new Promise(function(ok){ var done = false, fin = function(){ if (!done){ done = true; ok(); } };
+      try { var t5 = Math.floor(Date.now() / 300000), nul = function(){ return null; };
+        Promise.all(["kr", "jp", "cn", "hk", "us", "us_pre"].map(function(k){ return fetch("archive/x/live_" + k + ".json?" + Date.now()).then(function(r){ return r.text(); }).catch(nul); })
+          .concat([getJSON("archive/x/regime.json?r" + t5).catch(nul), getJSON("archive/x/regime_mk.json?r" + t5).catch(nul)])).then(fin, fin);
+      } catch(x) { fin(); }
+      setTimeout(fin, 1200); });
     cpGet(it.id).catch(function(){ return new Promise(function(r){ setTimeout(r, 2500); }).then(function(){ return cpGet(it.id); }); })
       .catch(function(err){ if (!cpPrev) throw err; cpNote = cpPrev.id.slice(5, 10).replace("-", "/"); return cpGet(cpPrev.id); })
+      .then(function(C){ return cpWarm.then(function(){ return C; }); })
       .then(function(C){
       if (!$("cpbox")) return;   // 🛡 11/19 받는 사이 다른 탭으로 넘어가면 칸이 없음 → null 에 innerHTML 오류(휴대폰 실사용 오류)
       var ks = ORDER.filter(function(k){ return C.markets[k]; });

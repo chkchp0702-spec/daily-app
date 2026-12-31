@@ -1,6 +1,6 @@
 /* 📦 app.b05.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 5/10 (vvfix.js … ux1022.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(5,35,["vvfix.js", "clamp.js", "ticker.js", "ux1013.js", "story.js", "ux1014.js", "ux1014b.js", "ux1014c.js", "ux1015.js", "ux1015b.js", "ux1015c.js", "ux1019.js", "ux1019b.js", "port_design.js", "twin.js", "threeway.js", "tidy.js", "smooth.js", "calm.js", "ux1022.js"],[4, 54, 135, 197, 429, 497, 656, 804, 976, 1118, 1370, 1510, 1730, 1816, 2585, 2708, 2835, 2969, 3118, 3345]);
+__bs(5,35,["vvfix.js", "clamp.js", "ticker.js", "ux1013.js", "story.js", "ux1014.js", "ux1014b.js", "ux1014c.js", "ux1015.js", "ux1015b.js", "ux1015c.js", "ux1019.js", "ux1019b.js", "port_design.js", "twin.js", "threeway.js", "tidy.js", "smooth.js", "calm.js", "ux1022.js"],[4, 54, 135, 197, 429, 497, 656, 804, 976, 1118, 1370, 1510, 1730, 1816, 2585, 2708, 2835, 2969, 3118, 3381]);
 /* ======== vvfix.js ======== */
 /* 📱 11/02 사용자 「밑에 메뉴 화면이 왜 고정 안 되고 떠 있니」
    iOS 26 사파리·홈 화면 앱 버그: 글자 칸(검색·제안서 입력 등)에서 키보드를 열었다 닫으면 visualViewport.offsetTop 이 0으로 안 돌아와
@@ -3165,16 +3165,24 @@ __bk(52);
       var p = c.parentElement && c.parentElement.closest(".card, .fold, #sheet, #xs-more, .xs-list, #pohero, #podz"); return !p;
     });
   }
-  function fold(){
+  function fold(early){
     var tab = window.cur, EZF = !!(window.__ezFold && window.__ezFold(tab)), re = KEEP[tab] || (EZF ? /^$/ : null), main = document.getElementById("main"); if (!re || !main) return;   // 🔰 11/05 쉬운 화면: 신호·상품·피드 탭도 전부 접음 (ux1105c.js)
     var cards = topCards(main, tab), seen = false;
     cards.forEach(function(c){
-      if (c.dataset.cz === "done" || c.classList.contains("xs-hid")) return;
+      if (c.dataset.cz === "done"){
+        /* ⚡ 12/31 먼저 접은 카드: 뒤늦게 제목이 다듬어졌으면(이모지 정리 등) 접힌 줄 글도 맞춤 */
+        if (!early && c.classList.contains("cz") && !(c.dataset && c.dataset.czt)){ var sp = c.querySelector(":scope > .cz-h > span"), hh = c.querySelector(":scope > h3, :scope > .hm-h b, :scope > .sc-h b, :scope > summary, :scope > .sec");
+          if (sp && hh){ var t2 = titleOf(c); if (t2 && t2 !== sp.textContent) sp.textContent = t2; }
+          if (sp && c.dataset.czk){ var k2 = tab + ":" + sp.textContent.replace(EMO, "").slice(0, 24), k1 = c.dataset.czk;      /* 쉬운 말 바꾸기(킥→공격 등) 뒤 제목으로 기억 열쇠도 맞춤 */
+            if (k2 !== k1 && k1.indexOf(tab + ":") === 0){ c.dataset.czk = k2; if (OPEN[k1]){ OPEN[k2] = 1; delete OPEN[k1]; keepOpen(); } } } }
+        return; }
+      if (c.classList.contains("xs-hid")) return;
       var t = titleOf(c);
       if (!(ALL_FOLD[tab] || EZF) && !seen && re.test(t)){ seen = true; c.dataset.cz = "done"; return; }
       if (!(ALL_FOLD[tab] || EZF) && re.test(t)){ c.dataset.cz = "done"; return; }
-      if (!t){ c.dataset.cz = "done"; return; }
-      if (c.offsetHeight < 140) return;                                     // 아직 짧은(그리는 중일 수 있는) 카드는 다음에 다시 봄
+      if (!t){ if (!early) c.dataset.cz = "done"; return; }      /* ⚡ 먼저 접기 때는 제목이 아직 안 온 카드를 「끝」으로 못 박지 않음 */
+      if (c.offsetHeight < 140) return;
+      if (early){ try { normalize(c); } catch(x) {} t = titleOf(c); if (!t) return; }      /* ⚡ 먼저 접을 때도 글 다듬기(날짜·이모지)를 그 카드만 먼저 해서 제목·기억 열쇠가 예전과 같게 */                                     // 아직 짧은(그리는 중일 수 있는) 카드는 다음에 다시 봄
       c.dataset.cz = "done"; var key = tab + ":" + t.replace(EMO, "").slice(0, 24);
       var hd = document.createElement("div"); hd.className = "cz-h"; hd.innerHTML = '<span></span><i>펼치기 ▾</i>'; hd.firstChild.textContent = t;
       var ft = document.createElement("button"); ft.className = "cz-f"; ft.textContent = "접기 ▴";
@@ -3205,7 +3213,8 @@ __bk(52);
     if (!ev.target.closest) return;
     var f = ev.target.closest(".cz-f");
     if (f){ var c1 = f.closest(".cz"); if (c1){ ev.preventDefault(); ev.stopPropagation(); czOpen(c1, false); } return; }
-    var c = ev.target.closest(".cz.cz-on"); if (!c) return;          // 접힌 카드는 어디를 눌러도 펼침(카드 이동 대신)
+    var c = ev.target.closest(".cz.cz-on"); if (!c) return;
+    if (ev.isTrusted === false && !ev.target.closest(".cz-h")) return;      /* ⚡ 12/31 앱 코드가 스스로 누른 것(나라 고르기 복원 등)은 카드를 펼치지 않고 그대로 통과 — 전엔 그때 카드가 아직 안 접혀 있어 문제없었음 */          // 접힌 카드는 어디를 눌러도 펼침(카드 이동 대신)
     ev.preventDefault(); ev.stopPropagation(); czOpen(c, true);
   }, true);
   // 알림·링크로 접힌 카드 안을 찾아가면 펼쳐서 보여 줌
@@ -3277,8 +3286,35 @@ __bk(52);
   }
   function soon(){ if (!T) T = setTimeout(pass, 260); }
   function start(){
-    var mo = new MutationObserver(function(){ if (!busy) soon(); });
+    /* ⚡ 12/31 14차 「한 번만 그리기」 — 전엔 새 카드가 펼쳐진 채 화면에 나왔다가 0.26초 뒤에야 접혀서(자료가 올 때마다 화면 높이 1,800 ↔ 26,000px 출렁임 · 시황 9번·시장 흐름 4번)
+       → 카드가 들어온 그 순간(화면에 그려지기 전)에 접기만 먼저 함. 이모지·숫자 다듬기는 예전대로 0.26초 모아서. */
+    var mo = new MutationObserver(function(ms){ if (busy) return;
+      try { var tab = window.cur, hit = false;
+        if (ls("calm") !== "off" && ALL_FOLD[tab]){      /* 전부 접는 화면(시황·시장 흐름·포트)만 — 「결론 카드는 펼쳐 둠」 화면은 제목이 쉬운 말로 바뀐 뒤에 판정해야 해서 예전대로 */
+          for (var i = 0; i < ms.length && !hit; i++){ var m = ms[i], an = m.addedNodes; if (m.type !== "childList" || !an || !an.length) continue;
+            for (var j = 0; j < an.length; j++) if (an[j].nodeType === 1 && an[j].className !== "cz-h" && an[j].className !== "cz-f"){ var tg = m.target; if (tg && tg.closest && tg.closest("#main")) { hit = true; break; } } }
+          if (hit){ busy = true; try { var mn = document.getElementById("main"); if (mn){ thinTitles(mn); fold(true); secFold(); } } catch(x) {} busy = false; }
+        }
+      } catch(x) { busy = false; }
+      soon(); });
     mo.observe(document.body, {childList: true, subtree: true, characterData: true});
+    /* ⚡ 12/31 14차 — 「더 보기」로 숨겨 둔 카드(xs-hid 등)가 다시 나타날 땐 새로 들어온 게 아니라 위 장치가 못 봄 → 펼쳐진 채 한 번 보였다 접힘.
+       아직 접기 판정을 안 받은 맨 위 카드의 class 가 바뀐 그 순간에도 접기만 먼저. */
+    /* ⚡ 12/31 그래도 남던 것(시황이 한순간 26,000px 로 펼쳐짐): 카드가 들어온 것을 위 장치가 알기 전에 화면이 한 장 그려지는 경우가 있었음
+       → 화면을 그리기 직전, 본문 높이가 바뀐 그때(ResizeObserver)에도 아직 안 접힌 카드가 있으면 접고 나서 그림. */
+    try { if (window.ResizeObserver){
+      window.addEventListener("error", function(ev){ if (ev && /ResizeObserver loop/.test(ev.message || "")) { ev.stopImmediatePropagation(); ev.preventDefault(); } }, true);   // 접으면서 높이가 다시 바뀌어 브라우저가 내는 알림(고장 아님) — 오류 기록에 안 쌓이게
+      var mn0 = document.getElementById("main");
+      if (mn0) new ResizeObserver(function(){ if (busy) return; var tab = window.cur; if (!ALL_FOLD[tab] || ls("calm") === "off") return;
+        var mn = document.getElementById("main"); if (!mn || !mn.querySelector(".card:not([data-cz]):not(.xs-hid)")) return;
+        busy = true; try { thinTitles(mn); fold(true); secFold(); } catch(x) {} busy = false; }).observe(mn0);
+    } } catch(x) {}
+    try { new MutationObserver(function(ms){ if (busy) return;
+      var tab = window.cur; if (ls("calm") === "off" || !ALL_FOLD[tab]) return;
+      for (var i = 0; i < ms.length; i++){ var t = ms[i].target;
+        if (t && t.classList && t.classList.contains("card") && !t.dataset.cz && !t.classList.contains("xs-hid") && t.closest("#main")){
+          busy = true; try { var mn = document.getElementById("main"); thinTitles(mn); fold(true); secFold(); } catch(x) {} busy = false; return; } }
+    }).observe(document.body, {attributes: true, attributeFilter: ["class"], subtree: true}); } catch(x) {}
     soon();
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();

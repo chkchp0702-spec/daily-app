@@ -519,12 +519,14 @@
   (function(){
     var tmr = 0, cap = 0, seq = 0, firstOn = false;
     function sig(m){ var s = m.scrollHeight + "|" + m.children.length, c = m.children; for (var i = 0; i < c.length && i < 6; i++) s += "|" + c[i].offsetTop + ":" + c[i].offsetHeight; return s; }
-    var NEED = {mkt: "#mk24 .mk-top", home: "#sayhero .say-head", "": "#sayhero .say-head"};      /* 처음 열 때 그 화면의 맨 위 칸이 올 때까지(늦게 끼어드는 칸) */
+    var NEED = {mkt: "#mk24 .mk-top", home: "#sayhero .say-head", "": "#sayhero .say-head", market: "#mktoc"};
+    /* ⚡ 12/31 14차 — 탭을 옮겨 올 때도: 시황은 맨 위 칩 줄(📄 리포트 PDF …)·채점 한 줄이 본문보다 늦게 끼어들어 카드를 두 번 밀어냈음 → 그 칩 줄이 올 때까지(길어야 1.5초) 가렸다 한 번에 */
+    var TABNEED = {market: "#mktoc", mkt: "#mk24 .mk-top"};      /* 13곳: 맨 위 카드가 오기 전에 아래 칸(왜 움직였나·규칙 통장)이 한순간 맨 위에 보였다 다시 가려지던 것 */      /* 처음 열 때 그 화면의 맨 위 칸이 올 때까지(늦게 끼어드는 칸) */
     function need(){ var k = (location.hash || "").slice(1).split("~")[0], q = NEED[k]; return !q || !!D.querySelector(q); }
     function ready(m){ if (!m.children.length) return false; if (m.querySelector(":scope > .wow-sk")) return false; var t = m.textContent || ""; return t.replace(/\s+/g, "").length > 12; }
     function reveal(){ clearInterval(tmr); clearTimeout(cap); tmr = 0; cap = 0; firstOn = false; var k = D.getElementById("wvsk"); if (k) k.remove(); if (!H.classList.contains("wv-mask")) return;
       H.classList.remove("wv-mask"); H.classList.add("wv-rev"); setTimeout(function(){ H.classList.remove("wv-rev"); }, 260); }
-    function mask(maxMs, first){
+    function mask(maxMs, first, sel){
       var m = D.getElementById("main"); if (!m || W.__wvNoMask) return; try { if (localStorage.getItem("wv_nomask") === "1") return; } catch(e) {} if (H.classList.contains("g1216on")) return;      // 지난 화면 먼저 보여 주는 중이면 그쪽에 맡김
       if (firstOn && !first) return;                                   // 처음 열기 가림이 도는 중이면(앱이 켜지며 스스로 화면을 옮김) 짧은 가림으로 바꾸지 않음
       if (first) { firstOn = true;                                     // 처음 열 때만: 빈 화면 대신 회색 뼈대(앱이 원래 쓰던 모양)
@@ -534,13 +536,13 @@
       cap = setTimeout(reveal, maxMs);
       tmr = setInterval(function(){ if (my !== seq) return; var s; try { s = ready(m) ? sig(m) : ""; } catch(e) { return reveal(); }
         var fly = 0; try { fly = W.__wvNet && W.__wvNet.p > 0 ? 1 : 0; } catch(e) {}      /* 받는 중인 자료가 있으면 더 기다림(index.html 맨 위 __wvNet · 그래도 정한 시간 넘으면 보여 줌) */
-        if (s && s === last && !fly && (!first || need())) { same += 35; if (same >= (first ? 210 : 140) && Date.now() - t0 >= 120) reveal(); } else { same = 0; last = s; } }, 35);
+        if (s && s === last && !fly && (sel ? !!D.querySelector(sel) : (!first || need()))) { same += 35; if (same >= (first ? 210 : 140) && Date.now() - t0 >= 120) reveal(); } else { same = 0; last = s; } }, 35);
     }
     W.__wvMask = mask;
     try { if (performance.now() < 5000 && D.readyState !== "complete") var k0 = (location.hash || "").slice(1).split("~")[0]; mask(NEED[k0] ? 3000 : 2000, true); } catch(e) {}
     var wrapped = false;
     function wrap(){ if (wrapped || typeof W.go !== "function") return; var g0 = W.go; if (g0.__wvm) return; wrapped = true;
-      var g1 = function(k){ try { var now = W.curKey ? W.curKey() : W.cur; if (!D.body.classList.contains("sheet-open") && !(k && k === now)) mask(400); } catch(e) {} return g0.apply(this, arguments); }; /* 같은 화면을 다시 누른 건 가리지 않음 */ g1.__wvm = 1; W.go = g1; }
+      var g1 = function(k){ try { var now = W.curKey ? W.curKey() : W.cur; if (!D.body.classList.contains("sheet-open") && !(k && k === now)) { if (TABNEED[k]) mask(1500, false, TABNEED[k]); else mask(400); } } catch(e) {} return g0.apply(this, arguments); }; /* 같은 화면을 다시 누른 건 가리지 않음 */ g1.__wvm = 1; W.go = g1; }
     wrap(); if (!wrapped) W.addEventListener("load", wrap);
     W.addEventListener("popstate", function(){ try { if (!D.body.classList.contains("sheet-open") && !D.querySelector("#mk24sh.on,#gsq,#gdq")) mask(400); } catch(e) {} });
     W.addEventListener("pageshow", function(e){ if (e && e.persisted) reveal(); });

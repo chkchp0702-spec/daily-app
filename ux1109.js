@@ -66,6 +66,8 @@
   function openFirst(c){
     if (c.dataset.ezf) return; c.dataset.ezf = "1";
     if (c.classList.contains("fold")) { c.classList.add("open"); return; }
+    /* ⚡ 12/31 시황·시장 흐름·포트는 11/05 결정(「처음엔 전부 닫아 두고」)대로 첫 카드도 안 엶 — 전엔 이 줄이 카드가 접히기 전에 먼저 돌아 「우연히」 안 열렸는데, 접기가 빨라지며 열리기 시작해서 못 박음 */
+    if ({market: 1, sector: 1, prob: 1, port: 1, score: 1}[cur()]) return;
     if (c.classList.contains("cz-on")){ var h = c.querySelector(":scope > .cz-h"); if (h) h.click(); else c.classList.remove("cz-on"); }
   }
   function cap(){

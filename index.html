@@ -1805,7 +1805,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261231c";
+var APPV = "20261231d";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
@@ -1892,16 +1892,16 @@ Promise.all([bootManifest(), DOMREADY]).then(function(a){
 <!-- 10/11: defer = 순서는 그대로, 화면 글을 다 읽은 뒤 실행 · 첫 화면은 DOMREADY 뒤에 그림 -->
 <!-- 📦JS -->
 <!-- 📦 JS 묶음 (tools/bundle.py) — 아래 📦list 주석 안 목록 순서대로 합쳐 약 320KB 씩 나눈 조각들. 새 .js 는 목록에 줄을 넣고 python3 tools/bundle.py (push 때 Actions 가 자동으로도 돌림) -->
-<script defer src="app.b01.js?v=acef466ea9"></script>
+<script defer src="app.b01.js?v=de0388e9b3"></script>
 <script defer src="app.b02.js?v=556383e789"></script>
-<script defer src="app.b03.js?v=ad654b2a25"></script>
-<script defer src="app.b04.js?v=7603b0b56b"></script>
-<script defer src="app.b05.js?v=dd6f326d0d"></script>
+<script defer src="app.b03.js?v=317c55f30a"></script>
+<script defer src="app.b04.js?v=e475cf5990"></script>
+<script defer src="app.b05.js?v=ae12be9e30"></script>
 <script defer src="app.b06.js?v=8477a26912"></script>
-<script defer src="app.b07.js?v=88c2e9d937"></script>
+<script defer src="app.b07.js?v=ae1fc43bc9"></script>
 <script defer src="app.b08.js?v=5a85a253e6"></script>
 <script defer src="app.b09.js?v=9a6fdc04a5"></script>
-<script defer src="app.b10.js?v=5ca0e81d8e"></script>
+<script defer src="app.b10.js?v=733f85b28b"></script>
 <!--📦list
 <script defer src="views.js?v=38"></script>
 <script defer src="ixchart.js?v=8"></script>

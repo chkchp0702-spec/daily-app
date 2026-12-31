@@ -185,6 +185,7 @@
     ".rb-mknote{margin:0 0 8px}" +
     ".rb-gc[data-gk]{cursor:pointer;border:1.5px solid transparent;transition:border-color .15s}.rb-gc.on{border-color:var(--text)}.rb-gc:active{transform:scale(.98)}" +
     ".rb-tap{font-style:normal;font-size:12.5px;color:var(--sub);font-weight:400}" +
+    ".rb-ge span{font-size:clamp(9.5px,2.9vw,11.5px)!important;letter-spacing:-.3px;white-space:nowrap}" +   /* 🩹 12/31 눈금 글자(−100 경고 · 0 · +100 좋음)가 칸보다 11px 넓어 옆으로 삐져나오던 것 */
     ".rb-x{margin:4px 0 10px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);padding:12px 12px 10px;font-size:13px;line-height:1.55}" +
     ".rb-x.rbx-in{animation:rbxIn .2s ease-out}@keyframes rbxIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}" +
     ".rbx-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-left:4px solid var(--gc);padding-left:10px}" +

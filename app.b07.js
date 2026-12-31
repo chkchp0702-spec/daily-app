@@ -1,6 +1,6 @@
 /* 📦 app.b07.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 7/10 (design.js … ux1112e.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(7,67,["design.js", "wow.js", "ux1105.js", "ux1105b.js", "bond_outlook.js", "ux1105c.js", "ux1109.js", "ux1109b.js", "ux1110.js", "ux1110b.js", "ux1112.js", "ux1111.js", "ux1112b.js", "ux1112c.js", "ux1112d.js", "ux1112e.js"],[4, 164, 491, 654, 1098, 1179, 1767, 1966, 2032, 2123, 2300, 2425, 2533, 2710, 2820, 2924]);
+__bs(7,67,["design.js", "wow.js", "ux1105.js", "ux1105b.js", "bond_outlook.js", "ux1105c.js", "ux1109.js", "ux1109b.js", "ux1110.js", "ux1110b.js", "ux1112.js", "ux1111.js", "ux1112b.js", "ux1112c.js", "ux1112d.js", "ux1112e.js"],[4, 164, 491, 654, 1098, 1179, 1767, 1968, 2034, 2125, 2302, 2427, 2535, 2712, 2822, 2926]);
 /* ======== design.js ======== */
 /* 🎨 디자인 한 벌 — 10/22 사용자 「다 진행해(D1~D8 + 다음)」 · 연구 문서: 프로젝트 「🎨 디자인 연구 (오늘 탭 중심) 2026-10-22」
    다른 작업과 안 부딪히게 **이 파일 하나**가 모양만 덮어씀(다른 파일의 내용·숫자·동작은 그대로). 맨 마지막에 읽힘.
@@ -1833,6 +1833,8 @@ __bk(72);
   function openFirst(c){
     if (c.dataset.ezf) return; c.dataset.ezf = "1";
     if (c.classList.contains("fold")) { c.classList.add("open"); return; }
+    /* ⚡ 12/31 시황·시장 흐름·포트는 11/05 결정(「처음엔 전부 닫아 두고」)대로 첫 카드도 안 엶 — 전엔 이 줄이 카드가 접히기 전에 먼저 돌아 「우연히」 안 열렸는데, 접기가 빨라지며 열리기 시작해서 못 박음 */
+    if ({market: 1, sector: 1, prob: 1, port: 1, score: 1}[cur()]) return;
     if (c.classList.contains("cz-on")){ var h = c.querySelector(":scope > .cz-h"); if (h) h.click(); else c.classList.remove("cz-on"); }
   }
   function cap(){

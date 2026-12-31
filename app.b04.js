@@ -1,6 +1,6 @@
 /* 📦 app.b04.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 4/10 (push.js … nav2.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(4,28,["push.js", "port.js", "simple.js", "pdfx.js", "honest.js", "up10.js", "nav2.js"],[4, 164, 1342, 1604, 1805, 1870, 2418]);
+__bs(4,28,["push.js", "port.js", "simple.js", "pdfx.js", "honest.js", "up10.js", "nav2.js"],[4, 164, 1342, 1607, 1808, 1873, 2421]);
 /* ======== push.js ======== */
 /* 🔔 알림 (10/9 단순화) — 이 앱을 설치한 휴대폰이 「알림 받기」만 켜고 끄면 끝.
    켜면: 알림 허락 → 웹 푸시 구독 → 구독 정보를 휴대폰에서 암호화(RSA 공개키)해서 보냄 → 서버(stock-screener 저장소의 push-relay, 6시간 이어달리기)가 신호마다 푸시.
@@ -1373,7 +1373,10 @@ __bk(29);
     {k: "brf",  ic: "☀️", t: "아침 섹터 브리핑", s: "오늘 볼 섹터 · 간밤 글로벌",
      main: /모닝 섹터 브리핑/, sub: /간밤 글로벌|전일 섹터 등락/}
   ];
-  function groupOf(t){ for (var i = 0; i < GROUPS.length; i++){ if (GROUPS[i].main.test(t)) return {g: GROUPS[i], main: true}; if (GROUPS[i].sub.test(t)) return {g: GROUPS[i], main: false}; } return null; }
+  /* ⚡ 12/31 14차 「열 때마다 같은 화면」 — 위 낱말들은 원래 말(국면 신호판·장중 나침반)인데 쉬운 말 바꾸기(easy.js)가 제목을 「장 분위기판·장중 시장 흐름」으로 바꿈.
+     전엔 이 판정이 바꾸기 전에 도느냐 뒤에 도느냐에 따라 대표 카드가 달라져, 같은 자료인데 열 때마다 카드 구성이 3가지로 나왔음 → 제목을 원래 말로 되돌려서도 맞춰 봄(어느 쪽이 먼저 돌든 같은 결과) */
+  function hit(re, t){ if (re.test(t)) return true; try { var b = window.easyBackTerms ? window.easyBackTerms(t) : t; return b !== t && re.test(b); } catch(x) { return false; } }
+  function groupOf(t){ for (var i = 0; i < GROUPS.length; i++){ if (hit(GROUPS[i].main, t)) return {g: GROUPS[i], main: true}; if (hit(GROUPS[i].sub, t)) return {g: GROUPS[i], main: false}; } return null; }
 
   function titleOf(c){
     var h = c.querySelector(":scope > h3") || c.querySelector(":scope > summary");
@@ -1480,7 +1483,7 @@ __bk(29);
       seg.parentNode.insertBefore(hh, seg);
     }
     // 묶음에 안 들어간 카드는 예전처럼 「더 보기」
-    var etc = (by.etc || {subs: []}).subs.filter(function(x){ return x.c.dataset.xs !== "keep" && !KEEP.sector.test(x.t); });
+    var etc = (by.etc || {subs: []}).subs.filter(function(x){ return x.c.dataset.xs !== "keep" && !hit(KEEP.sector, x.t); });
     if (etc.length){
       var d = drawer(body);
       etc.forEach(function(x){ if (x.c.dataset.xs === "hide") return; x.c.dataset.xs = "hide"; x.c.classList.add("xs-hid");
