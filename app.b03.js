@@ -1,6 +1,6 @@
 /* 📦 app.b03.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 3/10 (pbcard.js … feed.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(3,17,["pbcard.js", "plus2.js", "plus3.js", "plus4.js", "plus5.js", "plus6.js", "plus7.js", "plus8.js", "gsearch.js", "brain.js", "feed.js"],[4, 52, 377, 1023, 1344, 1734, 1964, 2140, 2327, 2576, 2641]);
+__bs(3,17,["pbcard.js", "plus2.js", "plus3.js", "plus4.js", "plus5.js", "plus6.js", "plus7.js", "plus8.js", "gsearch.js", "brain.js", "feed.js"],[4, 52, 378, 1024, 1348, 1738, 1968, 2144, 2331, 2580, 2645]);
 /* ======== pbcard.js ======== */
 /* ☀️ 오늘 한 장 카드 (10/28 사용자 「PB 한 장 → 오늘 한 장」으로 이름 바꿈) · 옛 이름 👔 PB 한 장 (10/28 사용자 「1·2번 내용은 장중 한 시간마다 갱신 · 알람은 그대로」)
    pbbrief.py 가 아침 1번 + 장중 매시간 쓰는 archive/x/pbbrief.json → 🏠 오늘 날씨판 바로 아래 카드. 10분마다 새 글이면 바꿔 그림.
@@ -167,7 +167,8 @@ __bk(17);
     (has ? getJSON(file("market", it.id, "data.json")).catch(function(){ return null; }) : Promise.resolve(null)).then(function(d){ if (isLatest || isWeek) schedBoard($("pms"), d); });
   }, function(it, b){
     b.innerHTML = '<div id="pmh"></div><div id="pmp"></div><div id="pmw2"></div>';
-    hitRate($("pmh")); scenarioPlan($("pmp"));
+    /* ✂️ 12/31 14차 속 정리 — 🎯 시황 맞힌 비율 · 🗺️ 시나리오별 내 대응표는 12/28 비우기에서 화면에서만 숨긴 칸 → 이제 안 만듦(되살리려면 이 줄 주석을 풀고 simple.js DROP_MK 에서 제목 빼기). 채점 기록 자체는 서버에서 계속 쌓임 */
+    // hitRate($("pmh")); scenarioPlan($("pmp"));
     if (!/WEEK|WK|MONTH/.test(it.id)) weekReview($("pmw2"), false);
   });
 
@@ -1149,6 +1150,9 @@ __bk(19);
     }).catch(function(){});
   }
   P.wrap("market", null, function(it, b){
+    /* ✂️ 12/31 14차 속 정리 — 이 네 칸(🏆 리포트대로 굴렸다면 · 🗺️ 금리 한 장 지도 · ⚡ 공격 되감기 · 그날 샀다면)은 12/28 비우기에서 화면에서만 숨겼고(simple.js DROP_MK) 그리기·자료 받기는 그대로였음
+       → 시황을 열 때마다 안 보이는 칸 약 950개를 만들고 있었음(시황 본문의 절반). 이제 아예 안 만듦. 되살리려면 아래 return 한 줄을 지우고 simple.js DROP_MK 에서 제목을 빼면 됨. */
+    return;
     b.insertAdjacentHTML("afterbegin", '<div id="p4perf"></div><div id="p4map"></div><div id="p4kick"></div><div id="p4buy"></div>');
     perfCard($("p4perf")); rateMap($("p4map")); kickCard($("p4kick")); boughtCard($("p4buy"), it);
   });

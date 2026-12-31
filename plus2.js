@@ -115,7 +115,8 @@
     (has ? getJSON(file("market", it.id, "data.json")).catch(function(){ return null; }) : Promise.resolve(null)).then(function(d){ if (isLatest || isWeek) schedBoard($("pms"), d); });
   }, function(it, b){
     b.innerHTML = '<div id="pmh"></div><div id="pmp"></div><div id="pmw2"></div>';
-    hitRate($("pmh")); scenarioPlan($("pmp"));
+    /* ✂️ 12/31 14차 속 정리 — 🎯 시황 맞힌 비율 · 🗺️ 시나리오별 내 대응표는 12/28 비우기에서 화면에서만 숨긴 칸 → 이제 안 만듦(되살리려면 이 줄 주석을 풀고 simple.js DROP_MK 에서 제목 빼기). 채점 기록 자체는 서버에서 계속 쌓임 */
+    // hitRate($("pmh")); scenarioPlan($("pmp"));
     if (!/WEEK|WK|MONTH/.test(it.id)) weekReview($("pmw2"), false);
   });
 

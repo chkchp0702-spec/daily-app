@@ -126,6 +126,9 @@
     }).catch(function(){});
   }
   P.wrap("market", null, function(it, b){
+    /* ✂️ 12/31 14차 속 정리 — 이 네 칸(🏆 리포트대로 굴렸다면 · 🗺️ 금리 한 장 지도 · ⚡ 공격 되감기 · 그날 샀다면)은 12/28 비우기에서 화면에서만 숨겼고(simple.js DROP_MK) 그리기·자료 받기는 그대로였음
+       → 시황을 열 때마다 안 보이는 칸 약 950개를 만들고 있었음(시황 본문의 절반). 이제 아예 안 만듦. 되살리려면 아래 return 한 줄을 지우고 simple.js DROP_MK 에서 제목을 빼면 됨. */
+    return;
     b.insertAdjacentHTML("afterbegin", '<div id="p4perf"></div><div id="p4map"></div><div id="p4kick"></div><div id="p4buy"></div>');
     perfCard($("p4perf")); rateMap($("p4map")); kickCard($("p4kick")); boughtCard($("p4buy"), it);
   });
