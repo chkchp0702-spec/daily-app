@@ -244,6 +244,32 @@ def app_checks():
             if not ok:
                 probs.append(f"클릭 연동 실패: #{start} 「{sel}」 → {wn} 기대, 실제 {got}")
             pg.close()
+        # ⏱ 12/31 사용자 「바뀐 거 눌렀는데 그쪽으로 안 가」 — 「n시간 전 본 뒤」 띠는 다시 온 사람에게만 떠서 새 브라우저 검진이 못 봤음
+        #   → 3시간 전에 본 것처럼 꾸며 놓고 칩을 하나씩 눌러, 그 카드가 실제로 화면 안에 보이는지 본다
+        try:
+            pg = ctx.new_page(); pg.on("dialog", lambda d: d.dismiss())
+            pg.add_init_script("""try{if(!localStorage.getItem('seen1216')){localStorage.setItem('seen1216',JSON.stringify({prev:null,cur:{t:Date.now()-3*3600000,asof:'2000-01-01',m:{kospi:{n:'코스피',sh:1,d:1}},q:['옛 질문'],cup:{b:99,w:99,r:99},cn:['옛종목']}}))}}catch(e){}""")
+            pg.goto(APP + "?h=" + str(int(time.time())) + "#home", wait_until="domcontentloaded", timeout=45000)
+            try: pg.wait_for_selector("#seen-strip .sn-c", state="visible", timeout=25000)
+            except Exception: pass
+            pg.evaluate("(()=>{var s=document.getElementById('kidsplash');if(s)s.remove();var q=document.getElementById('gdq');if(q)q.remove()})()")
+            n = pg.evaluate("document.querySelectorAll('#seen-strip .sn-c:not(.sn-more)').length")
+            badc = []
+            for i in range(min(n, 6)):
+                if i: pg.evaluate("window.go&&window.go('home')"); pg.wait_for_timeout(1200); pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(300)
+                t = pg.evaluate("(i)=>{var b=document.querySelectorAll('#seen-strip .sn-c:not(.sn-more)')[i]; if(!b) return null; b.click(); return b.textContent}", i)
+                if t is None: continue
+                if t.startswith("🇨🇳"): continue   # 중국 칸은 따로 여는 길(__cnGo) — 여기선 안 봄
+                okc = False
+                for _ in range(8):
+                    pg.wait_for_timeout(300)
+                    if pg.evaluate("(()=>{var e=document.querySelector('.sn-hi'); if(!e||!e.offsetParent) return false; var r=e.getBoundingClientRect(); return r.height>0&&r.top<innerHeight&&r.bottom>0})()"): okc = True; break
+                if not okc: badc.append(t[:24])
+            res.append({"tab": "클릭 ⏱ 본 뒤 띠 칩 " + str(n) + "개", "ok": not badc, "got": badc})
+            if badc: probs.append("클릭 연동 실패: ⏱ 「본 뒤」 띠 칩을 눌러도 그 카드가 안 보임 — " + " / ".join(badc))
+            pg.close()
+        except Exception as e:
+            print("  ⏱ 본 뒤 띠 검사 건너뜀", str(e)[:80], flush=True)
         # 🩺 10/29 ③ 모든 탭 버튼 다 눌러 보기
         sw = []
         for tab in tabs:

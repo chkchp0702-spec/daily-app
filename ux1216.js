@@ -132,6 +132,7 @@
   function mark(L){
     var ks = {}; L.forEach(function(x){ ks[x.k] = 1; });
     ["or", "q", "pk", "cn"].forEach(function(k){ var el = tgt(k); if (el) el.classList.toggle("sn-dot", !!ks[k]); });
+    var en = D.querySelector('#hpgo [data-hpgo="stk"]'); if (en) en.classList.toggle("sn-dot", !!ks.pk);   // 🩹 12/31 👀 카드는 종목 칸에 있어 오늘 칸에선 입구 줄에 점
   }
   D.addEventListener("click", function(ev){
     var b = ev.target.closest && ev.target.closest(".sn-c"); if (!b || !DIFF) return;
@@ -140,10 +141,36 @@
     ev.preventDefault();
     if (x.k === "cn" && window.__cnGo){ __cnGo(); return; }
     if (x.k === "q"){ var qb0 = D.querySelector(".pb-q:not(.on) [data-pbopen=\"q\"]"); if (qb0) qb0.click(); }   // 🧹 12/16 ☎️ 질문이 한 줄로 접혀 있으면 펴고 감
-    var el = tgt(x.k); if (!el) return;
-    var y = el.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({top: Math.max(0, y), behavior: "smooth"});
-    el.classList.add("sn-hi"); setTimeout(function(){ el.classList.remove("sn-hi"); }, 1800);
+    goCard(x.k);
   });
+  /* 🩹 12/31 사용자 「바뀐 거 눌렀는데 그쪽으로 안 가」 — 12/02 화면 나누기 뒤 👀 눈여겨볼 종목(#pickbox)은 🔍 종목 칸에만 보임(오늘 칸에선 숨김 = 높이 0).
+     숨은 카드의 자리(0)로 스크롤하니 아무 일도 안 일어났음 → 카드가 다른 칸에 있으면 그 칸으로 먼저 옮기고, 실제로 보일 때까지 기다렸다 내려가 반짝.
+     끝까지 안 보이면(자료 없음 등) 그 칸 맨 위에 둠 — 「눌렀는데 아무 일도 없음」은 없게. */
+  function vis(el){ if (!el || !el.isConnected || !el.offsetParent) return false; var r = el.getBoundingClientRect(); return r.height > 0 && r.width > 0; }
+  function headH(){ var h = 0; try { [].forEach.call(D.querySelectorAll("header, #stabbar, .tabs"), function(x){ var c = getComputedStyle(x); if (c.position !== "sticky" && c.position !== "fixed") return; var r = x.getBoundingClientRect(); if (r.height > 0 && r.top <= 2 && r.bottom < 200) h = Math.max(h, r.bottom); }); } catch(x) {} return h; }
+  var GO = 0;
+  function goCard(k){
+    var el = tgt(k), id = ++GO, moved = false; if (!el) return;
+    if (!vis(el)){
+      try { if (window.__hpFollow) __hpFollow(el); } catch(x) {}
+      if (!vis(el) && typeof window.go === "function"){ try { window.go(k === "pk" ? "stk" : "home"); } catch(x) {} }   // 길 안내가 못 찾으면 직접: 👀 는 종목 칸 · 나머지는 오늘 칸
+      moved = true;
+    }
+    var t0 = Date.now(), n = 0;
+    (function f(){
+      if (id !== GO) return;
+      var e2 = tgt(k);
+      if (vis(e2)){
+        var want = headH() + 12, top = e2.getBoundingClientRect().top;
+        if (!n || Math.abs(top - want) > 24) window.scrollTo({top: Math.max(0, top + window.scrollY - want), behavior: (moved || n) ? "auto" : "smooth"});
+        if (!n){ e2.classList.add("sn-hi"); setTimeout(function(){ e2.classList.remove("sn-hi"); }, 2200); }
+        if (++n < 3) setTimeout(f, n === 1 && !moved ? 700 : 450);   // 카드가 펴지거나 칸을 옮긴 직후엔 늦게 자리 잡음 — 어긋났으면 두 번까지 다시 맞춤
+        return;
+      }
+      if (Date.now() - t0 < 5000) setTimeout(f, 120);
+    })();
+  }
+  window.__seenGo = goCard;
 
   function loadCN(){
     Promise.all([gj("archive/x/cn_growth.json", 600000), gj("archive/x/pb_today.json", 300000)]).then(function(r){
@@ -166,6 +193,7 @@
   var css = D.createElement("style");
   css.textContent =
     "#seen-strip{margin:8px 0 2px;padding:8px 11px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}" +
+    "html[data-hp=mkt] #seen-strip,html[data-hp=stk] #seen-strip{display:none!important}" +   /* 🩹 12/31 띠는 오늘 칸에만 — 시장 칸에도 떠서 누르면 아무 일 없던 것 */
     "#seen-strip.sn-on{border-color:#e0b100;box-shadow:inset 3px 0 0 #e0b100}" +
     "#seen-strip.sn-ok{padding:6px 11px}" +
     ".sn-1{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0;line-height:1.4}.sn-1 b{font-size:14px}.sn-1 span{font-size:12px;color:var(--sub)}" +
