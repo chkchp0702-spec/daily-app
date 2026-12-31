@@ -1,0 +1,27 @@
+name: flip
+# ⏳ 12/31 A12/31-1 잠정 판정 / 확정 판정 — 「장중에 선을 넘은 날 종가까지 버텼나」 13곳 약 10년 기록 → archive/x/flip_hist.json (돈·AI 안 씀)
+on:
+  schedule:
+    - cron: "35 22 * * 0-4"   # KST 07:35 월~금 (미국 장 끝난 뒤 하루 한 번)
+  push:
+    branches: [main]
+    paths: [flip_hist.py, .github/workflows/flip.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: flip
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance pandas numpy
+      - run: python flip_hist.py
+      - name: 저장
+        run: bash scripts/push.sh "flip_hist $(TZ=Asia/Seoul date '+%F %H:%M')" archive/x/flip_hist.json
