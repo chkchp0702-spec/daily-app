@@ -444,7 +444,7 @@ em.tk{font-style:normal;font-size:12.5px;color:var(--dim);margin-left:4px;font-w
   /* ①② 자료 받기 */
   var F = W.fetch, C = {}, WIN = 30000, HEAVY = /\/(products|proposal|usage_pub|compass)\.json$/;
   function key(u){ try { var a = new URL(u, location.href); if (!/\.json$/.test(a.pathname)) return null;
-    if (a.origin === location.origin) return a.pathname; if (a.hostname === "raw.githubusercontent.com") return a.origin + a.pathname; } catch(e) {} return null; }
+    if (a.origin === location.origin) return a.pathname; if (a.hostname === "raw.githubusercontent.com") return a.origin + a.pathname; if (a.hostname === "168-110-49-71.sslip.io") return a.origin + a.pathname;   /* ⚡ 12/31 오라클 서버(11/27부터 자료의 첫 주소)가 「같은 파일 한 번만」에서 빠져 있었음 — 오늘 첫 화면에서 bear.json 4번·say.json 3번씩 따로 받던 것 */ } catch(e) {} return null; }
   function busy(){ if (W.__g1216ready || Date.now() - T0 > 4000) return false; var hp = D.documentElement.getAttribute("data-hp"); return !hp || hp === "today"; }
   function later(){ return new Promise(function(ok){ (function c(){ if (!busy()) return ok(); setTimeout(c, 150); })(); }); }
   W.__g1216clr = function(){ C = {}; };
@@ -1805,7 +1805,7 @@ function openOP(code){
 }
 
 /* ---------- 새 버전이 올라오면 한 번 새로고침 (홈 화면 앱은 옛 파일을 오래 들고 있어서) ---------- */
-var APPV = "20261231b";
+var APPV = "20261231c";
 /* 🛡 11/24 사용자 「어플이 너무 불안정해」 — 원인 1순위: 새 버전이 올라올 때마다(하루 여러 번) 읽고 있던 화면이 30분마다·앱으로 돌아올 때 갑자기 새로고침됐음(같은 버전에 최대 3번).
    → 저절로 새로고침은 「처음 열 때」와 「3분 넘게 다른 앱에 있다 돌아올 때」만, 한 버전에 한 번만. 보고 있는 중엔 맨 아래 작은 띠(「새 버전 · 누르면 바로」)만. */
 var HIDE_AT = 0;
