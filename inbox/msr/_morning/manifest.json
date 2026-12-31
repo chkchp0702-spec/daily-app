@@ -1,8 +1,8 @@
 {
- "id": "20270101-0710-3",
- "at": "2027-01-01 07:10",
+ "id": "20270101-0720-4",
+ "at": "2027-01-01 07:20",
  "files": ["data/2027-01-01.json", "feeds/used.json"],
- "jobs": [],
+ "jobs": [{"name": "morning-build", "args": {"day": "data/2027-01-01.json", "only": "rerank"}}],
  "fcbase": [],
- "note": "1/1 휴장판 검산"
+ "note": "1/1 휴장판 만들기(검산 통과 · 월초 rerank)"
 }
