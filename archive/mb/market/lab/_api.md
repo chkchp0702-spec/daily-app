@@ -136,7 +136,6 @@
 - def main()  
 
 ## 지금 있는 실험 결과 파일
-- market/lab/k1223_probe.json
 - market/lab/k1223_pull.json
 - market/lab/k1223_spxeps2.json
 - market/lab/k1223_vote.json
@@ -189,6 +188,7 @@
 - market/lab/k1228_volcap.json
 - market/lab/k1229_finrs.json
 - market/lab/k1229_quality.json
+- market/lab/k1230_brakevote.json
 - market/lab/k1230_cugold.json
 - market/lab/kr_flow_hist.json
 - market/lab/nt_shadow.json

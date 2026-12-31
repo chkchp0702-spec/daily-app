@@ -1,24 +1,5 @@
-=== src/lab/k1230_brakevote.py 2026-12-30 14:45:11 KST
-/tmp/tmp.24tV2wsIxd/r/src/lab/k1230_brakevote.py:127: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  cnt = pd.DataFrame({t: C1[t].rolling(200, min_periods=180).mean().notna() for t in SECT}).sum(1)
-/tmp/tmp.24tV2wsIxd/r/src/lab/k1230_brakevote.py:128: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  frac = (abv.sum(1) / cnt.replace(0, np.nan))
-CUR {'cagr': 14.02, 'mdd': -20.4, 'sharpe': 1.029, 'yrs': 10.0} C_only {'cagr': 14.02, 'mdd': -20.4, 'sharpe': 1.029, 'yrs': 10.0} 9
-1|100|0.4 {'cagr': 12.31, 'mdd': -21.8, 'sharpe': 0.979, 'yrs': 10.0} 519.0 57.3 9
-1|100|0.5 {'cagr': 12.15, 'mdd': -21.8, 'sharpe': 0.97, 'yrs': 10.0} 530.0 55.9 9
-1|200|0.4 {'cagr': 12.12, 'mdd': -20.8, 'sharpe': 0.954, 'yrs': 10.0} 433.0 60.7 9
-1|200|0.5 {'cagr': 11.81, 'mdd': -20.8, 'sharpe': 0.936, 'yrs': 10.0} 458.0 59.3 10
-2|100|0.4 {'cagr': 13.41, 'mdd': -24.6, 'sharpe': 0.967, 'yrs': 10.0} 328.0 84.3 10
-2|100|0.5 {'cagr': 13.45, 'mdd': -23.4, 'sharpe': 0.977, 'yrs': 10.0} 330.0 82.8 10
-2|200|0.4 {'cagr': 13.62, 'mdd': -23.8, 'sharpe': 0.977, 'yrs': 10.0} 289.0 84.4 10
-2|200|0.5 {'cagr': 13.56, 'mdd': -23.4, 'sharpe': 0.984, 'yrs': 10.0} 288.0 82.6 10
-3|100|0.4 {'cagr': 13.79, 'mdd': -24.6, 'sharpe': 0.968, 'yrs': 10.0} 255.0 90.6 10
-3|100|0.5 {'cagr': 13.3, 'mdd': -26.1, 'sharpe': 0.944, 'yrs': 10.0} 272.0 88.8 10
-3|200|0.4 {'cagr': 13.52, 'mdd': -25.0, 'sharpe': 0.948, 'yrs': 10.0} 270.0 91.5 10
-3|200|0.5 {'cagr': 13.29, 'mdd': -25.5, 'sharpe': 0.937, 'yrs': 10.0} 268.0 90.0 10
-4|100|0.4 {'cagr': 14.69, 'mdd': -23.0, 'sharpe': 1.002, 'yrs': 10.0} 170.0 96.8 10
-4|100|0.5 {'cagr': 15.0, 'mdd': -21.8, 'sharpe': 1.023, 'yrs': 10.0} 167.0 96.5 10
-4|200|0.4 {'cagr': 14.9, 'mdd': -23.0, 'sharpe': 1.013, 'yrs': 10.0} 166.0 97.2 10
-4|200|0.5 {'cagr': 15.19, 'mdd': -22.0, 'sharpe': 1.034, 'yrs': 10.0} 167.0 96.9 10
-S&P {'cagr': 14.48, 'mdd': -33.7, 'sharpe': 0.833, 'yrs': 10.0} | 지금 {'cagr': 14.02, 'mdd': -20.4, 'sharpe': 1.029, 'yrs': 10.0} | 고른 2|100|0.4 {'cagr': 13.41, 'mdd': -24.6, 'sharpe': 0.967, 'yrs': 10.0} | reject shake_ok False secs 11
+=== src/lab/k1211_shelter.py 2026-12-31 01:12:11 KST
+/tmp/tmp.V4CEEWtXT5/r/src/lab/k1211_shelter.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  R = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "ok": False, "steps": []}
+{"at": "2026-12-31 01:12 UTC", "ok": true, "steps": [["clone", 0, "dating files:  97% (201/207)\nUpdating files:  98% (203/207)\nUpdating files:  99% (205/207)\nUpdating files: 100% (207/207)\nUpdating files: 100% (207/207), done.\n"], ["sparse", 0, ""]], "free_gb": 41.5, "sha": "0f69d23", "files": 1926, "mb": 109.4, "ver": "20261230a"}
 === 끝 코드=0
