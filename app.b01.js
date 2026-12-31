@@ -2629,7 +2629,7 @@ __bk(6);
   window.__vdText = function(){ return load().then(function(o){ return o ? o.text : ""; }); };
   window.__vd = function(){ return V; };
   window.__vdLoad = load;
-  var t = 0; new MutationObserver(function(){ clearTimeout(t); t = setTimeout(fill, 60); }).observe(document.documentElement, {childList: true, subtree: true});
+  var t = 0, tx = 0, frun = function(){ clearTimeout(t); clearTimeout(tx); t = tx = 0; fill(); }; /* ⚡ 12/31 「조용해지면 그림」이 화면이 계속 바뀌는 동안(오늘 화면 다시 그릴 때 1초쯤) 내내 밀리던 것 → 밀려도 0.18초 안에는 한 번 */ new MutationObserver(function(){ clearTimeout(t); t = setTimeout(frun, 60); if (!tx) tx = setTimeout(frun, 180); }).observe(document.documentElement, {childList: true, subtree: true});
   (function(){ var st = document.createElement("style"); st.textContent =
     ".vd{margin:10px 0;text-align:left}.vd .vd-in *{letter-spacing:normal}.vd .vd-h,.vd .vd-h small{font-size:13px!important;line-height:1.4!important}.vd .vd-h small{font-size:12px!important}.vd .vd-l b{font-size:14px!important;line-height:1.35!important;font-weight:800!important}.vd .vd-l b small{font-size:12px!important;font-weight:500!important}.vd .vd-r em{font-size:14px!important}.vd .vd-n{font-size:12px!important;line-height:1.5!important;color:var(--sub)!important;margin:6px 0 0!important}.vd .vd-f{font-size:20px!important}" +
     ".vd-in{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--panel)}" +
@@ -2979,7 +2979,7 @@ __bk(7);
         try { var dy = dt.getBoundingClientRect().top - y0, sc = dt.closest(".qa-in"); if (sc) sc.scrollTop += dy; else window.scrollBy(0, dy); } catch(z) {} } return; }
     if (t.dataset.qaall) window.__qaOpen();
   }, true);
-  var MT = 0; new MutationObserver(function(){ clearTimeout(MT); MT = setTimeout(function(){ try { mount(); propBtn(); } catch(x) {} }, 120); }).observe(document.documentElement, {childList: true, subtree: true});
+  var MT = 0, MX = 0, mrun = function(){ clearTimeout(MT); clearTimeout(MX); MT = MX = 0; try { mount(); propBtn(); } catch(x) {} }; /* ⚡ 12/31 「조용해지면 그림」이 화면이 계속 바뀌는 동안(오늘 화면 다시 그릴 때 1초쯤) 내내 밀리던 것 → 밀려도 0.18초 안에는 한 번 */ new MutationObserver(function(){ clearTimeout(MT); MT = setTimeout(mrun, 120); if (!MX) MX = setTimeout(mrun, 180); }).observe(document.documentElement, {childList: true, subtree: true});
   setInterval(function(){ try { var h = document.getElementById("mnbox"); if (h) h.dataset.t = "0"; mount(); } catch(x) {} }, 180000);
 
   (function(){ var st = document.createElement("style"); st.textContent =

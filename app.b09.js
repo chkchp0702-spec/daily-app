@@ -169,7 +169,7 @@ __bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux12
     ev.stopPropagation(); if (typeof window.openOP === "function") window.openOP(t.getAttribute("data-op"));
   }, true);
   window.__pickHtml = function(d, open){ if (d){ D = d; T0 = Date.now(); } if (open != null) OPEN = !!open; return D ? html() : ""; };   // 점검용(건강검진 · 화면 미리보기)
-  var MT = 0; try { new MutationObserver(function(){ clearTimeout(MT); MT = setTimeout(function(){ try { mount(); } catch(x) {} }, 150); }).observe(document.getElementById("main") || document.body, {childList: true, subtree: true}); } catch(x) {}
+  var MT = 0, MX = 0, mrun = function(){ clearTimeout(MT); clearTimeout(MX); MT = MX = 0; try { mount(); } catch(x) {} }; /* ⚡ 12/31 「조용해지면 그림」이 화면이 계속 바뀌는 동안(오늘 화면 다시 그릴 때 1초쯤) 내내 밀리던 것 → 밀려도 0.18초 안에는 한 번 */ try { new MutationObserver(function(){ clearTimeout(MT); MT = setTimeout(mrun, 150); if (!MX) MX = setTimeout(mrun, 180); }).observe(document.getElementById("main") || document.body, {childList: true, subtree: true}); } catch(x) {}
   setInterval(function(){ try { mount(); } catch(x) {} }, 60000);
   var st = document.createElement("style");
   st.textContent = ".say-on>#pickbox{order:2}#pickbox{margin:0}#pickbox .pk-h{border-top:1px solid var(--line)}#pickbox .pk-h span{flex:1;min-width:0;color:var(--sub);font-size:13px;text-align:right;word-break:keep-all}" +

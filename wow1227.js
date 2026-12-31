@@ -521,7 +521,7 @@
     function sig(m){ var s = m.scrollHeight + "|" + m.children.length, c = m.children; for (var i = 0; i < c.length && i < 6; i++) s += "|" + c[i].offsetTop + ":" + c[i].offsetHeight; return s; }
     var NEED = {mkt: "#mk24 .mk-top", home: "#sayhero .say-head", "": "#sayhero .say-head", market: "#mktoc"};
     /* ⚡ 12/31 14차 — 탭을 옮겨 올 때도: 시황은 맨 위 칩 줄(📄 리포트 PDF …)·채점 한 줄이 본문보다 늦게 끼어들어 카드를 두 번 밀어냈음 → 그 칩 줄이 올 때까지(길어야 1.5초) 가렸다 한 번에 */
-    var TABNEED = {market: "#mktoc", mkt: "#mk24 .mk-top"};      /* 13곳: 맨 위 카드가 오기 전에 아래 칸(왜 움직였나·규칙 통장)이 한순간 맨 위에 보였다 다시 가려지던 것 */      /* 처음 열 때 그 화면의 맨 위 칸이 올 때까지(늦게 끼어드는 칸) */
+    var TABNEED = {market: "#mktoc", mkt: "#mk24 .mk-top", port: "#main .vd-in"};      /* 포트: 🧭 오늘의 결론 상자가 늦게 맨 위에 끼어들던 것 */      /* 13곳: 맨 위 카드가 오기 전에 아래 칸(왜 움직였나·규칙 통장)이 한순간 맨 위에 보였다 다시 가려지던 것 */      /* 처음 열 때 그 화면의 맨 위 칸이 올 때까지(늦게 끼어드는 칸) */
     function need(){ var k = (location.hash || "").slice(1).split("~")[0], q = NEED[k]; return !q || !!D.querySelector(q); }
     function ready(m){ if (!m.children.length) return false; if (m.querySelector(":scope > .wow-sk")) return false; var t = m.textContent || ""; return t.replace(/\s+/g, "").length > 12; }
     function reveal(){ clearInterval(tmr); clearTimeout(cap); tmr = 0; cap = 0; firstOn = false; var k = D.getElementById("wvsk"); if (k) k.remove(); if (!H.classList.contains("wv-mask")) return;

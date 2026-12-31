@@ -1,6 +1,6 @@
 /* 📦 app.b10.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 10/10 (ux1225.js … trim1228.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(10,105,["ux1225.js", "ux1231.js", "split.js", "mkt1224.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js", "pro1226.js", "pro1227.js", "wow1227.js", "trim1228.js"],[4, 171, 328, 443, 828, 876, 1095, 1152, 1196, 1220, 1357, 1472, 2033]);
+__bs(10,105,["ux1225.js", "ux1231.js", "split.js", "mkt1224.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js", "pro1226.js", "pro1227.js", "wow1227.js", "trim1228.js"],[4, 171, 328, 443, 832, 880, 1099, 1156, 1200, 1224, 1361, 1476, 2037]);
 /* ======== ux1225.js ======== */
 /* 📈 12/25 A12/25-1 「종목을 열자마자 손가락으로 훑는 1년 차트 — 배경에 '그 시장 지수가 50일선 위/아래였던 때' 띠」 (사용자 12/25 「네 추천대로 진행」)
    종목리포트 맨 위 🚥 규칙 줄(ux1221) 바로 아래에 어두운 1년 차트 한 장:
@@ -413,7 +413,7 @@ __bk(106);
   try { new MutationObserver(function(){ mnOpen(); }).observe(document.getElementById("main") || document.body, {attributes: true, attributeFilter: ["class"], subtree: true}); } catch(x) {}
   var T = 0;
   window.__hpOn = function(){ clearTimeout(T); var n = 0; (function f(){ teaser(); autoOpen(); if (++n < 25) T = setTimeout(f, 400); })(); };
-  try { new MutationObserver(function(){ clearTimeout(window.__hpMo); window.__hpMo = setTimeout(function(){ try { teaser(); autoOpen(); } catch(x) {} }, 200); })
+  var hpX = 0, hprun = function(){ clearTimeout(window.__hpMo); clearTimeout(hpX); hpX = 0; try { teaser(); autoOpen(); } catch(x) {} }; /* ⚡ 12/31 「조용해지면 그림」이 화면이 계속 바뀌는 동안(오늘 화면 다시 그릴 때 1초쯤) 내내 밀리던 것 → 밀려도 0.18초 안에는 한 번 */ try { new MutationObserver(function(){ clearTimeout(window.__hpMo); window.__hpMo = setTimeout(hprun, 200); if (!hpX) hpX = setTimeout(hprun, 240); })
     .observe(document.getElementById("main") || document.body, {childList: true, subtree: true}); } catch(x) {}
   var G0 = window.go;   // 처음 그릴 때(#mkt·#stk 로 바로 열기 포함)도 펼치기
   if (typeof G0 === "function"){ var gw = function(k){ var r = G0.apply(this, arguments); try { if (window.cur === "home") window.__hpOn(); } catch(x) {} return r; }; for (var p in G0) gw[p] = G0[p]; try { window.go = gw; go = gw; } catch(x) {} }
@@ -640,7 +640,9 @@ __bk(107);
       if (!box){ box = document.createElement("section"); box.id = "mk24"; box.className = "no-clp"; box.setAttribute("data-noemo", "1"); }
       box.style.display = "";
       if (box.parentNode !== main || box.nextElementSibling !== sh) main.insertBefore(box, sh);
-      var h = html(E); if (h !== LAST){ box.innerHTML = h; LAST = h; }
+      /* 🩹 12/31 13곳 → 시황(다른 탭) → 13곳 으로 돌아오면 맨 위 카드와 13곳 지도가 통째로 안 보이던 고장(12/24부터):
+         다른 탭에 가면 이 칸이 지워지고 돌아올 때 새로 만드는데, 「글이 지난번과 같으면 안 그림」에 걸려 빈 칸으로 남았음 → 칸이 비어 있으면 같아도 그림 */
+      var h = html(E); if (h !== LAST || !box.firstChild){ box.innerHTML = h; LAST = h; }
     } catch(x) { try { console.warn("mk24", x); } catch(_) {} }
   }
 
@@ -816,7 +818,9 @@ __bk(107);
     "html:not([data-hp=mkt]) #mk24,html:not([data-ez=easy]) #mk24{display:none!important}";
   document.head.appendChild(st);
 
-  var T = 0; function soon(){ clearTimeout(T); T = setTimeout(paint, 120); }
+  /* ⚡ 12/31 「화면이 0.12초 조용해지면 그림」이라 오늘 화면을 다시 그리는 동안(1초쯤 계속 바뀜) 내내 밀려 맨 위 카드가 1.2초 뒤에야 나왔음 → 밀려도 0.16초 안에는 한 번 그림 */
+  var T = 0, T1 = 0; function run(){ clearTimeout(T); clearTimeout(T1); T = T1 = 0; paint(); }
+  function soon(){ clearTimeout(T); T = setTimeout(run, 120); if (!T1) T1 = setTimeout(run, 160); }
   try { new MutationObserver(soon).observe(document.getElementById("main") || document.body, {childList: true, subtree: true}); } catch(x) {}
   try { new MutationObserver(soon).observe(document.documentElement, {attributes: true, attributeFilter: ["data-hp", "data-ez"]}); } catch(x) {}
   setInterval(paint, 30000); setInterval(load, 600000);
@@ -1993,7 +1997,7 @@ __bk(115);
     function sig(m){ var s = m.scrollHeight + "|" + m.children.length, c = m.children; for (var i = 0; i < c.length && i < 6; i++) s += "|" + c[i].offsetTop + ":" + c[i].offsetHeight; return s; }
     var NEED = {mkt: "#mk24 .mk-top", home: "#sayhero .say-head", "": "#sayhero .say-head", market: "#mktoc"};
     /* ⚡ 12/31 14차 — 탭을 옮겨 올 때도: 시황은 맨 위 칩 줄(📄 리포트 PDF …)·채점 한 줄이 본문보다 늦게 끼어들어 카드를 두 번 밀어냈음 → 그 칩 줄이 올 때까지(길어야 1.5초) 가렸다 한 번에 */
-    var TABNEED = {market: "#mktoc", mkt: "#mk24 .mk-top"};      /* 13곳: 맨 위 카드가 오기 전에 아래 칸(왜 움직였나·규칙 통장)이 한순간 맨 위에 보였다 다시 가려지던 것 */      /* 처음 열 때 그 화면의 맨 위 칸이 올 때까지(늦게 끼어드는 칸) */
+    var TABNEED = {market: "#mktoc", mkt: "#mk24 .mk-top", port: "#main .vd-in"};      /* 포트: 🧭 오늘의 결론 상자가 늦게 맨 위에 끼어들던 것 */      /* 13곳: 맨 위 카드가 오기 전에 아래 칸(왜 움직였나·규칙 통장)이 한순간 맨 위에 보였다 다시 가려지던 것 */      /* 처음 열 때 그 화면의 맨 위 칸이 올 때까지(늦게 끼어드는 칸) */
     function need(){ var k = (location.hash || "").slice(1).split("~")[0], q = NEED[k]; return !q || !!D.querySelector(q); }
     function ready(m){ if (!m.children.length) return false; if (m.querySelector(":scope > .wow-sk")) return false; var t = m.textContent || ""; return t.replace(/\s+/g, "").length > 12; }
     function reveal(){ clearInterval(tmr); clearTimeout(cap); tmr = 0; cap = 0; firstOn = false; var k = D.getElementById("wvsk"); if (k) k.remove(); if (!H.classList.contains("wv-mask")) return;

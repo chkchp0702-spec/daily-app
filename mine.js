@@ -333,7 +333,7 @@
         try { var dy = dt.getBoundingClientRect().top - y0, sc = dt.closest(".qa-in"); if (sc) sc.scrollTop += dy; else window.scrollBy(0, dy); } catch(z) {} } return; }
     if (t.dataset.qaall) window.__qaOpen();
   }, true);
-  var MT = 0; new MutationObserver(function(){ clearTimeout(MT); MT = setTimeout(function(){ try { mount(); propBtn(); } catch(x) {} }, 120); }).observe(document.documentElement, {childList: true, subtree: true});
+  var MT = 0, MX = 0, mrun = function(){ clearTimeout(MT); clearTimeout(MX); MT = MX = 0; try { mount(); propBtn(); } catch(x) {} }; /* ⚡ 12/31 「조용해지면 그림」이 화면이 계속 바뀌는 동안(오늘 화면 다시 그릴 때 1초쯤) 내내 밀리던 것 → 밀려도 0.18초 안에는 한 번 */ new MutationObserver(function(){ clearTimeout(MT); MT = setTimeout(mrun, 120); if (!MX) MX = setTimeout(mrun, 180); }).observe(document.documentElement, {childList: true, subtree: true});
   setInterval(function(){ try { var h = document.getElementById("mnbox"); if (h) h.dataset.t = "0"; mount(); } catch(x) {} }, 180000);
 
   (function(){ var st = document.createElement("style"); st.textContent =

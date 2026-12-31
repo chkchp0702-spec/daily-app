@@ -197,7 +197,9 @@
       if (!box){ box = document.createElement("section"); box.id = "mk24"; box.className = "no-clp"; box.setAttribute("data-noemo", "1"); }
       box.style.display = "";
       if (box.parentNode !== main || box.nextElementSibling !== sh) main.insertBefore(box, sh);
-      var h = html(E); if (h !== LAST){ box.innerHTML = h; LAST = h; }
+      /* 🩹 12/31 13곳 → 시황(다른 탭) → 13곳 으로 돌아오면 맨 위 카드와 13곳 지도가 통째로 안 보이던 고장(12/24부터):
+         다른 탭에 가면 이 칸이 지워지고 돌아올 때 새로 만드는데, 「글이 지난번과 같으면 안 그림」에 걸려 빈 칸으로 남았음 → 칸이 비어 있으면 같아도 그림 */
+      var h = html(E); if (h !== LAST || !box.firstChild){ box.innerHTML = h; LAST = h; }
     } catch(x) { try { console.warn("mk24", x); } catch(_) {} }
   }
 
@@ -373,7 +375,9 @@
     "html:not([data-hp=mkt]) #mk24,html:not([data-ez=easy]) #mk24{display:none!important}";
   document.head.appendChild(st);
 
-  var T = 0; function soon(){ clearTimeout(T); T = setTimeout(paint, 120); }
+  /* ⚡ 12/31 「화면이 0.12초 조용해지면 그림」이라 오늘 화면을 다시 그리는 동안(1초쯤 계속 바뀜) 내내 밀려 맨 위 카드가 1.2초 뒤에야 나왔음 → 밀려도 0.16초 안에는 한 번 그림 */
+  var T = 0, T1 = 0; function run(){ clearTimeout(T); clearTimeout(T1); T = T1 = 0; paint(); }
+  function soon(){ clearTimeout(T); T = setTimeout(run, 120); if (!T1) T1 = setTimeout(run, 160); }
   try { new MutationObserver(soon).observe(document.getElementById("main") || document.body, {childList: true, subtree: true}); } catch(x) {}
   try { new MutationObserver(soon).observe(document.documentElement, {attributes: true, attributeFilter: ["data-hp", "data-ez"]}); } catch(x) {}
   setInterval(paint, 30000); setInterval(load, 600000);
