@@ -6,7 +6,7 @@
   cop  = 코폭 곡선(월 종가 · 14개월+11개월 등락의 10개월 가중평균): pv 지난달 말 값 · ppv 그 전달 · cv 이번 달 잠정 값 · last 마지막 신호(0 아래에서 위로 꺾인 달 말) · sig6 그 신호가 최근 190일 안
          soon = 이번 달이 이대로 끝나면 신호(cv < 0 · cv > pv · pv ≤ ppv)
   k2   = 🧺 강한 종목 묶음에 오늘 드는 종목(1/1 사용자 「여기서 강한 종목 묶음을 알려줘야지」) — 서버 실험 k1224_chain 의 k2 와 같은 식:
-         종가 > 50일 평균 > 200일 평균(정배열) 이고 1년(252거래일) 고점에서 10% 안 · n = 개수 · of = 본 종목 수 · l = [코드, 이름, 석 달 등락%, 고점까지 거리%] 석 달 등락 큰 순(60개까지)
+         종가 > 50일 평균 > 200일 평균(정배열) 이고 1년(252거래일) 고점에서 10% 안 · n = 개수 · of = 본 종목 수 · d = 종목 값이 있는 마지막 날 · l = [코드, 이름, 석 달 등락%, 고점까지 거리%] 석 달 등락 큰 순(60개까지)
 지수를 못 받으면 그 시장은 뺀다(앱은 p70.json 의 기준일 값으로). 종목을 60% 못 받으면 z6·zlast 는 안 적는다. 한 시장도 못 만들면 파일을 안 바꾼다.
 """
 import json, os, sys, time, glob, re, datetime as dt
@@ -74,6 +74,11 @@ def names(root="."):
 def k2list(C, NM):
     """오늘 🧺 강한 종목 묶음에 드는 종목 — k1224_chain 의 k2(정배열 + 1년 고점 10% 안)와 같은 식"""
     try:
+        # 🩹 1/1 미국: 지수는 12/31 줄이 있는데 종목 값이 아직 비어 「0개 중 0개」 → 종목 60%↑ 값이 있는 마지막 날까지만 봄(그 날짜를 d 로 적음)
+        cnt = C.notna().sum(axis=1); full = cnt[cnt >= 0.6 * C.shape[1]]
+        if not len(full):
+            return None
+        C = C.loc[:full.index[-1]]
         ma50 = C.rolling(50, min_periods=40).mean().iloc[-1]; ma200 = C.rolling(200, min_periods=150).mean().iloc[-1]
         hi = C.rolling(252, min_periods=120).max().iloc[-1]; c = C.iloc[-1]
         ok = (c > ma50) & (ma50 > ma200) & (c / hi - 1 >= -0.10)
@@ -85,7 +90,7 @@ def k2list(C, NM):
                 r = r63.get(t); d = (c[t] / hi[t] - 1) * 100
                 L.append([t, NM.get(t, ""), (None if r != r else round(float(r), 1)), round(float(d), 1)])
         L.sort(key=lambda x: -(x[2] if x[2] is not None else -999))
-        return {"n": len(L), "of": int(seen.sum()), "l": L[:60]}
+        return {"n": len(L), "of": int(seen.sum()), "d": str(C.index[-1].date()), "l": L[:60]}
     except Exception as e:
         print("k2 실패", repr(e)[:120]); return None
 

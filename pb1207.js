@@ -471,9 +471,10 @@
   function p7fp(h){ return h ? '<details class="p7-fp"><summary>🔍 정확한 조건·검증 숫자 보기 <i aria-hidden="true">▾</i></summary><div>' + h + '</div></details>' : ""; }
   /* 🧺 1/1 사용자 「여기서 강한 종목 묶음을 알려줘야지」 — 오늘 이 묶음에 드는 종목(p70_state.json k2 · 매일 · 확률 계산과 같은 식) · where = 칸마다 다른 열림 기억 열쇠 */
   function p7k2(k, where){ try { var S = P7S && P7S.mk && P7S.mk[k], K = S && S.k2; if (!K || !K.l) return "";
-      var us = k === "us", lk = 0, m = /^\d{4}-(\d\d)-(\d\d)/.exec(S.asof || ""), day = m ? (+m[1]) + "/" + (+m[2]) : "",
+      var us = k === "us", lk = 0, m = /^\d{4}-(\d\d)-(\d\d)/.exec(K.d || S.asof || ""), day = m ? (+m[1]) + "/" + (+m[2]) : "",
+          dupN = {}, EX = {HK: "홍콩", SS: "상해", SZ: "심천"}, _d = K.l.forEach(function(x){ if (x[1]) dupN[x[1]] = (dupN[x[1]] || 0) + 1; }),
           chip = function(x){ var code = String(x[0]), nm = x[1] || code.replace(/\.(KS|KQ|SS|SZ|HK|T)$/, ""), lock = /^(688\d{3}\.SS|30[01]\d{3}\.SZ)$/.test(code); if (lock) lk++;
-            return '<span>' + (lock ? "🔒 " : "") + '<b>' + e(nm) + '</b>' + (us && x[1] ? '<i>' + e(code) + '</i>' : '') + (x[2] != null ? '<em class="' + cl(x[2]) + '">' + sg(x[2], 0) + '</em>' : '') + '</span>'; },
+            return '<span>' + (lock ? "🔒 " : "") + '<b>' + e(nm) + '</b>' + (us && x[1] ? '<i>' + e(code) + '</i>' : dupN[x[1]] > 1 && EX[code.split(".").pop()] ? '<i>' + EX[code.split(".").pop()] + '</i>' : '') + (x[2] != null ? '<em class="' + cl(x[2]) + '">' + sg(x[2], 0) + '</em>' : '') + '</span>'; },
           head = K.l.slice(0, 12).map(chip).join(""), rest = K.l.slice(12), key = "k2:" + where + k,
           more = rest.length ? '<details class="p7-mo" data-sx="' + key + '"' + (SXO[key] ? " open" : "") + '><summary>＋' + (K.n - 12) + '개 더 보기 <i aria-hidden="true">▾</i></summary><p class="p7-k2">' + rest.map(chip).join("") + (K.n > K.l.length ? '<span>… 그 밖에 ' + (K.n - K.l.length) + '개</span>' : '') + '</p></details>' : "";
       return '<div class="p7-kb"><p class="p7-t">📋 오늘 이 묶음에 드는 종목 <b>' + K.n + '개</b> <small>살펴본 ' + K.of + '개 중' + (day ? " · " + day + " 종가" : "") + '</small></p>' +

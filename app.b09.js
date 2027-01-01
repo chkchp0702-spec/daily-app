@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/10 (pick.js … ux1218.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js"],[4, 186, 243, 457, 1754, 1943, 2092, 2301, 2458]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js"],[4, 186, 243, 457, 1755, 1944, 2093, 2302, 2459]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -928,9 +928,10 @@ __bk(95);
   function p7fp(h){ return h ? '<details class="p7-fp"><summary>🔍 정확한 조건·검증 숫자 보기 <i aria-hidden="true">▾</i></summary><div>' + h + '</div></details>' : ""; }
   /* 🧺 1/1 사용자 「여기서 강한 종목 묶음을 알려줘야지」 — 오늘 이 묶음에 드는 종목(p70_state.json k2 · 매일 · 확률 계산과 같은 식) · where = 칸마다 다른 열림 기억 열쇠 */
   function p7k2(k, where){ try { var S = P7S && P7S.mk && P7S.mk[k], K = S && S.k2; if (!K || !K.l) return "";
-      var us = k === "us", lk = 0, m = /^\d{4}-(\d\d)-(\d\d)/.exec(S.asof || ""), day = m ? (+m[1]) + "/" + (+m[2]) : "",
+      var us = k === "us", lk = 0, m = /^\d{4}-(\d\d)-(\d\d)/.exec(K.d || S.asof || ""), day = m ? (+m[1]) + "/" + (+m[2]) : "",
+          dupN = {}, EX = {HK: "홍콩", SS: "상해", SZ: "심천"}, _d = K.l.forEach(function(x){ if (x[1]) dupN[x[1]] = (dupN[x[1]] || 0) + 1; }),
           chip = function(x){ var code = String(x[0]), nm = x[1] || code.replace(/\.(KS|KQ|SS|SZ|HK|T)$/, ""), lock = /^(688\d{3}\.SS|30[01]\d{3}\.SZ)$/.test(code); if (lock) lk++;
-            return '<span>' + (lock ? "🔒 " : "") + '<b>' + e(nm) + '</b>' + (us && x[1] ? '<i>' + e(code) + '</i>' : '') + (x[2] != null ? '<em class="' + cl(x[2]) + '">' + sg(x[2], 0) + '</em>' : '') + '</span>'; },
+            return '<span>' + (lock ? "🔒 " : "") + '<b>' + e(nm) + '</b>' + (us && x[1] ? '<i>' + e(code) + '</i>' : dupN[x[1]] > 1 && EX[code.split(".").pop()] ? '<i>' + EX[code.split(".").pop()] + '</i>' : '') + (x[2] != null ? '<em class="' + cl(x[2]) + '">' + sg(x[2], 0) + '</em>' : '') + '</span>'; },
           head = K.l.slice(0, 12).map(chip).join(""), rest = K.l.slice(12), key = "k2:" + where + k,
           more = rest.length ? '<details class="p7-mo" data-sx="' + key + '"' + (SXO[key] ? " open" : "") + '><summary>＋' + (K.n - 12) + '개 더 보기 <i aria-hidden="true">▾</i></summary><p class="p7-k2">' + rest.map(chip).join("") + (K.n > K.l.length ? '<span>… 그 밖에 ' + (K.n - K.l.length) + '개</span>' : '') + '</p></details>' : "";
       return '<div class="p7-kb"><p class="p7-t">📋 오늘 이 묶음에 드는 종목 <b>' + K.n + '개</b> <small>살펴본 ' + K.of + '개 중' + (day ? " · " + day + " 종가" : "") + '</small></p>' +
