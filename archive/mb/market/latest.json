@@ -1,5 +1,5 @@
 {
- "fetched_kst": "2027-01-01 22:30",
+ "fetched_kst": "2027-01-01 23:30",
  "items": {
   "sp500": {
    "value": 7265.61,
@@ -50,10 +50,10 @@
    "prev": 5.056,
    "change": 0.144,
    "change_pct": 2.85,
-   "asof_utc": "2026-12-31T14:30:00.000-0500",
-   "asof_kst": "2:30 PM EST",
-   "market_state": "REG_MKT",
-   "src": "CNBC US10Y",
+   "asof_utc": "2026-12-31T13:20:00+00:00",
+   "asof_kst": "12/31 22:20",
+   "market_state": null,
+   "src": "Yahoo Finance ^TNX",
    "name": "미 10년 금리"
   },
   "us30y": {
@@ -123,14 +123,14 @@
    "name": "브렌트"
   },
   "gold": {
-   "value": 3596.7,
+   "value": 3588.9,
    "prev": 3533.6,
-   "change": 63.1,
-   "change_pct": 1.79,
-   "asof_utc": "2026-12-31T05:00:00+00:00",
-   "asof_kst": "12/31 14:00",
-   "market_state": null,
-   "src": "Yahoo Finance GC=F",
+   "change": 55.3,
+   "change_pct": 1.56,
+   "asof_utc": "2026-12-31",
+   "asof_kst": "12/31/26 EST",
+   "market_state": "REG_MKT",
+   "src": "CNBC @GC.1",
    "name": "금"
   },
   "kospi": {
@@ -253,13 +253,13 @@
   "yahoo ^GSPC": "HTTP Error 429: Too Many Requests",
   "yahoo ^IXIC": "HTTP Error 429: Too Many Requests",
   "yahoo ^DJI": "HTTP Error 429: Too Many Requests",
-  "yahoo ^TNX": "HTTP Error 429: Too Many Requests",
   "yahoo ^TYX": "HTTP Error 429: Too Many Requests",
   "yahoo 2YY=F": "HTTP Error 429: Too Many Requests",
   "yahoo KRW=X": "HTTP Error 429: Too Many Requests",
   "yahoo DX-Y.NYB": "HTTP Error 429: Too Many Requests",
   "yahoo CL=F": "HTTP Error 429: Too Many Requests",
   "yahoo BZ=F": "HTTP Error 429: Too Many Requests",
+  "yahoo GC=F": "HTTP Error 429: Too Many Requests",
   "yahoo ^KS11": "HTTP Error 429: Too Many Requests",
   "yahoo ^KQ11": "HTTP Error 429: Too Many Requests",
   "yahoo 005930.KS": "HTTP Error 429: Too Many Requests",
