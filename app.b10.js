@@ -1,6 +1,6 @@
 /* 📦 app.b10.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 10/10 (ux1221.js … trim1228.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(10,102,["ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js", "ux1231.js", "split.js", "mkt1224.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js", "pro1226.js", "pro1227.js", "wow1227.js", "trim1228.js"],[4, 117, 202, 280, 447, 604, 719, 1151, 1199, 1418, 1475, 1519, 1543, 1680, 1795, 2356]);
+__bs(10,102,["ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js", "ux1231.js", "ux0101.js", "split.js", "mkt1224.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js", "pro1226.js", "pro1227.js", "wow1227.js", "trim1228.js"],[4, 117, 202, 280, 447, 604, 752, 867, 1299, 1347, 1566, 1623, 1667, 1691, 1828, 1943, 2504]);
 /* ======== ux1221.js ======== */
 /* 🚥 12/21 A12/21-1 「종목리포트 첫 줄 = 홈 깔때기의 결론 한 문장」 (사용자 12/21 「ㅇㅇ 네 뜻대로 진행」)
    종목리포트 맨 위 「지금은 관망·주목·진입 후보」 줄(plus3.js verdictCard .vd — 국면·52주·목표가 점수)을 **바꿔 끼움**(줄 추가 없음).
@@ -601,6 +601,154 @@ __bk(105);
 })();
 ;
 __bk(106);
+/* ======== ux0101.js ======== */
+/* 🌫 1/1 A1/1-1 「묵은 숫자는 흐려진다」 (사용자 1/1 「네 추천대로」)
+   ☎️ 고객 질문 답 중 근거 자료가 판정 기준일(say.json asof)보다 이틀 넘게 묵은 답만 흐리게:
+   ① 🏠 「☎️ 오늘 고객이 물을 질문」 줄 → 그 질문 줄 밑에 「🌫 12/24 자료 기준 · 그 뒤 답 다시 안 씀」
+   ② 💬 고객이 이렇게 물으면(질문 목록) → 그 답의 결론·미리보기가 흐려지고 숫자에 점선 밑줄 · 답 맨 위 칩(누르면 설명)
+      · 📋 복사 단추 옆에 「묵은 답」 꼬리표 · 목록 머리에 「🌫 흐린 답 n개」 한 줄
+   묵음 판정 = tools/say_check.py ⑩ 「근거 묵음」 자를 넓힘: 답을 쓴 날(at)이 기준일 전이고, 결론·근거 3개·근거 줄(src)에 적힌 날짜 중
+   가장 늦은 날이 기준일 바로 앞 거래일(주말·한국 고정 휴장일 건너뜀)보다 앞이면 답 전체 · 아니면 날짜가 묵은 조각(근거 한 줄·결론)만.
+   (say_check 는 근거 줄만 봐서 결론만 새로 고친 답도 묵음으로 잡음 — 예 「코스피 바닥」 결론은 12/30 종가) 답 글·숫자는 바꾸지 않음(색만). 새 자료로 답이 다시 써지면 저절로 또렷해짐.
+   끄기: 그 폰만 localStorage.setItem("stale0101_off","1") · 완전히: index.html 📦list 에서 이 줄 빼고 python3 tools/bundle.py */
+(function(){
+  var D = document, RM = "https://raw.githubusercontent.com/chkchp0702-spec/market-strategy-report/main/market/";
+  var ST = null, LT = 0, tm = 0;
+  try { if (localStorage.getItem("stale0101_off") === "1") return; } catch(x) {}
+  function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function gj(u){ return (typeof getJSON === "function" ? getJSON(u, {ttl: 300000}) : fetch(u).then(function(r){ if (!r.ok) throw 0; return r.json(); })).catch(function(){ return null; }); }
+  function key(s){ return String(s || "").replace(/[\s·.,!?'"「」()~…]/g, "").slice(0, 14); }
+  function ymd(d){ return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  var HOL = {"1-1": 1, "3-1": 1, "5-1": 1, "5-5": 1, "6-6": 1, "8-15": 1, "10-3": 1, "10-9": 1, "12-25": 1, "12-31": 1};   // say_check 가 holidays 패키지 없을 때 쓰는 표와 같음
+  function prevTrading(ref){
+    var d = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() - 1);
+    while (d.getDay() === 0 || d.getDay() === 6 || HOL[(d.getMonth() + 1) + "-" + d.getDate()]) d.setDate(d.getDate() - 1);
+    return d;
+  }
+  /* 근거 줄의 M/D 날짜들 → 가장 늦은 날 (기준일보다 뒤 달이면 지난해) · 「12/31 12:02」의 시각·「1,340원」 같은 숫자는 안 잡힘 */
+  function lastSrc(src, ref){
+    var re = /(^|[^\d\/])(1[0-2]|[1-9])\/(\d{1,2})(?![\d\/])/g, m, best = null;
+    while ((m = re.exec(src))){
+      var mo = +m[2], da = +m[3]; if (da < 1 || da > 31) continue;
+      var d = new Date(ref.getFullYear() - (mo > ref.getMonth() + 1 ? 1 : 0), mo - 1, da);
+      if (d.getMonth() !== mo - 1) continue;
+      if (!best || d > best) best = d;
+    }
+    return best;
+  }
+  function build(say, qa){
+    var asof = say && say.asof; if (!asof || !qa || !qa.items) return null;
+    var ref = new Date(+asof.slice(0, 4), +asof.slice(5, 7) - 1, +asof.slice(8, 10)), prev = prevTrading(ref), out = {};
+    var Q = window.qaKo ? (function(){ try { return window.qaKo(JSON.parse(JSON.stringify(qa))); } catch(x) { return qa; } })() : qa;
+    function md(d){ return d ? (d.getMonth() + 1) + "/" + d.getDate() : ""; }
+    function old(d){ return d && d < prev ? md(d) : null; }
+    (Q.items || []).forEach(function(it, i){
+      var raw = qa.items[i] || it;
+      if (String(raw.at || "").slice(0, 10) >= asof) return;   // 기준일 뒤 다시 쓴 답은 봐줌(say_check 와 같음)
+      /* 🔧 say_check 는 근거 줄(src)만 봄 → 답 글만 새로 고쳐 쓰고 근거 줄은 옛것인 답(예: 「코스피 바닥」 결론은 12/30 종가)까지 흐려짐
+         → 결론·근거 3개·근거 줄 각각의 가장 늦은 날짜를 보고, 가장 새것마저 묵었을 때만 답 전체를 흐림 · 그 밖엔 묵은 조각만 */
+      var dA = lastSrc(String(raw.a || ""), ref), dS = lastSrc(String(raw.src || ""), ref);
+      var dP = (raw.pts || []).map(function(p){ return lastSrc(String((p && p.k) || "") + " " + String((p && p.t) || ""), ref); });
+      var all = [dA, dS].concat(dP).filter(Boolean), L = null;
+      all.forEach(function(d){ if (!L || d > L) L = d; });
+      var v = {whole: !!(L && L < prev), d: md(L), ref: md(ref), at: String(raw.at || "").slice(5, 10).replace("-", "/"), a: old(dA), pts: dP.map(old)};
+      if (!v.whole && !v.a && !v.pts.some(Boolean)) return;
+      out[key(it.q)] = v; out[key(raw.q)] = v;
+    });
+    var n = 0; (Q.items || []).forEach(function(it){ var v = out[key(it.q)]; if (v && v.whole) n++; });
+    return {map: out, n: n, t: Date.now()};
+  }
+  function load(){
+    if (ST && Date.now() - ST.t > 1800000) ST = null;   // 30분마다 다시 봄(답이 새로 써지면 또렷해지게)
+    if (ST || Date.now() - LT < 120000) return; LT = Date.now();
+    Promise.all([gj(RM + "say.json"), gj(RM + "qa.json")]).then(function(r){
+      return Promise.all([r[0] && r[0].asof ? r[0] : gj("archive/mb/market/say.json"), r[1] && r[1].items ? r[1] : gj("archive/mb/market/qa.json")]);
+    }).then(function(r){ var s = build(r[0], r[1]); if (s){ ST = s; deco(); } }).catch(function(){});
+  }
+  function css(){
+    if (D.getElementById("st0101c")) return;
+    var s = D.createElement("style"); s.id = "st0101c";
+    s.textContent =
+      ".st0101-tag{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;color:var(--sub,#9aa3b2);letter-spacing:-.1px}" +
+      ".pb-qr.st0101 b{opacity:.62}" +
+      "details.st0101>summary em,details.st0101 .qa-a,details.st0101 .qa-pts,details.st0101 .qa-act{opacity:.55;filter:saturate(.35)}" +
+      "details.st0101 .qa-a{background:color-mix(in srgb,var(--sub,#9aa3b2) 12%,transparent)!important}" +
+      ".st0101-n{text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1.5px}" +
+      ".st0101-chip{display:block;width:100%;text-align:left;margin:2px 0 8px;padding:8px 11px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--sub,#9aa3b2) 60%,transparent);background:transparent;color:var(--text,#e8ecf3);font:inherit;font-size:13px;font-weight:700;line-height:1.45;cursor:pointer}" +
+      ".st0101-chip small{display:block;font-weight:500;color:var(--sub,#9aa3b2);margin-top:3px;font-size:12px}" +
+      ".st0101-cp{font-size:11.5px;font-weight:700;color:var(--sub,#9aa3b2)}" +
+      ".qa-pts li.st0101-li,.qa-a.st0101-a{opacity:.55;filter:saturate(.35)}" +
+      ".st0101-li-t{display:block;font-size:11.5px;font-weight:700;color:var(--sub,#9aa3b2);margin-top:2px}" +
+      ".st0101-meta{font-size:12.5px!important;color:var(--sub,#9aa3b2)!important;margin:2px 0 8px!important}";
+    D.head.appendChild(s);
+  }
+  /* 글 속 숫자에 점선 밑줄 (글자는 그대로 · 한 번만) */
+  function dotNums(el){
+    if (!el || el.dataset.st0101n) return; el.dataset.st0101n = "1";
+    var w = D.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), ns = [], t;
+    while ((t = w.nextNode())) if (/\d/.test(t.nodeValue)) ns.push(t);
+    ns.forEach(function(n){
+      var f = D.createDocumentFragment(), s = n.nodeValue, re = /[+\-−]?\d[\d,]*(?:\.\d+)?\s?(?:%p|%|bp|원|달러|배|일|개월|년)?/g, i = 0, m;
+      while ((m = re.exec(s))){
+        if (s.charAt(m.index - 1) === "/" || s.charAt(m.index + m[0].length) === "/" || /\/$/.test(m[0])) continue;   // 날짜(12/28 · 1/3)는 그대로
+        if (m.index > i) f.appendChild(D.createTextNode(s.slice(i, m.index)));
+        var sp = D.createElement("span"); sp.className = "st0101-n"; sp.textContent = m[0]; f.appendChild(sp); i = m.index + m[0].length;
+      }
+      if (i < s.length) f.appendChild(D.createTextNode(s.slice(i)));
+      n.parentNode.replaceChild(f, n);
+    });
+  }
+  function deco(){
+    if (!ST || Date.now() - ST.t > 1800000){ if (D.querySelector(".pb-qr, details.qa-r")) load(); if (!ST) return; }
+    css();
+    var M = ST.map;
+    D.querySelectorAll(".pb-qr:not([data-st0101])").forEach(function(b){
+      b.dataset.st0101 = "1";
+      var q = b.querySelector("b"), v = q && M[key(q.textContent)]; if (!v || !v.whole) return;   // 홈 줄에는 답 전체가 묵은 것만
+      b.classList.add("st0101");
+      var sp = b.querySelector("span") || b;
+      var tg = D.createElement("span"); tg.className = "st0101-tag"; tg.textContent = "🌫 " + v.d + " 자료 기준 · 그 뒤 답 다시 안 씀";
+      sp.appendChild(tg);
+    });
+    D.querySelectorAll("details.qa-r:not([data-st0101])").forEach(function(d){
+      d.dataset.st0101 = "1";
+      var sm = d.querySelector("summary"); if (!sm) return;
+      var txt = ""; sm.childNodes.forEach(function(n){ if (n.nodeType === 3) txt += n.nodeValue; });
+      var v = M[key(txt)]; if (!v) return;
+      /* 묵은 조각만: 근거 3개 중 날짜가 다 묵은 줄 · 결론 글의 날짜가 묵었으면 결론 */
+      var lis = d.querySelectorAll(".qa-pts > li");
+      (v.pts || []).forEach(function(o, j){
+        var li = lis[j]; if (!li || (!o && !v.whole)) return;
+        if (o){ li.classList.add("st0101-li"); dotNums(li); var t = D.createElement("small"); t.className = "st0101-li-t"; t.textContent = "🌫 " + o + " 자료"; li.appendChild(t); }
+      });
+      if (!v.whole){
+        var qa0 = d.querySelector(".qa-a"); if (v.a && qa0){ qa0.classList.add("st0101-a"); dotNums(qa0); }
+        return;
+      }
+      d.classList.add("st0101");
+      dotNums(d.querySelector(".qa-a")); dotNums(sm.querySelector("em"));
+      var body = d.querySelector(".qa-body");
+      if (body && !body.querySelector(".st0101-chip")){
+        var c = D.createElement("button"); c.type = "button"; c.className = "st0101-chip";
+        c.innerHTML = "🌫 이 답은 " + e(v.d) + " 자료 기준 · 그 뒤 답을 다시 안 썼어요<small hidden>결론·근거 3개·근거 줄에 적힌 날짜 중 가장 새것이 " + e(v.d) + " — 판정 기준일(" + e(v.ref) + ") 바로 앞 거래일보다 앞이에요" + (v.at ? " · 답을 쓴 때 " + e(v.at) : "") + ". 흐린 숫자(점선)는 지금 값과 다를 수 있으니 고객에게 읽기 전에 지금 값을 확인하세요. 다음 시황 갱신 때 답이 다시 써지면 저절로 또렷해져요.</small>";
+        c.addEventListener("click", function(ev){ ev.stopPropagation(); var s = c.querySelector("small"); if (s) s.hidden = !s.hidden; });
+        body.insertBefore(c, body.firstChild);
+      }
+      var bt = d.querySelector(".qa-btn");
+      if (bt && !bt.querySelector(".st0101-cp")){ var k = D.createElement("span"); k.className = "st0101-cp"; k.textContent = "🌫 묵은 답 — 보내기 전 숫자 확인"; bt.appendChild(k); }
+    });
+    var meta = D.querySelector(".qa-meta");
+    if (meta && ST.n && !(meta.nextElementSibling && meta.nextElementSibling.classList.contains("st0101-meta")) && D.querySelector("details.qa-r.st0101")){
+      var p = D.createElement("p"); p.className = "st0101-meta";
+      p.textContent = "🌫 흐린 답 " + ST.n + "개 = 근거가 판정 기준일보다 이틀 넘게 묵은 답 · 또렷한 답은 그대로 읽어도 되는 답";
+      meta.parentNode.insertBefore(p, meta.nextSibling);
+    }
+  }
+  new MutationObserver(function(){ if (tm) return; tm = setTimeout(function(){ tm = 0; deco(); }, 180); }).observe(D.documentElement, {childList: true, subtree: true});
+  setTimeout(deco, 1500);
+})();
+;
+__bk(107);
 /* ======== split.js ======== */
 /* CH Investing — 🧩 오늘 화면 나누기 (12/02 사용자 「오늘 칸을 좀 심플하게 · 옆에 한 장은 별거 없으니 어디 합치고 · 시장/종목 카테고리를 만들어 오늘의 기능을 분산」 → 「네 뜻대로 진행」)
    아래 탭: 🏠 오늘 · 🌐 시장 · 🔍 종목 · 📝 제안서(+고객에게 한 장·포트 진단) · 🛍️ 상품   (nav2.js GROUPS)
@@ -715,7 +863,7 @@ __bk(106);
   };
 })();
 ;
-__bk(107);
+__bk(108);
 /* ======== mkt1224.js ======== */
 /* CH Investing — 🧊 12/24 냉정 분석 13차 「🌐 시장 탭」 (사용자 「다 진행해」)
    진단: 한눈에 5.8장 · 같은 13곳이 4번(나머지 11곳·🏁 경주·🧮 한 판·시장별 자세히) · 결론 없음 · 그림 없음 · 「이번 주 신호 없음」 11줄
@@ -1147,7 +1295,7 @@ __bk(107);
   window.__mk24 = {paint: paint, sheet: function(k){ var h = sheetHtml(k); if (h) openSheet(h); }, img: imgSheet};
 })();
 ;
-__bk(108);
+__bk(109);
 /* ======== stab.js ======== */
 /* 🛡 11/18 안정도 (사용자 「어플 안정도를 좀 높여 포괄적으로」) — 묶음 맨 끝에서 읽힘
    ① 화면 그리기 보호: go()(탭 열기)가 그리다 오류를 내면 전엔 화면이 반쯤 그려진 채 멈추거나 비었음
@@ -1195,7 +1343,7 @@ __bk(108);
   }, 3000);
 })();
 ;
-__bk(109);
+__bk(110);
 /* ======== tm.js ======== */
 /* CH Investing — 📼 타임머신 · 🛡 지킨 돈·놓친 돈 저울 · 🎯 확률 성적표 (12/11 냉정 분석 10차 A2·A4·A5 — 사용자 「A 1,2,4,5 진행」)
    새 판정·새 예측 없음 — 이미 쌓인 기록만 다시 보여 줌:
@@ -1414,7 +1562,7 @@ __bk(109);
   }
 })();
 ;
-__bk(110);
+__bk(111);
 /* ======== selfcheck.js ======== */
 /* CH Investing — 🩺 실기기 자가 진단 (12/11 냉정 분석 10차 C12 — 사용자 「C 12 진행」)
    지금까지 화면 확인은 전부 PC 크롬 390px 흉내였고, 깨진 화면은 사용자가 먼저 발견했음(11/30 「이게 뭐냐 쫌」 · 12/7 「지키기·코스피가 두 줄로 꺾임」).
@@ -1471,7 +1619,7 @@ __bk(110);
   window.__selfcheck = {scan: scan, run: function(){ DONE = {}; run(); return window.__scLast; }};
 })();
 ;
-__bk(111);
+__bk(112);
 /* ======== harvest.js ======== */
 /* CH Investing — 🍂 30일 가을걷이 (12/11 냉정 분석 10차 C14 — 사용자 「C 14 진행」)
    30일 동안 앱 전체에서 2번 이하로 펼쳐진 카드는 그 화면 맨 아래 「🍂 덜 쓰는 카드」 줄 뒤로 접어 둠 — 지우지 않음 · 한 번 누르면 다 보임(그 화면은 계속 다 보임).
@@ -1515,7 +1663,7 @@ __bk(111);
   window.__harvest = {run: run, stats: stats, set: function(u){ U = u; run(); }};
 })();
 ;
-__bk(112);
+__bk(113);
 /* ======== shelter.js ======== */
 /* 🛟 12/11 대피소 안내 띠 (사용자 「같은 어플이 두 개가 된거네」 → 「ㅇㅇ」)
    오라클 서버의 비상용 사본(https://168-110-49-71.sslip.io/market/lab/app/)에서 열었을 때만 맨 위에 띠 한 줄.
@@ -1539,7 +1687,7 @@ __bk(112);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add); else add();
 })();
 ;
-__bk(113);
+__bk(114);
 /* ======== pro1226.js ======== */
 /* CH Investing — ✨ 12/26 마감 다듬기(사용자 「어플 디자인·편의성 상업용 이상 수준으로 개선 · 시작해」)
    기능·글은 그대로 두고 「겉」만 한 벌로 맞춤 — 지우려면 index.html 📦list 에서 이 줄만 빼면 원래대로.
@@ -1676,7 +1824,7 @@ __bk(113);
   D.addEventListener("touchend", end, {passive: true}); D.addEventListener("touchcancel", function(){ y0 = null; hide(); }, {passive: true});
 })();
 ;
-__bk(114);
+__bk(115);
 /* ======== pro1227.js ======== */
 /* CH Investing — ✨ 12/27 마감 다듬기 2 (사용자 「그래픽과 사용성 상업용 이상으로 업그레이드 해」)
    pro1226.js 와 같은 방식 — 기능·글·숫자는 그대로 두고 「겉」과 「손맛」만. 지우려면 index.html 📦list 에서 이 줄만 빼면 원래대로
@@ -1791,7 +1939,7 @@ __bk(114);
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 ;
-__bk(115);
+__bk(116);
 /* ======== wow1227.js ======== */
 /* CH Investing — 🌌 12/27 첫 화면 그래픽 (사용자 「뭐 확 좋아진 게 없어 뵈는데 · 우와 소리 나오게 업그레이드 해」)
    글·숫자·판정은 한 글자도 안 바꿈 — 🏠 오늘 맨 위를 「그림」으로. 지우려면 index.html 📦list 에서 이 줄만 빼면 원래대로 (주소 뒤 ?nopro=1 로도 꺼짐).
@@ -2352,7 +2500,7 @@ __bk(115);
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 ;
-__bk(116);
+__bk(117);
 /* ======== trim1228.js ======== */
 /* ✂️ trim1228.js — 12/28 「비우는 작업」 (사용자: 편의성·가독성 극대화 · 안 보는 건 지우자 → 고른 것 「없애거나 네 생각대로」)
    근거: archive/x/usage_pub.json 12/8~12/28 (열림 463 · 누를 수 있는 것 760가지 중 544가지가 3번 이하)
@@ -2381,5 +2529,5 @@ __bk(116);
   var st = document.createElement("style"); st.id = "trim1228"; st.textContent = css; document.head.appendChild(st);
 })();
 ;
-__bk(117);
+__bk(118);
 __be(10);
