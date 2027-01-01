@@ -1,6 +1,6 @@
 {
-"at": "2027-01-01 16:45",
-"trim": "최근 36시간 · 858/978개 · 본문 1500자까지",
+"at": "2027-01-01 17:00",
+"trim": "최근 36시간 · 855/975개 · 본문 1500자까지",
 "sources": [
 {
 "id": "james_lee_advisors",
@@ -125,7 +125,7 @@
 "name": "뉴스 · 국내 증시",
 "who": "구글 뉴스 검색",
 "ok": true,
-"n": 29,
+"n": 30,
 "url": "https://news.google.com/rss/search?q=%EC%BD%94%EC%8A%A4%ED%94%BC+OR+%EC%BD%94%EC%8A%A4%EB%8B%A5+OR+%EC%A6%9D%EC%8B%9C+when:1d&hl=ko&gl=KR&ceid=KR:ko"
 },
 {
@@ -152,7 +152,7 @@
 "name": "뉴스 · 증권사 전략·리포트",
 "who": "구글 뉴스 검색",
 "ok": true,
-"n": 16,
+"n": 17,
 "url": "https://news.google.com/rss/search?q=%EC%A6%9D%EA%B6%8C%EC%82%AC+%EC%A0%84%EB%9E%B5+OR+%EB%AA%A9%ED%91%9C%EC%A3%BC%EA%B0%80+OR+%EB%A6%AC%ED%8F%AC%ED%8A%B8+OR+%ED%88%AC%EC%9E%90%EC%A0%84%EB%9E%B5+when:1d&hl=ko&gl=KR&ceid=KR:ko"
 },
 {
@@ -161,7 +161,7 @@
 "name": "News · US markets",
 "who": "Google News",
 "ok": true,
-"n": 29,
+"n": 28,
 "url": "https://news.google.com/rss/search?q=stock+market+OR+S%26P+500+OR+Nasdaq+OR+Treasury+yields+when:1d&hl=en-US&gl=US&ceid=US:en"
 },
 {
@@ -242,7 +242,7 @@
 "name": "Bloomberg Technology",
 "who": "블룸버그 RSS",
 "ok": true,
-"n": 13,
+"n": 14,
 "url": "https://feeds.bloomberg.com/technology/news.rss"
 },
 {
@@ -278,7 +278,7 @@
 "name": "Reuters 비즈니스·시장",
 "who": "구글뉴스 site:reuters.com",
 "ok": true,
-"n": 18,
+"n": 17,
 "url": "https://news.google.com/rss/search?q=site:reuters.com+(markets+OR+business+OR+stocks)+when:1d&hl=en-US&gl=US&ceid=US:en"
 },
 {
@@ -332,7 +332,7 @@
 "name": "Seeking Alpha 시장 뉴스",
 "who": "언론사 RSS",
 "ok": true,
-"n": 6,
+"n": 4,
 "url": "https://seekingalpha.com/market_currents.xml"
 },
 {
@@ -368,7 +368,7 @@
 "name": "News · 월가 IB 전략",
 "who": "Google News",
 "ok": true,
-"n": 13,
+"n": 12,
 "url": "https://news.google.com/rss/search?q=Goldman+Sachs+OR+%22Morgan+Stanley%22+OR+JPMorgan+OR+BlackRock+strategist+outlook+when:3d&hl=en-US&gl=US&ceid=US:en"
 },
 {
@@ -377,7 +377,7 @@
 "name": "Nikkei Asia",
 "who": "언론사 RSS → 구글뉴스로 대신",
 "ok": true,
-"n": 18,
+"n": 17,
 "url": "https://asia.nikkei.com/rss/feed/nar"
 },
 {
@@ -440,7 +440,7 @@
 "name": "미 에너지정보청(EIA)",
 "who": "공식 RSS → 구글뉴스로 대신",
 "ok": true,
-"n": 11,
+"n": 10,
 "url": "https://www.eia.gov/rss/todayinenergy.xml"
 },
 {
@@ -449,7 +449,7 @@
 "name": "뉴스 · 한국은행·정부 경제 발표",
 "who": "구글 뉴스 검색",
 "ok": true,
-"n": 18,
+"n": 19,
 "url": "https://news.google.com/rss/search?q=%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89+OR+%EA%B8%B0%ED%9A%8D%EC%9E%AC%EC%A0%95%EB%B6%80+OR+%EC%82%B0%EC%97%85%ED%86%B5%EC%83%81%EC%9E%90%EC%9B%90%EB%B6%80+%EC%88%98%EC%B6%9C+OR+%EA%B8%88%EC%9C%B5%EC%9C%84%EC%9B%90%ED%9A%8C+when:1d&hl=ko&gl=KR&ceid=KR:ko"
 },
 {
@@ -510,7 +510,7 @@
 "id": "chosunbiz",
 "kind": "news",
 "name": "조선비즈 증권",
-"who": "구글뉴스 site:biz.chosun.com",
+"who": "구글뉴스 site:biz.chosun.com → 빙 뉴스로 대신",
 "ok": true,
 "n": 5,
 "url": "https://news.google.com/rss/search?q=site:biz.chosun.com+when:1d&hl=ko&gl=KR&ceid=KR:ko"
@@ -537,40 +537,49 @@
 "id": "gn_kr_global",
 "kind": "news",
 "name": "뉴스 · 해외 증시(한글)",
-"who": "구글 뉴스 검색",
+"who": "구글 뉴스 검색 → 빙 뉴스로 대신",
 "ok": true,
 "n": 6,
 "url": "https://news.google.com/rss/search?q=%EB%89%B4%EC%9A%95%EC%A6%9D%EC%8B%9C+OR+%EB%82%98%EC%8A%A4%EB%8B%A5+OR+%EC%97%94%EB%B9%84%EB%94%94%EC%95%84+OR+%EC%9D%BC%EB%B3%B8%EC%A6%9D%EC%8B%9C+OR+%EC%A4%91%EA%B5%AD%EC%A6%9D%EC%8B%9C+OR+%ED%99%8D%EC%BD%A9%EC%A6%9D%EC%8B%9C+when:1d&hl=ko&gl=KR&ceid=KR:ko"
 }
 ],
 "new": [
-"n/EkyWWhIeHJuVXZqVWp0U2laYU8tclNLUkkyTmltaldxTWUzZU9XRC1Vbwoc5",
-"n/9ld1VyTkxsUU1QMDllbHFsYXM1NmJsMGZPaG93Y0x6aC1Ya0xpcFgwYXMoc5",
-"n/hRbTFMNmJiMjRwWG84bWpBVzVOejFUNm91N2V5elE3YmFPR1BaeDdkLXgoc5",
-"n/wWm1kaWFfemF6bDJhTXhpTG1rMm9VLWw4NlRfWE5SNUYzM0tEU2h3RTJRoc5",
-"n/uWU9nLXFkNWRDcklaX3pfdUNKOUU0UE5rYTRoaEV2VVpic3I4WDBtZzZmoc5",
-"n/Bva1F5a1pOdzQwOGRQaVUzWm9nUGE3b2tjX2pIczRYUUg3TEtpbFlMaTAoc5",
-"n/Xp3QW5fT1JGWkFIWEtKcWpXMDNDNl8xbllsVzBObU9zckVNNVh1VEJuMgoc5",
-"n/0ZkQmVVS2ZGVEM0b0FoeXFxU1Y5QzB4OVJjSHhsZGVKOXhhVVNOM09ROAoc5",
-"n/R0a19BWkkyQ0h1TUoyWW1kQTN3Zlg0YlVHeVNhSmpRbm1ET2JHdzJPZTQoc5",
-"n/wMHJKYXRkYzgyWnpLUkN5bno4Sm9DZEdIMGc5b0wwTFV6NEEwRl9kYllBoc5",
-"n/I4N0hocEllR0RGYlV1TElNa0NnSWhMU2hqeHhfS21ES1JSUUJZSmluckkoc5",
-"n/3BmX0dlQ1RPWjRBbXpCWnV0YmwwbG0xeUhiVmxVVFBsUmVkMFp0UHMycgoc5",
-"n/29GNTk1T0RGQVkybWtaRERFcmtnR1RiVDdkNUlFajh5RU82eEtxWXJzTQoc5",
-"n/wWW94UHZVcFdOazdoQ0pwazNBaDBTQlhqakI5R1JLZm42UjVJMzZTSzZ3oc5",
-"n/2dTNLWUYwUjQ1SHFrXzJ1U0VxbXBJbjMtbEJTUG5mblk2RlZDMHp0U3JIoc5",
-"n/hOMDE5YlVWZVgwaXNWOVZSRHNoRE5nYWhZTy1qQ2dGM25YaXpEY2oxdmMoc5",
-"n/2ajlFcFEwcUVid05xdmo2eVM4T2xQVTlwNmhBeTJUQ2JOTFdVbTFNNUk5oc5",
-"n/FRTlBaXBRSjBQU1p4TzJtR2xWZFlLRnRJT01vZmUzRjV0eGFiZ2paQzJ3oc5",
-"n/VIMjB5YkQtN0hBTHFKbFJhZFBEQ2ozd1d3NUUwTDRQdHNHN1ZmU0d2a0Eoc5",
-"n/JaGp1WGltbVk2bWxJMWg2MXJlNlRKZGtRVlBMV2Z4M3dhTDg3Y1BRbHBBoc5",
-"n/DRqR0xiakx2MEZSZEtjN2lEQ0NhT3F5bV9yYTU1RjdMQWV1cDlsM3hNdwoc5"
+"n/k9qT1hQSEVtR29WaUo3WUpnY0xjT1JuMEpOekd3TmEzLWNZRGFzY3Fhbwoc5",
+"n/0101chinadraftsafetyhumancontrolcounterforeigncurbsaibilllaw",
+"n/sutm_sourcefeed_news_allutm_mediumreferralfeed_item_typenews",
+"n/RqS3F1bDNJLVNQSmZnc2tvMTl1WEs4ZDBmdHBrNU5JRzFBN3A4QkZHSHcoc5",
+"n/httpswwwhankyungcomarticle202701015116i",
+"n/sdFhIWEJHZnNQQ0ZWZ3BMRFRxRGxKcnZlMU1HV2tfWEFVNEZEaDdQOW5Zoc5",
+"n/19faE1Cak1mNmx1OVJEZWY4dGJXUTVkZHhRVUFHUnJtYmo3ZERXZk5BNgoc5",
+"n/GdOZ254Z2NsMjlIU01Fck1OZU5uNkliQU5wTTFYVEVsaEJUU1E5MTZHQQoc5",
+"n/2o2VFJGbFZZb29JQW5MTFRKMUJpRXYyRDRYQmVISXFYRVE1aHEzd1BNVQoc5",
+"n/kSC1RaGVvVGt5NzFpcFMwVHVNNzFxUkIzZ3dNUUhWWWNCMjFPWXh6ZjlRoc5",
+"n/4czZHUVlyNEk0NFczeFBYcmlLQURWTEdaaU5DcnZxRGFoa04ySm1QcHMwoc5",
+"n/TN2YzaWlTaFA2TTFJem4tOFVnNFZvcUR2Z1FiVWE4ajM5MW83c1cwaFk5oc5",
+"n/xCY3UzSTZ3UmFoVlpRVjE4YjdSeDhlZVl6dU5NUG1GMHhfeTBXNkNqa2coc5",
+"n/Thaa0xpOE1XYmtucmV0WE5vNzZtY1FJRWNRQ3VXZFVZZUxBVE5SZDRLaAoc5",
+"n/PaVBzaGhNemg1V25odE1BZkdnTDNENENBc0J5NVUyY1E4Sk9XR0hqcERBoc5",
+"n/JsLXBFekNNMlJPYmJpd1o1d052LXdNcTFNR3dadElQT05IRUNCN2htYmMoc5",
+"n/hxeWEtXzl5eFZWQ1JRY19LeEZ5bDNCOVhiZVQtOGt3WXVnbnFrQ0FjRTAoc5",
+"n/mFpdkp4NnZ0X19nc0wzaHo0ekdEcEZXSXRtdnRJYmpCa1pVc2hZOVdxMAoc5",
+"n/mljeEZIUzlTcVd2bHVucHMtdzd6N0p6eVVZdHo2TWw4VDg5cExVMi1UTQoc5",
+"n/1l2TXk2TjBtQWtsbnoxUmY2QWRHODRiMlRQWXVWQ3B2b3dOU0IySWUzZwoc5",
+"n/ZZnZtTzZ2NFpHTFpnakxiemZ3V2N5YW5GZ2hYand1a1ZXTXFUY2JLWU9Boc5",
+"n/lDRFpaX01OQjNrZ2pSZE5pOUYtUXdFalZuNVVreFVvS1ItWUp1R2prWm8oc5",
+"n/DlqY1ZtTXZDdmhOQXFRakUtTXZSRF81Z3UyTnk3UFpkQTZJSi1Wa3gwLQoc5",
+"n/WhtOC0xY19hQTNRRW4zYXZObVA3MmpZOEVjcWJfOFBFV280LW5ETnNpVAoc5",
+"n/9ucXhiYnk1X1dFd2dKRWRrbzQ2eWQteVdONzlmczd3WWo0WVlCWkpsXzQoc5",
+"n/PUkY3VURvQUVwVGpHNU1VTThLMTg4WTY5UlVHQ2FabWVDU0VaSVdFRUl0oc5",
+"n/FpfZ0x0U1BEN21iWm4zZ1hlVDJVbGRsYnJXdzFWRWV4SDlHNVZyaFVVdwoc5",
+"n/FYQWhJR3gwWDFCWGFwS0tmMTQzYUVMLTluaFdrTkRIbThjUWFFbncxLWooc5",
+"n/oWFduOFFmaWxPbWFoS051Q1gzUjZFVklYZlJqMEdCbUJNbHdLeGhSV0VToc5",
+"n/teHhBT194ak4tc21vME1ybkx2dWRvWmlMZ3QxZWVaV1BtVHdIMi15X3F3oc5"
 ],
 "items": [
 {
 "id": "n/httpskrinvestingcomnewsstockmarketnewsarticle2222001",
 "title": "’기술수출 닮은꼴’ 알테오젠·한미약품, 돈 버는 방식은 달랐다",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://kr.investing.com/news/stock-market-news/article-2222001",
 "text": "’기술수출 닮은꼴’ 알테오젠·한미약품, 돈 버는 방식은 달랐다",
 "imgs": [],
@@ -584,7 +593,7 @@
 {
 "id": "n/httpskrinvestingcomnewsstockmarketnewsarticle93CH2221998",
 "title": "NIO, 12월 전기차 인도량 26% 감소",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://kr.investing.com/news/stock-market-news/article-93CH-2221998",
 "text": "NIO, 12월 전기차 인도량 26% 감소",
 "imgs": [],
@@ -598,7 +607,7 @@
 {
 "id": "n/httpskrinvestingcomnewsstockmarketnewsarticle93CH2221997",
 "title": "리오토, 12월 차량 인도량 전년 동월 대비 6% 감소",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://kr.investing.com/news/stock-market-news/article-93CH-2221997",
 "text": "리오토, 12월 차량 인도량 전년 동월 대비 6% 감소",
 "imgs": [],
@@ -612,7 +621,7 @@
 {
 "id": "n/httpskrinvestingcomnewsstockmarketnewsarticle93CH2221996",
 "title": "XPENG, 12월 차량 인도량 전년 동월 대비 61% 증가",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://kr.investing.com/news/stock-market-news/article-93CH-2221996",
 "text": "XPENG, 12월 차량 인도량 전년 동월 대비 61% 증가",
 "imgs": [],
@@ -626,7 +635,7 @@
 {
 "id": "n/httpskrinvestingcomnewsstockmarketnewsarticle2221995",
 "title": "Anthropic “Claude, 2년 넘게 사용자 데이터 제3자에 의도치 않게 전송”",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://kr.investing.com/news/stock-market-news/article-2221995",
 "text": "Anthropic “Claude, 2년 넘게 사용자 데이터 제3자에 의도치 않게 전송”",
 "imgs": [],
@@ -640,7 +649,7 @@
 {
 "id": "n/httpskrinvestingcomnewsstockmarketnewsarticle2221993",
 "title": "베일 벗는 ’보안 민낯’…제약바이오·금융권 새해 ’공시 시험대’",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://kr.investing.com/news/stock-market-news/article-2221993",
 "text": "베일 벗는 ’보안 민낯’…제약바이오·금융권 새해 ’공시 시험대’",
 "imgs": [],
@@ -654,7 +663,7 @@
 {
 "id": "n/httpskrinvestingcomnewsstockmarketnewsarticle2221989",
 "title": "’GMO 콩 58% 수입’ CJ제일제당…완전표시제에도 원료 전환 계획 ’비공개’",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://kr.investing.com/news/stock-market-news/article-2221989",
 "text": "’GMO 콩 58% 수입’ CJ제일제당…완전표시제에도 원료 전환 계획 ’비공개’",
 "imgs": [],
@@ -668,7 +677,7 @@
 {
 "id": "n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2221988",
 "title": "DSS 이사 Chan Heng Fai Ambrose, 주식 매매 내역 보고",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://kr.investing.com/news/insider-trading-news/article-93CH-2221988",
 "text": "DSS 이사 Chan Heng Fai Ambrose, 주식 매매 내역 보고",
 "imgs": [],
@@ -682,7 +691,7 @@
 {
 "id": "n/httpskrinvestingcomnewsinsidertradingnewsarticle93CH2221987",
 "title": "월마트 임원, 자사주 14만 2,600달러어치 매각",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://kr.investing.com/news/insider-trading-news/article-93CH-2221987",
 "text": "월마트 임원, 자사주 14만 2,600달러어치 매각",
 "imgs": [],
@@ -696,7 +705,7 @@
 {
 "id": "n/wschinavowscountermeasuresoveruslawbanningchinesecars5109638",
 "title": "China vows countermeasures over US law banning Chinese cars",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://www.investing.com/news/stock-market-news/china-vows-countermeasures-over-us-law-banning-chinese-cars-5109638",
 "text": "China vows countermeasures over US law banning Chinese cars",
 "imgs": [],
@@ -710,7 +719,7 @@
 {
 "id": "n/omnewsstockmarketnewsniosaysdecevdeliveriesfall2693CH5109637",
 "title": "NIO says Dec EV deliveries fall 26%",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://www.investing.com/news/stock-market-news/nio-says-dec-ev-deliveries-fall-26-93CH-5109637",
 "text": "NIO says Dec EV deliveries fall 26%",
 "imgs": [],
@@ -724,7 +733,7 @@
 {
 "id": "n/mnewsstockmarketnewsliautodecemberdeliveriesfall693CH5109636",
 "title": "Li Auto December deliveries fall 6%",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://www.investing.com/news/stock-market-news/li-auto-december-deliveries-fall-6-93CH-5109636",
 "text": "Li Auto December deliveries fall 6%",
 "imgs": [],
@@ -738,7 +747,7 @@
 {
 "id": "n/omnewsstockmarketnewsxpengsaysdecdeliveriesjump6193CH5109635",
 "title": "XPENG says Dec deliveries jump 61%",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://www.investing.com/news/stock-market-news/xpeng-says-dec-deliveries-jump-61-93CH-5109635",
 "text": "XPENG says Dec deliveries jump 61%",
 "imgs": [],
@@ -752,7 +761,7 @@
 {
 "id": "n/opicsaysclaudeunintentionallysentuserdatatothirdparty5109634",
 "title": "Anthropic says Claude ‘unintentionally’ sent user data to third party",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://www.investing.com/news/stock-market-news/anthropic-says-claude-unintentionally-sent-user-data-to-third-party-5109634",
 "text": "Anthropic says Claude ‘unintentionally’ sent user data to third party",
 "imgs": [],
@@ -766,7 +775,7 @@
 {
 "id": "n/ictoauditdatapracticesvendortiesafterprivacyincidents5109633",
 "title": "Anthropic to audit data practices, vendor ties after privacy incidents",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://www.investing.com/news/stock-market-news/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents-5109633",
 "text": "Anthropic to audit data practices, vendor ties after privacy incidents",
 "imgs": [],
@@ -780,7 +789,7 @@
 {
 "id": "n/chinacourtdeclaresevergrandesmainpropertyunitbankrupt5109618",
 "title": "China court declares Evergrande’s main property unit bankrupt",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://www.investing.com/news/stock-market-news/china-court-declares-evergrandes-main-property-unit-bankrupt-5109618",
 "text": "China court declares Evergrande’s main property unit bankrupt",
 "imgs": [],
@@ -794,7 +803,7 @@
 {
 "id": "n/boxsp500advancesfor2026despitelossesinfinalfourmonths5109546",
 "title": "Factbox-S&P 500 advances for 2026 despite losses in final four months",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://www.investing.com/news/stock-market-news/factboxsp-500-advances-for-2026-despite-losses-in-final-four-months-5109546",
 "text": "Factbox-S&P 500 advances for 2026 despite losses in final four months",
 "imgs": [],
@@ -808,7 +817,7 @@
 {
 "id": "n/2026roundupwholedandwholaggedastheaitradedithered93CH5109544",
 "title": "Asia stocks 2026 roundup- Who led and who lagged as the AI trade dithered",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://www.investing.com/news/stock-market-news/asia-stocks-2026-roundup-who-led-and-who-lagged-as-the-ai-trade-dithered-93CH-5109544",
 "text": "Asia stocks 2026 roundup- Who led and who lagged as the AI trade dithered",
 "imgs": [],
@@ -822,7 +831,7 @@
 {
 "id": "n/ssomeloyalguccicustomersshunbrandascompanystandsbyceo5108918",
 "title": "Some loyal Gucci customers shun brand as company stands by CEO",
-"at": "2027-01-01 16:45",
+"at": "2027-01-01 17:00",
 "link": "https://www.investing.com/news/stock-market-news/some-loyal-gucci-customers-shun-brand-as-company-stands-by-ceo-5108918",
 "text": "Some loyal Gucci customers shun brand as company stands by CEO",
 "imgs": [],
@@ -832,6 +841,62 @@
 "kind": "news",
 "name": "Investing.com 증시",
 "first": "2027-01-01 08:00"
+},
+{
+"id": "n/k9qT1hQSEVtR29WaUo3WUpnY0xjT1JuMEpOekd3TmEzLWNZRGFzY3Fhbwoc5",
+"title": "Market slides in sell-off to end year",
+"at": "2027-01-01 16:49",
+"link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbC1CMmk1VEZIc09PbXpsbnplQVZjQjF6dy1ienE1YXFYdl9uVld4VGJrVWEzdEY2MDl4bExtNk9yWUsyT005WFFJZkhUaHZnUWpJdGFLbDJkc0VVcHBKZWhHMTFWek9qT1hQSEVtR29WaUo3WUpnY0xjT1JuMEpOekd3TmEzLWNZRGFzY3Fhbw?oc=5",
+"text": "Market slides in sell-off to end year",
+"imgs": [],
+"press": "The Arkansas Democrat-Gazette",
+"full": 0,
+"src": "gn_us_mkt",
+"kind": "news",
+"name": "News · US markets",
+"first": "2027-01-01 17:00"
+},
+{
+"id": "n/0101chinadraftsafetyhumancontrolcounterforeigncurbsaibilllaw",
+"title": "China Stresses Safety, Vows to Counter Foreign Curbs in AI Bill",
+"at": "2027-01-01 16:47",
+"link": "https://www.bloomberg.com/news/articles/2027-01-01/china-draft-safety-human-control-counter-foreign-curbs-ai-bill-law",
+"text": "China Stresses Safety, Vows to Counter Foreign Curbs in AI Bill\nChina published a draft of its first comprehensive law governing artificial intelligence, pledging to keep the technology under human control and authorizing Beijing to hit back at “discriminatory” foreign restrictions that undermine the country’s interests.",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "bbg_tech",
+"kind": "news",
+"name": "Bloomberg Technology",
+"first": "2027-01-01 17:00"
+},
+{
+"id": "n/sutm_sourcefeed_news_allutm_mediumreferralfeed_item_typenews",
+"title": "InterCure reports 1H 2026 results",
+"at": "2027-01-01 16:45",
+"link": "https://seekingalpha.com/news/4687890-intercure-reports-1h-2026-results?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+"text": "InterCure reports 1H 2026 results",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "sa_news",
+"kind": "news",
+"name": "Seeking Alpha 시장 뉴스",
+"first": "2027-01-01 17:00"
+},
+{
+"id": "n/RqS3F1bDNJLVNQSmZnc2tvMTl1WEs4ZDBmdHBrNU5JRzFBN3A4QkZHSHcoc5",
+"title": "유럽 증시, 2년 연속 뉴욕증시 눌렀다…\"AI 영향 덜 받아\"",
+"at": "2027-01-01 16:41",
+"link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBZWHVMYnBtQmRYVGpEdGFuN0NiYTkwdTA0NlRibEpaUVVjOE1VdUpfWGR1TXd3NW04cGphMzVtcTRqS3F1bDNJLVNQSmZnc2tvMTl1WEs4ZDBmdHBrNU5JRzFBN3A4QkZHSHc?oc=5",
+"text": "유럽 증시, 2년 연속 뉴욕증시 눌렀다…\"AI 영향 덜 받아\"",
+"imgs": [],
+"press": "SBS 뉴스",
+"full": 0,
+"src": "gn_kr_mkt",
+"kind": "news",
+"name": "뉴스 · 국내 증시",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/EkyWWhIeHJuVXZqVWp0U2laYU8tclNLUkkyTmltaldxTWUzZU9XRC1Vbwoc5",
@@ -848,6 +913,34 @@
 "first": "2027-01-01 16:45"
 },
 {
+"id": "n/httpswwwhankyungcomarticle202701015116i",
+"title": "오늘의 프리미엄9 콘텐츠 다이제스트(1월 1일)",
+"at": "2027-01-01 16:40",
+"link": "https://www.hankyung.com/article/202701015116i",
+"text": "오늘의 프리미엄9 콘텐츠 다이제스트(1월 1일)",
+"imgs": [],
+"press": "",
+"full": 0,
+"src": "hankyung",
+"kind": "news",
+"name": "한국경제 증권",
+"first": "2027-01-01 17:00"
+},
+{
+"id": "n/sdFhIWEJHZnNQQ0ZWZ3BMRFRxRGxKcnZlMU1HV2tfWEFVNEZEaDdQOW5Zoc5",
+"title": "Marine Corps Chief Visits Frontline 2nd Division on New Year's Day",
+"at": "2027-01-01 16:33",
+"link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOME1kUFk5ZzRzY2JYQTJpdkJnMzNOaGlGU3hUYUdMVlVzM3BFSEtrTnpXckppeHhNSkp2OHR4SVhZX3dUMWRFVEdLaUphUkMyMUpETndKWjEyX1MwUlZlOWZ3R0hXc0ZCZzBFMlhvN1A2aTBlOGlsdFhIWEJHZnNQQ0ZWZ3BMRFRxRGxKcnZlMU1HV2tfWEFVNEZEaDdQOW5Z?oc=5",
+"text": "Marine Corps Chief Visits Frontline 2nd Division on New Year's Day",
+"imgs": [],
+"press": "Seoul Economic Daily",
+"full": 0,
+"src": "sedaily",
+"kind": "news",
+"name": "서울경제 증권",
+"first": "2027-01-01 17:00"
+},
+{
 "id": "n/9ld1VyTkxsUU1QMDllbHFsYXM1NmJsMGZPaG93Y0x6aC1Ya0xpcFgwYXMoc5",
 "title": "강추위 속 경기 고양서 온수관 파열…1,600세대 난방 끊겨",
 "at": "2027-01-01 16:25",
@@ -860,6 +953,20 @@
 "kind": "news",
 "name": "뉴스 · 금리·환율·경제",
 "first": "2027-01-01 16:45"
+},
+{
+"id": "n/19faE1Cak1mNmx1OVJEZWY4dGJXUTVkZHhRVUFHUnJtYmo3ZERXZk5BNgoc5",
+"title": "Lee's Approval at 35% as Majority Opposes Chief Justice Impeachment",
+"at": "2027-01-01 16:22",
+"link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNeUx4Nm8xMTdsRDlvYm9QQ1BGMm1wRHVpWThTSkIzWV9RaVVpWURGLWs1eVVIaFVCazhwRVpEdTFILTZUNzZUZ1JmY3J0R1U3NGNtZV82RWlzWG5fVklXYThRZ0hXcmotNlNfRVlqWktkOUtHbURDMkZSb19faE1Cak1mNmx1OVJEZWY4dGJXUTVkZHhRVUFHUnJtYmo3ZERXZk5BNg?oc=5",
+"text": "Lee's Approval at 35% as Majority Opposes Chief Justice Impeachment",
+"imgs": [],
+"press": "Seoul Economic Daily",
+"full": 0,
+"src": "sedaily",
+"kind": "news",
+"name": "서울경제 증권",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/E1OHU5MEdIa083dnRVNWhid2N3RXZ5YUotVjdRN2Zlc1BNZWhVZlNjaU0oc5",
@@ -950,20 +1057,6 @@
 "kind": "news",
 "name": "Seeking Alpha 시장 뉴스",
 "first": "2027-01-01 16:15"
-},
-{
-"id": "n/zh0eGNYcjJGeG42ZU0tSGlDTzI5amJQbVg5TmptQWJKOFFJb2w1Sm1LSQoc5",
-"title": "AI Cheating Probes to Continue Into New Year in Korea",
-"at": "2027-01-01 16:00",
-"link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNNUZJV2V2WHZCVWZlVF9nNDdtbnBKZXZEcTdvMWg0bGdjNFlhbjQySFhBWnVDZzY4SmthQ1Y5d1RwNlJqTUtSRGJDczBMVG43YXhnTS1FQWpjX0w1TXBBR0pOb0EzdG9BV09WM2ZGV0Ytbzh0eGNYcjJGeG42ZU0tSGlDTzI5amJQbVg5TmptQWJKOFFJb2w1Sm1LSQ?oc=5",
-"text": "AI Cheating Probes to Continue Into New Year in Korea",
-"imgs": [],
-"press": "Seoul Economic Daily",
-"full": 0,
-"src": "sedaily",
-"kind": "news",
-"name": "서울경제 증권",
-"first": "2027-01-01 16:30"
 },
 {
 "id": "n/HVZaHY4SEp4a3o5WVo5WDBiOTNILUNyOUwySVNRMkJPVk5lWUVSZzVPQQoc5",
@@ -1241,20 +1334,6 @@
 "first": "2027-01-01 15:45"
 },
 {
-"id": "n/wWm1kaWFfemF6bDJhTXhpTG1rMm9VLWw4NlRfWE5SNUYzM0tEU2h3RTJRoc5",
-"title": "S&P 500 Forecast: SPX rises after Oracle earnings & mixed PPI data",
-"at": "2027-01-01 15:19",
-"link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZlVCamRQM0I1VkU3S2F3SkJaYnBnZ2VvQncza0F4YjIwWE53UXFIQnU0RlFvOEc4Z1N5MnptNzdRUFVMNWpHWUZDOFZNSVRPWWZIcHdGOUVXUkJ0cXVmOWdVLTdEUEVZMndMNkFSbi1TaFNjWk9wLU9aeVBXQ3FPcEJYMkdFb1cyVUxVSzMwWm1kaWFfemF6bDJhTXhpTG1rMm9VLWw4NlRfWE5SNUYzM0tEU2h3RTJR?oc=5",
-"text": "S&P 500 Forecast: SPX rises after Oracle earnings & mixed PPI data",
-"imgs": [],
-"press": "www.stonex.com",
-"full": 0,
-"src": "gn_us_fed",
-"kind": "news",
-"name": "News · Fed·macro",
-"first": "2027-01-01 16:45"
-},
-{
 "id": "n/1TzJXMFFYVi1MbmU4QzRyaU9vcVdPcDhYdThvaEF2NXJnUUs5b1YxQnpnoc5",
 "title": "Opto shortages driving 1.6T transceiver prices higher",
 "at": "2027-01-01 15:18",
@@ -1493,6 +1572,20 @@
 "first": "2027-01-01 15:15"
 },
 {
+"id": "n/GdOZ254Z2NsMjlIU01Fck1OZU5uNkliQU5wTTFYVEVsaEJUU1E5MTZHQQoc5",
+"title": "マーケットカレンダー",
+"at": "2027-01-01 15:01",
+"link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRXN1dk1IUnI3SUwza2g4d3kzN3BzUlZvbDNjUTQzNDdlLWJBY24wVzBYNUhpRm9KQXBKU0hqWENzbF94N2tFdElZNTVsSVVBVllibXBtamZCOXdMQzNFVVExSVYybDVLTGdOZ254Z2NsMjlIU01Fck1OZU5uNkliQU5wTTFYVEVsaEJUU1E5MTZHQQ?oc=5",
+"text": "マーケットカレンダー",
+"imgs": [],
+"press": "日本経済新聞",
+"full": 0,
+"src": "gn_jp",
+"kind": "news",
+"name": "ニュース · 일본 증시",
+"first": "2027-01-01 17:00"
+},
+{
 "id": "n/XdLdFhzWVVER3h3YlRHcVEtZUVZRGxQbkV3b2lXNzFxellCUXIxbzlwaAoc5",
 "title": "대출 문턱 높이자 비규제지역으로⋯경기 청약 수요 136% 급증",
 "at": "2027-01-01 15:00",
@@ -1603,6 +1696,20 @@
 "kind": "news",
 "name": "머니투데이 증권",
 "first": "2027-01-01 15:45"
+},
+{
+"id": "n/2o2VFJGbFZZb29JQW5MTFRKMUJpRXYyRDRYQmVISXFYRVE1aHEzd1BNVQoc5",
+"title": "경기남·북부경찰청 인사",
+"at": "2027-01-01 14:46",
+"link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBRTmM3MWNDcmJxYlMxV3A4ZUFpQjZGWVZUZmR1anVkY3BNemRuWWdscERoTnFMTGhaRGlJeHN6b0otUXhCa2o2VFJGbFZZb29JQW5MTFRKMUJpRXYyRDRYQmVISXFYRVE1aHEzd1BNVQ?oc=5",
+"text": "경기남·북부경찰청 인사",
+"imgs": [],
+"press": "기호일보",
+"full": 0,
+"src": "gn_kr_macro",
+"kind": "news",
+"name": "뉴스 · 금리·환율·경제",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/5VVU2U05CdnlzMG1wZjlmNm8waEZ4bl8wY1VfMkQ5LW5fQ2h2UlRHNXZmoc5",
@@ -1745,6 +1852,20 @@
 "first": "2027-01-01 14:45"
 },
 {
+"id": "n/zZZc1gwYjZXX0p3Q25hZjZjWWxPenlZRU9ZRjdObTFVRHBLT3gzV1VvMAoc5",
+"title": "iFreeNEXT 全世界半導体株インデックス【04312257】：基準価格・投資信託情報",
+"at": "2027-01-01 14:29",
+"link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5Wc05hSlNBMkFlTFdsZkZNUC1pWGRCa0hBelc0UkhtcU81TzZZc1gwYjZXX0p3Q25hZjZjWWxPenlZRU9ZRjdObTFVRHBLT3gzV1VvMA?oc=5",
+"text": "iFreeNEXT 全世界半導体株インデックス【04312257】：基準価格・投資信託情報",
+"imgs": [],
+"press": "Yahoo!ファイナンス",
+"full": 0,
+"src": "gn_jp",
+"kind": "news",
+"name": "ニュース · 일본 증시",
+"first": "2027-01-01 12:00"
+},
+{
 "id": "n/zk0M1NuMVFGbzM2UWdZbWxGUVRkWWJ2c0ZnbWJ5X2o4M2lkTm1tZmJWUQoc5",
 "title": "\"왜 필버 안 끊냐\"는 野 vs \"제발 멈춰달라\"는 與…기이한 여야의 연말",
 "at": "2027-01-01 14:25",
@@ -1843,6 +1964,20 @@
 "kind": "news",
 "name": "News · US markets",
 "first": "2027-01-01 14:45"
+},
+{
+"id": "n/kSC1RaGVvVGt5NzFpcFMwVHVNNzFxUkIzZ3dNUUhWWWNCMjFPWXh6ZjlRoc5",
+"title": "多家內地車企公布數據 零跑去年交付量增68%",
+"at": "2027-01-01 14:17",
+"link": "https://news.google.com/rss/articles/CBMivwJBVV95cUxNenFSQ2xxTzI5dFJwNTBFZFNQYW81Tk1wNmhsU0pqUGRwVWEzcEQwMW9XNTNTQ2dMdV9DeUNuRHdEMnM3ZGNtd0JBVmhNa04yQThNb2lZVHk2QXRobmpzYTc1bTd4amY1QmJVcFdPOTBNNWloNERtcGh3QTJoaEdyTEF4bHNzajBDUnpXVm1OUkc5WXdpMmt5cDlMZUF6MVdNaVBNWGZfSWJuQ2lUMFBaX0RtR3hTaGRWUEVxN3FoNmUxRTZqamRRME1VT190RDA5UHc2YnNfYy05bVpJYVdhZ0lfTUVHeDU5RHBnZ2RwempiZExhS19ReUs4RWdmaHdibnI2Q0xQYmNxWGdNVEp1LTBobnVkSC1RaGVvVGt5NzFpcFMwVHVNNzFxUkIzZ3dNUUhWWWNCMjFPWXh6ZjlR?oc=5",
+"text": "多家內地車企公布數據 零跑去年交付量增68%",
+"imgs": [],
+"press": "信報網站",
+"full": 0,
+"src": "gn_hk",
+"kind": "news",
+"name": "新聞 · 홍콩·중국 증시",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/hVQXhIUF81UmN0MjhzcElhYVFCUGhEZjNXV21BT3ROM3ppRnF4ekdzd1Eoc5",
@@ -2100,6 +2235,20 @@
 "first": "2027-01-01 14:00"
 },
 {
+"id": "n/4czZHUVlyNEk0NFczeFBYcmlLQURWTEdaaU5DcnZxRGFoa04ySm1QcHMwoc5",
+"title": "Ten Days In, Fabricated-Indictment Special Counsel Still Has No Prosecutors",
+"at": "2027-01-01 14:00",
+"link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQMjk3OGdtenRiRTVTMUdhX3VIbU1yVjhRZlpSVGxPTGQxSU8tQnhSNVFYZTRaS2tMNzZab2lvMkwyc1U5VVJyeUtFUnZvOXJLaW9kLWVFMVJRNHpZRnoxYmJyTE82cDJPSUhQRnZpUHFwMnIwWEFCbkg4czZHUVlyNEk0NFczeFBYcmlLQURWTEdaaU5DcnZxRGFoa04ySm1QcHMw?oc=5",
+"text": "Ten Days In, Fabricated-Indictment Special Counsel Still Has No Prosecutors",
+"imgs": [],
+"press": "Seoul Economic Daily",
+"full": 0,
+"src": "sedaily",
+"kind": "news",
+"name": "서울경제 증권",
+"first": "2027-01-01 17:00"
+},
+{
 "id": "YeouidoStory2/121910",
 "title": "엔비디아, 2022년 이후 최악의 연간 실적 기록; 월가는 2027년 강력한 반등을 기대하며 낙관적 전망.",
 "at": "2027-01-01 13:57",
@@ -2252,18 +2401,18 @@
 "first": "2027-01-01 14:00"
 },
 {
-"id": "n/Bva1F5a1pOdzQwOGRQaVUzWm9nUGE3b2tjX2pIczRYUUg3TEtpbFlMaTAoc5",
-"title": "새해 세계 경제도 ’트럼프 변수’…유가·증시 출렁",
+"id": "n/TN2YzaWlTaFA2TTFJem4tOFVnNFZvcUR2Z1FiVWE4ajM5MW83c1cwaFk5oc5",
+"title": "새해 세계 경제도 '트럼프 변수'…유가·증시 출렁",
 "at": "2027-01-01 13:37",
-"link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9WWjNDaDdCNG1iSzdRWEZRY25ZaVZCemM2S19CWDBGVlpsUUh5QU56aTVrXzNwcEp4bWhUMnBva1F5a1pOdzQwOGRQaVUzWm9nUGE3b2tjX2pIczRYUUg3TEtpbFlMaTA?oc=5",
-"text": "새해 세계 경제도 ’트럼프 변수’…유가·증시 출렁",
+"link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE12cXhyaXZHYl9heXNfX2VjVFAwR2t1VVVqYTktaDRNV3h2bEJYajFJSEtjcUN5WUdZNWxXcFY5Vnh4eDZJdkJIWWxTN2YzaWlTaFA2TTFJem4tOFVnNFZvcUR2Z1FiVWE4ajM5MW83c1cwaFk5?oc=5",
+"text": "새해 세계 경제도 '트럼프 변수'…유가·증시 출렁",
 "imgs": [],
-"press": "연합뉴스TV",
+"press": "연합뉴스 한민족센터",
 "full": 0,
 "src": "gn_kr_mkt",
 "kind": "news",
 "name": "뉴스 · 국내 증시",
-"first": "2027-01-01 16:45"
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/jd1Z09ETlVHUWdXUmthamQ3LWdyakFSd1hMU0Z5cWVuSkF3Z0tGY0Q1Vgoc5",
@@ -2292,6 +2441,20 @@
 "kind": "news",
 "name": "Bloomberg Markets",
 "first": "2027-01-01 14:00"
+},
+{
+"id": "n/xCY3UzSTZ3UmFoVlpRVjE4YjdSeDhlZVl6dU5NUG1GMHhfeTBXNkNqa2coc5",
+"title": "트럼프, 캐나다 승용차·부품 관세 35%로…실효세율은 17.5% 분석",
+"at": "2027-01-01 13:35",
+"link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE84Z29GUzMxVk9DZXJMb2RHenJwMUJCMlBKYnJSS01XZV9UTWJyV3ZrQnB4clMzeVNFT0EzeUxCY3UzSTZ3UmFoVlpRVjE4YjdSeDhlZVl6dU5NUG1GMHhfeTBXNkNqa2c?oc=5",
+"text": "트럼프, 캐나다 승용차·부품 관세 35%로…실효세율은 17.5% 분석",
+"imgs": [],
+"press": "공감신문",
+"full": 0,
+"src": "gn_kr_bbg",
+"kind": "news",
+"name": "뉴스 · 블룸버그 인용",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/B2UEFQdzBfSmNndzdtZUNCTTZ1dEVQOVg5eFh6VGdnNnM4QnhiWEMzNHMoc5",
@@ -2323,20 +2486,6 @@
 "kind": "tg",
 "name": "여의도스토리",
 "first": "2027-01-01 13:45"
-},
-{
-"id": "n/k9KSVduckVyUnUxZWFtcFN4em5TbXJQcUUwanQ0c1FmMVRvMFNDdGR4cwoc5",
-"title": "eMAXIS Slim国内株式(日経平均)【03311182】：基準価格・投資信託情報",
-"at": "2027-01-01 13:31",
-"link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9zdkVBRWpTSVZ3Y2YxbjVlS2RTTG5aZElFZGx6Vnd3Y1BJUk9KSVduckVyUnUxZWFtcFN4em5TbXJQcUUwanQ0c1FmMVRvMFNDdGR4cw?oc=5",
-"text": "eMAXIS Slim国内株式(日経平均)【03311182】：基準価格・投資信託情報",
-"imgs": [],
-"press": "Yahoo!ファイナンス",
-"full": 0,
-"src": "gn_jp",
-"kind": "news",
-"name": "ニュース · 일본 증시",
-"first": "2027-01-01 11:15"
 },
 {
 "id": "n/httpswwwmkcokrnewsstock12246977",
@@ -2546,34 +2695,6 @@
 "kind": "news",
 "name": "뉴스 · 금리·환율·경제",
 "first": "2027-01-01 13:30"
-},
-{
-"id": "n/ER5OHpvbFZtb3FNOGxrYTdyYzZEaHdjdUxubFYtUm8tcGpuaHBRSExpawoc5",
-"title": "새해 금리·AI 불안 커지는데…‘이전 논란’에 발목 잡힌 경제",
-"at": "2027-01-01 13:00",
-"link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBBaHNiOGZ2ZEthNXc5UkJyUTJ5bE81ZU5BdWFvYkk0ZnlfblpaU3dmTkVNZnZaX3N1OXMzQTA0bDNsRVV5ZUZpdzBkbFh3QTBfTVHSAVNBVV95cUxORWdETmFUX1g5Ty1jRlpwdzBLQzFOZm1hTFFDcHdJZFRlbER5OHpvbFZtb3FNOGxrYTdyYzZEaHdjdUxubFYtUm8tcGpuaHBRSExpaw?oc=5",
-"text": "새해 금리·AI 불안 커지는데…‘이전 논란’에 발목 잡힌 경제",
-"imgs": [],
-"press": "서울경제",
-"full": 0,
-"src": "gn_kr_macro",
-"kind": "news",
-"name": "뉴스 · 금리·환율·경제",
-"first": "2027-01-01 13:30"
-},
-{
-"id": "n/1X1hPaWhCM1Z6eUJiampnQTFaV180MVA0eW9ubjY4ak1jUi1WbzNhbWVJoc5",
-"title": "U.S. Diplomat Also Snared by Alleged Chinese Spy Lover",
-"at": "2027-01-01 13:00",
-"link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOM1F6eFhQREpvM1Rpc2V0MFRqNFpzNFZrNDhnR1l0cmRSdFFqRzJhR3E4bURLcTZrTHcwbmx2T2lFZ1JCWEllTG1DSC1XNFZzZ0l6SkVvZ0JUdEJQS3NrcmlsOUdUb3JRY0NsT2V1X1hPaWhCM1Z6eUJiampnQTFaV180MVA0eW9ubjY4ak1jUi1WbzNhbWVJ?oc=5",
-"text": "U.S. Diplomat Also Snared by Alleged Chinese Spy Lover",
-"imgs": [],
-"press": "Seoul Economic Daily",
-"full": 0,
-"src": "sedaily",
-"kind": "news",
-"name": "서울경제 증권",
-"first": "2027-01-01 16:30"
 },
 {
 "id": "n/Xp3QW5fT1JGWkFIWEtKcWpXMDNDNl8xbllsVzBObU9zckVNNVh1VEJuMgoc5",
@@ -3005,7 +3126,7 @@
 "title": "Trump says ‘nothing imminent’ on Iran",
 "at": "2027-01-01 11:55",
 "link": "https://www.ft.com/content/5f3fc329-58a8-4fd6-bba2-ca1a603dd800",
-"text": "Trump says ‘nothing imminent’ on Iran\nOil prices rose on Thursday on speculation that the US is planning fresh strikes",
+"text": "Trump says ‘nothing imminent’ on Iran\nOil prices rose on Thursday amid speculation that the US plans a new wave of strikes",
 "imgs": [],
 "press": "",
 "full": 0,
@@ -3139,6 +3260,20 @@
 "kind": "news",
 "name": "新聞 · 홍콩·중국 증시",
 "first": "2027-01-01 11:45"
+},
+{
+"id": "n/Thaa0xpOE1XYmtucmV0WE5vNzZtY1FJRWNRQ3VXZFVZZUxBVE5SZDRLaAoc5",
+"title": "ADVA",
+"at": "2027-01-01 11:43",
+"link": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE5uZmpKbVpUNHhRWThaa0xpOE1XYmtucmV0WE5vNzZtY1FJRWNRQ3VXZFVZZUxBVE5SZDRLaA?oc=5",
+"text": "ADVA",
+"imgs": [],
+"press": "yespress.io",
+"full": 0,
+"src": "gn_us_tech",
+"kind": "news",
+"name": "News · 반도체·AI(영문)",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/3pkQnYyeVBLdFdlcjhheFNRVXFEbkNTcW1sS21rWVVBMzhuU2Ntc3dSQQoc5",
@@ -3313,18 +3448,18 @@
 "first": "2027-01-01 15:00"
 },
 {
-"id": "n/95Q3M5UFI3UnY3ajFFN0IxdEtxUTBweUVyNkhkLVJKdmpDcXpzR2pRbkkoc5",
-"title": "유럽증시, 2년 연속 뉴욕 눌렀다…“AI 영향 덜 받아”",
-"at": "2027-01-01 11:14",
-"link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9uZWNmMnlZWVJsdElGdm5CX04taHJzT1BXb3J0OFEtOTVzS0l5T05EeF95Q3M5UFI3UnY3ajFFN0IxdEtxUTBweUVyNkhkLVJKdmpDcXpzR2pRbkk?oc=5",
-"text": "유럽증시, 2년 연속 뉴욕 눌렀다…“AI 영향 덜 받아”",
+"id": "n/PaVBzaGhNemg1V25odE1BZkdnTDNENENBc0J5NVUyY1E4Sk9XR0hqcERBoc5",
+"title": "경기도 여성비전센터",
+"at": "2027-01-01 11:15",
+"link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeVZvbWRfMVlsUk1kQ053R3JXT1J0UFNuWGNoNGFHQUxmZ1hBV2hhcGdicWxQMnpFRXFPRUJBMTFKajM2X0YxZFRhMkFrV3pBVk1tQmk5MlZFR0ZBSmRlRlVabVdwUGV2WGluaWN4ZzRPaVBzaGhNemg1V25odE1BZkdnTDNENENBc0J5NVUyY1E4Sk9XR0hqcERB?oc=5",
+"text": "경기도 여성비전센터",
 "imgs": [],
-"press": "KBS 뉴스",
+"press": "경기도청",
 "full": 0,
-"src": "gn_kr_mkt",
+"src": "gn_kr_macro",
 "kind": "news",
-"name": "뉴스 · 국내 증시",
-"first": "2027-01-01 11:30"
+"name": "뉴스 · 금리·환율·경제",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/httpswwwynacokrviewAKR20270101032500003",
@@ -3390,20 +3525,6 @@
 "kind": "tg",
 "name": "여의도스토리",
 "first": "2027-01-01 11:15"
-},
-{
-"id": "n/m9iVzVpWlM1YUtZZm8yNEgxMFk2N0FJcUk4Z1hGbW5jVmVRVmt5b2w3QQoc5",
-"title": "주식 포기하고 베팅한 안전자산의 배신…'6년째 하락' 국채, 속타는 서학개미",
-"at": "2027-01-01 11:10",
-"link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBWVzJYVnVWZGFaQi1WRVZyOTdvU05FMF92R09SZm9iVzVpWlM1YUtZZm8yNEgxMFk2N0FJcUk4Z1hGbW5jVmVRVmt5b2w3QQ?oc=5",
-"text": "주식 포기하고 베팅한 안전자산의 배신…'6년째 하락' 국채, 속타는 서학개미",
-"imgs": [],
-"press": "전자신문",
-"full": 0,
-"src": "gn_kr_macro",
-"kind": "news",
-"name": "뉴스 · 금리·환율·경제",
-"first": "2027-01-01 16:15"
 },
 {
 "id": "n/httpswwwhankyungcomarticle2027010148677",
@@ -3648,6 +3769,20 @@
 "kind": "news",
 "name": "뉴스 · 국내 증시",
 "first": "2027-01-01 11:00"
+},
+{
+"id": "n/JsLXBFekNNMlJPYmJpd1o1d052LXdNcTFNR3dadElQT05IRUNCN2htYmMoc5",
+"title": "유럽증시, 2년 연속 뉴욕 눌렀다…\"AI 영향 덜 받아\"",
+"at": "2027-01-01 10:46",
+"link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE02M2lrTkp6aS1iNEdlRjNxVmFUZUx0cHhNOGhTWV9PTG9iWmZnSmtoc2lNQ2lVVlBrNy1yU3VnYjF1bE51Qk9lSHlrWjJQTDRrRHFVR2FlSEcxU0HSAWBBVV95cUxOLTV4MkdzbHVSTm9Pa0h6SzBIOW9TVFhDUXh3ZmttXzdpeUJfRThaUm9OY0pDTXJsLXBFekNNMlJPYmJpd1o1d052LXdNcTFNR3dadElQT05IRUNCN2htYmM?oc=5",
+"text": "유럽증시, 2년 연속 뉴욕 눌렀다…\"AI 영향 덜 받아\"",
+"imgs": [],
+"press": "연합뉴스",
+"full": 0,
+"src": "gn_kr_mkt",
+"kind": "news",
+"name": "뉴스 · 국내 증시",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/ZGeU54UGFST2w0MmlhUmtqYzdpTlB5MWJsR25vVndxNFc4bmlDSlg5VVkoc5",
@@ -3920,20 +4055,6 @@
 "first": "2027-01-01 12:15"
 },
 {
-"id": "n/zZZc1gwYjZXX0p3Q25hZjZjWWxPenlZRU9ZRjdObTFVRHBLT3gzV1VvMAoc5",
-"title": "iFreeNEXT 全世界半導体株インデックス【04312257】：基準価格・投資信託情報",
-"at": "2027-01-01 10:07",
-"link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5Wc05hSlNBMkFlTFdsZkZNUC1pWGRCa0hBelc0UkhtcU81TzZZc1gwYjZXX0p3Q25hZjZjWWxPenlZRU9ZRjdObTFVRHBLT3gzV1VvMA?oc=5",
-"text": "iFreeNEXT 全世界半導体株インデックス【04312257】：基準価格・投資信託情報",
-"imgs": [],
-"press": "Yahoo!ファイナンス",
-"full": 0,
-"src": "gn_jp",
-"kind": "news",
-"name": "ニュース · 일본 증시",
-"first": "2027-01-01 12:00"
-},
-{
 "id": "n/RYzJwdW1oV240WXo2OVVESThMc1Z1Y0I5SXpZdVpRWEY0dTEzNnFPalVNoc5",
 "title": "[신년사] SKB 김성수 \"AI 혁신으로 새로운 30년 열자\"",
 "at": "2027-01-01 10:05",
@@ -4118,20 +4239,6 @@
 "kind": "news",
 "name": "Financial Times Companies",
 "first": "2027-01-01 15:30"
-},
-{
-"id": "n/R0a19BWkkyQ0h1TUoyWW1kQTN3Zlg0YlVHeVNhSmpRbm1ET2JHdzJPZTQoc5",
-"title": "SK Chairman Chey Sets Sights on AI Models, Token Economy",
-"at": "2027-01-01 09:54",
-"link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUzk4Y2oza2FwOVhScGlVMzFuOXJ0Z1hwcnVfZXJyTGswV0tYUUFyZWZmbVU0R19iU0IyamtTTG5BRnBQWFdMVGk2OFdGbkdUdDBCcTFVRVJFTFVySUtwSFN2WWdXU2QwLTk0SGVGY2pTZWxORXR0a19BWkkyQ0h1TUoyWW1kQTN3Zlg0YlVHeVNhSmpRbm1ET2JHdzJPZTQ?oc=5",
-"text": "SK Chairman Chey Sets Sights on AI Models, Token Economy",
-"imgs": [],
-"press": "Seoul Economic Daily",
-"full": 0,
-"src": "sedaily",
-"kind": "news",
-"name": "서울경제 증권",
-"first": "2027-01-01 16:45"
 },
 {
 "id": "n/t3NGp3NDhnZUkzNl9LWWJBVlVwNXNxeE5NMS1yVFlLem1la2tVNVVKa2coc5",
@@ -4732,20 +4839,6 @@
 "src": "yna_eco",
 "kind": "news",
 "name": "연합뉴스 경제",
-"first": "2027-01-01 09:15"
-},
-{
-"id": "n/tutm_sourcefeed_news_allutm_mediumreferralfeed_item_typenews",
-"title": "Trump raises tariff on Canadian cars to 35%",
-"at": "2027-01-01 09:03",
-"link": "https://seekingalpha.com/news/4687885-trump-raises-tariff-canadian-cars-35-percent?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-"text": "Trump raises tariff on Canadian cars to 35%",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "sa_news",
-"kind": "news",
-"name": "Seeking Alpha 시장 뉴스",
 "first": "2027-01-01 09:15"
 },
 {
@@ -5633,6 +5726,20 @@
 "first": "2027-01-01 08:15"
 },
 {
+"id": "n/hxeWEtXzl5eFZWQ1JRY19LeEZ5bDNCOVhiZVQtOGt3WXVnbnFrQ0FjRTAoc5",
+"title": "Jobs data could provide early 2027 jolt for US stocks By Reuters",
+"at": "2027-01-01 08:03",
+"link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUFNQQ19JclFLNDhaVFA0S0V2YVZVMFEtempoYm1lejZyNXBCRnVEemczUmtRXzJ4QVVUbEo0dFA1WTFaeWhGc1hJWHhNRmRicmRHSnFKWm01d1VKZmlPRVQzdUhDLWx1SDA1dW5DWHVGT3owQTJkekk0dGpOWFhxeWEtXzl5eFZWQ1JRY19LeEZ5bDNCOVhiZVQtOGt3WXVnbnFrQ0FjRTA?oc=5",
+"text": "Jobs data could provide early 2027 jolt for US stocks By Reuters",
+"imgs": [],
+"press": "Investing.com",
+"full": 0,
+"src": "gn_us_fed",
+"kind": "news",
+"name": "News · Fed·macro",
+"first": "2027-01-01 17:00"
+},
+{
 "id": "n/swwwftcomcontent8926a9f4670c436aafd2c8eab8d94893syn25a6b1a61",
 "title": "Oil and Treasury yields jump as Trump weighs new strikes on Iran",
 "at": "2027-01-01 08:03",
@@ -6060,20 +6167,6 @@
 "first": "2026-12-31 11:45"
 },
 {
-"id": "n/3BmX0dlQ1RPWjRBbXpCWnV0YmwwbG0xeUhiVmxVVFBsUmVkMFp0UHMycgoc5",
-"title": "天域半導體(02658) 翌日披露報表 - [股份購回]",
-"at": "2027-01-01 07:31",
-"link": "https://news.google.com/rss/articles/CBMitAJBVV95cUxObS1QTXU0OER0MmJCWHZhS2VEZktkRXFWVW9GRmJMTkNJcGI1SjVyTXJsZUZwQlN5WGlkTGlaZUlsdGI2X2J5cnRlMlhrZ0Q0WVU0ck92VERFaE5QZVVXbEZQaVBncktnbm5FUUtvaWU3WEIxbFlGazRVTndqRlc5c0h5T0NtNzZKVjc0ZEF6eHpXM1dFSUM1TVlibDU2M1AxZk9aUDQ5ZlotUmJuTFg5QUhwOUc1UXB2cVgwMVhacnNlS2VxVi1nZXhIMUU0VlpFakpVdTRRa1dBTHdUQ2dXbHZKZEdmQ3dwNDRBRHJrUlo2Yk96bEppVEtHYV81RklrWXdVTktzM0lFN3BmX0dlQ1RPWjRBbXpCWnV0YmwwbG0xeUhiVmxVVFBsUmVkMFp0UHMycg?oc=5",
-"text": "天域半導體(02658) 翌日披露報表 - [股份購回]",
-"imgs": [],
-"press": "信報網站",
-"full": 0,
-"src": "gn_hk",
-"kind": "news",
-"name": "新聞 · 홍콩·중국 증시",
-"first": "2027-01-01 16:45"
-},
-{
 "id": "jeunkim/224538515686",
 "title": "기쁨을 앗아가는 비교의 함정, 다시 내 길로 돌아오는 법",
 "at": "2027-01-01 07:30",
@@ -6174,20 +6267,6 @@
 "first": "2027-01-01 07:30"
 },
 {
-"id": "n/7utm_sourcefeed_news_allutm_mediumreferralfeed_item_typenews",
-"title": "A2Z Cust2Mate extends $20M share repurchase program through June 2027",
-"at": "2027-01-01 07:14",
-"link": "https://seekingalpha.com/news/4687883-a2z-cust2mate-extends-20m-share-repurchase-program-through-june-2027?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-"text": "A2Z Cust2Mate extends $20M share repurchase program through June 2027",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "sa_news",
-"kind": "news",
-"name": "Seeking Alpha 시장 뉴스",
-"first": "2027-01-01 07:30"
-},
-{
 "id": "n/cwRU1qcThsN2gwRTFrLXZXZHZZS1FMZzVmVlEtR0dnN1JMYU8wYmhvZVMoc5",
 "title": "Trump Cuts Auto Tariff Rate For Firms That Expand US Production",
 "at": "2027-01-01 07:13",
@@ -6216,20 +6295,6 @@
 "first": "2027-01-01 07:15"
 },
 {
-"id": "n/6utm_sourcefeed_news_allutm_mediumreferralfeed_item_typenews",
-"title": "Lundin Mining repurchased 16.2M shares for approximately $350M in 2026",
-"at": "2027-01-01 07:11",
-"link": "https://seekingalpha.com/news/4687882-lundin-mining-repurchased-16_2m-shares-for-approximately-350m-in-2026?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-"text": "Lundin Mining repurchased 16.2M shares for approximately $350M in 2026",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "sa_news",
-"kind": "news",
-"name": "Seeking Alpha 시장 뉴스",
-"first": "2027-01-01 07:15"
-},
-{
 "id": "jeunkim/224538494288",
 "title": "연평균 10% 수익률? 지난 100년간 단 6번뿐, 과거 데이터가 말하는 확률과 예외",
 "at": "2027-01-01 07:10",
@@ -6244,20 +6309,6 @@
 "kind": "blog",
 "name": "피우스의 책도둑 & 매거진",
 "first": "2027-01-01 07:15"
-},
-{
-"id": "n/29GNTk1T0RGQVkybWtaRERFcmtnR1RiVDdkNUlFajh5RU82eEtxWXJzTQoc5",
-"title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
-"at": "2027-01-01 07:09",
-"link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOUktZmdQSmhkaWVwa2NCY3hCYzFGaGhlNnYwSW1TN0hISGduRjBIRzNkLTVyNGU0NWNkWlAydGRsVEFYTG9SbjdoMjJsOUg5QTRqdHVZS0lRYXFjUnl5VG1PYWJ3WW5Ga0dMaFlLanFPdXRzOUduWXl6cjhIS0JIck8wOWVSdEpRZEhvcUdadEFVdHVXOGt6Zms0c2VGcWtQS3dEWXdJY3FMTzRRR29GNTk1T0RGQVkybWtaRERFcmtnR1RiVDdkNUlFajh5RU82eEtxWXJzTQ?oc=5",
-"text": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
-"imgs": [],
-"press": "Reuters",
-"full": 0,
-"src": "reuters",
-"kind": "news",
-"name": "Reuters 비즈니스·시장",
-"first": "2027-01-01 16:45"
 },
 {
 "id": "n/zZEVDZF9Ddm1CeEVPOGRKVEdLTWtQM29QM3ZFdE5lSlJXVW85ZzZMcTNjoc5",
@@ -6372,6 +6423,20 @@
 "kind": "news",
 "name": "News · 월가 IB 전략",
 "first": "2027-01-01 09:15"
+},
+{
+"id": "n/mFpdkp4NnZ0X19nc0wzaHo0ekdEcEZXSXRtdnRJYmpCa1pVc2hZOVdxMAoc5",
+"title": "강성진 경제학회장 \"한은 4.1% 성장 전망에 깜짝…낙수효과도 의문\"",
+"at": "2027-01-01 07:00",
+"link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE13VnhsNXFOX2dxNmNiU3pUMXVsMk16UU1KazdlT1dDa3FhcmFpdkp4NnZ0X19nc0wzaHo0ekdEcEZXSXRtdnRJYmpCa1pVc2hZOVdxMA?oc=5",
+"text": "강성진 경제학회장 \"한은 4.1% 성장 전망에 깜짝…낙수효과도 의문\"",
+"imgs": [],
+"press": "뉴스1",
+"full": 0,
+"src": "gn_kr_bok",
+"kind": "news",
+"name": "뉴스 · 한국은행·정부 경제 발표",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/TX2VJTGY1aXVqOFdMakQxZHMxS25tUWJqYWdhNW5Mdm1uVm1FZHVNSzNRoc5",
@@ -6512,6 +6577,20 @@
 "kind": "news",
 "name": "Barron's",
 "first": "2027-01-01 12:45"
+},
+{
+"id": "n/mljeEZIUzlTcVd2bHVucHMtdzd6N0p6eVVZdHo2TWw4VDg5cExVMi1UTQoc5",
+"title": "Trump administration announces 15% tariff on copper in 2027",
+"at": "2027-01-01 06:39",
+"link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQY3hUUUlDVVdkSXBUWTJnbHRkM2FTVURlTEVfZFpsX2czV25Ea1N5eUVKSEkyai1DQzl3a0V4UXE2a3dpR3FsUnBqTEUzcDJYME9OM0lWY0FkOTBUVDBZUkF0TlJnNWItZl9kZ2I0cjhpYmljeEZIUzlTcVd2bHVucHMtdzd6N0p6eVVZdHo2TWw4VDg5cExVMi1UTQ?oc=5",
+"text": "Trump administration announces 15% tariff on copper in 2027",
+"imgs": [],
+"press": "Marketplace.org",
+"full": 0,
+"src": "gn_us_fed",
+"kind": "news",
+"name": "News · Fed·macro",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/httpswwwynacokrviewAKR20270101012900009",
@@ -7270,32 +7349,18 @@
 "first": "2027-01-01 10:00"
 },
 {
-"id": "n/ndFTHRNemtaZlR1RmV5X2JZWEJ2TGJQTnI5X05tUzRMM1J2ZmRSbmNkZwoc5",
-"title": "Want to Invest in 2026’s Losers? Consider Gold, Bitcoin, Bonds, Natural Gas.",
-"at": "2027-01-01 05:16",
-"link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdEhFSGVSYnI0dWRQYVluYTBjU3gtMVhwQld6WFhsNU9lX0V2TzhaUFZZZngzSnZCbUZ4dU44NEtHSzkwX0ZzbE9vV01JWGhmVW0tOHpiZUtIendFTHRNemtaZlR1RmV5X2JZWEJ2TGJQTnI5X05tUzRMM1J2ZmRSbmNkZw?oc=5",
-"text": "Want to Invest in 2026’s Losers? Consider Gold, Bitcoin, Bonds, Natural Gas.",
+"id": "n/1l2TXk2TjBtQWtsbnoxUmY2QWRHODRiMlRQWXVWQ3B2b3dOU0IySWUzZwoc5",
+"title": "home industry 헬스바이오 - 더벨",
+"at": "2027-01-01 05:19",
+"link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1QX2RiTHItQlRxLV96QzdNOVkwWHp3Yk9hYXV6Ym55Umh3NG9JVmZEUjFGTUZTNEdTMElqR0RkMndZVTFZNTlLSExDLUZmQlE2dGZfM1l2TXk2TjBtQWtsbnoxUmY2QWRHODRiMlRQWXVWQ3B2b3dOU0IySWUzZw?oc=5",
+"text": "home industry 헬스바이오 - 더벨",
 "imgs": [],
-"press": "Barron's",
+"press": "더벨",
 "full": 0,
-"src": "barrons",
+"src": "thebell",
 "kind": "news",
-"name": "Barron's",
-"first": "2027-01-01 10:45"
-},
-{
-"id": "n/wWW94UHZVcFdOazdoQ0pwazNBaDBTQlhqakI5R1JLZm42UjVJMzZTSzZ3oc5",
-"title": "港股通昨日10大成交活躍證券",
-"at": "2027-01-01 05:14",
-"link": "https://news.google.com/rss/articles/CBMingJBVV95cUxOczF4Z1JRWktMUlNad21lVXBTbklveWZrVXBqb0ZMYVBlRENLZEVPczZUWFRvRy1sSWFsVU9taGtXWVBlSGYwTUgxaGFFZmlOajd3VmxPSDV1RnhzQkNvOHBCOFJOWDN4VHVuYng4U0RRZzVNRlM4M3JZTW1hRUY4amk0ZGFyVVE5Z0l6UHJmY052MkVNOUQzT01EUk5PN2xlb2xQM0xBU293eGpwejRhZEZiZHJrSHh3SVZpQUlycEZDQ1hwQlUyVUNwaF9RbjZpcXlVWEhmblVlWGQxUTBaTThYZk1DNlVBNVVLZER3NmxZbnAwWW94UHZVcFdOazdoQ0pwazNBaDBTQlhqakI5R1JLZm42UjVJMzZTSzZ3?oc=5",
-"text": "港股通昨日10大成交活躍證券",
-"imgs": [],
-"press": "東方日報",
-"full": 0,
-"src": "gn_hk",
-"kind": "news",
-"name": "新聞 · 홍콩·중국 증시",
-"first": "2027-01-01 16:45"
+"name": "더벨(자본시장)",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/QeWo3Q1BrNlp2bXVlYThOelFCX3YxNk16ejRmcDE0V0hMcXU4dGJsSkxBoc5",
@@ -7592,6 +7657,20 @@
 "first": "2027-01-01 10:45"
 },
 {
+"id": "n/ZZnZtTzZ2NFpHTFpnakxiemZ3V2N5YW5GZ2hYand1a1ZXTXFUY2JLWU9Boc5",
+"title": "港股昨日20大沽空股份",
+"at": "2027-01-01 04:46",
+"link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQMk1sZnpFSkpQNGxrQzVzZXJMQU9LVU1IbWFWd1I4dUR1V3ZZWVZpV3BxWHhnY3lsS2xQbkQ4YVYxeG1qVU10eFZVZ0lWVlpYZU1teC1POEpqVWlad3ZpcjAxLXJtV1cwRFk4T0RkQk1uUUpUQzdnQkpMNjl2V2w2dC1jblN3elpPU3E0ZTgtSEFWZndwNzVESUtMakpHd2YtcUc0WGtJZVZBR3JyY0lab1kySGhrTUZVNHpmTGNTT1NXYWVZdGRlZFlJX3A3dUdZZnZtTzZ2NFpHTFpnakxiemZ3V2N5YW5GZ2hYand1a1ZXTXFUY2JLWU9B?oc=5",
+"text": "港股昨日20大沽空股份",
+"imgs": [],
+"press": "東方日報",
+"full": 0,
+"src": "gn_hk",
+"kind": "news",
+"name": "新聞 · 홍콩·중국 증시",
+"first": "2027-01-01 17:00"
+},
+{
 "id": "n/CNkc5RVlXUGJQMWUybUh0bEJiaHRqVHB1V1dZeFRQa2dnbGhmVFVjMXg0oc5",
 "title": "Charles Schwab Warns Stock Market Investors to Expect Less in 2027",
 "at": "2027-01-01 04:42",
@@ -7782,9 +7861,9 @@
 "imgs": [],
 "press": "Reuters",
 "full": 0,
-"src": "reuters",
+"src": "gn_us_fed",
 "kind": "news",
-"name": "Reuters 비즈니스·시장",
+"name": "News · Fed·macro",
 "first": "2027-01-01 04:45"
 },
 {
@@ -8208,20 +8287,6 @@
 "first": "2027-01-01 00:15"
 },
 {
-"id": "n/laX0F5azBUMnZjUVNEOFBOUTJmSi1mbkk2ZEpKSEhNY3o2T0V4MmM2ZHcoc5",
-"title": "This Boring Dollar Fund Beat the S&P 500 in 2026",
-"at": "2027-01-01 03:02",
-"link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZFlZLVFQN2toVnpmaVBrVkE3Z29tajNJa181TlJwMFE3NzN5M1BhbVRoNEZaZHdfc2F3bXZMZ2p3ZjEyalUwQUJadzhlV1Q4bzVvWHlPdG5OZS1adElEdTd6LVlVWmhXdmZJaUlaX0F5azBUMnZjUVNEOFBOUTJmSi1mbkk2ZEpKSEhNY3o2T0V4MmM2ZHc?oc=5",
-"text": "This Boring Dollar Fund Beat the S&P 500 in 2026",
-"imgs": [],
-"press": "24/7 Wall St.",
-"full": 0,
-"src": "gn_us_mkt",
-"kind": "news",
-"name": "News · US markets",
-"first": "2027-01-01 16:30"
-},
-{
 "id": "n/2RFdFcxM1JuYl9IUlJJeUI5YTNybVVWa21WUmVpTEd2RkNBTDJ3NXAzcwoc5",
 "title": "Bills-Broncos game on Netflix breaks NFL Christmas Day record",
 "at": "2027-01-01 03:02",
@@ -8276,6 +8341,20 @@
 "kind": "news",
 "name": "Barron's",
 "first": "2027-01-01 06:15"
+},
+{
+"id": "n/lDRFpaX01OQjNrZ2pSZE5pOUYtUXdFalZuNVVreFVvS1ItWUp1R2prWm8oc5",
+"title": "Fed Reserve signals gradual interest rate hikes in 2027",
+"at": "2027-01-01 02:55",
+"link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBrNVFEVEN0cFBzRWlUZ183WkdmT0ZpejZtUXllNkZZa3NFTW5WNldzaklDRFpaX01OQjNrZ2pSZE5pOUYtUXdFalZuNVVreFVvS1ItWUp1R2prWm8?oc=5",
+"text": "Fed Reserve signals gradual interest rate hikes in 2027",
+"imgs": [],
+"press": "Fox Business",
+"full": 0,
+"src": "gn_us_fed",
+"kind": "news",
+"name": "News · Fed·macro",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/FcwWkFnYXFleXhLeHFzWmoyR3JkLU9Fa2VEV0k1MFlNNG9kRDZIc2tzdwoc5",
@@ -8670,6 +8749,20 @@
 "first": "2027-01-01 13:30"
 },
 {
+"id": "n/DlqY1ZtTXZDdmhOQXFRakUtTXZSRF81Z3UyTnk3UFpkQTZJSi1Wa3gwLQoc5",
+"title": "JP모건, First Solar 투자의견 ‘비중확대’ 유지…목표주가 303달러→256달러 하향",
+"at": "2027-01-01 01:08",
+"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBlRy1iMldMc3RGR2xyRUJfdFl0WWZ5Tl83Ml9NMU8xTnQ4NEZENjFnQ1lOemJSVkFLLWFKeF81Xzh2MDlqY1ZtTXZDdmhOQXFRakUtTXZSRF81Z3UyTnk3UFpkQTZJSi1Wa3gwLQ?oc=5",
+"text": "JP모건, First Solar 투자의견 ‘비중확대’ 유지…목표주가 303달러→256달러 하향",
+"imgs": [],
+"press": "TradingView",
+"full": 0,
+"src": "gn_kr_strat",
+"kind": "news",
+"name": "뉴스 · 증권사 전략·리포트",
+"first": "2027-01-01 17:00"
+},
+{
 "id": "n/ET3NnbGM1ZzhvMTZLMUlsT00tTThyS05XVDQtSld6NDdOY3dLUHRkYkN3oc5",
 "title": "TrendForce says component shortages are driving up 1.6T optical transceiver costs",
 "at": "2027-01-01 01:08",
@@ -8911,10 +9004,10 @@
 "first": "2027-01-01 03:45"
 },
 {
-"id": "n/3VjSWRGTk16OHc3RXh5c3EzNnJ5Uk1RYWdLZXFMelRnNVJhcWJ6R3ZLWAoc5",
+"id": "n/WhtOC0xY19hQTNRRW4zYXZObVA3MmpZOEVjcWJfOFBFV280LW5ETnNpVAoc5",
 "title": "B of A Securities, Pinnacle West Capital 투자의견 ‘매수’ 유지…목표주가 113달러→115달러 상향",
 "at": "2027-01-01 00:22",
-"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5VdndmWXYwYk5KeHZJZGVQbHdERWJvU1dzcmN2U0RVa2hneGM3T3M1dGJhYlF3RjlwSjFUUzQ5eHBGc3VjSWRGTk16OHc3RXh5c3EzNnJ5Uk1RYWdLZXFMelRnNVJhcWJ6R3ZLWA?oc=5",
+"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBBenN1MDVKbWpwbU1ndVZ3NjZBa1M2MU16a1o4cGU2cVpJdkY2MUZVb0ZvcWZMdGF3S1J2RUc4MzgxSWhtOC0xY19hQTNRRW4zYXZObVA3MmpZOEVjcWJfOFBFV280LW5ETnNpVA?oc=5",
 "text": "B of A Securities, Pinnacle West Capital 투자의견 ‘매수’ 유지…목표주가 113달러→115달러 상향",
 "imgs": [],
 "press": "TradingView",
@@ -8922,7 +9015,7 @@
 "src": "gn_kr_strat",
 "kind": "news",
 "name": "뉴스 · 증권사 전략·리포트",
-"first": "2027-01-01 16:15"
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/lBVUC1TX0NEbEFPaV9DbHpiaV9fQ1hxWFdaRVR1aW5FTDlmUW5iZFFydwoc5",
@@ -9165,6 +9258,20 @@
 "kind": "news",
 "name": "Barron's",
 "first": "2026-12-31 23:45"
+},
+{
+"id": "n/9ucXhiYnk1X1dFd2dKRWRrbzQ2eWQteVdONzlmczd3WWo0WVlCWkpsXzQoc5",
+"title": "뉴욕증시, 인플레 우려에 하락 출발",
+"at": "2026-12-31 23:55",
+"link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBWQWJDTmozX004b3BjbEoxU09TdnlDa2otVDhCOEdDTERpMVQwNnR2VmxKX1VJdWs3ZFNuanJ2cTdQT1hVeU9ucXhiYnk1X1dFd2dKRWRrbzQ2eWQteVdONzlmczd3WWo0WVlCWkpsXzQ?oc=5",
+"text": "뉴욕증시, 인플레 우려에 하락 출발",
+"imgs": [],
+"press": "연합인포맥스",
+"full": 0,
+"src": "einfomax",
+"kind": "news",
+"name": "연합인포맥스",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/os20261231danivesseesmarketsmispricingtechopportunitiesvideo",
@@ -9622,6 +9729,20 @@
 "kind": "news",
 "name": "News · 월가 IB 전략",
 "first": "2027-01-01 14:30"
+},
+{
+"id": "n/PUkY3VURvQUVwVGpHNU1VTThLMTg4WTY5UlVHQ2FabWVDU0VaSVdFRUl0oc5",
+"title": "China vows to prioritise jobs, extend social insurance to more gig workers",
+"at": "2026-12-31 22:00",
+"link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOS0tfcVYxTFdzUDJreVFJSHFWbEhhVjRlazVQUmczRFhXaUV5d3Rfa2Z0UHJnMUg3Q0RSRUw4Vmp3ejRCQXRDWlBBYVZOMGpuQl9TMmFiOXJDV2hQbGVwbEM4WHlHQUdlWWp4b2FucHp3OHVLYlR2dkd3WUxBN0pyMkl5UktoY3YzMlRkZnRUX2Z5eXpPMkhvN2ZPUkY3VURvQUVwVGpHNU1VTThLMTg4WTY5UlVHQ2FabWVDU0VaSVdFRUl0?oc=5",
+"text": "China vows to prioritise jobs, extend social insurance to more gig workers",
+"imgs": [],
+"press": "Reuters",
+"full": 0,
+"src": "reuters",
+"kind": "news",
+"name": "Reuters 비즈니스·시장",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/1VVcW5Fa1k4NU5hcXN4ODVMZVYxWWNuY05OYmRFYUZET05xT04yay1YTQoc5",
@@ -10085,20 +10206,6 @@
 "first": "2026-12-31 20:30"
 },
 {
-"id": "n/xWkstRmZ2QjYtenFFUWQxQjZXOG51aXdpbTA3NzJwQXctUXFfVFJrekZ3oc5",
-"title": "Nasdaq 100 forecast: US tech stocks extend decline as AI concerns intensify",
-"at": "2026-12-31 20:04",
-"link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQSWh1a3pJZVp1ZFpaekVmQkRhd2pwek9TT2VXMkF5NDZjN2x4cG95ZTRyemRfc2wtbGlhRTVDRWhxc1c5eGxGWXcySHoxaHBMU2xreHJ5UlAzTm5Za0cwX0dkbG9FQ1pab2tjcllrTnFsaWlOSHpwX2c1bWtwaFkybU5OYklPNnBPS0I1V1gxSlR2bUoxWkstRmZ2QjYtenFFUWQxQjZXOG51aXdpbTA3NzJwQXctUXFfVFJrekZ3?oc=5",
-"text": "Nasdaq 100 forecast: US tech stocks extend decline as AI concerns intensify",
-"imgs": [],
-"press": "Forex.com",
-"full": 0,
-"src": "gn_us_fed",
-"kind": "news",
-"name": "News · Fed·macro",
-"first": "2027-01-01 16:00"
-},
-{
 "id": "n/0NWWm1TMDIwYjFwbjZoSVRDTUFvS3ZydFlHU3hyWEhpWnQ2Wm9CQWtpUQoc5",
 "title": "[속보]국회, 지방세기본법 개정안 필리버스터 종결…표결 진행",
 "at": "2026-12-31 20:02",
@@ -10111,20 +10218,6 @@
 "kind": "news",
 "name": "머니투데이 증권",
 "first": "2027-01-01 09:00"
-},
-{
-"id": "n/hOMDE5YlVWZVgwaXNWOVZSRHNoRE5nYWhZTy1qQ2dGM25YaXpEY2oxdmMoc5",
-"title": "Jobs data could provide early 2027 jolt for US stocks",
-"at": "2026-12-31 20:01",
-"link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9qdW84ZTI4RFYybUg4VzVUcVNxeEhlT0dpWHQ3WUNyZWtHeEZsNTN0TmNtSUZYSTBtN3JhMWRCOHdvN29xYktReERXdEdKVWozNjZnNDhOMDE5YlVWZVgwaXNWOVZSRHNoRE5nYWhZTy1qQ2dGM25YaXpEY2oxdmM?oc=5",
-"text": "Jobs data could provide early 2027 jolt for US stocks",
-"imgs": [],
-"press": "Sun Herald",
-"full": 0,
-"src": "gn_us_fed",
-"kind": "news",
-"name": "News · Fed·macro",
-"first": "2027-01-01 16:45"
 },
 {
 "id": "n/F3OXFoUGNLbVQ5WEV6NmdQYW1zZ3RsNDBGTUNJQWpJbFdKRTJsbmxIT3coc5",
@@ -10197,6 +10290,20 @@
 "first": "2026-12-31 20:15"
 },
 {
+"id": "n/FpfZ0x0U1BEN21iWm4zZ1hlVDJVbGRsYnJXdzFWRWV4SDlHNVZyaFVVdwoc5",
+"title": "TrendForce: optical shortages push 1.6T transceiver costs up",
+"at": "2026-12-31 20:00",
+"link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbnZmNXB4X1JlTGNRcXhnUHktZnQzR1FMX2F1aGY1Nm9taTlUcVhZQkZiLS1MVzNlYTk5Z2ptQnNDWDVsV0V6ZVhMZDNZMzcyd2hFOE9vRENWLUY1eGVvMFlHaFhSVDJzNFpfZ0x0U1BEN21iWm4zZ1hlVDJVbGRsYnJXdzFWRWV4SDlHNVZyaFVVdw?oc=5",
+"text": "TrendForce: optical shortages push 1.6T transceiver costs up",
+"imgs": [],
+"press": "news.lavx.hu",
+"full": 0,
+"src": "gn_us_tech",
+"kind": "news",
+"name": "News · 반도체·AI(영문)",
+"first": "2027-01-01 17:00"
+},
+{
 "id": "n/httpswwwftcomcontent11cff6c936ff41e182c36b03ef95089b",
 "title": "Q&A: What happens next if you’re in line for car finance compensation?",
 "at": "2026-12-31 19:59",
@@ -10254,20 +10361,6 @@
 "kind": "tg",
 "name": "하나 중국/신흥국 전략",
 "first": "2026-12-31 20:00"
-},
-{
-"id": "n/CVVV0cDRQXzhzd1RJZU4ydGRYTUN4UzM4QnJyTWpRbFJpSERxQ0NWX2Nnoc5",
-"title": "Where Visa Stock Could Trade by 2030 if Earnings Keep Compounding",
-"at": "2026-12-31 19:50",
-"link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxObUdUVWpabFR2T0hPWmEteG9Dd3liZWxJYkYzQjJEeENkSk02aURtbTllY09Vd3Z6anRxenBMRlJpUDR4SHNxOUFIaGtOdEtXM0k0akxNcHFtdVJvZDRXa2tXTjdkZVc2X0ZtX2dHTlRCVVV0cDRQXzhzd1RJZU4ydGRYTUN4UzM4QnJyTWpRbFJpSERxQ0NWX2Nn?oc=5",
-"text": "Where Visa Stock Could Trade by 2030 if Earnings Keep Compounding",
-"imgs": [],
-"press": "Nasdaq",
-"full": 0,
-"src": "gn_us_mkt",
-"kind": "news",
-"name": "News · US markets",
-"first": "2027-01-01 11:00"
 },
 {
 "id": "n/mJoM3VCbnhVbDJJS3pPVTZVaFI2RGZUcXJEMjhibGtRNDYydmlCX09mQQoc5",
@@ -10422,6 +10515,20 @@
 "kind": "news",
 "name": "서울경제 증권",
 "first": "2026-12-31 21:45"
+},
+{
+"id": "n/FYQWhJR3gwWDFCWGFwS0tmMTQzYUVMLTluaFdrTkRIbThjUWFFbncxLWooc5",
+"title": "Congress Passes Chip Restrictions. Here’s How China Could Respond.",
+"at": "2026-12-31 19:16",
+"link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOaFBVTzdQMGt5LTg3RHVKdUVrb1U2RWJVcjRLbTZuNEx5NWV3RWczaUc2TmNnVk1abmd4VnhJRE41ZnREc3hTaG9tNk1YclVEZk5YM3lxU0puSXlyNTBvTUMxTlFDdld0bldfYjhXUjl1WlFYQWhJR3gwWDFCWGFwS0tmMTQzYUVMLTluaFdrTkRIbThjUWFFbncxLWo?oc=5",
+"text": "Congress Passes Chip Restrictions. Here’s How China Could Respond.",
+"imgs": [],
+"press": "Barron's",
+"full": 0,
+"src": "barrons",
+"kind": "news",
+"name": "Barron's",
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/HhLLVd2S1dsbTRfVld6ZjFyTGdOQ0U1VnU0TF9vd0xlc0hyVUhwQmlQZwoc5",
@@ -11221,20 +11328,6 @@
 "first": "2027-01-01 14:30"
 },
 {
-"id": "n/cwWU9NdW9PeEEyMWt1aDd3YVNhejhVQS1jRk8ySWVhTFh1Ry1LcTF0RTgoc5",
-"title": "Kora Systems bets on AI-native OS for programmers, content creators",
-"at": "2026-12-31 17:00",
-"link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQMDRqd3VCV1RZN29scmVLbzBzVmg2TUtrYXJOWDJVdk05SUFkZ0ZjU1Zoai16aEZndmNSWGtqWUJPRHFxamUzX0JSaVc1M1VxMFl3MXFjQmRQaGhsSHlNZ3B2VFJpLUgyN2t5MXlkSzNUZzdDVjJVckt3b3c0blZnYTNZRTl0cldROXBXbHB5TVhGN3ptR21rZHY1ZjZ6WXVjLVB2SXcwWU9NdW9PeEEyMWt1aDd3YVNhejhVQS1jRk8ySWVhTFh1Ry1LcTF0RTg?oc=5",
-"text": "Kora Systems bets on AI-native OS for programmers, content creators",
-"imgs": [],
-"press": "Nikkei Asia",
-"full": 0,
-"src": "nikkei_asia",
-"kind": "news",
-"name": "Nikkei Asia",
-"first": "2026-12-31 17:15"
-},
-{
 "id": "n/ewschinapoliticsarticle3376731scmppluspreviewswhatsahead2027",
 "title": "SCMP Plus previews what’s ahead in 2027",
 "at": "2026-12-31 17:00",
@@ -11247,20 +11340,6 @@
 "kind": "news",
 "name": "SCMP 비즈니스",
 "first": "2026-12-31 17:15"
-},
-{
-"id": "n/dnY3Jya2xtd0k4WmRtdTBOZ1FDMUJieTRPa3RzTkVadEpSNktVSmJrMUwoc5",
-"title": "[2027 신년사] 이형일 \"양극화 극복 정조준…격차 대물림 끊을 것\"",
-"at": "2026-12-31 17:00",
-"link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE44Zy1BQWZzdjgyNklYaVJ3MmpTYlNJd25XOHdSSkEtWWFWLWJ1cmpaN2tsU045T2hDUEpKOE9JZUtRQVI5NmdnY3Jya2xtd0k4WmRtdTBOZ1FDMUJieTRPa3RzTkVadEpSNktVSmJrMUw?oc=5",
-"text": "[2027 신년사] 이형일 \"양극화 극복 정조준…격차 대물림 끊을 것\"",
-"imgs": [],
-"press": "연합인포맥스",
-"full": 0,
-"src": "einfomax",
-"kind": "news",
-"name": "연합인포맥스",
-"first": "2027-01-01 14:15"
 },
 {
 "id": "n/httpswwwhankyungcomarticle2026123139731",
@@ -11277,48 +11356,6 @@
 "first": "2026-12-31 17:45"
 },
 {
-"id": "n/mx1N3FBWl9UVy1fMS16YnlkQ3UycE1DODNHVmpXWGdOYlhTSi1pdklUQQoc5",
-"title": "롯데웰푸드, ‘러시아 영업통’ 카자흐스탄 법인 전진 배치",
-"at": "2026-12-31 16:57",
-"link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1kZ0tqb1NqTzBISEZ4eVZvaS12dXU0RWFFLVJ6cDNQVU5vWno4NlE4RGxOdUlDclpKRVMxMTlRaWdoZnRSV3hkSDBxLVV1TDg1dXJfcmx1N3FBWl9UVy1fMS16YnlkQ3UycE1DODNHVmpXWGdOYlhTSi1pdklUQQ?oc=5",
-"text": "롯데웰푸드, ‘러시아 영업통’ 카자흐스탄 법인 전진 배치",
-"imgs": [],
-"press": "더벨",
-"full": 0,
-"src": "thebell",
-"kind": "news",
-"name": "더벨(자본시장)",
-"first": "2027-01-01 15:15"
-},
-{
-"id": "n/rNDc1bmllcHJBWEdlU0FENHdKTm4tSXMtVC05aFE1a3psTjBGdHV3RWtRoc5",
-"title": "Taiwan and China Stake Everything on 'Light Semiconductors'; South Korea Is Still in Its Infancy",
-"at": "2026-12-31 16:56",
-"link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1uOWhXM2xScmVTVEt3ZGZJd01LMFl4emVKelg2eHI1MEprNDc1bmllcHJBWEdlU0FENHdKTm4tSXMtVC05aFE1a3psTjBGdHV3RWtR?oc=5",
-"text": "Taiwan and China Stake Everything on 'Light Semiconductors'; South Korea Is Still in Its Infancy",
-"imgs": [],
-"press": "매일경제",
-"full": 0,
-"src": "gn_us_tech",
-"kind": "news",
-"name": "News · 반도체·AI(영문)",
-"first": "2026-12-31 17:45"
-},
-{
-"id": "n/2UHFqU3ZnRlRmTS1JV1lhM1RscTRMck9SZWdPZV9wb09IMk9KMGNfb0lBoc5",
-"title": "ANR Super Resolution outperformed NVIDIA DLSS by 30% and worked on AMD graphics cards.",
-"at": "2026-12-31 16:52",
-"link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQTHdKYnJDTUJ4TVl5alRTYVZpT0xxSzBqVVVOeURYa1p1WXlBUUZ1UDhvQ2R3aGlncHVNeGVzd2Fpb1RLYzJiZE9qUzJKVTJBVTY3Z2lsWEJFUVhZbERaZzQxZk11WnVEYlYzSGx0QWRfckJlbVF3MDZ3ZldtczFTVGJOT2o0US0tXzNKekt2VThxdEViWDQ4Z0QtWmlLQkxWb3c2R3dOUzRMRVdyOExybU14RXdDU2g2UHFqU3ZnRlRmTS1JV1lhM1RscTRMck9SZWdPZV9wb09IMk9KMGNfb0lB?oc=5",
-"text": "ANR Super Resolution outperformed NVIDIA DLSS by 30% and worked on AMD graphics cards.",
-"imgs": [],
-"press": "GameGPU",
-"full": 0,
-"src": "gn_us_tech",
-"kind": "news",
-"name": "News · 반도체·AI(영문)",
-"first": "2027-01-01 16:15"
-},
-{
 "id": "n/JaGp1WGltbVk2bWxJMWg2MXJlNlRKZGtRVlBMV2Z4M3dhTDg3Y1BRbHBBoc5",
 "title": "외환 당국, 3분기에 180억달러 순매수… 환율 급락 대응",
 "at": "2026-12-31 16:52",
@@ -11331,34 +11368,6 @@
 "kind": "news",
 "name": "조선비즈 증권",
 "first": "2027-01-01 16:45"
-},
-{
-"id": "n/0xZUgxTWVyRGU3azhmRm9aNUktVlZmdjFlSkt1eHN6eC1QaHVra1gtUncoc5",
-"title": "블룸버그 ‘스페이스X 주문 누락설’에…미래에셋 \"사실무근\"",
-"at": "2026-12-31 16:48",
-"link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB2cGlEakFIdFJkMHRJQzIxaHdmV2s2Q0VSOW1xMWplZXIxczQtUjQ4SVFiU3c3OXBYT0w0akZBN20xZUgxTWVyRGU3azhmRm9aNUktVlZmdjFlSkt1eHN6eC1QaHVra1gtUnc?oc=5",
-"text": "블룸버그 ‘스페이스X 주문 누락설’에…미래에셋 \"사실무근\"",
-"imgs": [],
-"press": "JTBC",
-"full": 0,
-"src": "gn_kr_bbg",
-"kind": "news",
-"name": "뉴스 · 블룸버그 인용",
-"first": "2027-01-01 15:45"
-},
-{
-"id": "n/W5fZ0s2d3g5LWpBbDI0MXRWRUJJMFFUaF91OVVZeDE2cjdXMTFObjNBMAoc5",
-"title": "Gold slips after Fed mins; focus on next week's US jobs data: Anup Sahu",
-"at": "2026-12-31 16:46",
-"link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOemxhakpWQVZMRklZbC10Y3dUWTlHQ3U0MDdPOFNfNWJsbVAzUjJwekRvTl9DVDYzeUkxb3ZpVk51NXpvRDFNeUc0Zm1zM2UwME5rTzE5UEtPb3U2SmlDbWpRZTRrWDlhQUtkbDcyR2UwS05UMzBZWlhZVzNLREV2WFpwWmdMZWZRX0NxUXV2QldKaldGTS1NUmxwTndJU3Y3aFRIVkJQSk0zRGZvNGRtTjBrTnRXNTllS3BJaTJtOEdzbmpwczVWbFhXLUtsN01vZzNHeFRB0gHbAUFVX3lxTE0wQktQdjY1anlqb0VtMW5uTmQ3MjZUQmRDdERZcE5sY3VPaWQ5X1FzQW1NSlJiQXdOckVJZG81UXNSQjVqQTJQOS1vM18zR0xVaDB1VUJ4OFEyVEhtVW5UYWJnWTRKVkxybXN6MUE4QnBTY2VNWVR3aGwxbkxQUHpVMGNROWRIdjJINllJS0ZuaS1UVzJJWGJCSUVkZVBZTjRjME1JbXo1WWtxckJvc3ZsOW5fZ0s2d3g5LWpBbDI0MXRWRUJJMFFUaF91OVVZeDE2cjdXMTFObjNBMA?oc=5",
-"text": "Gold slips after Fed mins; focus on next week's US jobs data: Anup Sahu",
-"imgs": [],
-"press": "Business Standard",
-"full": 0,
-"src": "gn_us_fed",
-"kind": "news",
-"name": "News · Fed·macro",
-"first": "2027-01-01 01:30"
 },
 {
 "id": "n/httpswwwhankyungcomarticle2026123139841",
@@ -11499,20 +11508,6 @@
 "kind": "news",
 "name": "한국경제 증권",
 "first": "2026-12-31 17:45"
-},
-{
-"id": "n/httpswwwhankyungcomarticle202612313818i",
-"title": "오늘의 프리미엄9 콘텐츠 다이제스트(12월 31일)",
-"at": "2026-12-31 16:31",
-"link": "https://www.hankyung.com/article/202612313818i",
-"text": "오늘의 프리미엄9 콘텐츠 다이제스트(12월 31일)",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "hankyung",
-"kind": "news",
-"name": "한국경제 증권",
-"first": "2026-12-31 17:30"
 },
 {
 "id": "n/3379878newseteyescryptoassetreportingrulestakeeffecthongkong",
@@ -11816,20 +11811,6 @@
 "first": "2026-12-31 14:00"
 },
 {
-"id": "n/httpswwwmkcokrnewsstock12245934",
-"title": "직원 6명 회사가 1000억 투자 유치 … “전화해~” AI 비서의 비결",
-"at": "2026-12-31 13:50",
-"link": "https://www.mk.co.kr/news/stock/12245934",
-"text": "직원 6명 회사가 1000억 투자 유치 … “전화해~” AI 비서의 비결\n⑪ 국민 에이전트 ‘피클’“안녕하세요, ○○○님의 AI 비서입니다.” 요즘 식당과 병원, 고객센터 직원들은 난데없이 02로 시작하는 낯선 번호로 이런 전화를 받는다. 전화를 건 상..",
-"imgs": [],
-"press": "",
-"full": 0,
-"src": "mk",
-"kind": "news",
-"name": "매일경제 증권",
-"first": "2026-12-31 05:00"
-},
-{
 "id": "n/httpwwwedailycokrnewsnewspathaspnewsid02827366645684096",
 "title": "힘스, 평택 브레인시티 토지 매입 철회…162억원 투자 무산",
 "at": "2026-12-31 13:50",
@@ -12059,20 +12040,6 @@
 "kind": "news",
 "name": "SCMP 비즈니스",
 "first": "2026-12-31 10:15"
-},
-{
-"id": "n/DRqR0xiakx2MEZSZEtjN2lEQ0NhT3F5bV9yYTU1RjdMQWV1cDlsM3hNdwoc5",
-"title": "CX Daily: China’s Carmakers Face a Reckoning as Domestic Demand Wanes",
-"at": "2026-12-31 10:00",
-"link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPeldHQzV5THdKNDBWVlIzTXdsV3ktSW9sX3lxYlMwb3J1cVNyWWg0elZHWUJ1YzdjNHJ5WGNFc3dFY2ZSdXV4ODd5Q1liblBtUXl2ZkJFbW9SeTRJZzdtVXN3UzJCQl9ENU01REtBcjdtRGVfeEo0Wmk0OGZtR2d3aU16Y2xweEttUS1zWW54d0hzQ3hSUDRqR0xiakx2MEZSZEtjN2lEQ0NhT3F5bV9yYTU1RjdMQWV1cDlsM3hNdw?oc=5",
-"text": "CX Daily: China’s Carmakers Face a Reckoning as Domestic Demand Wanes",
-"imgs": [],
-"press": "Caixin Global",
-"full": 0,
-"src": "caixin",
-"kind": "news",
-"name": "Caixin Global",
-"first": "2027-01-01 16:45"
 },
 {
 "id": "n/httpwwwedailycokrnewsnewspathaspnewsid02269766645684096",
@@ -12704,10 +12671,24 @@
 "first": "2027-01-01 00:00"
 },
 {
-"id": "n/uSU00WGxRWjIxWk9QOVVQS1hRM3dwYlhpT1NlUUMycjAxV2lTS0Q0bkh3oc5",
+"id": "n/oWFduOFFmaWxPbWFoS051Q1gzUjZFVklYZlJqMEdCbUJNbHdLeGhSV0VToc5",
+"title": "China Extends Loan Subsidies to 2027, Adds 10 Billion Yuan in Guarantees",
+"at": "2026-12-30 17:41",
+"link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQbl9CUUNSY1owMTJhd1BYLWtZekZBSllHUXZ2ZTNOY2lySWpwXzBQZUtBczNBR3dYcUxUQVJ5emluWnotRFlYeWVTNm5qQVVCYV9mUHFvZVRhNmlvNkV2WUpnVGhHa1pIaEktY2J4LU1uU0pZaktYOEp6bG1sNEFBNzlrYnQ5d0ZYX0RMTldVWnVNb2RsZk9ZaHhoWFduOFFmaWxPbWFoS051Q1gzUjZFVklYZlJqMEdCbUJNbHdLeGhSV0VT?oc=5",
+"text": "China Extends Loan Subsidies to 2027, Adds 10 Billion Yuan in Guarantees",
+"imgs": [],
+"press": "Caixin Global",
+"full": 0,
+"src": "caixin",
+"kind": "news",
+"name": "Caixin Global",
+"first": "2027-01-01 17:00"
+},
+{
+"id": "n/teHhBT194ak4tc21vME1ybkx2dWRvWmlMZ3QxZWVaV1BtVHdIMi15X3F3oc5",
 "title": "Where is AI headed in 2027?",
 "at": "2026-12-30 17:00",
-"link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYUgyS2kyVHhKQi1pbXUyU0NmaG80TWFGcURpaHYwaU9GRUVHTGk0cGxTTXlSRTZrbjVFbEhSQVpOb0RyNjFfMnVRdGZtMXJEcHZab19qbENzMWtITlFKajZoMVRpa3oyd29lSEk1bzc0WlBUSS1sVFJiaUpxVE1TaHdQQUMxNGpuSU00WGxRWjIxWk9QOVVQS1hRM3dwYlhpT1NlUUMycjAxV2lTS0Q0bkh3?oc=5",
+"link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMGg1cnFhYVpXS3Y3QzZQRDNvWnpVa2RRTUl2aVdNalZXeHR1SkVWTE5CZUlMZTAzTjhuZEttbW1sd2s1VzBXbmNQSkNad0dMd3pfS0JHdWpFck5ZVkxVNGVFLVZ5Z2dXMjBNdmExdF9XaGl4T3ppYmlYcC1uQjlOdU8zWldhcXVteHhBT194ak4tc21vME1ybkx2dWRvWmlMZ3QxZWVaV1BtVHdIMi15X3F3?oc=5",
 "text": "Where is AI headed in 2027?",
 "imgs": [],
 "press": "The Globe and Mail",
@@ -12715,7 +12696,7 @@
 "src": "gn_us_ib",
 "kind": "news",
 "name": "News · 월가 IB 전략",
-"first": "2027-01-01 16:15"
+"first": "2027-01-01 17:00"
 },
 {
 "id": "n/nozOEl2MHVLU3phRXFnTC12Tm5MR2Fyd1dHS0VEbFd4aXZJSnF5b240dwoc5",
@@ -12954,20 +12935,6 @@
 "kind": "news",
 "name": "유럽중앙은행 발표",
 "first": "2027-01-01 08:30"
-},
-{
-"id": "n/4yZzl4ZzRaZzJneUVldzN6emJfRkc0NXhxVWR1dDBqZkxIV0FtYlRtajgoc5",
-"title": "Table 1. U.S. Petroleum Balance Sheet, Week Ending 12/25/2026 Weekly Petroleum Status Report/Energy Information Administration",
-"at": "2026-12-25 17:00",
-"link": "https://news.google.com/rss/articles/CBMihAdBVV95cUxOQmhGM19WeEJBWk1CN0FZc1lCWFhoMlJjWFBsQXJYbHhPQy1rbjlHalVjZnNDb0dNdElqSWlqZWJUa2FEQml2MlJOY3M4Ny15NVU3cU5iYmtvMzZpbDVYVjZZMWNBRGUxemlDaHdqcW90WWV6YlNQcmVmRk05Q2NZdnlwZUNIRUNHNTFzUkpZZE96TENnNUNNSEcyaTdLeTVGeWVKWm1GZ0tJQW81THJicXVzVWFWX0lQWC1iOUo1MHhmRmctRW1VY19mZ19mS1JPYTR0M2lRTlFhb1BJOGl1ZkFXTUZHcXc5T1NCbVdQdGxRU1EwOXI4eDhOS05yRHZJWmp5anY4U1lxcWNuQW9tazBIUnJHZjc4QTRYbmV3MldrT1Q2V3Q4anIwSGhsc2RRLTZlOVRBdjg4ZndURlNEbFExMThMclJVemJ2eGNiYm5jYkJMajBNSUdVeWFHUWNzWE1yNE43TTVfd19EajBPLUJlT2NLMEE1c0xlVW1PbHY5LWg4X3RmM1ZDUXZFQkZNZnJnbVMtakp3a203cW8yU1Jfb09DSFdsRVc0blZGdFhfbEVhLW9mcldDTUNFNUg3S2haWng5WFF3b29qZTNYajAwdF9zYjlHMFlXTlhyVXh4VFQyNVI1Tnh1bzFvT3QwWk1vOGZhUUk1Um93UkNUc3ltaDFMaFREVUlYVFBwX09wRmdTVDFSZWM5Y0p1Y2NiUzN3d3hpQ28za21mZlg1cWJHSUxGODd0eUhzU1lkbkpCODNXcVJWVDRTeWdVYklJX25CMk5nUE1VUGFjbUJJWWR3QnExQ3dCZWVaRTNZUUpkNS1ibjBsaGhpNGZUREVrT2VBVHNRd3FfSW5PS1k4WnRfRlN5LUpxVTNKY3pKLWZRX1NtaFktMml0QW1XZHhGclJIS0pzbl9CZm83ZUtBVEIxVkdMdWlnemJ1VVZMSWtXQzdOblRxampOTXJ2TFpWNXkxcTR5V3RTR19EMVQxaDV0Ni1TX19PWTBTeTM0TmNvQnhLNmZUQmRXN3FkYlBKX2NuSkd0Z1ZwNmw2d0FjVDhidlNmZHczMXFSUmxBWDZJV3NMTjNWaE5BUmgyRmtTdUdUOVVzSDlNbkxLU21HWnNIbzFQelNhNU4yZzl4ZzRaZzJneUVldzN6emJfRkc0NXhxVWR1dDBqZkxIV0FtYlRtajg?oc=5",
-"text": "Table 1. U.S. Petroleum Balance Sheet, Week Ending 12/25/2026 Weekly Petroleum Status Report/Energy Information Administration",
-"imgs": [],
-"press": "U.S. Energy Information Administration (EIA) (.gov)",
-"full": 0,
-"src": "eia",
-"kind": "news",
-"name": "미 에너지정보청(EIA)",
-"first": "2026-12-31 09:45"
 }
 ]
 }
