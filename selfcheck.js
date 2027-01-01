@@ -30,7 +30,8 @@
       if (r.right > W + 2 || r.left < -2){ cs = getComputedStyle(el); if (cs.position !== "fixed" && cs.visibility !== "hidden" && !clipped(el, root)) add("넘침", el, pxb(Math.round(Math.max(r.right - W, -r.left))) + "px"); }
       if (el.children.length === 0 || /^(BUTTON|B|SPAN|SMALL|EM|I|LABEL|TH|TD)$/.test(el.tagName)){
         var t = (el.textContent || "").replace(/\s+/g, " ").trim(); if (!t) continue;
-        if (el.children.length === 0 && t.length >= 2 && t.length <= 6 && !/\s/.test(t)){ cs = cs || getComputedStyle(el); var lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
+        /* 🔧 1/1 자가 업그레이드: 글자 없는 그림 글자(🌐 같은 이모지 = 길이 2)를 44px 네모에 담은 아이콘(🏠 .hg-i)을 「두 줄」로 잘못 셈 → 글자·숫자가 있을 때만 */
+        if (el.children.length === 0 && t.length >= 2 && t.length <= 6 && !/\s/.test(t) && /[0-9A-Za-z\u3131-\uD79D]/.test(t)){ cs = cs || getComputedStyle(el); var lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
           if (cs.display !== "inline" && r.height > lh * 1.8 && r.height < lh * 4) add("두줄", el, t.length + "자"); }
         if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0){ cs = cs || getComputedStyle(el);
           if (cs.textOverflow === "ellipsis" && cs.whiteSpace === "nowrap"){ var per = parseFloat(cs.fontSize) || 14; if (el.clientWidth < per * 4 && t.length > 4) add("잘림", el, ""); } }

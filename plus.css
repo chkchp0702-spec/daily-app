@@ -496,3 +496,11 @@ svg .rota{fill:var(--sub)!important;font-size:11px!important;font-weight:600}
 .wf2-t{font-size:11.5px;color:var(--dim);white-space:nowrap}
 .wf2-p{font-size:14px;font-weight:800;margin-top:2px;white-space:nowrap}
 .wf2-p.up{color:#e5484d}.wf2-p.dn{color:#2f6fed}
+/* 🔧 1/1 자가 업그레이드: 실제 휴대폰 자가 진단(selfcheck → errors.json)에 12/18~12/31 「짧은 낱말 두 줄 꺾임」이 여러 칸에서 반복
+   (💰 수급 「하루·5일·기관」 칩 2대·3일 · 🌐 시장 리포트 칩 · 🗺 지수 차트 숫자 · 📈 갭 줄 숫자 · 🏠 이익 표 지금 줄 · 시장 적중 표시 · 배당 개수 단추)
+   → 한글은 글자마다 줄을 바꿀 수 있어서, 칸이 조금만 좁아도 「5일」이 「5/일」로 꺾임 → 짧은 이름표는 한 줄로 못 박고, 수급 칩 두 묶음은 모자라면 아래 줄로 */
+html body .fl-cr{flex-wrap:wrap;row-gap:8px}
+html body .fl-ch button,html body .mk-tsc button,html body .dv-ns button{white-space:nowrap}
+html body .mk-tsc button{flex-shrink:0}
+html body .ixc-v b,html body .rc b,html body .fp-t tr.fp-now td{white-space:nowrap}
+html body .pb-mir>i{white-space:nowrap;flex-shrink:0}

@@ -1,6 +1,6 @@
 /* 📦 app.b10.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 10/10 (ux1221.js … trim1228.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(10,102,["ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js", "ux1231.js", "ux0101.js", "ux0101b.js", "split.js", "mkt1224.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js", "pro1226.js", "pro1227.js", "wow1227.js", "trim1228.js"],[4, 117, 202, 280, 447, 604, 752, 990, 1105, 1537, 1585, 1804, 1861, 1905, 1929, 2066, 2181, 2742]);
+__bs(10,102,["ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js", "ux1231.js", "ux0101.js", "ux0101b.js", "split.js", "mkt1224.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js", "pro1226.js", "pro1227.js", "wow1227.js", "trim1228.js"],[4, 117, 202, 280, 447, 604, 752, 990, 1105, 1537, 1585, 1804, 1862, 1906, 1930, 2067, 2182, 2743]);
 /* ======== ux1221.js ======== */
 /* 🚥 12/21 A12/21-1 「종목리포트 첫 줄 = 홈 깔때기의 결론 한 문장」 (사용자 12/21 「ㅇㅇ 네 뜻대로 진행」)
    종목리포트 맨 위 「지금은 관망·주목·진입 후보」 줄(plus3.js verdictCard .vd — 국면·52주·목표가 점수)을 **바꿔 끼움**(줄 추가 없음).
@@ -1834,7 +1834,8 @@ __bk(112);
       if (r.right > W + 2 || r.left < -2){ cs = getComputedStyle(el); if (cs.position !== "fixed" && cs.visibility !== "hidden" && !clipped(el, root)) add("넘침", el, pxb(Math.round(Math.max(r.right - W, -r.left))) + "px"); }
       if (el.children.length === 0 || /^(BUTTON|B|SPAN|SMALL|EM|I|LABEL|TH|TD)$/.test(el.tagName)){
         var t = (el.textContent || "").replace(/\s+/g, " ").trim(); if (!t) continue;
-        if (el.children.length === 0 && t.length >= 2 && t.length <= 6 && !/\s/.test(t)){ cs = cs || getComputedStyle(el); var lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
+        /* 🔧 1/1 자가 업그레이드: 글자 없는 그림 글자(🌐 같은 이모지 = 길이 2)를 44px 네모에 담은 아이콘(🏠 .hg-i)을 「두 줄」로 잘못 셈 → 글자·숫자가 있을 때만 */
+        if (el.children.length === 0 && t.length >= 2 && t.length <= 6 && !/\s/.test(t) && /[0-9A-Za-z\u3131-\uD79D]/.test(t)){ cs = cs || getComputedStyle(el); var lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
           if (cs.display !== "inline" && r.height > lh * 1.8 && r.height < lh * 4) add("두줄", el, t.length + "자"); }
         if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0){ cs = cs || getComputedStyle(el);
           if (cs.textOverflow === "ellipsis" && cs.whiteSpace === "nowrap"){ var per = parseFloat(cs.fontSize) || 14; if (el.clientWidth < per * 4 && t.length > 4) add("잘림", el, ""); } }
