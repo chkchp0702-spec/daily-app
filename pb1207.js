@@ -976,12 +976,17 @@
     //   → 5,000px 짜리 이 칸이 1초에 5번 빠졌다 다시 붙어 아이폰 손가락 스크롤이 끊겼음. 띠가 있으면 띠 바로 아래가 내 자리(움직이지 않음)
     var anc = head.nextElementSibling && head.nextElementSibling.id === "seen-strip" ? head.nextElementSibling : head;
     if (el.previousElementSibling !== anc && el !== anc) anc.parentNode.insertBefore(el, anc.nextSibling);
+    /* 🩹 1/1 사용자 「화면 또 튄다」 — 줄을 눌러 펼치면(접으면) 열림 표시(open)만 달라진 글이 「바뀐 글」로 잡혀, 1~5초 뒤 오늘 칸 전체(5,000px)를 통째로 다시 그렸음
+         → 위쪽 칸들이 잠깐 빠졌다 붙으며 화면이 출렁이고 보던 자리가 51px 밀림(재현: 줄 펼침 → 1.6초 뒤 scrollY 2287 → 1769 → … → 2236). 펼친 칸이 길어진 오늘 더 크게 보였음
+         → 열림 표시만 다른 글이면 다시 그리지 않음(화면은 이미 손가락이 바꿔 놓은 그대로) */
+    var hz = h.replace(/(<details\b[^>]*?) open(?=[ >])/g, "$1");
+    if (el.__h !== h && el.__n === hz && el.firstChild) el.__h = h;
     if (el.__h !== h){
       // 🩹 12/16 다시 그릴 때(자료 도착·2분마다) 위쪽 칸 높이가 바뀌면 보던 자리가 튀었음 → 화면 맨 위 근처의 칸 제목을 기억했다가 같은 자리로
       var ak = null, at = 0;
-      try { if (window.scrollY > 200){ var cs = el.querySelectorAll("[data-pbopen], .pb-fs, .pb-fg, .pb-fr .pb-f1"); for (var i = 0; i < cs.length; i++){ var r = cs[i].getBoundingClientRect(); if (r.bottom > 60){ ak = (cs[i].getAttribute("data-pbopen") ? "o:" + cs[i].getAttribute("data-pbopen") : "t:" + cs[i].textContent.slice(0, 40)); at = r.top; break; } } } } catch(x) {}
-      el.innerHTML = h; el.__h = h;
-      if (ak){ try { var cs2 = el.querySelectorAll("[data-pbopen], .pb-fs, .pb-fg, .pb-fr .pb-f1"); for (var j = 0; j < cs2.length; j++){ var k2 = cs2[j].getAttribute("data-pbopen") ? "o:" + cs2[j].getAttribute("data-pbopen") : "t:" + cs2[j].textContent.slice(0, 40); if (k2 === ak){ var d2 = cs2[j].getBoundingClientRect().top - at; if (Math.abs(d2) > 2) window.scrollTo(0, window.scrollY + d2); break; } } } catch(x) {} }
+      try { if (window.scrollY > 200){ var cs = el.querySelectorAll("[data-pbopen], .pb-fs, .pb-fg, .pb-fr .pb-f1, details.pb-sx[open]"); for (var i = 0; i < cs.length; i++){ var r = cs[i].getBoundingClientRect(); if (r.bottom > 60){ ak = (cs[i].getAttribute("data-pbopen") ? "o:" + cs[i].getAttribute("data-pbopen") : cs[i].getAttribute("data-sx") ? "s:" + cs[i].getAttribute("data-sx") : "t:" + cs[i].textContent.slice(0, 40)); at = r.top; break; } } } } catch(x) {}
+      el.innerHTML = h; el.__h = h; el.__n = hz;
+      if (ak){ try { var cs2 = el.querySelectorAll("[data-pbopen], .pb-fs, .pb-fg, .pb-fr .pb-f1, details.pb-sx[open]"); for (var j = 0; j < cs2.length; j++){ var k2 = cs2[j].getAttribute("data-pbopen") ? "o:" + cs2[j].getAttribute("data-pbopen") : cs2[j].getAttribute("data-sx") ? "s:" + cs2[j].getAttribute("data-sx") : "t:" + cs2[j].textContent.slice(0, 40); if (k2 === ak){ var d2 = cs2[j].getBoundingClientRect().top - at; if (Math.abs(d2) > 2) window.scrollTo(0, window.scrollY + d2); break; } } } catch(x) {} }
     }
   }
 
