@@ -1,5 +1,5 @@
 {
- "fetched_kst": "2027-01-02 00:30",
+ "fetched_kst": "2027-01-02 01:30",
  "items": {
   "sp500": {
    "value": 7265.61,
@@ -28,10 +28,10 @@
    "prev": 49962.51,
    "change": -441.73,
    "change_pct": -0.88,
-   "asof_utc": "2026-12-31",
-   "asof_kst": "12/31/26 EST",
-   "market_state": "REG_MKT",
-   "src": "CNBC .DJI",
+   "asof_utc": "2026-12-31T14:30:00+00:00",
+   "asof_kst": "12/31 23:30",
+   "market_state": null,
+   "src": "Yahoo Finance ^DJI",
    "name": "다우"
   },
   "vix": {
@@ -252,7 +252,6 @@
  "errors": {
   "yahoo ^GSPC": "HTTP Error 429: Too Many Requests",
   "yahoo ^IXIC": "HTTP Error 429: Too Many Requests",
-  "yahoo ^DJI": "HTTP Error 429: Too Many Requests",
   "yahoo ^VIX": "HTTP Error 429: Too Many Requests",
   "yahoo ^TNX": "HTTP Error 429: Too Many Requests",
   "yahoo ^TYX": "HTTP Error 429: Too Many Requests",
