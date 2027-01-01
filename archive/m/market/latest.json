@@ -1,15 +1,15 @@
 {
- "fetched_kst": "2027-01-02 02:30",
+ "fetched_kst": "2027-01-02 03:30",
  "items": {
   "sp500": {
    "value": 7265.61,
    "prev": 7331.44,
    "change": -65.83,
    "change_pct": -0.9,
-   "asof_utc": "2026-12-31",
-   "asof_kst": "12/31/26 EST",
-   "market_state": "REG_MKT",
-   "src": "CNBC .SPX",
+   "asof_utc": "2026-12-31T14:30:00+00:00",
+   "asof_kst": "12/31 23:30",
+   "market_state": null,
+   "src": "Yahoo Finance ^GSPC",
    "name": "S&P 500"
   },
   "nasdaq": {
@@ -36,13 +36,13 @@
   },
   "vix": {
    "value": 17.69,
-   "prev": 17.69,
-   "change": 0.0,
-   "change_pct": 0.0,
-   "asof_utc": "2026-12-31",
-   "asof_kst": "12/31/26 EST",
-   "market_state": "REG_MKT",
-   "src": "CNBC .VIX",
+   "prev": 16.82,
+   "change": 0.87,
+   "change_pct": 5.17,
+   "asof_utc": "2026-12-31T08:00:00+00:00",
+   "asof_kst": "12/31 17:00",
+   "market_state": null,
+   "src": "Yahoo Finance ^VIX",
    "name": "VIX"
   },
   "us10y": {
@@ -112,14 +112,14 @@
    "name": "WTI"
   },
   "brent": {
-   "value": 90.33,
-   "prev": 87.03,
-   "change": 3.3,
-   "change_pct": 3.79,
-   "asof_utc": "2026-12-31T05:00:00+00:00",
-   "asof_kst": "12/31 14:00",
-   "market_state": null,
-   "src": "Yahoo Finance BZ=F",
+   "value": 90.15,
+   "prev": 84.32,
+   "change": 5.83,
+   "change_pct": 6.91,
+   "asof_utc": "2027-01-02T00:55:04.000+0100",
+   "asof_kst": "12:55 AM BST",
+   "market_state": "REG_MKT",
+   "src": "CNBC @LCO.1",
    "name": "브렌트"
   },
   "gold": {
@@ -250,16 +250,15 @@
   }
  },
  "errors": {
-  "yahoo ^GSPC": "HTTP Error 429: Too Many Requests",
   "yahoo ^IXIC": "HTTP Error 429: Too Many Requests",
   "yahoo ^DJI": "HTTP Error 429: Too Many Requests",
-  "yahoo ^VIX": "HTTP Error 429: Too Many Requests",
   "yahoo ^TNX": "HTTP Error 429: Too Many Requests",
   "yahoo ^TYX": "HTTP Error 429: Too Many Requests",
   "yahoo 2YY=F": "HTTP Error 429: Too Many Requests",
   "yahoo KRW=X": "HTTP Error 429: Too Many Requests",
   "yahoo DX-Y.NYB": "HTTP Error 429: Too Many Requests",
   "yahoo CL=F": "HTTP Error 429: Too Many Requests",
+  "yahoo BZ=F": "HTTP Error 429: Too Many Requests",
   "yahoo GC=F": "HTTP Error 429: Too Many Requests",
   "yahoo ^KS11": "HTTP Error 429: Too Many Requests",
   "yahoo ^KQ11": "HTTP Error 429: Too Many Requests",
