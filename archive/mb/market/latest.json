@@ -1,15 +1,15 @@
 {
- "fetched_kst": "2027-01-02 03:30",
+ "fetched_kst": "2027-01-02 04:30",
  "items": {
   "sp500": {
    "value": 7265.61,
    "prev": 7331.44,
    "change": -65.83,
    "change_pct": -0.9,
-   "asof_utc": "2026-12-31T14:30:00+00:00",
-   "asof_kst": "12/31 23:30",
-   "market_state": null,
-   "src": "Yahoo Finance ^GSPC",
+   "asof_utc": "2026-12-31",
+   "asof_kst": "12/31/26 EST",
+   "market_state": "REG_MKT",
+   "src": "CNBC .SPX",
    "name": "S&P 500"
   },
   "nasdaq": {
@@ -36,13 +36,13 @@
   },
   "vix": {
    "value": 17.69,
-   "prev": 16.82,
-   "change": 0.87,
-   "change_pct": 5.17,
-   "asof_utc": "2026-12-31T08:00:00+00:00",
-   "asof_kst": "12/31 17:00",
-   "market_state": null,
-   "src": "Yahoo Finance ^VIX",
+   "prev": 17.69,
+   "change": 0.0,
+   "change_pct": 0.0,
+   "asof_utc": "2026-12-31",
+   "asof_kst": "12/31/26 EST",
+   "market_state": "REG_MKT",
+   "src": "CNBC .VIX",
    "name": "VIX"
   },
   "us10y": {
@@ -83,8 +83,8 @@
    "prev": 1330.6,
    "change": -0.3,
    "change_pct": -0.02,
-   "asof_utc": "2027-01-01T12:17:00.000-0500",
-   "asof_kst": "12:17 PM EST",
+   "asof_utc": "2027-01-01T13:42:00.000-0500",
+   "asof_kst": "1:42 PM EST",
    "market_state": "REG_MKT",
    "src": "CNBC KRW=",
    "name": "달러/원"
@@ -101,14 +101,14 @@
    "name": "달러지수"
   },
   "wti": {
-   "value": 80.64,
+   "value": 80.87,
    "prev": 76.36,
-   "change": 4.28,
-   "change_pct": 5.61,
-   "asof_utc": "2026-12-31",
-   "asof_kst": "12/31/26 EST",
-   "market_state": "REG_MKT",
-   "src": "CNBC @CL.1",
+   "change": 4.51,
+   "change_pct": 5.91,
+   "asof_utc": "2026-12-31T05:00:00+00:00",
+   "asof_kst": "12/31 14:00",
+   "market_state": null,
+   "src": "Yahoo Finance CL=F",
    "name": "WTI"
   },
   "brent": {
@@ -250,14 +250,15 @@
   }
  },
  "errors": {
+  "yahoo ^GSPC": "HTTP Error 429: Too Many Requests",
   "yahoo ^IXIC": "HTTP Error 429: Too Many Requests",
   "yahoo ^DJI": "HTTP Error 429: Too Many Requests",
+  "yahoo ^VIX": "HTTP Error 429: Too Many Requests",
   "yahoo ^TNX": "HTTP Error 429: Too Many Requests",
   "yahoo ^TYX": "HTTP Error 429: Too Many Requests",
   "yahoo 2YY=F": "HTTP Error 429: Too Many Requests",
   "yahoo KRW=X": "HTTP Error 429: Too Many Requests",
   "yahoo DX-Y.NYB": "HTTP Error 429: Too Many Requests",
-  "yahoo CL=F": "HTTP Error 429: Too Many Requests",
   "yahoo BZ=F": "HTTP Error 429: Too Many Requests",
   "yahoo GC=F": "HTTP Error 429: Too Many Requests",
   "yahoo ^KS11": "HTTP Error 429: Too Many Requests",
