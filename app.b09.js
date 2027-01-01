@@ -1,6 +1,6 @@
-/* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/10 (pick.js … ux1223.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
+/* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/10 (pick.js … ux1218.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js", "ux1221.js", "ux1221b.js", "ux1223.js"],[4, 186, 243, 457, 1606, 1795, 1944, 2153, 2310, 2485, 2598, 2683]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js"],[4, 186, 243, 457, 1734, 1923, 2072, 2281, 2438]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -756,7 +756,7 @@ __bk(95);
   var USNM = {"AA":"알코아","AAL":"아메리칸 항공","AAPL":"애플","ABBV":"애브비","ABT":"애보트 래보라토리","ADBE":"어도비","ADSK":"오토데스크","AEM":"애그니코 이글 마인스","ALB":"앨버말","ALNY":"앨나일람","AMAT":"어플라이드 머티어리얼즈","AMD":"AMD(어드밴스드 마이크로 디바이시스)","AMT":"아메리칸 타워","AMZN":"아마존","ANF":"애버크롬비 앤 피치","APP":"앱러빈","ARM":"암 홀딩스 ADR","ASML":"ASML 홀딩 ADR","AVGO":"브로드컴","BA":"보잉","BAC":"뱅크오브아메리카","BKNG":"부킹 홀딩스","BRK-B":"버크셔 해서웨이","BSX":"보스턴 사이언티픽","BWXT":"BWX 테크놀로지스","C":"씨티그룹","CAT":"캐터필러","CCJ":"카메코","CEG":"콘스텔레이션 에너지","CFG":"시티즌스 파이낸셜","CHKP":"체크포인트","CLF":"클리블랜드 클리프스","CME":"CME 그룹","COIN":"코인베이스","COP":"코노코필립스","COST":"코스트코","CRM":"세일즈포스","CRSP":"크리스퍼 테라퓨틱스","CRWD":"크라우드 스트라이크 홀딩스","CSCO":"시스코 시스템즈","CVX":"셰브론","DAL":"델타 항공","DDOG":"데이터도그","DHI":"D.R. 호튼","DIS":"월트 디즈니","DNN":"데니슨 마인스","DUK":"듀크 에너지","DVN":"데번 에너지","ENPH":"엔페이즈 에너지","EOG":"EOG 리소시스","EQIX":"이퀴닉스","ETN":"이튼","EW":"에드워즈 라이프사이언시스","FCX":"프리포트 맥모란","FDX":"페덱스","FITB":"피프스 서드 뱅코프","FNV":"프랑코-네바다","FSLR":"퍼스트 솔라","FTNT":"포티넷","GD":"제너럴 다이내믹스","GE":"GE 에어로스페이스","GEV":"GE 버노바","GOLD":"배릭 골드","GOOGL":"알파벳","GS":"골드만삭스","HBAN":"헌팅턴 뱅크셰어스","HD":"홈디포","HON":"허니웰 인터내셔널","HOOD":"로빈후드","HUBB":"허벨","HUBS":"허브스팟","IBKR":"인터랙티브 브로커스 그룹","INSM":"인스메드","INTC":"인텔","INTU":"인튜이트","ISRG":"인튜이티브 서지컬","JNJ":"존슨앤드존슨","JPM":"제이피모간체이스","KEY":"키코프","KLAC":"KLA","KO":"코카콜라","LEN":"레나","LHX":"L3해리스","LIN":"린드","LLY":"일라이 릴리","LMT":"록히드 마틴","LRCX":"램 리서치","LUV":"사우스웨스트 항공","MA":"마스터카드","MARA":"마라 홀딩스","MCD":"맥도날드","MDB":"몽고DB","MDT":"메드트로닉","META":"메타 플랫폼스","MLM":"마틴 마리에타 머터리얼스","MRK":"머크 앤 코","MRNA":"모더나","MS":"모간스탠리","MSFT":"마이크로소프트","MSTR":"스트래티지","MU":"마이크론","NEE":"넥스트에라 에너지","NEM":"뉴몬트","NET":"클라우드플레어","NFLX":"넷플릭스","NKE":"나이키","NOC":"노스롭 그루만","NOW":"서비스나우","NUE":"뉴코","NVDA":"엔비디아","NVR":"NVR","NXE":"넥스젠 에너지","NXT":"넥스트래커","O":"리얼티 인컴","ODFL":"올드 도미니언","OKLO":"오클로","OKTA":"옥타","ORCL":"오라클","OXY":"옥시덴털","PANW":"팔로 알토 네트웍스","PEP":"펩시코","PG":"P&G(프록터 & 갬블)","PHM":"펄티 그룹","PLD":"프로로지스","PLTR":"팔란티어","PNC":"PNC 파이낸셜 서비스","PWR":"콴타 서비스","QCOM":"퀄컴","QLYS":"퀄리스","REGN":"리제네론 파마슈티컬스","RF":"리전스 파이낸셜","RIOT":"라이엇 플랫폼스","ROK":"로크웰 오토메이션","RTX":"RTX","RUN":"선런","S":"센티넬원","SCCO":"서던 코퍼","SCHW":"찰스 슈왑","SEDG":"솔라엣지","SHOP":"쇼피파이","SHW":"셔윈-윌리엄즈","SLB":"슐럼버거","SMR":"뉴스케일 파워","SNOW":"스노우플레이크","SO":"서던","SQM":"SQM","SRPT":"사렙타","STLD":"스틸 다이내믹스","SYK":"스트라이커","SYM":"심보틱","TEAM":"아틀라시안","TECK":"텍 리소시스","TENB":"테너블","TER":"테라다인","TGT":"타겟","TMUS":"T-모바일 US","TOL":"톨 브라더스","TSLA":"테슬라","TSM":"TSMC","UAL":"유나이티드 에어라인스 홀딩스","UBER":"우버","UEC":"우라늄 에너지","UNH":"유나이티드헬스 그룹","UNP":"유니온 퍼시픽","UPS":"UPS(유나이티드 파셀 서비스)","URI":"유나이티드 렌탈스","USB":"US 뱅코프","V":"비자","VMC":"벌컨 머티리얼즈","VRT":"버티브","VRTX":"버텍스 파마슈티컬","VST":"비스트라","WDAY":"워크데이","WELL":"웰타워","WFC":"웰스파고","WMT":"월마트","WPM":"휘턴 프레셔스 메탈스","XOM":"엑슨모빌 홀딩스","ZION":"자이언스 뱅코프","ZS":"지스케일러"};
   /* 🧹 12/16 ③ 종목 나라 탭 · 한 줄 펼침 상태(그 자리에서 · 다시 그려도 유지) */
   var CT3 = {kr: {f: "🇰🇷", n: "한국", s: "한국", k: /^(kospi|kosdaq)$/}, us: {f: "🇺🇸", n: "미국", s: "미국", k: /^(sp500|nasdaq)$/}, cn: {f: "🇨🇳", n: "중국·홍콩", s: "중·홍", k: /^(shanghai|shenzhen|star50|chinext|hsi|hscei|hstech)$/}, jp: {f: "🇯🇵", n: "일본", s: "일본", k: /^nikkei$/}}, CO3 = ["kr", "us", "cn", "jp"], SXO = {};
-  D.addEventListener("toggle", function(ev){ var t = ev.target; if (t && t.classList && (t.classList.contains("pb-sx") || t.classList.contains("pb-bc"))){ var k = t.getAttribute("data-sx"); if (t.open) SXO[k] = 1; else delete SXO[k]; } }, true);
+  D.addEventListener("toggle", function(ev){ var t = ev.target; if (t && t.classList && (t.classList.contains("pb-sx") || t.classList.contains("pb-bc"))){ var k = t.getAttribute("data-sx"); if (t.open) SXO[k] = 1; else delete SXO[k]; } else if (t && t.classList && t.classList.contains("p7-fp")){ var ps = t.closest && t.closest(".pb-sx"), pk = ps && "fp:" + ps.getAttribute("data-sx"); if (pk){ if (t.open) SXO[pk] = 1; else delete SXO[pk]; } } }, true);   /* 🎨 1/1 「🔍 정확한 조건 보기」 연 것도 다시 그릴 때 유지 */
   var CIX = {US: "sp500", JP: "nikkei", CN: "shanghai", HK: "hsi"}, FTXT = "";
   function cupX(perf){   // 컵 신호 20일 뒤 등락 − 같은 20거래일 지수 등락 (시장별) · 지수 종가는 pb_today hist
     var out = {}; try { var S = perf.signals || [], HH = PB && PB.hist; if (!HH) return out;
@@ -897,49 +897,121 @@ __bk(95);
      archive/x/p70.json(서버 실험 k1224_dip · k1224_thrust · k1224_cn · k1223_basket 요약 · 숫자 그대로) — 합격·불합격을 가리지 않고 시장마다 그대로 보여 줌. 파일이 없으면 칸이 안 나옴.
      🚀 시장이 확 살아난 뒤(오른 종목 비율 10일 평균 40%↓ → 10거래일 안 61.5%↑) 6개월 지수 · 🪂 강한 종목(정배열·고점 15% 안·석 달 셈) 급락(RSI(2)<5) 다음 날 시가 → 5일 평균 위 첫 종가
      🧺 추세 종목 5개 묶음 60거래일 뒤 지수 대비(한국·미국만) · 큰 숫자가 빨강 = 미리 정한 기준 통과 */
+  /* 🎨 1/1 사용자 「이런 설명들을 직관적이고 좀 쉽게 · 보는 사람이 우와~~ 할 정도로 다 바꿔보자」 — 펼친 칸을 글줄·칩 대신 그림으로(숫자는 전부 그대로 · 새 계산 없음)
+     ① 한마디 판정(🟢 믿을 만 · 🟡 비슷 · ⚪ 표본 적음 · 🔵 오히려 낮음) ② 💡 이게 뭔지 쉬운 말 한 문장 ③ 맞대결 막대(이 방법 vs 아무 날) ④ 점 그림(28번 중 21번)
+     ⑤ 💰 100만원을 넣었다면 ⑥ 지금 켜졌나 ⑦ 정확한 조건·검증 숫자는 맨 아래 「🔍 정확한 조건 보기」 안으로 — 끄려면 이 블록을 12/31 판으로 되돌리기 */
+  function p7n(v){ var a = Math.abs(+v || 0), s = a >= 1000 ? a.toFixed(0) : a.toFixed(1); return s.replace(/\.0$/, ""); }
+  function p7won(p){ return p7n(100 + (+p || 0)) + "만원"; }                                   // 100만원 → 107.5만원
+  function p7dif(p){ return (p > 0 ? "+" : p < 0 ? "−" : "") + p7n(p) + "만원"; }              // +2만원 · −2.8만원
+  function p7vd(k, big, small){ return '<p class="p7-vd ' + k + '"><i aria-hidden="true">' + ({ok: "🟢", so: "🟡", few: "⚪", bad: "🔵"}[k] || "🟡") + '</i><span><b>' + big + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span></p>'; }
+  function p7vs(k, t, t2){ return ({ok: "🟢 ", so: "🟡 ", few: "⚪ ", bad: "🔵 "}[k] || "") + t + (t2 ? '</span><span class="sm dv">' + t2 : ""); }   // 접힌 줄에 붙는 짧은 판정
+  function p7wh(t){ return '<p class="p7-w"><i aria-hidden="true">💡</i><span>' + t + '</span></p>'; }
+  function p7tt(t){ return '<p class="p7-t">' + t + '</p>'; }
+  /* 막대: rows = [{l, v, me(강조), now(지금), dn(파랑), s(작은 덧말)}] · lg = 이름이 길어 이름을 막대 위에 */
+  function p7bar(rows, tag, tk, lg){ rows = (rows || []).filter(function(r){ return r && r.v != null && !isNaN(r.v); }); if (!rows.length) return "";
+    return '<div class="p7-du' + (lg === "md" ? " md" : lg ? " lg" : "") + '">' + rows.map(function(r){ var w = Math.max(3, Math.min(100, +r.v));
+      return '<p class="' + (r.me ? "me " : "") + (r.now ? "now " : "") + (r.dn ? "dn" : "") + '"><span>' + (r.now ? '<em>지금</em>' : '') + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</span><i><u style="width:' + w + '%"></u></i><b>' + r.v + '%</b></p>'; }).join("") +
+      (tag ? '<em class="tg ' + (tk || "") + '">' + tag + '</em>' : '') + '</div>'; }
+  function p7gap(v, b, nm){ var d = Math.round(v - b); nm = nm || "아무 날";
+    return d >= 10 ? [nm + "보다 " + d + "%p 높아요 👍", "g"] : d >= 3 ? [nm + "보다 " + d + "%p 높아요 — 차이가 작아요", ""] : d > -3 ? [nm + "과 거의 같아요", ""] : [nm + "보다 " + (-d) + "%p 낮아요", "b"]; }
+  /* 점 그림: 30번 이하면 실제 횟수 그대로 · 많으면 10번꼴로 */
+  function p7dot(n, pct, verb, unit){ n = +n || 0; if (!n) return ""; var real = n <= 30, tot = real ? n : 10, up = Math.round(tot * pct / 100), h = "";
+    for (var i = 0; i < tot; i++) h += '<i class="' + (i < up ? "" : "x") + '"></i>';
+    return '<div class="p7-dt' + (tot > 14 ? " sm" : "") + '"><p class="d" aria-hidden="true">' + h + '</p><p class="c">' + (real ? '<b>' + n + '번 중 ' + up + '번</b> ' + verb : '<b>10번에 ' + up + '번꼴</b>로 ' + verb + ' <small>(' + n.toLocaleString() + (unit || "번") + ' 봄)</small>') + '</p></div>'; }
+  /* 숫자 상자 3칸까지: [{l, v, c(up|dn), s}] */
+  function p7box(title, L){ L = (L || []).filter(function(x){ return x && x.v != null; }); if (!L.length) return "";
+    return (title ? p7tt(title) : "") + '<p class="p7-wn n' + L.length + '">' + L.map(function(x){ return '<span class="' + (x.c || "") + '"><small>' + x.l + '</small><b>' + x.v + '</b>' + (x.s ? '<small class="s">' + x.s + '</small>' : '') + '</span>'; }).join("") + '</p>'; }
+  function p7nw(ic, t){ return t ? '<p class="p7-nw"><i aria-hidden="true">' + ic + '</i><span>' + t + '</span></p>' : ""; }
+  function p7fp(h){ return h ? '<details class="p7-fp"><summary>🔍 정확한 조건·검증 숫자 보기 <i aria-hidden="true">▾</i></summary><div>' + h + '</div></details>' : ""; }
+  function p7wrap(a){ return '<div class="pb-fr p7">' + a.filter(Boolean).join("") + '</div>'; }
+  var P7W = {m2: ["☀️", "맑음 — 지수가 평균선 둘 다 위", "평균선 둘 다 위"], m1: ["🌤", "갬 — 긴 평균선(200일) 위", "긴 평균선 위"], m4: ["🌥", "흐림 — 긴 평균선 아래 · 짧은 선 위", "긴 평균선 아래"], m5: ["🌧", "비 — 지수가 평균선 둘 다 아래", "평균선 둘 다 아래"]};
   var P7C = {kr: ["kr"], us: ["us"], cn: ["cn", "hk", "cnt"], jp: ["jp"]};
   function p70Html(c, sx, ln, grpH){ try { var mk = P70 && P70.mk, ks = (P7C[c] || []).filter(function(k){ return mk && mk[k]; }); if (!ks.length) return "";
       var md = function(d){ var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ""); return m ? (m[1] === String(P70.at).slice(0, 4) ? "" : m[1].slice(2) + "/") + (+m[2]) + "/" + (+m[3]) : ""; },
+          ym = function(d){ var m = /^(\d{4})-(\d\d)/.exec(d || ""); return m ? m[1].slice(2) + "년 " + (+m[2]) + "월" : ""; },
           at = md(P70.at), many = ks.length > 1, rows = [];
-      ks.forEach(function(k){ var o = mk[k], t = o.thrust, d = o.dip, b = o.bask, pre = "", mny = false, rk = [], sm = [];   // 시장이 여럿인 탭(중·홍)은 시장마다 한 줄로 접어 둠
-        if (t && t.n6){ var df = t.up6 - t.b6, v = t.ok ? "✅ 미리 정한 기준 통과" : df < 0 ? "아무 날보다 오히려 낮았어요" : df < 10 ? "아무 날 산 것과 차이가 작아요" : t.up12 - t.b12 < 10 ? "6개월은 높지만 12개월은 아무 날과 차이가 작아요 — 기준 미달" : "기준 미달";
-          sm.push("🚀 " + t.up6 + "%"); rk.push(sx("p7t" + k, ln("🚀 " + pre + (mny ? "시장 급반전 뒤 6개월" : "시장이 확 살아난 뒤 6개월"), "", t.n6 + "번 · 아무 날 " + t.b6 + "%" + (t.ok ? " · ✅" : ""), t.up6 + "%", t.ok ? "up" : ""),
-            '<div class="pb-fr"><p class="pb-f2">오르는 종목 비율(10일 평균)이 40% 아래에서 10거래일 안에 61.5% 위로 뛴 다음 날 지수(' + e(o.ix) + ')를 샀다면 · ' + e(t.first) + '년~</p>' +
-            '<p class="pb-fc"><span>6개월 뒤 오름 ' + t.up6 + '%</span><span class="' + cl(t.avg6) + '">평균 ' + sg(t.avg6) + '</span><span class="dn">가장 나빴던 때 ' + sg(t.worst6) + '</span><span>12개월 뒤 ' + t.up12 + '% · ' + sg(t.avg12) + '</span><span>아무 날 ' + t.b6 + '% · ' + t.b12 + '%</span></p>' +
-            '<p class="pb-f2">' + v + (t.n6 < 15 ? ' · 표본이 ' + t.n6 + '번뿐' : '') + (t.last ? ' · 마지막 신호 ' + md(t.last) : '') +
-            (t.pend || []).map(function(x){ return ' · ' + md(x.d) + ' 신호는 채점 전' + (x.r != null ? '(' + at + '까지 ' + sg(x.r) + ')' : ''); }).join("") + '</p></div>')); }
+      ks.forEach(function(k){ var o = mk[k], t = o.thrust, d = o.dip, b = o.bask, pre = "", mny = false, rk = [], sm = [], ix = e(o.ix);   // 시장이 여럿인 탭(중·홍)은 시장마다 한 줄로 접어 둠
+        if (t && t.n6){ var df = t.up6 - t.b6, tu = Math.round(t.n6 * t.up6 / 100),
+              v = t.ok ? "✅ 미리 정한 기준 통과" : df < 0 ? "아무 날보다 오히려 낮았어요" : df < 10 ? "아무 날 산 것과 차이가 작아요" : t.up12 - t.b12 < 10 ? "6개월은 높지만 12개월은 아무 날과 차이가 작아요 — 기준 미달" : "기준 미달",
+              tk = t.ok ? "ok" : df < 0 ? "bad" : "so",
+              tv = t.ok ? ["믿을 만한 신호예요", "미리 정한 기준을 통과했어요" + (t.n6 < 15 ? " · 다만 " + t.n6 + "번뿐이라 조심" : "")]
+                 : df < 0 ? ["이 시장에선 안 통했어요", "아무 날 산 것보다 오히려 덜 올랐어요"]
+                 : df < 10 ? ["특별한 신호는 아니에요", "이 신호가 없던 아무 날에 사도 비슷하게 올랐어요"]
+                 : t.up12 - t.b12 < 10 ? ["아직 믿기엔 일러요", "6개월은 좋았지만 1년 뒤는 아무 날과 비슷했어요"] : ["아직 믿기엔 일러요", "높긴 한데 미리 정한 기준에는 못 미쳤어요"],
+              tg = p7gap(t.up6, t.b6);
+          sm.push("🚀 " + t.up6 + "%"); rk.push(sx("p7t" + k, ln("🚀 " + pre + (mny ? "시장 급반전 뒤 6개월" : "시장이 확 살아난 뒤 6개월"), "", p7vs(tk, t.n6 + "번 중 " + tu + "번 오름", "아무 날 " + t.b6 + "%"), t.up6 + "%", t.ok ? "up" : ""),
+            p7wrap([p7vd(tk, tv[0], tv[1]),
+              p7wh('내리는 종목이 더 많던 시장이 <b>2주 안에 갑자기</b> 오르는 종목 천지로 바뀐 날이에요. 그다음 날 ' + ix + '를 샀다고 치고 6개월 뒤를 봤어요.'),
+              p7tt("⚔️ 6개월 뒤 올라 있던 비율"), p7bar([{l: "이 신호 뒤", v: t.up6, me: 1}, {l: "아무 날", v: t.b6}], tg[0], tg[1]),
+              p7dot(t.n6, t.up6, "올랐어요"),
+              p7box("💰 그날 100만원을 넣었다면", [{l: "6개월 뒤 보통", v: p7won(t.avg6), c: cl(t.avg6)}, {l: "가장 나빴을 때", v: p7won(t.worst6), c: cl(t.worst6)}, {l: "1년 뒤 보통", v: p7won(t.avg12), c: cl(t.avg12), s: t.up12 + "% 오름"}]),
+              p7nw("📅", (t.last ? "마지막 신호는 <b>" + md(t.last) + "</b>" : "") + (t.pend || []).map(function(x){ return ' · ' + md(x.d) + ' 신호는 아직 채점 전' + (x.r != null ? '(' + at + '까지 <b class="' + cl(x.r) + '">' + sg(x.r) + '</b>)' : ''); }).join("")),
+              p7fp('<p>오르는 종목 비율(10일 평균)이 40% 아래에서 10거래일 안에 61.5% 위로 뛴 다음 날 지수(' + ix + ')를 샀다면 · ' + e(t.first) + '년~ · 신호 ' + t.n6 + '번</p>' +
+                '<p class="pb-fc"><span>6개월 뒤 오름 ' + t.up6 + '% · 평균 ' + sg(t.avg6) + '</span><span class="dn">가장 나빴던 때 ' + sg(t.worst6) + '</span><span>12개월 뒤 ' + t.up12 + '% · ' + sg(t.avg12) + '</span><span>아무 날 ' + t.b6 + '% · ' + t.b12 + '%</span></p><p>' + v + (t.n6 < 15 ? ' · 표본이 ' + t.n6 + '번뿐' : '') + '</p>')]))); }
         var cp = o.cop; if (cp && cp.n6){ /* 🌀 12/24 사용자 「그리고 코폭곡선 넣어보자」 — 코폭 곡선(월 · 14개월+11개월 등락의 10개월 가중평균)이 0 아래에서 위로 꺾인 달 말 → 지수 6개월 · 서버 실험 k1224_mkt2 · 지금 값은 p70_state.json(매일) */
-          var cd = cp.up6 - cp.b6, cs = (P7S && P7S.mk && P7S.mk[k] && P7S.mk[k].cop) || null,
-              cv = cp.ok ? "✅ 미리 정한 기준 통과" : cp.n6 < 8 ? "표본 부족(" + cp.n6 + "번) — 판단 못 함" : cd < 0 ? "아무 날보다 오히려 낮았어요" : cd < 10 ? "아무 날 산 것과 차이가 작아요" : (cp.an < 3 || cp.bn < 3) ? "높지만 한쪽 구간 신호가 3번이 안 돼요(~2015 " + cp.an + "번 · 2016~ " + cp.bn + "번) — 기준 미달" : "기준 미달(앞·뒤 구간)";
-          sm.push("🌀 " + cp.up6 + "%"); rk.push(sx("p7c" + k, ln("🌀 " + pre + (mny ? "코폭 신호 뒤 6개월" : "코폭 곡선 신호 뒤 6개월"), "", cp.n6 + "번" + (cp.n6 < 8 ? "뿐" : "") + " · 아무 날 " + cp.b6 + "%" + (cp.ok ? " · ✅" : ""), cp.up6 + "%", cp.ok ? "up" : ""),
-            '<div class="pb-fr"><p class="pb-f2">지수(' + e(o.ix) + ')의 14개월·11개월 등락을 더해 10개월 가중평균한 값이 0 아래에서 위로 꺾인 달 말 다음 날 샀다면 · ' + e(cp.first) + '년~ · 긴 하락 뒤 돌아서는지 보는 월 단위 신호</p>' +
-            '<p class="pb-fc"><span>6개월 뒤 오름 ' + cp.up6 + '%</span><span class="' + cl(cp.avg6) + '">평균 ' + sg(cp.avg6) + '</span><span class="dn">가장 나빴던 때 ' + sg(cp.worst6) + '</span><span>12개월 뒤 ' + cp.up12 + '% · ' + sg(cp.avg12) + '</span><span>아무 날 ' + cp.b6 + '% · ' + cp.b12 + '%</span></p>' +
-            '<p class="pb-f2">' + cv + (cp.last ? ' · 마지막 신호 ' + md(cp.last) : '') + '</p>' +
-            (cs ? '<p class="pb-f2">지금: 지난달 말 ' + sg(cs.pv).replace("%", "") + (cs.pv < 0 ? '(0 아래)' : '(0 위 — 신호가 나올 자리가 아님)') + (cs.cv != null ? ' · 이번 달 잠정 ' + sg(cs.cv).replace("%", "") : '') +
-              (cs.sig6 ? ' · 🔔 최근 6개월 안 신호(' + md(cs.last) + ')' : cs.soon ? ' · ⏳ 이번 달이 이대로 끝나면 신호' : cs.pv < 0 ? (cs.cv != null && cs.cv > cs.pv ? ' · 오르는 중이나 아직 신호 아님' : ' · 아직 내려가는 중') : '') + '</p>' : '') + '</div>')); }
-        if (d && d.n){ sm.push("🪂 " + d.win + "%"); rk.push(sx("p7d" + k, ln("🪂 " + pre + (mny ? "강한 종목 급락 반등" : "강한 종목 급락 뒤 반등"), "", d.n.toLocaleString() + "번 · 한 번 " + sg(d.avg, 2) + (d.ok ? " · ✅" : ""), d.win + "%", d.ok ? "up" : ""),
-            '<div class="pb-fr"><p class="pb-f2">정배열 · 1년 고점 15% 안 · 석 달 지수보다 센 종목이 2~3일 급락(RSI(2) 5 아래)한 다음 날 시가에 사서, 종가가 5일 평균 위로 올라온 날 팔았다면(길어도 10일 · 비용 0.3%)</p>' +
-            '<p class="pb-fc"><span>이김 ' + d.win + '%</span><span>~2015 ' + d.wa + '% · 2016~ ' + d.wb + '%</span><span class="up">벌 때 ' + sg(d.aw) + '</span><span class="dn">잃을 때 ' + sg(d.al) + '</span><span class="dn">가장 나빴던 거래 ' + sg(d.worst) + '</span><span>평균 ' + d.days + '일</span></p>' +
-            '<p class="pb-f2">' + (d.ok ? '✅ 미리 정한 기준 통과' : '70% 기준 미달(앞·뒤 구간 둘 다 70%↑ 여야 함)') + ' · 같은 종목을 아무 날 사면 ' + d.bw + '% · ' + sg(d.ba, 2) + ' · 5일 뒤에 팔면 ' + d.h5w + '% · ' + sg(d.h5a, 2) + ' — 이긴 비율의 일부는 「반등하면 바로 파는 법」이 만든 숫자예요(뜻 없는 무작위 시세로도 60%)</p></div>')); }
+          var cd = cp.up6 - cp.b6, cs = (P7S && P7S.mk && P7S.mk[k] && P7S.mk[k].cop) || null, cu = Math.round(cp.n6 * cp.up6 / 100),
+              cv = cp.ok ? "✅ 미리 정한 기준 통과" : cp.n6 < 8 ? "표본 부족(" + cp.n6 + "번) — 판단 못 함" : cd < 0 ? "아무 날보다 오히려 낮았어요" : cd < 10 ? "아무 날 산 것과 차이가 작아요" : (cp.an < 3 || cp.bn < 3) ? "높지만 한쪽 구간 신호가 3번이 안 돼요(~2015 " + cp.an + "번 · 2016~ " + cp.bn + "번) — 기준 미달" : "기준 미달(앞·뒤 구간)",
+              ck = cp.ok ? "ok" : cp.n6 < 8 ? "few" : cd < 0 ? "bad" : "so",
+              cw = cp.ok ? ["믿을 만한 신호예요", "미리 정한 기준을 통과했어요"]
+                 : cp.n6 < 8 ? ["아직 판단할 수 없어요", "신호가 " + cp.n6 + "번뿐이라 " + (cp.up6 >= 100 ? "100%여도 " : "") + "우연일 수 있어요"]
+                 : cd < 0 ? ["이 시장에선 안 통했어요", "아무 날 산 것보다 오히려 덜 올랐어요"]
+                 : cd < 10 ? ["특별한 신호는 아니에요", "아무 날에 사도 비슷하게 올랐어요"]
+                 : ["아직 믿기엔 일러요", (cp.an < 3 || cp.bn < 3) ? "높지만 신호가 한쪽 시기에 몰려 있어요(2015년까지 " + cp.an + "번 · 그 뒤 " + cp.bn + "번)" : "높긴 한데 앞·뒤 시기 기준에는 못 미쳤어요"],
+              cg = p7gap(cp.up6, cp.b6),
+              cn = !cs ? "" : cs.sig6 ? ["🔔", "<b>최근 6개월 안에 신호가 나왔어요</b>(" + md(cs.last) + ")"] : cs.soon ? ["⏳", "<b>이번 달이 이대로 끝나면 신호</b>가 나와요"]
+                 : cs.pv < 0 ? ["🌧", "<b>아직 신호 전이에요</b> — 곡선이 0 아래(" + sg(cs.pv).replace("%", "") + ")" + (cs.cv != null && cs.cv > cs.pv ? "에서 올라오는 중" : "에서 아직 내려가는 중")]
+                 : ["💤", "<b>지금은 신호가 나올 자리가 아니에요</b> — 지수가 이미 올라 있는 상태(곡선 " + sg(cs.pv).replace("%", "") + " · 0 아래로 내려갔다 올라와야 신호)"];
+          sm.push("🌀 " + cp.up6 + "%"); rk.push(sx("p7c" + k, ln("🌀 " + pre + (mny ? "코폭 신호 뒤 6개월" : "코폭 곡선 신호 뒤 6개월"), "", p7vs(ck, cp.n6 + "번 중 " + cu + "번 오름", "아무 날 " + cp.b6 + "%"), cp.up6 + "%", cp.ok ? "up" : ""),
+            p7wrap([p7vd(ck, cw[0], cw[1]),
+              p7wh('1년 넘게 힘이 빠지던 ' + ix + '가 <b>다시 위로 돌아선 달</b>이에요. 큰 하락이 끝났는지 보는, 한 달에 한 번만 확인하는 느린 신호예요(코폭 곡선).'),
+              p7tt("⚔️ 6개월 뒤 올라 있던 비율"), p7bar([{l: "이 신호 뒤", v: cp.up6, me: 1}, {l: "아무 날", v: cp.b6}], cp.n6 < 8 ? "신호가 " + cp.n6 + "번뿐 — 견주기엔 너무 적어요" : cg[0], cp.n6 < 8 ? "" : cg[1]),
+              (cp.sig && cp.sig.length ? p7tt("📜 신호가 나왔던 " + cp.sig.length + "번 — 6개월 뒤 지수") + '<p class="p7-hs">' + cp.sig.map(function(x){ return '<span class="' + cl(x[1]) + '"><small>' + ym(x[0]) + '</small><b>' + sg(x[1]) + '</b></span>'; }).join("") + '</p>' : p7dot(cp.n6, cp.up6, "올랐어요")),
+              p7box("💰 그날 100만원을 넣었다면", [{l: "6개월 뒤 보통", v: p7won(cp.avg6), c: cl(cp.avg6)}, {l: "가장 나빴을 때", v: p7won(cp.worst6), c: cl(cp.worst6)}, {l: "1년 뒤 보통", v: p7won(cp.avg12), c: cl(cp.avg12), s: cp.up12 + "% 오름"}]),
+              cn ? p7nw(cn[0], cn[1] + (cs.cv != null && !cs.sig6 && !cs.soon ? " · 이번 달 잠정 " + sg(cs.cv).replace("%", "") : "")) : "",
+              p7fp('<p>지수(' + ix + ')의 14개월·11개월 등락을 더해 10개월 가중평균한 값이 0 아래에서 위로 꺾인 달 말 다음 날 샀다면 · ' + e(cp.first) + '년~ · 긴 하락 뒤 돌아서는지 보는 월 단위 신호</p>' +
+                '<p class="pb-fc"><span>6개월 뒤 오름 ' + cp.up6 + '% · 평균 ' + sg(cp.avg6) + '</span><span class="dn">가장 나빴던 때 ' + sg(cp.worst6) + '</span><span>12개월 뒤 ' + cp.up12 + '% · ' + sg(cp.avg12) + '</span><span>아무 날 ' + cp.b6 + '% · ' + cp.b12 + '%</span></p>' +
+                '<p>' + cv + (cp.last ? ' · 마지막 신호 ' + md(cp.last) : '') + '</p>')]))); }
+        if (d && d.n){ var dg = p7gap(d.win, d.bw, "같은 종목을 아무 날 산 것"), dk = d.ok ? "ok" : "so";
+          sm.push("🪂 " + d.win + "%"); rk.push(sx("p7d" + k, ln("🪂 " + pre + (mny ? "강한 종목 급락 반등" : "강한 종목 급락 뒤 반등"), "", p7vs(dk, "10번에 " + Math.round(d.win / 10) + "번꼴 이김", "한 번 " + sg(d.avg, 2)), d.win + "%", d.ok ? "up" : ""),
+            p7wrap([d.ok ? p7vd("ok", "믿을 만한 방법이에요", "미리 정한 기준을 통과했어요") : p7vd("so", "자주 이기지만, 질 때 더 크게 잃어요", "이길 땐 " + sg(d.aw) + " · 질 땐 " + sg(d.al) + " — 70% 기준에는 못 미쳤어요"),
+              p7wh('잘 나가던 강한 종목이 <b>2~3일 갑자기 뚝</b> 떨어진 다음 날 아침에 사서, <b>살짝 반등하면 바로 판</b> 경우예요(보통 ' + d.days + '일 들고 있음).'),
+              p7tt("⚔️ 이익으로 끝난 비율"), p7bar([{l: "급락 다음 날 사기", v: d.win, me: 1}, {l: "아무 날 사기", v: d.bw}], dg[0], dg[1]),
+              p7dot(d.n, d.win, "이겼어요"),
+              p7box("💰 100만원으로 한 번 했을 때", [{l: "이길 때 보통", v: p7dif(d.aw), c: "up"}, {l: "질 때 보통", v: p7dif(d.al), c: "dn"}, {l: "가장 나빴던 한 번", v: p7dif(d.worst), c: "dn"}]),
+              p7nw("⚖️", "전부 합치면 한 번에 <b>" + p7dif(d.avg) + "</b>쯤(" + sg(d.avg, 2) + ") — 자주 조금 벌고 가끔 크게 잃는 방법이에요"),
+              p7fp('<p>정배열 · 1년 고점 15% 안 · 석 달 지수보다 센 종목이 2~3일 급락(RSI(2) 5 아래)한 다음 날 시가에 사서, 종가가 5일 평균 위로 올라온 날 팔았다면(길어도 10일 · 비용 0.3%) · ' + d.n.toLocaleString() + '번</p>' +
+                '<p class="pb-fc"><span>이김 ' + d.win + '%</span><span>~2015 ' + d.wa + '% · 2016~ ' + d.wb + '%</span><span class="up">벌 때 ' + sg(d.aw) + '</span><span class="dn">잃을 때 ' + sg(d.al) + '</span><span class="dn">가장 나빴던 거래 ' + sg(d.worst) + '</span><span>평균 ' + d.days + '일</span></p>' +
+                '<p>' + (d.ok ? '✅ 미리 정한 기준 통과' : '70% 기준 미달(앞·뒤 구간 둘 다 70%↑ 여야 함)') + ' · 같은 종목을 아무 날 사면 ' + d.bw + '% · ' + sg(d.ba, 2) + ' · 5일 뒤에 팔면 ' + d.h5w + '% · ' + sg(d.h5a, 2) + ' — 이긴 비율의 일부는 「반등하면 바로 파는 법」이 만든 숫자예요(뜻 없는 무작위 시세로도 60%)</p>')]))); }
         var G = o.grp; if (G && G.st){ /* 🧺 12/24 「ㅇㅇ 넣어」 — 묶음으로 6개월 들었을 때 오를 확률 + 지금 어느 조건인지(archive/x/p70_state.json 매일 · 없으면 p70.json 기준일 값) · 서버 실험 k1224_chain */
           var S7 = (P7S && P7S.mk && P7S.mk[k]) || null, cur = (S7 && S7.cur) || G.cur, z6 = S7 && S7.z6 != null ? S7.z6 : G.z6, zl = (S7 && S7.zlast) || (z6 ? G.zlast : null), sAs = md((S7 && S7.asof) || G.asof),
               MNM = {m2: "200일선·50일선 위", m1: "200일선 위", m4: "200일선 아래·50일선 위", m5: "200일선·50일선 아래"}, c2 = G.st[cur] && G.st[cur].k2, b0 = G.st.m0 && G.st.m0.k0, top = G.st.m2 && G.st.m2.k2, z0 = G.st.m3 && G.st.m3.k0;
-          if (c2 && b0){ var okc = c2.a >= 70 && c2.b >= 70 && c2.nd >= 120, few = function(x){ return x && x.nd < 120 ? " · 표본 적음" : ""; };
-            sm.push("🧺 " + c2.d + "%"); rk.push(sx("p7g" + k, ln("🧺 " + pre + (mny ? "묶음 6개월" : "강한 종목 묶음 6개월"), "", "지금 " + MNM[cur] + " · 종목 하나 " + G.one + "%" + (okc ? " · ✅" : ""), c2.d + "%", okc ? "up" : ""),
-              '<div class="pb-fr"><p class="pb-f2">정배열 · 1년 고점 10% 안 종목을 그날 전부 같은 비중으로 사서 6개월(126거래일) 들었을 때, 묶음 평균이 산 값보다 오른 날의 비율 · 지수(' + e(o.ix) + ')가 어디 있느냐에 따라</p>' +
-              '<p class="pb-fc">' + ["m2", "m1", "m4", "m5"].map(function(m){ var x = G.st[m] && G.st[m].k2; return x ? '<span class="' + (m === cur ? "up" : "") + '">' + (m === cur ? "▶ 지금 · " : "") + MNM[m] + ' ' + x.d + '%' + few(x) + '</span>' : ''; }).join("") + '</p>' +
-              '<p class="pb-f2">' + MNM[cur] + '일 때 ~2015 ' + c2.a + '% · 2016~ ' + c2.b + '% · ' + c2.nd + '일 · 기준일 ' + sAs + (okc ? ' · ✅ 앞·뒤 둘 다 70%↑' : ' · 앞·뒤 둘 다 70%↑ 는 아님') + '</p>' +
-              '<p class="pb-fc"><span>종목 하나 ' + G.one + '%</span><span>아무 종목 묶음 ' + b0.d + '%</span></p>' +
-              '<p class="pb-f2">한 종목 대신 묶음으로 담는 것이 확률을 가장 크게 올렸어요(' + G.one + '% → ' + b0.d + '%). 종목 하나는 시장·업종·종목 조건을 다 얹어도 몇 %p밖에 안 올랐어요.' +
-              (z6 && z0 ? ' · 🚀 폭 급반전이 최근 6개월 안(' + md(zl) + ')인 때는 아무 종목 묶음 ' + z0.d + '%(~2015 ' + z0.a + '% · 2016~ ' + z0.b + '%)' : '') + '</p>' +
-              (function(){ var HD = G.hold, R = HD && HD.r; if (!R || !R.none) return ''; /* 🛡 12/26 2회차 — 묶음에 파는 규칙 5가지(서버 실험 k1226_hold) · 6개 시장 모두 채택 없음 */
-                var one = function(r, nm){ var x = R[r]; return x ? '<span>' + nm + ' ' + x.up + '% · ' + sg(x.avg) + ' · 최악 ' + sg(x.worst, 0) + '</span>' : ''; };
-                return '<p class="pb-f2">🛡 중간에 파는 규칙을 붙이면(' + md(HD.at) + ' 검증 · 장 상태 구분 없이 · 오른 비율 · 평균 · 가장 나빴던 때)</p><p class="pb-fc">' + one("none", "끝까지 들기") + one("stop15", "−15% 손절") + one("trail20", "고점 −20%") + one("ma50", "50일선 이탈") + one("idx200", "지수 200일선 이탈") + '</p>' +
-                  '<p class="pb-f2">' + ((HD.pass || []).length ? '✅ 미리 정한 기준을 넘은 규칙이 있어요' : '파는 규칙은 다섯 가지 모두 오를 확률과 평균을 낮췄어요. 줄어든 건 「가장 나빴던 한 번」뿐이라, 확률만 보면 끝까지 드는 쪽이에요') + '</p>'; })() + '</div>')); } }
-        if (b && b.n){ rk.push(sx("p7b" + k, ln("🎒 " + pre + "추세 종목 5개 60일(지수 대비)", "", b.n + "번 · 지수 대비 " + sg(b.ex) + "p" + (b.ok ? " · ✅" : ""), b.win + "%", b.ok ? "up" : ""),
-            '<div class="pb-fr"><p class="pb-f2">추세 업종의 정배열·고점 근처 종목 5개(업종당 2개까지)를 같은 비중으로 60거래일 들었을 때 지수를 이긴 비율 · 지수 200일선 아래 장</p>' +
-            '<p class="pb-fc"><span>묶음 ' + b.win + '% · ' + sg(b.ex) + 'p</span><span class="dn">나쁜 10% ' + sg(b.bad10) + 'p</span><span>종목 하나씩 ' + b.one + '% · ' + sg(b.one_ex) + 'p</span></p>' +
-            '<p class="pb-f2">' + (b.ok ? '✅ 묶음으로 담기 채택' : '채택 없음 — 참고만') + ' · 종목 하나를 골라 지수를 이길 확률은 어떤 조건으로도 50% 안팎이었어요</p></div>')); }
+          if (c2 && b0){ var okc = c2.a >= 70 && c2.b >= 70 && c2.nd >= 120, few = function(x){ return x && x.nd < 120 ? " · 표본 적음" : ""; }, W = P7W[cur] || ["", MNM[cur], MNM[cur]], gk = okc ? "ok" : "so";
+            sm.push("🧺 " + c2.d + "%"); rk.push(sx("p7g" + k, ln("🧺 " + pre + (mny ? "묶음 6개월" : "강한 종목 묶음 6개월"), "", p7vs(gk, "지금 " + W[0] + " " + W[2], "종목 하나 " + G.one + "%"), c2.d + "%", okc ? "up" : ""),
+              p7wrap([okc ? p7vd("ok", "지금 조건에서도 믿을 만해요", "어느 시기로 나눠 봐도 10번 중 7번 넘게 올랐어요")
+                  : top && top.d - c2.d >= 5 ? p7vd("so", "지금은 확률이 낮은 날씨예요", "지수가 평균선 위로 올라오면(☀️) " + top.d + "%까지 올라가요")
+                  : p7vd("so", "나쁘진 않지만 기준에는 못 미쳐요", "앞·뒤 시기 둘 다 70%를 넘지는 못했어요"),
+                p7wh('신고가 근처의 강한 종목을 <b>한 종목이 아니라 전부 조금씩</b> 사서 6개월 들었을 때 이익이었던 비율이에요. ' + ix + ' 지수의 「날씨」에 따라 달라져요.'),
+                p7tt("🌦 지수 날씨별 — 6개월 뒤 이익이었던 비율"),
+                p7bar(["m2", "m1", "m4", "m5"].map(function(m){ var x = G.st[m] && G.st[m].k2, w = P7W[m]; return x ? {l: w[0] + " " + w[1], s: few(x).replace(" · ", ""), v: x.d, now: m === cur, me: m === cur} : null; }), "", "", 1),
+                p7tt("🪜 한 종목보다 묶음이 훨씬 유리했어요"),
+                p7bar([{l: "종목 하나만", v: G.one}, {l: "아무 종목 묶음", v: b0.d}, {l: "강한 종목 묶음", s: "지금 날씨", v: c2.d, me: 1}], "한 종목 → 묶음으로만 바꿔도 " + G.one + "% → " + b0.d + "%", "g"),
+                z6 && z0 ? p7nw("🚀", "시장이 확 살아난 신호가 <b>최근 6개월 안(" + md(zl) + ")</b>에 있었어요 — 그런 때는 아무 종목 묶음도 " + z0.d + "%") : "",
+                p7fp('<p>정배열 · 1년 고점 10% 안 종목을 그날 전부 같은 비중으로 사서 6개월(126거래일) 들었을 때, 묶음 평균이 산 값보다 오른 날의 비율 · 지수(' + ix + ')가 어디 있느냐에 따라</p>' +
+                  '<p>' + MNM[cur] + '일 때 ~2015 ' + c2.a + '% · 2016~ ' + c2.b + '% · ' + c2.nd + '일 · 기준일 ' + sAs + (okc ? ' · ✅ 앞·뒤 둘 다 70%↑' : ' · 앞·뒤 둘 다 70%↑ 는 아님') + '</p>' +
+                  '<p>종목 하나는 시장·업종·종목 조건을 다 얹어도 몇 %p밖에 안 올랐어요.' + (z6 && z0 ? ' · 🚀 폭 급반전 최근 6개월 안일 때 아무 종목 묶음 ' + z0.d + '%(~2015 ' + z0.a + '% · 2016~ ' + z0.b + '%)' : '') + '</p>' +
+                  (function(){ var HD = G.hold, R = HD && HD.r; if (!R || !R.none) return ''; /* 🛡 12/26 2회차 — 묶음에 파는 규칙 5가지(서버 실험 k1226_hold) · 6개 시장 모두 채택 없음 */
+                    var one = function(r, nm){ var x = R[r]; return x ? '<span>' + nm + ' ' + x.up + '% · ' + sg(x.avg) + ' · 최악 ' + sg(x.worst, 0) + '</span>' : ''; };
+                    return '<p>🛡 중간에 파는 규칙을 붙이면(' + md(HD.at) + ' 검증 · 장 상태 구분 없이 · 오른 비율 · 평균 · 가장 나빴던 때)</p><p class="pb-fc">' + one("none", "끝까지 들기") + one("stop15", "−15% 손절") + one("trail20", "고점 −20%") + one("ma50", "50일선 이탈") + one("idx200", "지수 200일선 이탈") + '</p>' +
+                      '<p>' + ((HD.pass || []).length ? '✅ 미리 정한 기준을 넘은 규칙이 있어요' : '파는 규칙은 다섯 가지 모두 오를 확률과 평균을 낮췄어요. 줄어든 건 「가장 나빴던 한 번」뿐이라, 확률만 보면 끝까지 드는 쪽이에요') + '</p>'; })())]))); } }
+        if (b && b.n){ var bk = b.ok ? "ok" : "so";
+          rk.push(sx("p7b" + k, ln("🎒 " + pre + "추세 종목 5개 60일(지수 대비)", "", p7vs(bk, b.ok ? "묶음 담기 채택" : "지수와 비슷", "지수 대비 " + sg(b.ex) + "p"), b.win + "%", b.ok ? "up" : ""),
+            p7wrap([b.ok ? p7vd("ok", "5개 묶음으로 담는 건 믿을 만해요", "지수보다 더 번 때가 절반을 넘었고 기준도 통과했어요") : p7vd("so", "지수를 이긴다고 하긴 어려워요", "동전 던지기(50%)와 큰 차이가 없었어요 — 참고만"),
+              p7wh('센 업종에서 강한 종목 <b>5개를 묶어</b> 석 달(60거래일) 들었을 때, <b>' + ix + ' 지수보다 더 번</b> 비율이에요(지수가 200일선 아래인 장에서).'),
+              p7tt("⚔️ 지수를 이긴 비율 — 50%가 본전"), p7bar([{l: "5개 묶음", v: b.win, me: 1}, {l: "종목 하나씩", v: b.one}, {l: "동전 던지기", v: 50}], "", ""),
+              p7dot(b.n, b.win, "지수를 이겼어요"),
+              p7box("📏 지수보다 얼마나 더", [{l: "묶음 보통", v: sg(b.ex) + "p", c: cl(b.ex)}, {l: "나쁜 10번 중 1번", v: sg(b.bad10) + "p", c: cl(b.bad10)}, {l: "종목 하나씩", v: sg(b.one_ex) + "p", c: cl(b.one_ex)}]),
+              p7fp('<p>추세 업종의 정배열·고점 근처 종목 5개(업종당 2개까지)를 같은 비중으로 60거래일 들었을 때 지수를 이긴 비율 · 지수 200일선 아래 장 · ' + b.n + '번</p>' +
+                '<p>' + (b.ok ? '✅ 묶음으로 담기 채택' : '채택 없음 — 참고만') + ' · 종목 하나를 골라 지수를 이길 확률은 어떤 조건으로도 50% 안팎이었어요</p>')]))); }
         var SE = o.sec; if (SE && SE.abs && SE.abs.n){ /* 🏭 12/26 사용자 「시장, 업종, 종목 성공 확률 높이기」 — 센 업종 3곳을 통째로 6개월 · 서버 실험 k1226_sec(5개 시장 × 24가지 방법) · 지금 장 상태는 p70_state.json */
           var S8 = (P7S && P7S.mk && P7S.mk[k]) || null, sc = (S8 && S8.cur) || (o.grp && o.grp.cur) || "", MN8 = {m2: "200일선·50일선 위", m1: "200일선 위", m4: "200일선 아래·50일선 위", m5: "200일선·50일선 아래"},
               by = SE.by && SE.by[sc], hv = by && by.n >= 60 ? by.up : SE.abs.up, dA = SE.abs.up - SE.base.up, dB = SE.base.up - SE.bot.up,
@@ -949,54 +1021,90 @@ __bk(95);
                  : "센 업종을 골라도 평균 업종을 이긴 날이 " + SE.xs.up + "% — 고르기 효과 없음 · 오를 확률도 아무 업종과 " + sg(dA, 0) + "p",
               wv = !WK ? "" : WK.robust ? " · ✅ 가장 약한 3곳 피하기는 통과(평균 업종을 이긴 날 " + WK.xs + "%)"
                  : WK.xs <= 44 && WK.a <= 46 && WK.b <= 46 ? " · 가장 약한 3곳은 평균 업종을 이긴 날이 " + WK.xs + "%(~2015 " + WK.a + "% · 2016~ " + WK.b + "%)로 꾸준히 못했지만 우연 검사(p " + WK.p + ")는 미달 — 그 3곳을 빼도 나머지가 오를 확률은 " + WK.rest + "%(전부 " + WK.all + "%)로 거의 같아요"
-                 : " · 가장 약한 3곳을 피하는 것도 효과가 뚜렷하지 않았어요(평균 업종을 이긴 날 " + WK.xs + "%)";
-          sm.push("🏭 " + hv + "%"); rk.push(sx("p7s" + k, ln("🏭 " + pre + "센 업종 3곳 6개월", "", (by && by.n >= 60 ? "지금 " + MN8[sc] + " · " : "") + "아무 업종 " + (by && by.n >= 60 ? by.base : SE.base.up) + "%" + (SE.robust ? " · 평균 이김 ✅" : ""), hv + "%", ""),
-            '<div class="pb-fr"><p class="pb-f2">석 달·여섯 달·1년 등락 순위가 가장 높은 업종 3곳을 같은 비중으로 사서 6개월(126거래일) 들었을 때 · 업종 ' + SE.n_sec + '개 · ' + e(SE.first) + '년~ · 비용 0.3% · ' + md(SE.at) + ' 검증</p>' +
-            '<p class="pb-fc"><span>오른 비율 ' + SE.abs.up + '%</span><span>~2015 ' + SE.abs.a + '% · 2016~ ' + SE.abs.b + '%</span><span>아무 업종 평균 ' + SE.base.up + '%</span><span class="' + (SE.robust ? "up" : "") + '">평균 업종을 이긴 날 ' + SE.xs.up + '% · ' + sg(SE.xs.avg) + 'p</span><span class="dn">가장 약한 3곳 ' + SE.bot.up + '%</span><span class="dn">나쁜 10% ' + sg(SE.abs.bad10) + '</span></p>' +
-            (SE.by ? '<p class="pb-fc">' + ["m2", "m1", "m4", "m5"].map(function(m){ var x = SE.by[m]; return x && x.n ? '<span class="' + (m === sc ? "up" : "") + '">' + (m === sc ? "▶ 지금 · " : "") + MN8[m] + ' ' + x.up + '%' + (x.n < 120 ? " · 표본 적음" : "") + '</span>' : ''; }).join("") + '</p>' : '') +
-            '<p class="pb-f2">' + sv + wv + ' · 오늘 살아남은 종목으로 만든 업종 지수라 실제보다 좋게 나온 숫자예요</p></div>')); }
+                 : " · 가장 약한 3곳을 피하는 것도 효과가 뚜렷하지 않았어요(평균 업종을 이긴 날 " + WK.xs + "%)",
+              sk8 = SE.robust ? "ok" : dA < -3 ? "bad" : "so", sg8 = p7gap(SE.abs.up, SE.base.up, "아무 업종");
+          sm.push("🏭 " + hv + "%"); rk.push(sx("p7s" + k, ln("🏭 " + pre + "센 업종 3곳 6개월", "", p7vs(sk8, SE.robust ? "평균 업종 이김" : dA < -3 ? "아무 업종보다 낮음" : "아무 업종과 비슷", "아무 업종 " + (by && by.n >= 60 ? by.base : SE.base.up) + "%"), hv + "%", ""),
+            p7wrap([SE.robust ? p7vd("ok", "센 업종이 평균보다 더 벌었어요", "다만 「오를 확률」 자체는 아무 업종과 비슷해요(" + sg(dA, 0) + "p)")
+                : dA < -3 ? p7vd("bad", "센 업종을 골라도 확률은 안 올라요", "아무 업종을 산 것보다 오른 비율이 오히려 낮았어요(" + sg(dA, 0) + "p)")
+                : p7vd("so", "센 업종을 골라도 별 차이 없어요", "아무 업종을 산 것과 오른 비율이 비슷했어요(" + sg(dA, 0) + "p)"),
+              p7wh('최근 석 달~1년 동안 <b>가장 많이 오른 업종 3곳</b>을 통째로 사서 6개월 들었을 때 이익이었던 비율이에요.'),
+              p7tt("⚔️ 6개월 뒤 이익이었던 비율"), p7bar([{l: "센 업종 3곳", v: SE.abs.up, me: 1}, {l: "아무 업종", v: SE.base.up}, {l: "약한 업종 3곳", v: SE.bot.up, dn: 1}], sg8[0], sg8[1]),
+              SE.by ? p7tt("🌦 지수 날씨별 — 센 업종 3곳") + p7bar(["m2", "m1", "m4", "m5"].map(function(m){ var x = SE.by[m], w = P7W[m]; return x && x.n ? {l: w[0] + " " + w[1], s: x.n < 120 ? "표본 적음" : "", v: x.up, now: m === sc, me: m === sc} : null; }), "", "", 1) : "",
+              p7box("💰 100만원을 넣었다면 6개월 뒤", [{l: "보통", v: p7won(SE.abs.avg), c: cl(SE.abs.avg)}, {l: "나쁜 10번 중 1번", v: p7won(SE.abs.bad10), c: cl(SE.abs.bad10)}, {l: "평균 업종을 이긴 날", v: SE.xs.up + "%", s: sg(SE.xs.avg) + "p 더"}]),
+              p7fp('<p>석 달·여섯 달·1년 등락 순위가 가장 높은 업종 3곳을 같은 비중으로 사서 6개월(126거래일) 들었을 때 · 업종 ' + SE.n_sec + '개 · ' + e(SE.first) + '년~ · 비용 0.3% · ' + md(SE.at) + ' 검증</p>' +
+                '<p class="pb-fc"><span>오른 비율 ' + SE.abs.up + '%</span><span>~2015 ' + SE.abs.a + '% · 2016~ ' + SE.abs.b + '%</span><span>아무 업종 평균 ' + SE.base.up + '%</span><span>평균 업종을 이긴 날 ' + SE.xs.up + '% · ' + sg(SE.xs.avg) + 'p</span><span class="dn">가장 약한 3곳 ' + SE.bot.up + '%</span><span class="dn">나쁜 10% ' + sg(SE.abs.bad10) + '</span></p>' +
+                '<p>' + sv + wv + ' · 오늘 살아남은 종목으로 만든 업종 지수라 실제보다 좋게 나온 숫자예요</p>')]))); }
         var SC = o.score; if (SC && SC.bk && SC.bk.H && SC.bk.H.n){ /* 🧮 12/26 시장 점수판 — 조건 14가지(지수·종목 폭 8 + 공포지수·금리·신용·구리/금·달러 6)를 동시에 세기 · 서버 실험 k1226_score · 6개 시장 24칸 모두 미달 */
-          var hh = SC.bk.H, ll = SC.bk.L, dd = hh.up - SC.base;
-          sm.push("🧮 " + hh.up + "%"); rk.push(sx("p7x" + k, ln("🧮 " + pre + "조건 " + SC.n_cond + "가지 점수판 6개월", "", "많이 켜진 날 · 아무 날 " + SC.base + "%", hh.up + "%", ""),
-            '<div class="pb-fr"><p class="pb-f2">지수가 200일선·50일선 위인지, 종목 절반이 평균선 위인지, 공포지수·미국 금리차·신용·구리/금·달러까지 조건 ' + SC.n_cond + '가지를 날마다 세어, 켜진 비율별로 6개월 뒤 지수(' + e(o.ix) + ')가 오른 비율 · ' + md(SC.at) + ' 검증</p>' +
-            '<p class="pb-fc">' + [["H", "75%↑ 켜짐"], ["M2", "50~75%"], ["M1", "25~50%"], ["L", "25%↓"]].map(function(q){ var x = SC.bk[q[0]]; return x && x.n ? '<span>' + q[1] + ' ' + x.up + '%' + (x.n < 40 ? " · 표본 적음" : "") + '</span>' : ''; }).join("") + '<span>아무 날 ' + SC.base + '%</span></p>' +
-            '<p class="pb-f2">' + (SC.ok ? '✅ 미리 정한 기준 통과' : dd < 3 ? '조건이 많이 켜진 날도 아무 날과 차이가 없었어요(' + sg(dd, 0) + 'p) — 기준 미달' : '조금 높지만(' + sg(dd, 0) + 'p) 70%·앞뒤 구간 기준 미달') +
-            (ll && ll.n && ll.up - hh.up >= 3 ? ' · 오히려 거의 다 꺼진 날(' + ll.up + '%)이 더 높았어요 — 많이 빠진 뒤가 나쁘지 않았다는 뜻(표본 ' + ll.n + '개)' : '') + ' · 좋은 조건을 여러 개 겹쳐도 「지수가 오를 확률」은 거의 안 올라갔어요</p></div>')); }
+          var hh = SC.bk.H, ll = SC.bk.L, dd = hh.up - SC.base, xk = SC.ok ? "ok" : dd <= -3 ? "bad" : "so", xg = p7gap(hh.up, SC.base);
+          sm.push("🧮 " + hh.up + "%"); rk.push(sx("p7x" + k, ln("🧮 " + pre + "조건 " + SC.n_cond + "가지 점수판 6개월", "", p7vs(xk, SC.ok ? "기준 통과" : "아무 날과 비슷", "아무 날 " + SC.base + "%"), hh.up + "%", ""),
+            p7wrap([SC.ok ? p7vd("ok", "조건이 많이 켜진 날이 더 좋았어요", "미리 정한 기준을 통과했어요") : p7vd(xk, "좋은 조건을 많이 겹쳐도 소용없었어요", "조건이 거의 다 켜진 날에 사도 아무 날과 " + (dd < 3 && dd > -3 ? "차이가 없었어요" : "큰 차이가 없었어요") + "(" + sg(dd, 0) + "p)"),
+              p7wh('지수 흐름·오르는 종목 수·공포지수·금리·달러 같은 <b>좋은 조건 ' + SC.n_cond + '가지</b>를 날마다 세어 봤어요. 많이 켜진 날 ' + ix + '를 사면 더 잘 올랐을까요?'),
+              p7tt("💡 켜진 조건 수별 — 6개월 뒤 올라 있던 비율"),
+              p7bar([["H", "거의 다 켜짐", "75%↑"], ["M2", "절반 넘게 켜짐", "50~75%"], ["M1", "절반 못 미침", "25~50%"], ["L", "거의 다 꺼짐", "25%↓"]].map(function(q){ var x = SC.bk[q[0]]; return x && x.n ? {l: q[1] + (x.n < 40 ? " ⚠" : ""), v: x.up, me: q[0] === "H"} : null; }).concat([{l: "아무 날", v: SC.base}]), xg[0], xg[1], "md"),
+              ["M2", "M1", "L", "H"].some(function(q){ var x = SC.bk[q]; return x && x.n && x.n < 40; }) ? '<p class="p7-t">⚠ = 그런 날이 적어서 덜 믿을 만해요</p>' : "",
+              ll && ll.n && ll.up - hh.up >= 3 ? p7nw("🙃", "오히려 <b>거의 다 꺼진 날(" + ll.up + "%)</b>이 더 높았어요 — 많이 빠진 뒤가 나쁘지 않았다는 뜻이에요") : "",
+              p7fp('<p>지수가 200일선·50일선 위인지, 종목 절반이 평균선 위인지, 공포지수·미국 금리차·신용·구리/금·달러까지 조건 ' + SC.n_cond + '가지를 날마다 세어, 켜진 비율별로 6개월 뒤 지수(' + ix + ')가 오른 비율 · ' + md(SC.at) + ' 검증</p>' +
+                '<p>' + (SC.ok ? '✅ 미리 정한 기준 통과' : dd < 3 ? '조건이 많이 켜진 날도 아무 날과 차이가 없었어요(' + sg(dd, 0) + 'p) — 기준 미달' : '조금 높지만(' + sg(dd, 0) + 'p) 70%·앞뒤 구간 기준 미달') +
+                (ll && ll.n ? ' · 거의 다 꺼진 날 표본 ' + ll.n + '개' : '') + ' · 좋은 조건을 여러 개 겹쳐도 「지수가 오를 확률」은 거의 안 올라갔어요</p>')]))); }
         var SU = o.sue, UR = SU && SU.r; if (UR && UR.pos5 && UR.ev && UR.pos5.n){ /* 📣 12/27 사용자 「다른 종류의 자료까지 네가 다 찾아서 업그레이드」 — 가격 밖 자료 ①: 실적 서프라이즈(예상보다 잘 나온 실적) 묶음 6개월 · 서버 실험 k1226_sue·k1227_sue_* · 5개 시장 모두 합격 없음 */
           var d5 = UR.pos5.up - UR.ev.up, dn = UR.pos5.up - UR.neg.up, okS = (SU.pass || []).length > 0,
               uv = okS ? "✅ 미리 정한 기준 통과" : SU.thin ? "자료가 " + e(SU.first) + "년부터뿐이라 판정 못 함 — 좋았던 쪽 " + UR.pos5.up + "% · 전부 " + UR.ev.up + "% · 나빴던 쪽 " + UR.neg.up + "%"
                  : d5 >= 3 ? "예상보다 잘 나온 쪽이 조금 높았지만(" + sg(d5, 0) + "p) 앞·뒤 구간 70%·+5%p 기준에는 미달"
-                 : "예상보다 잘 나온 종목만 골라도 오를 확률이 안 올랐어요(" + sg(d5, 0) + "p)" + (dn >= 4 ? " · 나쁘게 나온 쪽만 " + dn + "%p 낮음" : "");
-          sm.push("📣 " + UR.pos5.up + "%"); rk.push(sx("p7u" + k, ln("📣 " + pre + "실적이 예상보다 좋았던 종목 묶음 6개월", "", "실적 낸 종목 전부 " + UR.ev.up + "%" + (SU.thin ? " · " + e(SU.first) + "년~ 표본 적음" : ""), UR.pos5.up + "%", ""),
-            '<div class="pb-fr"><p class="pb-f2">최근 석 달 안에 실적을 낸 종목 가운데 실제 이익이 예상보다 5%↑ 좋았던 종목을 같은 비중으로 6개월(126거래일) · 발표 다음 날부터 알았다고 침 · 종목 ' + SU.n_stock + '개 · ' + e(SU.first) + '년~ · 비용 0.3% · ' + md(SU.at) + ' 검증</p>' +
-            '<p class="pb-fc"><span>예상보다 5%↑ 좋음 ' + UR.pos5.up + '%</span><span>두 번 연속 좋음 ' + UR.pos2.up + '%</span><span>실적 낸 종목 전부 ' + UR.ev.up + '%</span><span class="dn">예상보다 나쁨 ' + UR.neg.up + '%</span>' +
-            (UR.k2 && UR.k2pos5 && UR.k2pos5.n ? '<span>🧺 묶음 ' + UR.k2.up + '%</span><span>🧺 + 5%↑ 좋음 ' + UR.k2pos5.up + '%' + (UR.k2pos5.n < 120 ? " · 표본 적음" : "") + '</span>' : '') + '</p>' +
-            '<p class="pb-f2">' + uv + ' · 평균 수익은 ' + sg(UR.pos5.avg) + '(전부 ' + sg(UR.ev.avg) + ') · 야후가 지금 정리해 둔 서프라이즈 값이라 당시 예상과 조금 다를 수 있어요</p></div>')); }
+                 : "예상보다 잘 나온 종목만 골라도 오를 확률이 안 올랐어요(" + sg(d5, 0) + "p)" + (dn >= 4 ? " · 나쁘게 나온 쪽만 " + dn + "%p 낮음" : ""),
+              uk = okS ? "ok" : SU.thin ? "few" : "so", ug = p7gap(UR.pos5.up, UR.ev.up, "실적 낸 종목 전부");
+          sm.push("📣 " + UR.pos5.up + "%"); rk.push(sx("p7u" + k, ln("📣 " + pre + "실적이 예상보다 좋았던 종목 묶음 6개월", "", p7vs(uk, okS ? "기준 통과" : SU.thin ? "자료 적음" : d5 >= 3 ? "조금 높음" : "골라도 비슷", "실적 낸 종목 전부 " + UR.ev.up + "%" + (SU.thin ? " · " + e(SU.first) + "년~" : "")), UR.pos5.up + "%", ""),
+            p7wrap([okS ? p7vd("ok", "실적 좋은 종목이 더 자주 올랐어요", "미리 정한 기준을 통과했어요")
+                : SU.thin ? p7vd("few", "아직 판단할 수 없어요", "자료가 " + e(SU.first) + "년부터뿐이라 너무 짧아요")
+                : d5 >= 3 ? p7vd("so", "조금 높지만 믿기엔 일러요", "실적이 잘 나온 쪽이 " + sg(d5, 0) + "p 높았지만 기준에는 못 미쳤어요")
+                : p7vd("so", "실적 좋은 종목만 골라도 차이가 없어요", "오를 확률이 안 올랐어요(" + sg(d5, 0) + "p)" + (dn >= 4 ? " · 실적이 나빴던 종목만 " + dn + "%p 낮았어요" : "")),
+              p7wh('실적 발표에서 <b>예상보다 5% 넘게 잘 번 회사</b>만 골라 똑같이 나눠 사서 6개월 들었을 때 이익이었던 비율이에요.'),
+              p7tt("⚔️ 6개월 뒤 이익이었던 비율"),
+              p7bar([{l: "예상보다 좋음", v: UR.pos5.up, me: 1}, {l: "두 번 연속 좋음", v: UR.pos2 && UR.pos2.up}, {l: "실적 낸 전부", v: UR.ev.up}, {l: "예상보다 나쁨", v: UR.neg && UR.neg.up, dn: 1}].concat(UR.k2 && UR.k2pos5 && UR.k2pos5.n ? [{l: "🧺 강한 묶음", v: UR.k2.up}, {l: "🧺 + 실적 좋음", v: UR.k2pos5.up}] : []), ug[0], ug[1], "md"),
+              p7box("💰 100만원을 넣었다면 6개월 뒤 보통", [{l: "실적 좋았던 종목", v: p7won(UR.pos5.avg), c: cl(UR.pos5.avg)}, {l: "실적 낸 종목 전부", v: p7won(UR.ev.avg), c: cl(UR.ev.avg)}]),
+              p7fp('<p>최근 석 달 안에 실적을 낸 종목 가운데 실제 이익이 예상보다 5%↑ 좋았던 종목을 같은 비중으로 6개월(126거래일) · 발표 다음 날부터 알았다고 침 · 종목 ' + SU.n_stock + '개 · ' + e(SU.first) + '년~ · 비용 0.3% · ' + md(SU.at) + ' 검증</p>' +
+                '<p>' + uv + ' · 평균 수익은 ' + sg(UR.pos5.avg) + '(전부 ' + sg(UR.ev.avg) + ') · 야후가 지금 정리해 둔 서프라이즈 값이라 당시 예상과 조금 다를 수 있어요</p>')]))); }
         var FU = o.fund, FR = FU && FU.r; if (FR && FR.g15 && FR.fa && FR.g15.n){ /* 📑 12/27 가격 밖 자료 ②: 미국 SEC 공시 매출·이익 성장 묶음 6개월 · 공시일 기준(그날 알 수 있던 숫자만) · 서버 실험 k1226_fund · 합격 없음 */
-          var dg = FR.g15.up - FR.fa.up;
-          sm.push("📑 " + FR.g15.up + "%"); rk.push(sx("p7f" + k, ln("📑 " + pre + "매출이 15%↑ 크는 회사 묶음 6개월", "", "공시 있는 종목 전부 " + FR.fa.up + "%", FR.g15.up + "%", ""),
-            '<div class="pb-fr"><p class="pb-f2">회사가 공시한 분기 매출이 1년 전보다 15%↑ 늘어난 종목을 같은 비중으로 6개월 · 공시한 날 다음 거래일부터(그날 실제로 알 수 있던 숫자만) · 미국 ' + FU.n_stock + '종목 · ' + e(FU.first) + '년~ · 비용 0.3% · ' + md(FU.at) + ' 검증</p>' +
-            '<p class="pb-fc"><span>매출 +15%↑ ' + FR.g15.up + '% · 평균 ' + sg(FR.g15.avg) + '</span><span>+15%↑ · 성장 가속 ' + FR.g15acc.up + '%</span><span>매출·이익 +25%↑ ' + FR.g25e.up + '% · 평균 ' + sg(FR.g25e.avg) + '</span><span>전부 ' + FR.fa.up + '% · 평균 ' + sg(FR.fa.avg) + '</span><span class="dn">매출 감소 ' + FR.shr.up + '%</span><span class="dn">나쁜 10% ' + sg(FR.g25e.bad10) + ' (전부 ' + sg(FR.fa.bad10) + ')</span></p>' +
-            '<p class="pb-f2">' + ((FU.pass || []).length ? '✅ 미리 정한 기준 통과' : '빨리 크는 회사를 골라도 오를 확률은 오히려 ' + sg(dg, 0) + 'p — 평균 수익은 높지만(' + sg(FR.g15.avg) + ' vs ' + sg(FR.fa.avg) + ') 빠질 때 더 깊게 빠져서, 「확률」이 아니라 「크게 먹을 때 더 먹는」 쪽이에요') + ' · 오늘 살아남은 종목만 본 숫자라 실제보다 좋게 나와요</p></div>')); }
+          var dgf = FR.g15.up - FR.fa.up, okF = (FU.pass || []).length > 0, fk = okF ? "ok" : "so", fg = p7gap(FR.g15.up, FR.fa.up, "전부 산 것");
+          sm.push("📑 " + FR.g15.up + "%"); rk.push(sx("p7f" + k, ln("📑 " + pre + "매출이 15%↑ 크는 회사 묶음 6개월", "", p7vs(fk, okF ? "기준 통과" : "확률은 비슷", "공시 있는 종목 전부 " + FR.fa.up + "%"), FR.g15.up + "%", ""),
+            p7wrap([okF ? p7vd("ok", "빨리 크는 회사가 더 자주 올랐어요", "미리 정한 기준을 통과했어요")
+                : p7vd("so", "더 자주 오르진 않고, 오를 때 더 크게 올라요", "오를 확률은 " + sg(dgf, 0) + "p · 대신 보통 수익은 " + sg(FR.g15.avg) + "(전부 " + sg(FR.fa.avg) + ") · 빠질 땐 더 깊게 빠져요"),
+              p7wh('<b>매출이 1년 전보다 15% 넘게 큰 회사</b>만 골라 똑같이 나눠 사서 6개월 들었을 때 이익이었던 비율이에요(회사가 공시한 숫자 기준).'),
+              p7tt("⚔️ 6개월 뒤 이익이었던 비율"),
+              p7bar([{l: "매출 15%↑ 회사", v: FR.g15.up, me: 1}, {l: "성장도 빨라짐", v: FR.g15acc && FR.g15acc.up}, {l: "매출·이익 25%↑", v: FR.g25e && FR.g25e.up}, {l: "공시 종목 전부", v: FR.fa.up}, {l: "매출 줄어든 회사", v: FR.shr && FR.shr.up, dn: 1}], fg[0], fg[1], "md"),
+              p7box("💰 100만원을 넣었다면 6개월 뒤", [{l: "크는 회사 보통", v: p7won(FR.g15.avg), c: cl(FR.g15.avg)}, {l: "전부 보통", v: p7won(FR.fa.avg), c: cl(FR.fa.avg)}, FR.g25e ? {l: "크는 회사 나쁠 때", v: p7won(FR.g25e.bad10), c: cl(FR.g25e.bad10), s: "전부 " + p7won(FR.fa.bad10)} : null]),
+              p7fp('<p>회사가 공시한 분기 매출이 1년 전보다 15%↑ 늘어난 종목을 같은 비중으로 6개월 · 공시한 날 다음 거래일부터(그날 실제로 알 수 있던 숫자만) · 미국 ' + FU.n_stock + '종목 · ' + e(FU.first) + '년~ · 비용 0.3% · ' + md(FU.at) + ' 검증</p>' +
+                '<p class="pb-fc"><span>매출 +15%↑ ' + FR.g15.up + '% · 평균 ' + sg(FR.g15.avg) + '</span><span>매출·이익 +25%↑ ' + FR.g25e.up + '% · 평균 ' + sg(FR.g25e.avg) + '</span><span>전부 ' + FR.fa.up + '% · 평균 ' + sg(FR.fa.avg) + '</span><span class="dn">나쁜 10% ' + sg(FR.g25e.bad10) + ' (전부 ' + sg(FR.fa.bad10) + ')</span></p>' +
+                '<p>' + (okF ? '✅ 미리 정한 기준 통과' : '「확률」이 아니라 「크게 먹을 때 더 먹는」 쪽이에요') + ' · 오늘 살아남은 종목만 본 숫자라 실제보다 좋게 나와요</p>')]))); }
         var PL = o.plan; if (PL && (PL.idx || PL.k2)){ /* 🗺 12/27 사용자 「시장 업종 종목 수익 확률 70% 이상 달성하기 위한 모든 검증 및 플랜 수행해」 — 무엇을(6층) × 얼마나 오래(6개월~3년) × 어떻게(끝까지·나눠 사기·목표 매도) × 장 상태 격자 · 서버 실험 k1227_plan(6개 시장) · 층마다 가장 단순하고 짧은 합격 방법 하나 */
-          var HN7 = {126: "6개월", 252: "1년", 504: "2년", 756: "3년"}, LN7 = {idx: "시장(" + e(o.ix) + ")", sec3: "업종 · 센 업종 3곳", k2: "종목 묶음 · 🧺 강한 종목 전부", one: "종목 하나"}, SH7 = {idx: "시장", sec3: "업종", k2: "묶음", one: "종목 하나"},
+          var HN7 = {126: "6개월", 252: "1년", 504: "2년", 756: "3년"}, LN7 = {idx: "시장 통째로(" + ix + ")", sec3: "센 업종 3곳", k2: "🧺 강한 종목 묶음", one: "종목 하나"}, SH7 = {idx: "시장", sec3: "업종", k2: "묶음", one: "종목 하나"},
               rl7 = function(c){ return c.rule === "hold" ? "한 번에 사서 " + HN7[c.H] + " 들기" : c.rule === "split6" ? "한 달 간격 6번에 나눠 사서 " + HN7[c.H] : (c.rule === "tgt20" ? "+20%" : "+10%") + "에 닿으면 팔기(안 닿으면 " + HN7[c.H] + "까지)"; },
-              S9 = (P7S && P7S.mk && P7S.mk[k]) || null, cur9 = (S9 && S9.cur) || (o.grp && o.grp.cur) || "", nowUp = cur9 === "m2", okN = 0, tot = 0, hd = [], body = "";
-          ["idx", "sec3", "k2", "one"].forEach(function(u){ var r = PL[u]; if (!r || !r.sel) return; tot++; var c = r.sel, t = r.tgt, txt;
-            if (r.ok){ okN++; hd.push(SH7[u] + " " + HN7[c.H] + (c.state === "m2" ? "(지수 위)" : ""));
-              txt = '✅ <b>' + LN7[u] + '</b> — ' + (c.state === "m2" ? "지수가 200일선·50일선 위일 때만, " : "") + rl7(c) + ' → 이익으로 끝난 비율 <b>' + c.up + '%</b> (~2015 ' + c.a + '% · 2016~ ' + c.b + '%) · 평균 ' + sg(c.avg) + ' · 가장 나빴던 때 ' + sg(c.worst, 0) +
-                (r.alt && r.alt.state === "m2" && r.alt.up != null ? ' · 지수가 평균선 위일 때만 사면 ' + r.alt.up + '%' : '') + (r.short ? ' · 지수 위일 때만이면 ' + HN7[r.short.H] + '로도 ' + r.short.up + '%' : '') +
-                (c.state === "m2" && cur9 ? (nowUp ? ' · 지금 이 조건 맞음' : ' · <b>지금은 지수가 평균선 아래라 이 조건이 아님</b>') : ''); }
+              S9 = (P7S && P7S.mk && P7S.mk[k]) || null, cur9 = (S9 && S9.cur) || (o.grp && o.grp.cur) || "", nowUp = cur9 === "m2", okN = 0, tot = 0, hd = [], body = "", fine = "", okL = [];
+          ["idx", "sec3", "k2", "one"].forEach(function(u){ var r = PL[u]; if (!r || !r.sel) return; tot++; var c = r.sel, t = r.tgt, txt, head, sub;
+            if (r.ok){ okN++; hd.push(SH7[u] + " " + HN7[c.H] + (c.state === "m2" ? "(지수 위)" : "")); okL.push(SH7[u]);
+              head = '<em class="g">' + HN7[c.H] + ' 들면 ' + c.up + '%</em>';
+              sub = (c.state === "m2" ? "☀️ 지수가 평균선 위일 때만 · " : "") + rl7(c) + ' · 100만원 → 보통 <b class="' + cl(c.avg) + '">' + p7won(c.avg) + '</b> · 가장 나빴을 때 <b class="' + cl(c.worst) + '">' + p7won(c.worst) + '</b>' +
+                (c.state === "m2" && cur9 ? (nowUp ? ' · 지금 이 조건 맞음' : ' · <b>지금은 지수가 평균선 아래라 이 조건이 아님</b>') : '');
+              txt = '✅ <b>' + LN7[u] + '</b> — ' + (c.state === "m2" ? "지수가 200일선·50일선 위일 때만, " : "") + rl7(c) + ' → 이익으로 끝난 비율 ' + c.up + '% (~2015 ' + c.a + '% · 2016~ ' + c.b + '%) · 평균 ' + sg(c.avg) + ' · 가장 나빴던 때 ' + sg(c.worst, 0) +
+                (r.alt && r.alt.state === "m2" && r.alt.up != null ? ' · 지수가 평균선 위일 때만 사면 ' + r.alt.up + '%' : '') + (r.short ? ' · 지수 위일 때만이면 ' + HN7[r.short.H] + '로도 ' + r.short.up + '%' : ''); }
             else { hd.push(SH7[u] + " ✗");
+              head = '<em class="b">방법 없음 · 최고 ' + c.up + '%</em>';
+              sub = '아무리 오래 들어도 70%가 안 됐어요(가장 높은 게 ' + HN7[c.H] + (c.state === "m2" ? " · 지수 위일 때" : "") + ' ' + c.up + '%)';
               txt = '✗ <b>' + LN7[u] + '</b> — 70%가 되는 방법 없음 · 끝까지 들기 최고 ' + c.up + '%(' + HN7[c.H] + (c.state === "m2" ? " · 지수 위" : "") + ')' +
                 (t && t.hold_avg != null ? ' · ' + (t.rule === "tgt20" ? "+20%" : "+10%") + ' 목표에 팔면 ' + t.up + '%로 보이지만 평균 수익이 ' + sg(t.avg) + '(끝까지 ' + sg(t.hold_avg) + ')로 줄어요 — 작은 이익을 자주, 큰 손실을 가끔 맞는 「겉보기」 확률' : ''); }
-            body += '<p class="pb-f2">' + txt + '</p>' + (r.tab && r.tab.length ? '<p class="pb-fc">' + r.tab.map(function(x){ return '<span class="' + (x.ok ? "up" : "") + '">' + HN7[x.H] + ' ' + x.up + '%' + (x.ok ? " ✅" : "") + (x.m2 != null && !x.ok && x.okm ? ' · 지수 위 ' + x.m2 + '% ✅' : '') + '</span>'; }).join("") + '</p>' : ''); });
-          if (tot){ sm.unshift("🗺 " + okN + "/" + tot); rk.unshift(sx("p7p" + k, ln("🗺 " + pre + "70%가 되는 방법 — 시장·업종·종목", "", hd.join(" · "), okN + "/" + tot, ""),
-            '<div class="pb-fr"><p class="pb-f2">「무엇을 고르나」로는 70%가 안 됐어요. 그래서 「얼마나 오래 드나 · 나눠 사나 · 목표에 파나 · 지수가 평균선 위일 때만 사나」를 층마다 다 재서(' + e(PL.first) + '년~ · 비용 0.3% · ' + md(PL.at) + ' 검증), 미리 정한 기준(전체 70%↑ · 앞·뒤 구간 65%↑ · 평균 +)을 넘은 것 중 가장 단순하고 짧은 방법 하나씩만 적었어요. 칩은 한 번에 사서 끝까지 들었을 때 기간별 숫자예요.</p>' + body +
-            '<p class="pb-f2">시장(지수)은 실제 지수 그대로라 믿을 만하고, 업종·종목은 오늘 목록에 살아남은 종목으로 만든 숫자라 실제보다 좋게 나와요(기간이 길수록 더). 2~3년 숫자는 서로 겹치지 않는 구간이 7~10번뿐이에요. 과거에 그랬다는 뜻이지 앞으로의 약속이 아니에요.</p></div>')); } }
+            body += '<div class="p7-pl ' + (r.ok ? "ok" : "no") + '"><p class="h"><b>' + (r.ok ? "✅ " : "✗ ") + LN7[u] + '</b>' + head + '</p>' +
+              (r.tab && r.tab.length ? '<p class="tl">' + r.tab.map(function(x){ return '<span class="' + (x.ok ? "ok" : "") + '"><small>' + HN7[x.H] + '</small><b>' + x.up + '%</b></span>'; }).join("") + '</p>' : '') + '<p class="s">' + sub + '</p></div>';
+            fine += '<p>' + txt + '</p>'; });
+          if (tot){ sm.unshift("🗺 " + okN + "/" + tot); rk.unshift(sx("p7p" + k, ln("🗺 " + pre + "70%가 되는 방법 — 시장·업종·종목", "", p7vs(okN ? "ok" : "bad", hd.join(" · ")), okN + "/" + tot, ""),
+            p7wrap([okN === tot ? p7vd("ok", tot + "가지 모두 70%가 되는 길이 있어요", "비결은 「무엇을」이 아니라 「얼마나 오래」였어요")
+                : okN ? p7vd("ok", okL.join("·") + "은 70%가 되는 길이 있어요", tot + "가지 중 " + okN + "가지 · 비결은 「무엇을」이 아니라 「얼마나 오래」였어요")
+                : p7vd("bad", "어떤 방법으로도 70%가 안 됐어요", "오래 들어도 · 나눠 사도 · 지수가 좋을 때만 사도 못 넘었어요"),
+              p7wh('「무엇을 고르나」로는 70%가 안 됐어요. 그래서 <b>「얼마나 오래 들고 있나」</b>를 바꿔 봤어요. <b class="g">초록 칸</b> = 그만큼 들면 10번 중 7번 넘게 이익으로 끝난 기간이에요.'),
+              body,
+              p7fp('<p>「얼마나 오래 드나 · 나눠 사나 · 목표에 파나 · 지수가 평균선 위일 때만 사나」를 층마다 다 재서(' + e(PL.first) + '년~ · 비용 0.3% · ' + md(PL.at) + ' 검증), 미리 정한 기준(전체 70%↑ · 앞·뒤 구간 65%↑ · 평균 +)을 넘은 것 중 가장 단순하고 짧은 방법 하나씩만 적었어요. 칸 숫자는 한 번에 사서 끝까지 들었을 때 이익으로 끝난 비율이에요.</p>' + fine +
+                '<p>시장(지수)은 실제 지수 그대로라 믿을 만하고, 업종·종목은 오늘 목록에 살아남은 종목으로 만든 숫자라 실제보다 좋게 나와요(기간이 길수록 더). 2~3년 숫자는 서로 겹치지 않는 구간이 7~10번뿐이에요. 과거에 그랬다는 뜻이지 앞으로의 약속이 아니에요.</p>')]))); } }
         if (many && rk.length) rows.push(sx("p7m" + k, ln(o.name, "", smSay(sm), "", ""), '<div class="pb-sxl">' + rk.join("") + '</div>')); else rows = rows.concat(rk); });
       if (!rows.length) return "";
-      return grpH("🎯 이 시장의 솔직한 확률", at + " 검증 · 통과·미달 그대로 · 빨강 = 기준 통과 · 과거 빈도일 뿐 보장 아님") + '<div class="pb-sxl">' + rows.join("") + '</div>'; } catch(z) { return ""; } }
+      return grpH("🎯 이 시장의 솔직한 확률", "과거에 이렇게 샀다면 몇 번 올랐나 · 줄을 누르면 그림으로 · 🟢 믿을 만 🟡 비슷 ⚪ 표본 적음 🔵 낮음 · " + at + " 검증 · 보장 아님") + '<div class="pb-sxl">' + rows.join("") + '</div>'; } catch(z) { return ""; } }
   /* 🩹 12/31 사용자 「이건 대체 뭔 설명이야? 그림으로 업종을 설명한겨?」 — 시장 줄 요약이 「🗺 2/4 · 🚀 39% · 🌀 40% …」 그림+숫자뿐이라 뜻을 알 수 없었음
      → 말로: 「70% 되는 방법 4가지 중 2가지 합격 · 가장 높은 건 센 업종 3곳 73% · 가장 낮은 건 급반전 뒤 39% · 눌러서 8가지 다 보기」 (숫자는 그대로 · 새 계산 없음) */
   var SMN = {"🚀": "시장 급반전 뒤", "🌀": "코폭 신호 뒤", "🪂": "급락 반등", "🧺": "강한 종목 묶음", "🏭": "센 업종 3곳", "🧮": "조건 점수판", "📣": "실적 좋은 종목", "📑": "매출 크는 회사", "🎒": "추세 종목 5개"};
@@ -1121,7 +1229,7 @@ __bk(95);
     var fc = CO3.indexOf(OPN.fc) >= 0 ? OPN.fc : (CO3.filter(function(c){ return heldC[c]; })[0] || "kr");
     var B = {kr: "", us: "", cn: "", jp: ""}, NB = {kr: 0, us: 0, cn: 0, jp: 0};
     function cOf(key){ for (var i = 0; i < CO3.length; i++) if (CT3[CO3[i]].k.test(key)) return CO3[i]; return null; }
-    function sx(id, line, full){ return '<details class="pb-sx" data-sx="' + e(id) + '"' + (SXO[id] ? " open" : "") + '><summary>' + line + '<i aria-hidden="true">▾</i></summary><div class="pb-sxb">' + full + '</div></details>'; }
+    function sx(id, line, full){ if (SXO["fp:" + id]) full = String(full).replace('<details class="p7-fp">', '<details class="p7-fp" open>'); return '<details class="pb-sx" data-sx="' + e(id) + '"' + (SXO[id] ? " open" : "") + '><summary>' + line + '<i aria-hidden="true">▾</i></summary><div class="pb-sxb">' + full + '</div></details>'; }
     function ln(nm, tk, mt, big, bc){ return '<span class="sx-n"><b>' + e(nm) + '</b>' + (tk || mt ? '<small>' + (tk ? '<em>' + e(tk) + '</em>' : '') + (mt ? '<span class="sm' + (tk ? ' dv' : '') + '">' + mt + '</span>' : '') + '</small>' : '') + '</span><strong class="' + (bc || "") + '">' + big + '</strong>'; }
     function grpH(t, s){ return '<p class="pb-fg">' + t + (s ? ' <small>' + s + '</small>' : '') + '</p>'; }
     function cupRow(x){
@@ -1572,6 +1680,26 @@ __bk(95);
     ".pb-sx .sx-m{flex:0 1 auto;font-size:12px;color:var(--sub);font-weight:700;white-space:nowrap;text-align:right}.pb-sx .sx-m b{font-weight:900}.pb-sx .sx-m b.up{color:var(--up,#e03131)}.pb-sx .sx-m b.dn{color:var(--down,#1971c2)}" +
     ".pb-sx>summary>strong{flex:0 0 auto;font-size:17px;font-weight:900;white-space:nowrap;min-width:3.6em;text-align:right}.pb-sx>summary>strong.up{color:var(--up,#e03131)}.pb-sx>summary>strong.dn{color:var(--down,#1971c2)}.pb-sx>summary>i{flex:none;font-style:normal;font-size:11px;color:var(--sub)}.pb-sx[open]>summary>i{transform:rotate(180deg)}" +
     ".pb-sxb{padding:0 11px 9px}.pb-sxb .pb-fr{padding:0;background:none}.pb-sxb .pb-fr p{margin:0}.pb-sxb .pb-fc{margin-top:5px}" +
+    /* 🎨 1/1 솔직한 확률 펼친 칸 그림판(p7-*) — 판정 · 💡 · 맞대결 막대 · 점 그림 · 100만원 상자 · 지금 · 🔍 정확한 조건 */
+    ".pb-sxb .p7{display:grid;gap:9px;padding-top:2px}.p7 p{margin:0}.p7 b.up,.p7 span.up b{color:var(--up,#e03131)}.p7 b.dn,.p7 span.dn b{color:var(--down,#1971c2)}.p7 b.g{color:#2f9e44}" +
+    ".p7-vd{display:flex;align-items:center;gap:10px;border-radius:13px;padding:10px 12px;background:var(--panel)}.p7-vd>i{font-style:normal;font-size:20px;line-height:1;flex:none}.p7-vd>span{min-width:0}.p7-vd b{display:block;font-size:16px;font-weight:900;line-height:1.3;word-break:keep-all}.p7-vd small{display:block;font-size:13px;color:var(--sub);font-weight:700;line-height:1.4;margin-top:2px;word-break:keep-all}" +
+    ".p7-vd.ok{background:rgba(47,158,68,.14)}.p7-vd.ok b{color:color-mix(in srgb,#2f9e44 78%,var(--text))}.p7-vd.so{background:rgba(245,159,0,.15)}.p7-vd.so b{color:color-mix(in srgb,#e8890c 62%,var(--text))}.p7-vd.bad{background:rgba(57,135,229,.14)}.p7-vd.bad b{color:color-mix(in srgb,var(--down,#1971c2) 80%,var(--text))}.p7-vd.few{box-shadow:inset 0 0 0 1.5px var(--line)}" +
+    ".p7-w{display:flex;gap:8px;font-size:14px;line-height:1.55;color:var(--text);word-break:keep-all}.p7-w>i{font-style:normal;flex:none}.p7-w b{font-weight:900}" +
+    ".p7-t{font-size:13px;font-weight:900;color:var(--sub);margin-top:3px!important;word-break:keep-all}" +
+    ".p7-du{display:grid;gap:7px}.p7-du>p{display:grid;grid-template-columns:6.6em minmax(0,1fr) auto;align-items:center;gap:4px 8px;font-size:13px;font-weight:800;color:var(--sub)}.p7-du>p>span{min-width:0;line-height:1.25;word-break:keep-all}.p7-du>p>span small{font-size:13px;font-weight:700;opacity:.8;margin-left:5px}" +
+    ".p7-du>p>i{display:block;width:100%;height:13px;border-radius:999px;background:var(--panel);overflow:hidden}.p7-du>p>i>u{display:block;height:100%;border-radius:999px;background:color-mix(in srgb,var(--sub) 50%,transparent);text-decoration:none}.p7-du>p>b{min-width:3em;font-size:15px;font-weight:900;text-align:right;color:var(--text);white-space:nowrap}" +
+    ".p7-du>p.me>span{color:var(--text);font-weight:900}.p7-du>p.me>i{height:16px}.p7-du>p.me>i>u{background:linear-gradient(90deg,color-mix(in srgb,var(--up,#e03131) 55%,transparent),var(--up,#e03131))}.p7-du>p.me>b{font-size:18px;color:var(--up,#e03131)}.p7-du>p.dn>i>u{background:color-mix(in srgb,var(--down,#1971c2) 60%,transparent)}" +
+    ".p7-du.md>p{grid-template-columns:8.6em minmax(0,1fr) auto}.p7-du.lg>p{grid-template-columns:minmax(0,1fr) auto}.p7-du.lg>p>span{grid-column:1/-1}.p7-du>p.now{background:var(--panel);border-radius:11px;padding:7px 9px;margin:0 -9px}.p7-du>p>span>em{font-style:normal;font-size:13px;font-weight:900;color:#fff;background:var(--up,#e03131);border-radius:6px;padding:1px 6px;margin-right:6px}" +
+    ".p7-du>em.tg{font-style:normal;justify-self:start;font-size:13px;font-weight:800;border-radius:999px;padding:4px 11px;background:var(--panel);color:var(--sub);word-break:keep-all}.p7-du>em.tg.g{background:rgba(47,158,68,.14);color:color-mix(in srgb,#2f9e44 78%,var(--text))}.p7-du>em.tg.b{background:rgba(57,135,229,.14);color:color-mix(in srgb,var(--down,#1971c2) 80%,var(--text))}" +
+    ".p7-dt{display:grid;gap:5px}.p7-dt .d{display:flex;flex-wrap:wrap;gap:5px}.p7-dt .d i{width:16px;height:16px;border-radius:50%;background:var(--up,#e03131)}.p7-dt .d i.x{background:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--sub) 55%,transparent)}.p7-dt.sm .d{gap:4px}.p7-dt.sm .d i{width:13px;height:13px}.p7-dt .c{font-size:13.5px;color:var(--sub);font-weight:700}.p7-dt .c b{color:var(--text);font-weight:900;font-size:15px}.p7-dt .c small{font-size:13px}" +
+    ".p7-wn{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:6px}.p7-wn>span{background:var(--panel);border-radius:12px;padding:8px 6px;text-align:center;min-width:0}.p7-wn small{display:block;font-size:13px;font-weight:700;color:var(--sub);line-height:1.3;word-break:keep-all}.p7-wn b{display:block;font-size:16px;font-weight:900;white-space:nowrap;margin-top:2px;letter-spacing:-.02em}.p7-wn small.s{margin-top:1px}" +
+    ".p7-hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:5px}.p7-hs>span{background:var(--panel);border-radius:10px;padding:6px 3px;text-align:center;min-width:0}.p7-hs small{display:block;font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap;letter-spacing:-.03em}.p7-hs b{display:block;font-size:14px;font-weight:900;white-space:nowrap;letter-spacing:-.03em}.p7-hs>span.up{background:rgba(224,49,49,.09)}.p7-hs>span.dn{background:rgba(25,113,194,.1)}" +
+    ".p7-nw{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--sub);font-weight:700;border-left:3px solid var(--acc,#7c9cff);padding:2px 0 2px 9px;word-break:keep-all}.p7-nw>i{font-style:normal;flex:none}.p7-nw b{color:var(--text);font-weight:900}.p7-nw b.up{color:var(--up,#e03131)}.p7-nw b.dn{color:var(--down,#1971c2)}" +
+    ".p7-pl{background:var(--panel);border-radius:13px;padding:10px 11px;display:grid;gap:7px}.p7-pl .h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px}.p7-pl .h b{font-size:15px;font-weight:900;word-break:keep-all}.p7-pl .h em{font-style:normal;font-size:13px;font-weight:900;border-radius:999px;padding:3px 10px;white-space:nowrap}.p7-pl .h em.g{background:rgba(47,158,68,.16);color:color-mix(in srgb,#2f9e44 78%,var(--text))}.p7-pl .h em.b{background:var(--panel2);color:var(--sub)}" +
+    ".p7-pl .tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.p7-pl .tl span{border-radius:9px;padding:5px 2px;text-align:center;background:var(--panel2)}.p7-pl .tl small{display:block;font-size:13px;font-weight:700;color:var(--sub)}.p7-pl .tl b{display:block;font-size:15px;font-weight:900;color:var(--sub)}.p7-pl .tl span.ok{background:#2f9e44}.p7-pl .tl span.ok small,.p7-pl .tl span.ok b{color:#fff}.p7-pl .s{font-size:13px;color:var(--sub);line-height:1.45;font-weight:700;word-break:keep-all}.p7-pl .s b{font-weight:900;color:var(--text)}.p7-pl.no{opacity:.86}" +
+    ".pb-sx[data-sx^=p7] .sx-n small .sm{white-space:normal!important}.pb-sxb .p7{container-type:inline-size}.p7-pl .tl b,.p7-pl .tl small{white-space:nowrap;letter-spacing:-.04em}.p7-pl .tl b{font-size:14px}" +
+    "@container (max-width:262px){.p7-du>p,.p7-du.md>p{grid-template-columns:minmax(0,1fr) auto}.p7-du>p>span{grid-column:1/-1}.p7-pl{padding:9px 7px}.p7-pl .tl{gap:3px}}" +
+    ".p7-fp{font-size:13px;color:var(--sub);line-height:1.5}.p7-fp>summary{list-style:none;cursor:pointer;font-weight:800;min-height:40px;display:flex;align-items:center;gap:5px;border-top:1px dashed var(--line);margin-top:2px}.p7-fp>summary::-webkit-details-marker{display:none}.p7-fp>summary>i{font-style:normal;font-size:11px;margin-left:auto}.p7-fp[open]>summary>i{transform:rotate(180deg)}.p7-fp>div{display:grid;gap:6px;padding-bottom:4px}.p7-fp .pb-fc{margin-top:0!important}.p7-fp .pb-fc span{font-size:13px;white-space:normal}" +
     ".pb-sx .sx-n small{display:flex!important;flex-wrap:wrap;gap:0 11px;overflow:hidden}.pb-sx .sx-n small .sm.dv{position:relative}.pb-sx .sx-n small .sm.dv::before{content:\"·\";position:absolute;left:-8px}" +
     ".pb-bc{margin:2px 0 10px;border:1px solid var(--line);border-left:3px solid #7c3aed;border-radius:12px;background:var(--panel2)}.pb-bc>summary{display:flex;align-items:center;gap:8px;padding:9px 11px;cursor:pointer;list-style:none;min-height:44px}.pb-bc>summary::-webkit-details-marker{display:none}.pb-bc .bc-t{flex:1 1 auto;min-width:0}.pb-bc .bc-t em{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:#7c3aed}.pb-bc .bc-t b{display:block;margin-top:1px;font-size:14.5px;font-weight:900;line-height:1.35;word-break:keep-all}.pb-bc>summary>i{flex:0 0 auto;font-style:normal;color:var(--sub);font-size:12px}.pb-bc[open]>summary>i{transform:rotate(180deg)}" +
     ".pb-bc .bc-b{padding:0 11px 10px}.pb-bc .bc-b p{margin:0 0 6px;font-size:13px;line-height:1.55;word-break:keep-all}.pb-bc .bc-i{display:flex;flex-wrap:wrap;gap:5px}.pb-bc .bc-i span{padding:3px 8px;border-radius:999px;background:var(--bg,#fff);border:1px solid var(--line);font-size:12px;line-height:1.4}.pb-bc .bc-i span.nw{border-color:#7c3aed}.pb-bc .bc-i span.ot{opacity:.6}.pb-bc .bc-n{font-weight:700}.pb-bc .bc-b small{display:block;font-size:11px;color:var(--sub);line-height:1.45}" +
@@ -2482,280 +2610,4 @@ __bk(100);
 })();
 ;
 __bk(101);
-/* ======== ux1221.js ======== */
-/* 🚥 12/21 A12/21-1 「종목리포트 첫 줄 = 홈 깔때기의 결론 한 문장」 (사용자 12/21 「ㅇㅇ 네 뜻대로 진행」)
-   종목리포트 맨 위 「지금은 관망·주목·진입 후보」 줄(plus3.js verdictCard .vd — 국면·52주·목표가 점수)을 **바꿔 끼움**(줄 추가 없음).
-   홈 🔻 새 돈이면과 같은 순서·같은 말: ① 그 종목 시장의 규칙 주식 몫(say.js __ezE.grid 그대로) → ② 업종 20일 순위(pb1207.js __fnSecOf · 깔때기와 같은 자)
-   → ③ 종목 신호(pick.js 👀 ☕ 컵·🪃 바닥 반등 후보 그대로). 시장 문이 닫혀 있으면 결론부터 「규칙상 지금 새로 안 삼」.
-   13곳 규칙 밖 시장(유럽·대만 등)·ETF 는 「규칙 없음」/ 손대지 않음. 새 판정·새 계산 없음.
-   줄을 누르면 🏠 오늘 🔻 새 돈이면으로(누른 횟수 = 「종목리포트 · 🚥 …」 로 집계 → 효과는 이 횟수로 잼).
-   끄기: index.html 📦list 에서 이 줄 빼고 python3 tools/bundle.py (pb1207.js 의 __fnSecOf 는 남아도 무해) */
-(function(){
-  var D = document, CUR = null;
-  var NM = {kospi: "코스피", kosdaq: "코스닥", sp500: "미국", nikkei: "닛케이", hsi: "항셍", shanghai: "상해", shenzhen: "심천", star50: "과창판", chinext: "창업판"};
-  function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function n0(v){ return v >= 1000 ? Math.round(v).toLocaleString("en-US") : (Math.round(v * 10) / 10).toLocaleString("en-US"); }
-  function md(s){ var m = /\d{4}-(\d\d)-(\d\d)/.exec(String(s || "")); return m ? (+m[1]) + "/" + (+m[2]) : ""; }
-  function keyOf(c){
-    c = String(c || "").toUpperCase();
-    if (/\.KS$/.test(c)) return "kospi"; if (/\.KQ$/.test(c)) return "kosdaq"; if (/\.T$/.test(c)) return "nikkei"; if (/\.HK$/.test(c)) return "hsi";
-    if (/\.SS$/.test(c)) return /^688/.test(c) ? "star50" : "shanghai"; if (/\.SZ$/.test(c)) return /^30[01]/.test(c) ? "chinext" : "shenzhen";
-    return /^[A-Z][A-Z0-9\-]{0,6}$/.test(c) ? "sp500" : null;   // 점 꼬리가 다른 시장(.L·.DE·.TW 등)은 규칙 밖
-  }
-  function nk(c){ c = String(c || "").toUpperCase(); var m = /^(\d{6})(\.K[SQ])?$/.exec(c); return m ? m[1] : c; }
-  function isEtf(sym){ try { return (window.OPIDX || []).some(function(x){ return x.sym === sym && x.etf; }); } catch(x) { return false; } }
-  function grid(){
-    try { if (window.__ezE && __ezE.grid && __ezE.grid.length) return Promise.resolve(__ezE.grid); } catch(x) {}
-    return (window.__sayModel ? __sayModel() : Promise.resolve(null)).then(function(M){ return M && M.easy && M.easy.grid || null; }).catch(function(){ return null; });
-  }
-  function secOf(sym, k){
-    if (!window.__fnSecOf || (k !== "kospi" && k !== "kosdaq" && k !== "sp500")) return Promise.resolve(null);
-    return __fnSecOf(k === "sp500" ? sym : nk(sym), k === "sp500").catch(function(){ return null; });
-  }
-  function sigOf(sym){
-    var p = window.__pickLoad ? Promise.resolve(__pickLoad()).catch(function(){ return null; }) : Promise.resolve(null);
-    return p.then(function(){
-      var c = nk(sym), C = window.__pickCups ? __pickCups() : null, B = window.__pickBottom ? __pickBottom() : null;
-      var cu = C && C.list ? C.list.filter(function(x){ return nk(x.code) === c; })[0] : null;
-      if (cu) return cu.fail ? {t: "❌ 컵 돌파 실패(" + (cu.failTxt || "기준가 아래") + ")", pos: false} : {t: "☕ 컵 " + (cu.ath ? "사상최고가 " : "") + "돌파 " + md(cu.brkday), pos: true};
-      var bt = B && B.c ? B.c.filter(function(x){ return nk(x.code) === c; })[0] : null;
-      if (bt) return {t: "🪃 바닥 반등 후보", pos: true};
-      return {t: "종목 신호 없음", pos: false};
-    });
-  }
-
-  function build(sym){
-    var k = keyOf(sym);
-    return Promise.all([grid(), secOf(sym, k), sigOf(sym)]).then(function(r){
-      var G = r[0] || [], sec = r[1], sig = r[2] || {t: "", pos: false};
-      var g = k ? G.filter(function(x){ return x.key === k; })[0] : null, sh = g ? g.share : null, nm = NM[k] || "";
-      var ic, h, s = "";
-      if (!g || sh == null){ ic = "⚪"; h = "규칙 없음 — 앱 규칙(13곳 지수) 밖 시장"; s = "시장 판정이 없어 아래 업종·종목 사실만 참고"; }
-      else if (sh <= 0){
-        ic = "🔴"; h = "규칙상 지금 새로 안 삼";
-        s = nm + " 주식 0%" + (g.line && g.dist != null ? (g.dist <= 0.05 ? " · 다시 사는 선 " + n0(g.line) + "을 넘음 — 종가로 확인되면 " + (g.nxt != null ? g.nxt : 100) + "%" : " · 다시 사는 선 " + n0(g.line) + "까지 " + g.dist.toFixed(1) + "% 남음") : "");
-      } else if (sh < 100){
-        ic = "🟡"; h = nm + " 주식 " + sh + "% 담는 중";
-        s = g.line && g.dist != null ? "다 담는 선 " + n0(g.line) + "까지 " + Math.max(0, g.dist).toFixed(1) + "%" : "규칙대로 일부만 담아요";
-      } else {
-        ic = "🟢"; h = nm + " 주식 100% 담는 중";
-        s = g.ddn != null && g.line ? "줄이는 선 " + n0(g.line) + "까지 " + g.ddn.toFixed(1) + "%" : "규칙대로 다 담아요";
-      }
-      if (k === "sp500" && sec && sec.semi){ var sx = G.filter(function(x){ return x.key === "sox"; })[0]; if (sx && sx.share != null && sx.share !== sh) s += " · 미 반도체 지수는 주식 " + sx.share + "%"; }
-      var t = [];
-      if (sec && sec.name && sec.rank) t.push("업종 " + sec.name + " 20일 " + sec.rank + "/" + sec.n + "위" + (sec.hot ? " 🔥센 업종" : ""));
-      if (sec && sec.theme) t.push("🔥테마 " + sec.theme);
-      if (sig.t) t.push(sig.t + (sig.pos && sh === 0 ? " — 시장이 열리면 볼 것" : ""));
-      return {ic: ic, h: h, s: s, t: t.join(" · ")};
-    });
-  }
-
-  function paint(sym, el, M){
-    if (CUR !== sym || !el.isConnected) return;
-    var ic = el.querySelector(".vd-i"), body = ic && ic.nextElementSibling; if (!ic || !body) return;
-    ic.textContent = M.ic;
-    var b = D.createElement("button"); b.type = "button"; b.className = "fn21"; b.setAttribute("data-fn21", "1");
-    b.innerHTML = '<b>🚥 ' + e(M.h) + '</b>' + (M.s ? '<small>' + e(M.s) + '</small>' : '') + (M.t ? '<small class="fn21-t">' + e(M.t) + ' <i aria-hidden="true">›</i></small>' : '') +
-      '<small class="fn21-n">🔻 새 돈이면과 같은 순서(시장 → 업종 → 종목) · 매수 추천 아님</small>';
-    body.replaceWith(b); el.setAttribute("data-fn21", sym);
-  }
-  function watch(sym){
-    var t0 = Date.now(), M = null, busy = false;
-    build(sym).then(function(m){ M = m; }).catch(function(){ M = false; });
-    (function f(){
-      if (CUR !== sym || M === false) return;
-      var el = D.querySelector("#opsig .vd");
-      if (el && M && el.getAttribute("data-fn21") !== sym){ paint(sym, el, M); return; }
-      if (Date.now() - t0 < 20000) setTimeout(f, 250);
-    })();
-  }
-  var OLD = window.sigBadges;
-  if (typeof OLD === "function") window.sigBadges = function(sym){
-    var p = OLD.apply(this, arguments);
-    try { if (sym && !isEtf(sym)){ CUR = sym; watch(sym); } else CUR = null; } catch(x) {}
-    return p;
-  };
-  D.addEventListener("click", function(ev){
-    var b = ev.target.closest && ev.target.closest("[data-fn21]"); if (!b || b.tagName !== "BUTTON") return;
-    ev.stopPropagation();
-    try { go("home"); } catch(x) { return; }
-    var t0 = Date.now();
-    (function f(){
-      var o = D.querySelector('[data-pbopen="f"]');
-      if (o){ if (!o.classList.contains("on")) o.click(); setTimeout(function(){ var x = D.querySelector('[data-pbopen="f"]'); if (x) x.scrollIntoView({behavior: "smooth", block: "start"}); }, 250); return; }
-      if (Date.now() - t0 < 6000) setTimeout(f, 200);
-    })();
-  });
-  var css = D.createElement("style");
-  css.textContent = ".vd[data-fn21]{flex-wrap:wrap;align-items:flex-start}.vd[data-fn21]>.vd-i{font-size:22px;margin-top:2px}.vd[data-fn21]>.fn21{flex:1 1 calc(100% - 44px)}.vd[data-fn21]>:last-child:not(.fn21){margin-left:34px}" +
-    ".fn21{display:block;flex:1 1 0;min-width:0;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}" +
-    ".fn21 b{display:block;font-size:15px;line-height:1.35;word-break:keep-all}.fn21 small{display:block;color:var(--sub);font-size:12.5px;line-height:1.45;word-break:keep-all}" +
-    ".fn21 .fn21-t{color:var(--text,inherit);opacity:.9;margin-top:2px}.fn21 .fn21-t i{font-style:normal;color:var(--acc,#7c9cff);font-weight:800}.fn21 .fn21-n{font-size:11px;opacity:.75;margin-top:2px}";
-  D.head.appendChild(css);
-})();
-;
-__bk(102);
-/* ======== ux1221b.js ======== */
-/* 🔒 12/21 A12/21-2 「잠금 화면 = 오늘의 주문서」 (사용자 12/21 「진행해」)
-   ⚙️ 보기 설정 맨 아래 「🔒 잠금 화면」 → 아래에서 올라오는 창: 오늘 그림 미리보기(다 보이게 / 가린 판) · 주소 복사 · 아이폰 단축어 자동화 3단계 안내.
-   그림은 서버(GitHub Actions lock.yml · lockshot.py)가 평일 KST 08:20 · 16:15 에 만듦 → archive/lock/{full.jpg, quiet.jpg, band.png, lock.json}
-   앱은 그림을 만들지 않음 — 미리보기·안내만. 새 판정 없음 · 매수·매도 권유 아님.
-   끄기: index.html 📦list 에서 이 줄 빼고 python3 tools/bundle.py (그림 만들기는 .github/workflows/lock.yml schedule 지우기) */
-(function(){
-  var D = document, RAW = "https://raw.githubusercontent.com/chkchp0702-spec/daily-app/main/archive/lock/";
-  var KIND = {full: {f: "full.jpg", t: "다 보이게"}, quiet: {f: "quiet.jpg", t: "가린 판 · 고객 앞"}, band: {f: "band.png", t: "띠만 · 내 사진 위에"}};
-  var cur = "full", META = null;
-  function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function md(s){ var m = /\d{4}-(\d\d)-(\d\d)(?: (\d\d:\d\d))?/.exec(String(s || "")); return m ? (+m[1]) + "/" + (+m[2]) + (m[3] ? " " + m[3] : "") : ""; }
-  function bust(){ return Math.floor(Date.now() / 300000); }
-  function meta(){
-    return fetch("archive/lock/lock.json?" + bust()).then(function(r){ if (!r.ok) throw 0; return r.json(); }).catch(function(){ return null; });
-  }
-  function steps(){
-    var band = cur === "band";
-    return '<ol class="lk-st">' +
-      '<li><b>단축어</b> 앱 › 아래 <b>자동화</b> › ＋ › <b>특정 시간</b> → <b>08:30</b> · 반복 <b>매주 월~금</b> → <b>즉시 실행</b> 고르고 다음</li>' +
-      (band
-        ? '<li><b>새로운 빈 단축어</b> → 동작 <b>사진 찾기</b>(앨범 = 미리 만든 「잠금 배경」 · 개수 제한 1) → <b>URL</b>(위 주소 붙여넣기) → <b>URL의 콘텐츠 가져오기</b> → <b>이미지 오버레이</b>(아래 = 사진 · 위치 가운데 · 편집기 표시 끔)</li>' +
-          '<li>동작 <b>배경화면 설정</b> → <b>잠금 화면</b>만 · <b>미리보기 표시</b> 끔. 사진은 세로 화면 크기(1179×2556 근처)일 때 띠 크기가 맞아요</li>'
-        : '<li><b>새로운 빈 단축어</b> → 동작 <b>URL</b> 추가 → 위 주소 붙여넣기 → 동작 <b>URL의 콘텐츠 가져오기</b> 추가</li>' +
-          '<li>동작 <b>배경화면 설정</b> 추가 → <b>잠금 화면</b>만 고르고 <b>미리보기 표시</b> 끄기 → 완료</li>') +
-      '<li>같은 자동화를 <b>16:25</b> 로 하나 더(한국 장 마감 판정). 끄고 싶으면 자동화만 끄면 돼요</li></ol>';
-  }
-  function render(sh){
-    var K = KIND[cur], url = RAW + K.f, b = sh.querySelector(".lk-root"); if (!b) return;
-    var m = META, info = m ? ("그림 만든 때 " + md(m.at) + " · " + (m.asof ? md(m.asof) + " 종가 판정" : "판정 날짜 없음") + (m.stale ? " · ⚠️ 자료가 묵어서 「앱 열어 확인」 그림" : "")) : "그림 정보를 아직 못 받았어요(처음엔 평일 08:20·16:15 에 생겨요)";
-    b.innerHTML =
-      '<p class="lk-lead">폰을 켜면 앱을 안 열어도 <b>오늘의 주문서</b>가 잠금 화면 가운데에 보여요. 그림은 평일 <b>08:20 · 16:15</b> 에 새로 만들어지고, 아이폰 <b>단축어 자동화</b>가 받아서 배경화면으로 바꿔요.</p>' +
-      '<div class="lk-seg" role="tablist">' + Object.keys(KIND).map(function(k){ return '<button type="button" data-lk="' + k + '" class="' + (k === cur ? "on" : "") + '">' + e(KIND[k].t) + '</button>'; }).join("") + '</div>' +
-      '<div class="lk-pv' + (cur === "band" ? " band" : "") + '"><img alt="잠금 화면 그림 미리보기 — ' + e(K.t) + '" src="archive/lock/' + K.f + '?' + bust() + '" onerror="this.parentNode.classList.add(\'none\')"><span>아직 그림이 없어요</span></div>' +
-      '<p class="lk-i">' + e(info) + '</p>' +
-      (m && m[cur === "quiet" ? "quiet" : "full"] ? '<p class="lk-i">그림 글: ' + e(m[cur === "quiet" ? "quiet" : "full"].join(" / ")) + '</p>' : "") +
-      '<div class="lk-u"><code>' + e(url) + '</code><button type="button" class="lk-cp">📋 주소 복사</button></div>' +
-      steps() +
-      '<p class="lk-n">· 그림 안 「만듦」 시각이 오래됐으면 앱에서 확인하세요(자료를 못 받은 날은 「⚠️ 어제 판정 · 앱 열어 확인」으로 바뀜)<br>· 고객 앞에서 폰을 자주 켜면 <b>가린 판</b>(바뀐 곳 수만)을 쓰세요<br>· 배경화면 설정 동작은 iOS 16 이상 · 참고용, 매수·매도 권유 아님</p>';
-  }
-  function open(){
-    try { if (window.navPush) navPush({t: "go", key: window.cur, id: window.curDate}); } catch(x) {}
-    if (window.closeSheet) closeSheet();
-    var old = D.getElementById("uiset"); if (old) old.remove();
-    var sh = D.createElement("div"); sh.id = "sheet";
-    sh.innerHTML = '<div class="sh-top"><button aria-label="닫기" class="sh-x" onclick="goBack()">✕</button><b>🔒 잠금 화면에 오늘의 주문서</b></div><div class="sh-body"><div class="lk-root no-clp"></div></div>';
-    D.body.appendChild(sh); D.body.classList.add("sheet-open"); try { updBack(); } catch(x) {}
-    render(sh);
-    meta().then(function(m){ META = m; if (sh.isConnected) render(sh); });
-    sh.addEventListener("click", function(ev){
-      var s = ev.target.closest("[data-lk]"); if (s){ cur = s.getAttribute("data-lk"); render(sh); return; }
-      var c = ev.target.closest(".lk-cp"); if (!c) return;
-      var u = RAW + KIND[cur].f, done = function(){ c.textContent = "✓ 복사됨"; setTimeout(function(){ c.textContent = "📋 주소 복사"; }, 1600); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function(){ window.prompt("주소를 길게 눌러 복사하세요", u); });
-      else window.prompt("주소를 길게 눌러 복사하세요", u);
-    });
-  }
-  window.__lockOpen = open;
-  /* ⚙️ 보기 설정 창(up10.js #uiset)이 생길 때마다 아래 단추 줄에 하나 붙임 */
-  function deco(){
-    var g = D.querySelector("#uiset .us-go"); if (!g || g.querySelector(".lk-btn")) return;
-    var b = D.createElement("button"); b.type = "button"; b.className = "lk-btn"; b.textContent = "🔒 잠금 화면";
-    b.onclick = function(ev){ ev.stopPropagation(); open(); };
-    g.insertBefore(b, g.firstChild);
-  }
-  new MutationObserver(function(ms){ for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length){ deco(); return; } }).observe(D.body || D.documentElement, {childList: true});
-  var st = D.createElement("style");
-  st.textContent =
-    ".lk-root{padding:4px 2px 24px;font-size:14px;line-height:1.55;color:var(--text)}" +
-    ".lk-lead{margin:0 0 12px}" +
-    ".lk-seg{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.lk-seg button{flex:1 1 auto;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:7px 10px;font-size:13px;cursor:pointer}" +
-    ".lk-seg button.on{background:var(--text);color:var(--bg,#0b0f17);font-weight:700}" +
-    ".lk-pv{position:relative;width:62%;max-width:240px;margin:4px auto 8px;aspect-ratio:1179/2556;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#06080d}" +
-    ".lk-pv.band{background:linear-gradient(160deg,#7a8fa6,#c9b59a 55%,#6d7f6a)}" +
-    ".lk-pv img{width:100%;height:100%;object-fit:cover;display:block}.lk-pv span{display:none}" +
-    ".lk-pv.none img{display:none}.lk-pv.none span{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;color:#9aa3b6;font-size:13px}" +
-    ".lk-i{margin:2px 0;font-size:12.5px;color:var(--sub,#9aa3b6);text-align:center}" +
-    ".lk-u{display:flex;gap:6px;align-items:center;margin:12px 0 4px}.lk-u code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}" +
-    ".lk-u button,.lk-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 10px;font-size:13px;white-space:nowrap;cursor:pointer}" +
-    ".lk-st{margin:12px 0 8px;padding-left:20px}.lk-st li{margin:0 0 8px}" +
-    ".lk-n{margin:8px 0 0;font-size:12.5px;color:var(--sub,#9aa3b6)}";
-  (D.head || D.documentElement).appendChild(st);
-})();
-;
-__bk(103);
-/* ======== ux1223.js ======== */
-/* ⚡🔍 12/23 A12/23-1 「누르는 순간 찾아짐」 — 사용자 「네 추천대로 진행」
-   전: 🔍 를 열 때마다 opdata/idx.json(2만7천 종목 · 3MB · 압축 0.8MB)을 새로 받아 2만7천 줄을 모두 다듬어야(norm) 결과가 나옴
-       → 폰 흉내(CPU 4배 느림)에서 받기 빼고도 약 1.1초 + 휴대폰 망에서 0.8MB · 앱을 다시 켜면 처음부터.
-   후: ① 한 번 다듬은 목록을 이 폰 저장소(IndexedDB · opidx1223)에 날짜와 함께 넣어 둠 → 다음부터는 받지도 다듬지도 않고 바로 꺼냄
-       ② 첫 화면이 다 뜬 뒤 쉬는 틈(약 6초 뒤)에 미리 꺼내 둠 → 🔍 를 누르는 순간 이미 준비됨
-       ③ 저장한 지 20시간이 넘으면: 일단 저장본으로 바로 쓰고, 뒤에서 새 목록을 받아 조금씩(멈춤 없이) 다듬은 뒤 바꿔 끼움(신규 상장·이름 바뀜 대비)
-       ④ 저장소가 없거나 막히면(사생활 모드·사파리가 지움) 예전과 똑같이 받아서 씀
-   검색 점수·결과는 예전과 같음(같은 다듬기 · 같은 opSearch).
-   끄기: 콘솔 localStorage.setItem("opidx_off","1") (그 폰만) · 완전히: index.html 📦list 에서 ux1223.js 줄 빼고 python3 tools/bundle.py */
-(function(){
-  if (typeof window.opLoadIdx !== "function" || typeof norm !== "function") return;
-  try { if (localStorage.getItem("opidx_off") === "1") return; } catch(z) {}
-  var DBN = "opidx1223", STN = "k", KEY = "idx", FMT = 1, TTL = 20 * 3600e3;
-  var orig = window.opLoadIdx, P = null, refreshing = false;
-  function idb(){
-    return new Promise(function(ok, no){
-      try {
-        var q = indexedDB.open(DBN, 1);
-        q.onupgradeneeded = function(){ try { q.result.createObjectStore(STN); } catch(z) {} };
-        q.onsuccess = function(){ ok(q.result); };
-        q.onerror = q.onblocked = function(){ no(q.error || new Error("idb")); };
-      } catch(e) { no(e); }
-    });
-  }
-  function get(){ return idb().then(function(db){ return new Promise(function(ok, no){
-    try { var t = db.transaction(STN, "readonly"), r = t.objectStore(STN).get(KEY);
-      r.onsuccess = function(){ ok(r.result || null); db.close(); }; r.onerror = function(){ no(r.error); db.close(); }; } catch(e) { no(e); } }); }); }
-  function put(v){ return idb().then(function(db){ return new Promise(function(ok){
-    try { var t = db.transaction(STN, "readwrite"); t.objectStore(STN).put(v, KEY);
-      t.oncomplete = function(){ ok(true); db.close(); }; t.onerror = t.onabort = function(){ ok(false); db.close(); }; } catch(e) { ok(false); } }); }).catch(function(){ return false; }); }
-  // 예전 opLoadIdx 와 같은 다듬기 (index.html 「function opLoadIdx」 와 똑같이 맞출 것)
-  function proc(r){ return {sym:r[0], name:r[1], mkt:r[2], built:r[4], etf:r[5] === "E", tier:r[6] || 0, key:norm(r[0] + " " + r[1] + " " + r[3]), n1:norm(r[1]), s1:norm(r[0]), alts:r[3].split(" ").map(norm),
-    altRaw: r[3].split(" ").filter(function(w){ return /[가-힣]{2,}/.test(w); })}; }
-  var SEP = "\u0001";
-  function pack(L){ return JSON.stringify(L.map(function(r){ return [r.sym, r.name, r.mkt, r.built, r.etf ? 1 : 0, r.tier, r.key, r.n1, r.s1, r.alts.join(SEP), r.altRaw.join(SEP)]; })); }
-  function unpack(s){ return JSON.parse(s).map(function(a){ return {sym:a[0], name:a[1], mkt:a[2], built:a[3], etf:!!a[4], tier:a[5], key:a[6], n1:a[7], s1:a[8],
-    alts: a[9] ? a[9].split(SEP) : [""], altRaw: a[10] ? a[10].split(SEP) : []}; }); }
-  function save(L){ var s; try { s = pack(L); } catch(e) { return; } put({f: FMT, t: Date.now(), n: L.length, s: s}); }
-  function swap(L){ OPIDX = L; try { PHON = null; OP_CHO = null; } catch(z) {} window.__opidxAt = Date.now(); }
-  // 멈춤 없이 조금씩 다듬기 (뒤에서 새로 받을 때만)
-  function procSlow(x){ return new Promise(function(ok){ var out = new Array(x.length), i = 0;
-    (function step(){ var end = Math.min(x.length, i + 1500); for (; i < end; i++) out[i] = proc(x[i]); if (i < x.length) setTimeout(step, 16); else ok(out); })(); }); }
-  function refresh(){
-    if (refreshing) return; refreshing = true;
-    getJSON(OPD + "idx.json", {ttl: 0}).then(function(x){ if (!Array.isArray(x) || x.length < 1000) throw 0; return procSlow(x); })
-      .then(function(L){ swap(L); window.__opidxSrc = "새로 받음(뒤에서)"; save(L); })
-      .catch(function(){}).then(function(){ refreshing = false; });
-  }
-  window.opLoadIdx = function(){
-    if (OPIDX) return Promise.resolve(OPIDX);
-    if (P) return P;
-    var t0 = performance.now();
-    P = get().catch(function(){ return null; }).then(function(rec){
-      if (!OPIDX && rec && rec.f === FMT && rec.s && rec.n > 1000){
-        try { swap(unpack(rec.s)); window.__opidxSrc = "폰 저장본 " + new Date(rec.t).toLocaleString("ko-KR"); } catch(e) { OPIDX = null; }
-        if (OPIDX){ window.__opidxMs = Math.round(performance.now() - t0);
-          if (Date.now() - rec.t > TTL) setTimeout(refresh, 8000);
-          return OPIDX; }
-      }
-      if (OPIDX) return OPIDX;
-      return orig().then(function(L){ window.__opidxSrc = "새로 받음"; window.__opidxMs = Math.round(performance.now() - t0); window.__opidxAt = Date.now();
-        setTimeout(function(){ save(L); }, 1500); return L; });
-    });
-    P.then(null, function(){ P = null; });   // 실패하면 다음에 다시
-    return P;
-  };
-  // 첫 화면이 다 뜬 뒤 쉬는 틈에 미리 — 🔍 누르는 순간 준비돼 있게
-  function warm(){
-    try { var c = navigator.connection; if (c && c.saveData) return; } catch(z) {}
-    var go = function(){ if (!OPIDX) window.opLoadIdx().catch(function(){}); };
-    if (window.requestIdleCallback) requestIdleCallback(go, {timeout: 4000}); else go();
-  }
-  if (document.readyState === "complete") setTimeout(warm, 6000);
-  else window.addEventListener("load", function(){ setTimeout(warm, 6000); });
-})();
-;
-__bk(104);
 __be(9);

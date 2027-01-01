@@ -1,6 +1,282 @@
-/* 📦 app.b10.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 10/10 (ux1225.js … trim1228.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
+/* 📦 app.b10.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 10/10 (ux1221.js … trim1228.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(10,105,["ux1225.js", "ux1231.js", "split.js", "mkt1224.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js", "pro1226.js", "pro1227.js", "wow1227.js", "trim1228.js"],[4, 171, 328, 443, 832, 880, 1099, 1156, 1200, 1224, 1361, 1476, 2037]);
+__bs(10,102,["ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js", "ux1231.js", "split.js", "mkt1224.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js", "pro1226.js", "pro1227.js", "wow1227.js", "trim1228.js"],[4, 117, 202, 280, 447, 604, 719, 1108, 1156, 1375, 1432, 1476, 1500, 1637, 1752, 2313]);
+/* ======== ux1221.js ======== */
+/* 🚥 12/21 A12/21-1 「종목리포트 첫 줄 = 홈 깔때기의 결론 한 문장」 (사용자 12/21 「ㅇㅇ 네 뜻대로 진행」)
+   종목리포트 맨 위 「지금은 관망·주목·진입 후보」 줄(plus3.js verdictCard .vd — 국면·52주·목표가 점수)을 **바꿔 끼움**(줄 추가 없음).
+   홈 🔻 새 돈이면과 같은 순서·같은 말: ① 그 종목 시장의 규칙 주식 몫(say.js __ezE.grid 그대로) → ② 업종 20일 순위(pb1207.js __fnSecOf · 깔때기와 같은 자)
+   → ③ 종목 신호(pick.js 👀 ☕ 컵·🪃 바닥 반등 후보 그대로). 시장 문이 닫혀 있으면 결론부터 「규칙상 지금 새로 안 삼」.
+   13곳 규칙 밖 시장(유럽·대만 등)·ETF 는 「규칙 없음」/ 손대지 않음. 새 판정·새 계산 없음.
+   줄을 누르면 🏠 오늘 🔻 새 돈이면으로(누른 횟수 = 「종목리포트 · 🚥 …」 로 집계 → 효과는 이 횟수로 잼).
+   끄기: index.html 📦list 에서 이 줄 빼고 python3 tools/bundle.py (pb1207.js 의 __fnSecOf 는 남아도 무해) */
+(function(){
+  var D = document, CUR = null;
+  var NM = {kospi: "코스피", kosdaq: "코스닥", sp500: "미국", nikkei: "닛케이", hsi: "항셍", shanghai: "상해", shenzhen: "심천", star50: "과창판", chinext: "창업판"};
+  function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function n0(v){ return v >= 1000 ? Math.round(v).toLocaleString("en-US") : (Math.round(v * 10) / 10).toLocaleString("en-US"); }
+  function md(s){ var m = /\d{4}-(\d\d)-(\d\d)/.exec(String(s || "")); return m ? (+m[1]) + "/" + (+m[2]) : ""; }
+  function keyOf(c){
+    c = String(c || "").toUpperCase();
+    if (/\.KS$/.test(c)) return "kospi"; if (/\.KQ$/.test(c)) return "kosdaq"; if (/\.T$/.test(c)) return "nikkei"; if (/\.HK$/.test(c)) return "hsi";
+    if (/\.SS$/.test(c)) return /^688/.test(c) ? "star50" : "shanghai"; if (/\.SZ$/.test(c)) return /^30[01]/.test(c) ? "chinext" : "shenzhen";
+    return /^[A-Z][A-Z0-9\-]{0,6}$/.test(c) ? "sp500" : null;   // 점 꼬리가 다른 시장(.L·.DE·.TW 등)은 규칙 밖
+  }
+  function nk(c){ c = String(c || "").toUpperCase(); var m = /^(\d{6})(\.K[SQ])?$/.exec(c); return m ? m[1] : c; }
+  function isEtf(sym){ try { return (window.OPIDX || []).some(function(x){ return x.sym === sym && x.etf; }); } catch(x) { return false; } }
+  function grid(){
+    try { if (window.__ezE && __ezE.grid && __ezE.grid.length) return Promise.resolve(__ezE.grid); } catch(x) {}
+    return (window.__sayModel ? __sayModel() : Promise.resolve(null)).then(function(M){ return M && M.easy && M.easy.grid || null; }).catch(function(){ return null; });
+  }
+  function secOf(sym, k){
+    if (!window.__fnSecOf || (k !== "kospi" && k !== "kosdaq" && k !== "sp500")) return Promise.resolve(null);
+    return __fnSecOf(k === "sp500" ? sym : nk(sym), k === "sp500").catch(function(){ return null; });
+  }
+  function sigOf(sym){
+    var p = window.__pickLoad ? Promise.resolve(__pickLoad()).catch(function(){ return null; }) : Promise.resolve(null);
+    return p.then(function(){
+      var c = nk(sym), C = window.__pickCups ? __pickCups() : null, B = window.__pickBottom ? __pickBottom() : null;
+      var cu = C && C.list ? C.list.filter(function(x){ return nk(x.code) === c; })[0] : null;
+      if (cu) return cu.fail ? {t: "❌ 컵 돌파 실패(" + (cu.failTxt || "기준가 아래") + ")", pos: false} : {t: "☕ 컵 " + (cu.ath ? "사상최고가 " : "") + "돌파 " + md(cu.brkday), pos: true};
+      var bt = B && B.c ? B.c.filter(function(x){ return nk(x.code) === c; })[0] : null;
+      if (bt) return {t: "🪃 바닥 반등 후보", pos: true};
+      return {t: "종목 신호 없음", pos: false};
+    });
+  }
+
+  function build(sym){
+    var k = keyOf(sym);
+    return Promise.all([grid(), secOf(sym, k), sigOf(sym)]).then(function(r){
+      var G = r[0] || [], sec = r[1], sig = r[2] || {t: "", pos: false};
+      var g = k ? G.filter(function(x){ return x.key === k; })[0] : null, sh = g ? g.share : null, nm = NM[k] || "";
+      var ic, h, s = "";
+      if (!g || sh == null){ ic = "⚪"; h = "규칙 없음 — 앱 규칙(13곳 지수) 밖 시장"; s = "시장 판정이 없어 아래 업종·종목 사실만 참고"; }
+      else if (sh <= 0){
+        ic = "🔴"; h = "규칙상 지금 새로 안 삼";
+        s = nm + " 주식 0%" + (g.line && g.dist != null ? (g.dist <= 0.05 ? " · 다시 사는 선 " + n0(g.line) + "을 넘음 — 종가로 확인되면 " + (g.nxt != null ? g.nxt : 100) + "%" : " · 다시 사는 선 " + n0(g.line) + "까지 " + g.dist.toFixed(1) + "% 남음") : "");
+      } else if (sh < 100){
+        ic = "🟡"; h = nm + " 주식 " + sh + "% 담는 중";
+        s = g.line && g.dist != null ? "다 담는 선 " + n0(g.line) + "까지 " + Math.max(0, g.dist).toFixed(1) + "%" : "규칙대로 일부만 담아요";
+      } else {
+        ic = "🟢"; h = nm + " 주식 100% 담는 중";
+        s = g.ddn != null && g.line ? "줄이는 선 " + n0(g.line) + "까지 " + g.ddn.toFixed(1) + "%" : "규칙대로 다 담아요";
+      }
+      if (k === "sp500" && sec && sec.semi){ var sx = G.filter(function(x){ return x.key === "sox"; })[0]; if (sx && sx.share != null && sx.share !== sh) s += " · 미 반도체 지수는 주식 " + sx.share + "%"; }
+      var t = [];
+      if (sec && sec.name && sec.rank) t.push("업종 " + sec.name + " 20일 " + sec.rank + "/" + sec.n + "위" + (sec.hot ? " 🔥센 업종" : ""));
+      if (sec && sec.theme) t.push("🔥테마 " + sec.theme);
+      if (sig.t) t.push(sig.t + (sig.pos && sh === 0 ? " — 시장이 열리면 볼 것" : ""));
+      return {ic: ic, h: h, s: s, t: t.join(" · ")};
+    });
+  }
+
+  function paint(sym, el, M){
+    if (CUR !== sym || !el.isConnected) return;
+    var ic = el.querySelector(".vd-i"), body = ic && ic.nextElementSibling; if (!ic || !body) return;
+    ic.textContent = M.ic;
+    var b = D.createElement("button"); b.type = "button"; b.className = "fn21"; b.setAttribute("data-fn21", "1");
+    b.innerHTML = '<b>🚥 ' + e(M.h) + '</b>' + (M.s ? '<small>' + e(M.s) + '</small>' : '') + (M.t ? '<small class="fn21-t">' + e(M.t) + ' <i aria-hidden="true">›</i></small>' : '') +
+      '<small class="fn21-n">🔻 새 돈이면과 같은 순서(시장 → 업종 → 종목) · 매수 추천 아님</small>';
+    body.replaceWith(b); el.setAttribute("data-fn21", sym);
+  }
+  function watch(sym){
+    var t0 = Date.now(), M = null, busy = false;
+    build(sym).then(function(m){ M = m; }).catch(function(){ M = false; });
+    (function f(){
+      if (CUR !== sym || M === false) return;
+      var el = D.querySelector("#opsig .vd");
+      if (el && M && el.getAttribute("data-fn21") !== sym){ paint(sym, el, M); return; }
+      if (Date.now() - t0 < 20000) setTimeout(f, 250);
+    })();
+  }
+  var OLD = window.sigBadges;
+  if (typeof OLD === "function") window.sigBadges = function(sym){
+    var p = OLD.apply(this, arguments);
+    try { if (sym && !isEtf(sym)){ CUR = sym; watch(sym); } else CUR = null; } catch(x) {}
+    return p;
+  };
+  D.addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest("[data-fn21]"); if (!b || b.tagName !== "BUTTON") return;
+    ev.stopPropagation();
+    try { go("home"); } catch(x) { return; }
+    var t0 = Date.now();
+    (function f(){
+      var o = D.querySelector('[data-pbopen="f"]');
+      if (o){ if (!o.classList.contains("on")) o.click(); setTimeout(function(){ var x = D.querySelector('[data-pbopen="f"]'); if (x) x.scrollIntoView({behavior: "smooth", block: "start"}); }, 250); return; }
+      if (Date.now() - t0 < 6000) setTimeout(f, 200);
+    })();
+  });
+  var css = D.createElement("style");
+  css.textContent = ".vd[data-fn21]{flex-wrap:wrap;align-items:flex-start}.vd[data-fn21]>.vd-i{font-size:22px;margin-top:2px}.vd[data-fn21]>.fn21{flex:1 1 calc(100% - 44px)}.vd[data-fn21]>:last-child:not(.fn21){margin-left:34px}" +
+    ".fn21{display:block;flex:1 1 0;min-width:0;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}" +
+    ".fn21 b{display:block;font-size:15px;line-height:1.35;word-break:keep-all}.fn21 small{display:block;color:var(--sub);font-size:12.5px;line-height:1.45;word-break:keep-all}" +
+    ".fn21 .fn21-t{color:var(--text,inherit);opacity:.9;margin-top:2px}.fn21 .fn21-t i{font-style:normal;color:var(--acc,#7c9cff);font-weight:800}.fn21 .fn21-n{font-size:11px;opacity:.75;margin-top:2px}";
+  D.head.appendChild(css);
+})();
+;
+__bk(102);
+/* ======== ux1221b.js ======== */
+/* 🔒 12/21 A12/21-2 「잠금 화면 = 오늘의 주문서」 (사용자 12/21 「진행해」)
+   ⚙️ 보기 설정 맨 아래 「🔒 잠금 화면」 → 아래에서 올라오는 창: 오늘 그림 미리보기(다 보이게 / 가린 판) · 주소 복사 · 아이폰 단축어 자동화 3단계 안내.
+   그림은 서버(GitHub Actions lock.yml · lockshot.py)가 평일 KST 08:20 · 16:15 에 만듦 → archive/lock/{full.jpg, quiet.jpg, band.png, lock.json}
+   앱은 그림을 만들지 않음 — 미리보기·안내만. 새 판정 없음 · 매수·매도 권유 아님.
+   끄기: index.html 📦list 에서 이 줄 빼고 python3 tools/bundle.py (그림 만들기는 .github/workflows/lock.yml schedule 지우기) */
+(function(){
+  var D = document, RAW = "https://raw.githubusercontent.com/chkchp0702-spec/daily-app/main/archive/lock/";
+  var KIND = {full: {f: "full.jpg", t: "다 보이게"}, quiet: {f: "quiet.jpg", t: "가린 판 · 고객 앞"}, band: {f: "band.png", t: "띠만 · 내 사진 위에"}};
+  var cur = "full", META = null;
+  function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function md(s){ var m = /\d{4}-(\d\d)-(\d\d)(?: (\d\d:\d\d))?/.exec(String(s || "")); return m ? (+m[1]) + "/" + (+m[2]) + (m[3] ? " " + m[3] : "") : ""; }
+  function bust(){ return Math.floor(Date.now() / 300000); }
+  function meta(){
+    return fetch("archive/lock/lock.json?" + bust()).then(function(r){ if (!r.ok) throw 0; return r.json(); }).catch(function(){ return null; });
+  }
+  function steps(){
+    var band = cur === "band";
+    return '<ol class="lk-st">' +
+      '<li><b>단축어</b> 앱 › 아래 <b>자동화</b> › ＋ › <b>특정 시간</b> → <b>08:30</b> · 반복 <b>매주 월~금</b> → <b>즉시 실행</b> 고르고 다음</li>' +
+      (band
+        ? '<li><b>새로운 빈 단축어</b> → 동작 <b>사진 찾기</b>(앨범 = 미리 만든 「잠금 배경」 · 개수 제한 1) → <b>URL</b>(위 주소 붙여넣기) → <b>URL의 콘텐츠 가져오기</b> → <b>이미지 오버레이</b>(아래 = 사진 · 위치 가운데 · 편집기 표시 끔)</li>' +
+          '<li>동작 <b>배경화면 설정</b> → <b>잠금 화면</b>만 · <b>미리보기 표시</b> 끔. 사진은 세로 화면 크기(1179×2556 근처)일 때 띠 크기가 맞아요</li>'
+        : '<li><b>새로운 빈 단축어</b> → 동작 <b>URL</b> 추가 → 위 주소 붙여넣기 → 동작 <b>URL의 콘텐츠 가져오기</b> 추가</li>' +
+          '<li>동작 <b>배경화면 설정</b> 추가 → <b>잠금 화면</b>만 고르고 <b>미리보기 표시</b> 끄기 → 완료</li>') +
+      '<li>같은 자동화를 <b>16:25</b> 로 하나 더(한국 장 마감 판정). 끄고 싶으면 자동화만 끄면 돼요</li></ol>';
+  }
+  function render(sh){
+    var K = KIND[cur], url = RAW + K.f, b = sh.querySelector(".lk-root"); if (!b) return;
+    var m = META, info = m ? ("그림 만든 때 " + md(m.at) + " · " + (m.asof ? md(m.asof) + " 종가 판정" : "판정 날짜 없음") + (m.stale ? " · ⚠️ 자료가 묵어서 「앱 열어 확인」 그림" : "")) : "그림 정보를 아직 못 받았어요(처음엔 평일 08:20·16:15 에 생겨요)";
+    b.innerHTML =
+      '<p class="lk-lead">폰을 켜면 앱을 안 열어도 <b>오늘의 주문서</b>가 잠금 화면 가운데에 보여요. 그림은 평일 <b>08:20 · 16:15</b> 에 새로 만들어지고, 아이폰 <b>단축어 자동화</b>가 받아서 배경화면으로 바꿔요.</p>' +
+      '<div class="lk-seg" role="tablist">' + Object.keys(KIND).map(function(k){ return '<button type="button" data-lk="' + k + '" class="' + (k === cur ? "on" : "") + '">' + e(KIND[k].t) + '</button>'; }).join("") + '</div>' +
+      '<div class="lk-pv' + (cur === "band" ? " band" : "") + '"><img alt="잠금 화면 그림 미리보기 — ' + e(K.t) + '" src="archive/lock/' + K.f + '?' + bust() + '" onerror="this.parentNode.classList.add(\'none\')"><span>아직 그림이 없어요</span></div>' +
+      '<p class="lk-i">' + e(info) + '</p>' +
+      (m && m[cur === "quiet" ? "quiet" : "full"] ? '<p class="lk-i">그림 글: ' + e(m[cur === "quiet" ? "quiet" : "full"].join(" / ")) + '</p>' : "") +
+      '<div class="lk-u"><code>' + e(url) + '</code><button type="button" class="lk-cp">📋 주소 복사</button></div>' +
+      steps() +
+      '<p class="lk-n">· 그림 안 「만듦」 시각이 오래됐으면 앱에서 확인하세요(자료를 못 받은 날은 「⚠️ 어제 판정 · 앱 열어 확인」으로 바뀜)<br>· 고객 앞에서 폰을 자주 켜면 <b>가린 판</b>(바뀐 곳 수만)을 쓰세요<br>· 배경화면 설정 동작은 iOS 16 이상 · 참고용, 매수·매도 권유 아님</p>';
+  }
+  function open(){
+    try { if (window.navPush) navPush({t: "go", key: window.cur, id: window.curDate}); } catch(x) {}
+    if (window.closeSheet) closeSheet();
+    var old = D.getElementById("uiset"); if (old) old.remove();
+    var sh = D.createElement("div"); sh.id = "sheet";
+    sh.innerHTML = '<div class="sh-top"><button aria-label="닫기" class="sh-x" onclick="goBack()">✕</button><b>🔒 잠금 화면에 오늘의 주문서</b></div><div class="sh-body"><div class="lk-root no-clp"></div></div>';
+    D.body.appendChild(sh); D.body.classList.add("sheet-open"); try { updBack(); } catch(x) {}
+    render(sh);
+    meta().then(function(m){ META = m; if (sh.isConnected) render(sh); });
+    sh.addEventListener("click", function(ev){
+      var s = ev.target.closest("[data-lk]"); if (s){ cur = s.getAttribute("data-lk"); render(sh); return; }
+      var c = ev.target.closest(".lk-cp"); if (!c) return;
+      var u = RAW + KIND[cur].f, done = function(){ c.textContent = "✓ 복사됨"; setTimeout(function(){ c.textContent = "📋 주소 복사"; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function(){ window.prompt("주소를 길게 눌러 복사하세요", u); });
+      else window.prompt("주소를 길게 눌러 복사하세요", u);
+    });
+  }
+  window.__lockOpen = open;
+  /* ⚙️ 보기 설정 창(up10.js #uiset)이 생길 때마다 아래 단추 줄에 하나 붙임 */
+  function deco(){
+    var g = D.querySelector("#uiset .us-go"); if (!g || g.querySelector(".lk-btn")) return;
+    var b = D.createElement("button"); b.type = "button"; b.className = "lk-btn"; b.textContent = "🔒 잠금 화면";
+    b.onclick = function(ev){ ev.stopPropagation(); open(); };
+    g.insertBefore(b, g.firstChild);
+  }
+  new MutationObserver(function(ms){ for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length){ deco(); return; } }).observe(D.body || D.documentElement, {childList: true});
+  var st = D.createElement("style");
+  st.textContent =
+    ".lk-root{padding:4px 2px 24px;font-size:14px;line-height:1.55;color:var(--text)}" +
+    ".lk-lead{margin:0 0 12px}" +
+    ".lk-seg{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.lk-seg button{flex:1 1 auto;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:7px 10px;font-size:13px;cursor:pointer}" +
+    ".lk-seg button.on{background:var(--text);color:var(--bg,#0b0f17);font-weight:700}" +
+    ".lk-pv{position:relative;width:62%;max-width:240px;margin:4px auto 8px;aspect-ratio:1179/2556;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#06080d}" +
+    ".lk-pv.band{background:linear-gradient(160deg,#7a8fa6,#c9b59a 55%,#6d7f6a)}" +
+    ".lk-pv img{width:100%;height:100%;object-fit:cover;display:block}.lk-pv span{display:none}" +
+    ".lk-pv.none img{display:none}.lk-pv.none span{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;color:#9aa3b6;font-size:13px}" +
+    ".lk-i{margin:2px 0;font-size:12.5px;color:var(--sub,#9aa3b6);text-align:center}" +
+    ".lk-u{display:flex;gap:6px;align-items:center;margin:12px 0 4px}.lk-u code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}" +
+    ".lk-u button,.lk-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 10px;font-size:13px;white-space:nowrap;cursor:pointer}" +
+    ".lk-st{margin:12px 0 8px;padding-left:20px}.lk-st li{margin:0 0 8px}" +
+    ".lk-n{margin:8px 0 0;font-size:12.5px;color:var(--sub,#9aa3b6)}";
+  (D.head || D.documentElement).appendChild(st);
+})();
+;
+__bk(103);
+/* ======== ux1223.js ======== */
+/* ⚡🔍 12/23 A12/23-1 「누르는 순간 찾아짐」 — 사용자 「네 추천대로 진행」
+   전: 🔍 를 열 때마다 opdata/idx.json(2만7천 종목 · 3MB · 압축 0.8MB)을 새로 받아 2만7천 줄을 모두 다듬어야(norm) 결과가 나옴
+       → 폰 흉내(CPU 4배 느림)에서 받기 빼고도 약 1.1초 + 휴대폰 망에서 0.8MB · 앱을 다시 켜면 처음부터.
+   후: ① 한 번 다듬은 목록을 이 폰 저장소(IndexedDB · opidx1223)에 날짜와 함께 넣어 둠 → 다음부터는 받지도 다듬지도 않고 바로 꺼냄
+       ② 첫 화면이 다 뜬 뒤 쉬는 틈(약 6초 뒤)에 미리 꺼내 둠 → 🔍 를 누르는 순간 이미 준비됨
+       ③ 저장한 지 20시간이 넘으면: 일단 저장본으로 바로 쓰고, 뒤에서 새 목록을 받아 조금씩(멈춤 없이) 다듬은 뒤 바꿔 끼움(신규 상장·이름 바뀜 대비)
+       ④ 저장소가 없거나 막히면(사생활 모드·사파리가 지움) 예전과 똑같이 받아서 씀
+   검색 점수·결과는 예전과 같음(같은 다듬기 · 같은 opSearch).
+   끄기: 콘솔 localStorage.setItem("opidx_off","1") (그 폰만) · 완전히: index.html 📦list 에서 ux1223.js 줄 빼고 python3 tools/bundle.py */
+(function(){
+  if (typeof window.opLoadIdx !== "function" || typeof norm !== "function") return;
+  try { if (localStorage.getItem("opidx_off") === "1") return; } catch(z) {}
+  var DBN = "opidx1223", STN = "k", KEY = "idx", FMT = 1, TTL = 20 * 3600e3;
+  var orig = window.opLoadIdx, P = null, refreshing = false;
+  function idb(){
+    return new Promise(function(ok, no){
+      try {
+        var q = indexedDB.open(DBN, 1);
+        q.onupgradeneeded = function(){ try { q.result.createObjectStore(STN); } catch(z) {} };
+        q.onsuccess = function(){ ok(q.result); };
+        q.onerror = q.onblocked = function(){ no(q.error || new Error("idb")); };
+      } catch(e) { no(e); }
+    });
+  }
+  function get(){ return idb().then(function(db){ return new Promise(function(ok, no){
+    try { var t = db.transaction(STN, "readonly"), r = t.objectStore(STN).get(KEY);
+      r.onsuccess = function(){ ok(r.result || null); db.close(); }; r.onerror = function(){ no(r.error); db.close(); }; } catch(e) { no(e); } }); }); }
+  function put(v){ return idb().then(function(db){ return new Promise(function(ok){
+    try { var t = db.transaction(STN, "readwrite"); t.objectStore(STN).put(v, KEY);
+      t.oncomplete = function(){ ok(true); db.close(); }; t.onerror = t.onabort = function(){ ok(false); db.close(); }; } catch(e) { ok(false); } }); }).catch(function(){ return false; }); }
+  // 예전 opLoadIdx 와 같은 다듬기 (index.html 「function opLoadIdx」 와 똑같이 맞출 것)
+  function proc(r){ return {sym:r[0], name:r[1], mkt:r[2], built:r[4], etf:r[5] === "E", tier:r[6] || 0, key:norm(r[0] + " " + r[1] + " " + r[3]), n1:norm(r[1]), s1:norm(r[0]), alts:r[3].split(" ").map(norm),
+    altRaw: r[3].split(" ").filter(function(w){ return /[가-힣]{2,}/.test(w); })}; }
+  var SEP = "\u0001";
+  function pack(L){ return JSON.stringify(L.map(function(r){ return [r.sym, r.name, r.mkt, r.built, r.etf ? 1 : 0, r.tier, r.key, r.n1, r.s1, r.alts.join(SEP), r.altRaw.join(SEP)]; })); }
+  function unpack(s){ return JSON.parse(s).map(function(a){ return {sym:a[0], name:a[1], mkt:a[2], built:a[3], etf:!!a[4], tier:a[5], key:a[6], n1:a[7], s1:a[8],
+    alts: a[9] ? a[9].split(SEP) : [""], altRaw: a[10] ? a[10].split(SEP) : []}; }); }
+  function save(L){ var s; try { s = pack(L); } catch(e) { return; } put({f: FMT, t: Date.now(), n: L.length, s: s}); }
+  function swap(L){ OPIDX = L; try { PHON = null; OP_CHO = null; } catch(z) {} window.__opidxAt = Date.now(); }
+  // 멈춤 없이 조금씩 다듬기 (뒤에서 새로 받을 때만)
+  function procSlow(x){ return new Promise(function(ok){ var out = new Array(x.length), i = 0;
+    (function step(){ var end = Math.min(x.length, i + 1500); for (; i < end; i++) out[i] = proc(x[i]); if (i < x.length) setTimeout(step, 16); else ok(out); })(); }); }
+  function refresh(){
+    if (refreshing) return; refreshing = true;
+    getJSON(OPD + "idx.json", {ttl: 0}).then(function(x){ if (!Array.isArray(x) || x.length < 1000) throw 0; return procSlow(x); })
+      .then(function(L){ swap(L); window.__opidxSrc = "새로 받음(뒤에서)"; save(L); })
+      .catch(function(){}).then(function(){ refreshing = false; });
+  }
+  window.opLoadIdx = function(){
+    if (OPIDX) return Promise.resolve(OPIDX);
+    if (P) return P;
+    var t0 = performance.now();
+    P = get().catch(function(){ return null; }).then(function(rec){
+      if (!OPIDX && rec && rec.f === FMT && rec.s && rec.n > 1000){
+        try { swap(unpack(rec.s)); window.__opidxSrc = "폰 저장본 " + new Date(rec.t).toLocaleString("ko-KR"); } catch(e) { OPIDX = null; }
+        if (OPIDX){ window.__opidxMs = Math.round(performance.now() - t0);
+          if (Date.now() - rec.t > TTL) setTimeout(refresh, 8000);
+          return OPIDX; }
+      }
+      if (OPIDX) return OPIDX;
+      return orig().then(function(L){ window.__opidxSrc = "새로 받음"; window.__opidxMs = Math.round(performance.now() - t0); window.__opidxAt = Date.now();
+        setTimeout(function(){ save(L); }, 1500); return L; });
+    });
+    P.then(null, function(){ P = null; });   // 실패하면 다음에 다시
+    return P;
+  };
+  // 첫 화면이 다 뜬 뒤 쉬는 틈에 미리 — 🔍 누르는 순간 준비돼 있게
+  function warm(){
+    try { var c = navigator.connection; if (c && c.saveData) return; } catch(z) {}
+    var go = function(){ if (!OPIDX) window.opLoadIdx().catch(function(){}); };
+    if (window.requestIdleCallback) requestIdleCallback(go, {timeout: 4000}); else go();
+  }
+  if (document.readyState === "complete") setTimeout(warm, 6000);
+  else window.addEventListener("load", function(){ setTimeout(warm, 6000); });
+})();
+;
+__bk(104);
 /* ======== ux1225.js ======== */
 /* 📈 12/25 A12/25-1 「종목을 열자마자 손가락으로 훑는 1년 차트 — 배경에 '그 시장 지수가 50일선 위/아래였던 때' 띠」 (사용자 12/25 「네 추천대로 진행」)
    종목리포트 맨 위 🚥 규칙 줄(ux1221) 바로 아래에 어두운 1년 차트 한 장:
