@@ -1,6 +1,6 @@
 /* 📦 app.b09.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 9/10 (pick.js … ux1218.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js"],[4, 186, 243, 457, 1741, 1930, 2079, 2288, 2445]);
+__bs(9,93,["pick.js", "weekdir.js", "ux1207.js", "pb1207.js", "ux1210.js", "ux1211.js", "ux1216.js", "ux1216b.js", "ux1218.js"],[4, 186, 243, 457, 1754, 1943, 2092, 2301, 2458]);
 /* ======== pick.js ======== */
 /* CH Investing — 👀 오늘 눈여겨볼 종목 (12/2 사용자 「오늘 칸에 주목할만한 종목칸 · 컵 완성 후 돌파 · 낙폭 과대인데 실적 되고 밑에서 거래량 터진 종목」→「세 개 다 진행」)
    ① ☕ 컵 돌파: 컵 스캐너 + 눈 검사를 통과하고 최근 돌파한 종목(archive/cup 최신 cards.json — ath + top 중 돌파 10일 안 · 기준가 −3~+8%)
@@ -759,7 +759,7 @@ __bk(95);
   D.addEventListener("click", function(ev){ var g = ev.target && ev.target.closest && ev.target.closest("[data-p7go]"); if (!g) return; ev.preventDefault(); ev.stopPropagation();
     var d = D.querySelector('details.pb-sx[data-sx="' + g.getAttribute("data-p7go") + '"]'); if (!d) return; d.open = true; SXO[d.getAttribute("data-sx")] = 1;
     setTimeout(function(){ try { var y = d.getBoundingClientRect().top + window.scrollY - 76; window.scrollTo({top: y, behavior: "smooth"}); } catch(x) {} }, 60); }, true);
-  D.addEventListener("toggle", function(ev){ var t = ev.target; if (t && t.classList && (t.classList.contains("pb-sx") || t.classList.contains("pb-bc"))){ var k = t.getAttribute("data-sx"); if (t.open) SXO[k] = 1; else delete SXO[k]; } else if (t && t.classList && t.classList.contains("p7-fp")){ var ps = t.closest && t.closest(".pb-sx"), pk = ps && "fp:" + ps.getAttribute("data-sx"); if (pk){ if (t.open) SXO[pk] = 1; else delete SXO[pk]; } } }, true);   /* 🎨 1/1 「🔍 정확한 조건 보기」 연 것도 다시 그릴 때 유지 */
+  D.addEventListener("toggle", function(ev){ var t = ev.target; if (t && t.classList && (t.classList.contains("pb-sx") || t.classList.contains("pb-bc"))){ var k = t.getAttribute("data-sx"); if (t.open) SXO[k] = 1; else delete SXO[k]; } else if (t && t.classList && t.classList.contains("p7-mo")){ var mk2 = t.getAttribute("data-sx"); if (t.open) SXO[mk2] = 1; else delete SXO[mk2]; } else if (t && t.classList && t.classList.contains("p7-fp")){ var ps = t.closest && t.closest(".pb-sx"), pk = ps && "fp:" + ps.getAttribute("data-sx"); if (pk){ if (t.open) SXO[pk] = 1; else delete SXO[pk]; } } }, true);   /* 🎨 1/1 「🔍 정확한 조건 보기」 연 것도 다시 그릴 때 유지 */
   var CIX = {US: "sp500", JP: "nikkei", CN: "shanghai", HK: "hsi"}, FTXT = "";
   function cupX(perf){   // 컵 신호 20일 뒤 등락 − 같은 20거래일 지수 등락 (시장별) · 지수 종가는 pb_today hist
     var out = {}; try { var S = perf.signals || [], HH = PB && PB.hist; if (!HH) return out;
@@ -926,6 +926,16 @@ __bk(95);
     return (title ? p7tt(title) : "") + '<p class="p7-wn n' + L.length + '">' + L.map(function(x){ return '<span class="' + (x.c || "") + '"><small>' + x.l + '</small><b>' + x.v + '</b>' + (x.s ? '<small class="s">' + x.s + '</small>' : '') + '</span>'; }).join("") + '</p>'; }
   function p7nw(ic, t){ return t ? '<p class="p7-nw"><i aria-hidden="true">' + ic + '</i><span>' + t + '</span></p>' : ""; }
   function p7fp(h){ return h ? '<details class="p7-fp"><summary>🔍 정확한 조건·검증 숫자 보기 <i aria-hidden="true">▾</i></summary><div>' + h + '</div></details>' : ""; }
+  /* 🧺 1/1 사용자 「여기서 강한 종목 묶음을 알려줘야지」 — 오늘 이 묶음에 드는 종목(p70_state.json k2 · 매일 · 확률 계산과 같은 식) · where = 칸마다 다른 열림 기억 열쇠 */
+  function p7k2(k, where){ try { var S = P7S && P7S.mk && P7S.mk[k], K = S && S.k2; if (!K || !K.l) return "";
+      var us = k === "us", lk = 0, m = /^\d{4}-(\d\d)-(\d\d)/.exec(S.asof || ""), day = m ? (+m[1]) + "/" + (+m[2]) : "",
+          chip = function(x){ var code = String(x[0]), nm = x[1] || code.replace(/\.(KS|KQ|SS|SZ|HK|T)$/, ""), lock = /^(688\d{3}\.SS|30[01]\d{3}\.SZ)$/.test(code); if (lock) lk++;
+            return '<span>' + (lock ? "🔒 " : "") + '<b>' + e(nm) + '</b>' + (us && x[1] ? '<i>' + e(code) + '</i>' : '') + (x[2] != null ? '<em class="' + cl(x[2]) + '">' + sg(x[2], 0) + '</em>' : '') + '</span>'; },
+          head = K.l.slice(0, 12).map(chip).join(""), rest = K.l.slice(12), key = "k2:" + where + k,
+          more = rest.length ? '<details class="p7-mo" data-sx="' + key + '"' + (SXO[key] ? " open" : "") + '><summary>＋' + (K.n - 12) + '개 더 보기 <i aria-hidden="true">▾</i></summary><p class="p7-k2">' + rest.map(chip).join("") + (K.n > K.l.length ? '<span>… 그 밖에 ' + (K.n - K.l.length) + '개</span>' : '') + '</p></details>' : "";
+      return '<div class="p7-kb"><p class="p7-t">📋 오늘 이 묶음에 드는 종목 <b>' + K.n + '개</b> <small>살펴본 ' + K.of + '개 중' + (day ? " · " + day + " 종가" : "") + '</small></p>' +
+        (K.n ? '<p class="p7-k2">' + head + '</p>' + more + '<p class="p7-ks">오른쪽 숫자 = 최근 석 달 등락 · 많이 오른 순 · 조건: 오르는 흐름(주가 &gt; 50일 평균 &gt; 200일 평균) + 1년 최고가에서 10% 안' + (lk ? ' · 🔒 = 과창판·창업판(한국 개인은 직접 못 사요)' : '') + ' · 확률은 한두 개가 아니라 <b>전부 조금씩</b> 담았을 때 숫자예요 · 매수 추천 아님</p>'
+             : '<p class="p7-ks">지금은 조건(오르는 흐름 + 1년 최고가 근처)에 맞는 종목이 없어요. 시장이 살아나면 여기에 채워져요.</p>') + '</div>'; } catch(z) { return ""; } }
   function p7wrap(a){ return '<div class="pb-fr p7">' + a.filter(Boolean).join("") + '</div>'; }
   var P7W = {m2: ["☀️", "맑음 — 지수가 평균선 둘 다 위", "평균선 둘 다 위"], m1: ["🌤", "갬 — 긴 평균선(200일) 위", "긴 평균선 위"], m4: ["🌥", "흐림 — 긴 평균선 아래 · 짧은 선 위", "긴 평균선 아래"], m5: ["🌧", "비 — 지수가 평균선 둘 다 아래", "평균선 둘 다 아래"]};
   var P7C = {kr: ["kr"], us: ["us"], cn: ["cn", "hk", "cnt"], jp: ["jp"]};
@@ -996,6 +1006,7 @@ __bk(95);
                 p7wh('신고가 근처의 강한 종목을 <b>한 종목이 아니라 전부 조금씩</b> 사서 6개월 들었을 때 이익이었던 비율이에요. ' + ix + ' 지수의 「날씨」에 따라 달라져요.'),
                 p7tt("🌦 지수 날씨별 — 6개월 뒤 이익이었던 비율"),
                 p7bar(["m2", "m1", "m4", "m5"].map(function(m){ var x = G.st[m] && G.st[m].k2, w = P7W[m]; return x ? {l: w[0] + " " + w[1], s: few(x).replace(" · ", ""), v: x.d, now: m === cur, me: m === cur} : null; }), "", "", 1),
+                p7k2(k, "g"),
                 p7tt("🪜 한 종목보다 묶음이 훨씬 유리했어요"),
                 p7bar([{l: "종목 하나만", v: G.one}, {l: "아무 종목 묶음", v: b0.d}, {l: "강한 종목 묶음", s: "지금 날씨", v: c2.d, me: 1}], "한 종목 → 묶음으로만 바꿔도 " + G.one + "% → " + b0.d + "%", "g"),
                 z6 && z0 ? p7nw("🚀", "시장이 확 살아난 신호가 <b>최근 6개월 안(" + md(zl) + ")</b>에 있었어요 — 그런 때는 아무 종목 묶음도 " + z0.d + "%") : "",
@@ -1095,7 +1106,7 @@ __bk(95);
               txt = '✗ <b>' + LN7[u] + '</b> — 70%가 되는 방법 없음 · 끝까지 들기 최고 ' + c.up + '%(' + HN7[c.H] + (c.state === "m2" ? " · 지수 위" : "") + ')' +
                 (t && t.hold_avg != null ? ' · ' + (t.rule === "tgt20" ? "+20%" : "+10%") + ' 목표에 팔면 ' + t.up + '%로 보이지만 평균 수익이 ' + sg(t.avg) + '(끝까지 ' + sg(t.hold_avg) + ')로 줄어요 — 작은 이익을 자주, 큰 손실을 가끔 맞는 「겉보기」 확률' : ''); }
             body += '<div class="p7-pl ' + (r.ok ? "ok" : "no") + '"><p class="h"><b>' + (r.ok ? "✅ " : "✗ ") + LN7[u] + '</b>' + head + '</p>' +
-              (r.tab && r.tab.length ? '<p class="tl">' + r.tab.map(function(x){ return '<span class="' + (x.ok ? "ok" : "") + '"><small>' + HN7[x.H] + '</small><b>' + x.up + '%</b></span>'; }).join("") + '</p>' : '') + '<p class="s">' + sub + '</p></div>';
+              (r.tab && r.tab.length ? '<p class="tl">' + r.tab.map(function(x){ return '<span class="' + (x.ok ? "ok" : "") + '"><small>' + HN7[x.H] + '</small><b>' + x.up + '%</b></span>'; }).join("") + '</p>' : '') + '<p class="s">' + sub + '</p>' + (u === "k2" ? p7k2(k, "p") : "") + '</div>';
             fine += '<p>' + txt + '</p>'; });
           if (tot){ sm.unshift("🗺 " + okN + "/" + tot); ov.unshift(["p7p" + k, "🗺", "70% 되는 방법", okN + "/" + tot, okN ? "ok" : "bad"]); rk.unshift(sx("p7p" + k, ln("🗺 " + pre + "70%가 되는 방법 — 시장·업종·종목", "", p7vs(okN ? "ok" : "bad", hd.join(" · ")), okN + "/" + tot, ""),
             p7wrap([okN === tot ? p7vd("ok", tot + "가지 모두 70%가 되는 길이 있어요", "비결은 「무엇을」이 아니라 「얼마나 오래」였어요")
@@ -1706,6 +1717,8 @@ __bk(95);
     ".p7-ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-bottom:2px}.pb-sxb>.p7-ov{margin-bottom:8px}.p7-ov>button{appearance:none;-webkit-appearance:none;border:0;font:inherit;color:inherit;cursor:pointer;text-align:left;background:var(--panel2);border-radius:13px;padding:9px 9px 8px;min-width:0;display:grid;gap:1px;min-height:44px}.pb-sxb>.p7-ov>button{background:var(--panel)}" +
     ".p7-ov>button>i{font-style:normal;font-size:18px;line-height:1.1}.p7-ov>button>small{font-size:13px;font-weight:800;color:var(--sub);line-height:1.25;word-break:keep-all;min-height:2.5em}.p7-ov>button>b{font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.2}.p7-ov>button>u{text-decoration:none;font-size:13px;font-weight:800;color:var(--sub);white-space:nowrap}" +
     ".p7-ov>button.ok{box-shadow:inset 0 3px 0 #2f9e44}.p7-ov>button.ok>b{color:color-mix(in srgb,#2f9e44 78%,var(--text))}.p7-ov>button.so{box-shadow:inset 0 3px 0 #f0a020}.p7-ov>button.bad{box-shadow:inset 0 3px 0 var(--down,#1971c2)}.p7-ov>button.bad>b{color:var(--down,#1971c2)}.p7-ov>button.few{box-shadow:inset 0 3px 0 var(--line)}.p7-ov>button.few>b{color:var(--sub)}.p7-ov>button:active{transform:scale(.97)}" +
+    ".p7-kb{display:grid;gap:7px;min-width:0}.p7-kb .p7-t b{color:var(--text);font-size:15px}.p7-kb .p7-t small{font-size:13px;font-weight:700;margin-left:3px}.p7-k2{display:flex;flex-wrap:wrap;gap:5px;margin:0}.p7-k2>span{display:inline-flex;align-items:baseline;gap:5px;max-width:100%;background:var(--panel);border-radius:10px;padding:5px 9px;font-size:13.5px;line-height:1.3}.p7-pl .p7-k2>span{background:var(--panel2)}.p7-k2>span>b{font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p7-k2>span>i{font-style:normal;font-size:13px;color:var(--sub);font-weight:700;flex:none;white-space:nowrap}.p7-k2>span>em{font-style:normal;font-weight:900;font-size:13px;white-space:nowrap}.p7-k2 em.up{color:var(--up,#e03131)}.p7-k2 em.dn{color:var(--down,#1971c2)}" +
+    ".p7-ks{font-size:13px;color:var(--sub);line-height:1.5;margin:0;word-break:keep-all}.p7-ks b{color:var(--text)}.p7-mo>summary{list-style:none;cursor:pointer;font-size:13.5px;font-weight:800;color:var(--sub);min-height:40px;display:flex;align-items:center;gap:5px}.p7-mo>summary::-webkit-details-marker{display:none}.p7-mo>summary>i{font-style:normal;font-size:11px}.p7-mo[open]>summary>i{transform:rotate(180deg)}" +
     ".p7-fp{font-size:13px;color:var(--sub);line-height:1.5}.p7-fp>summary{list-style:none;cursor:pointer;font-weight:800;min-height:40px;display:flex;align-items:center;gap:5px;border-top:1px dashed var(--line);margin-top:2px}.p7-fp>summary::-webkit-details-marker{display:none}.p7-fp>summary>i{font-style:normal;font-size:11px;margin-left:auto}.p7-fp[open]>summary>i{transform:rotate(180deg)}.p7-fp>div{display:grid;gap:6px;padding-bottom:4px}.p7-fp .pb-fc{margin-top:0!important}.p7-fp .pb-fc span{font-size:13px;white-space:normal}" +
     ".pb-sx .sx-n small{display:flex!important;flex-wrap:wrap;gap:0 11px;overflow:hidden}.pb-sx .sx-n small .sm.dv{position:relative}.pb-sx .sx-n small .sm.dv::before{content:\"·\";position:absolute;left:-8px}" +
     ".pb-bc{margin:2px 0 10px;border:1px solid var(--line);border-left:3px solid #7c3aed;border-radius:12px;background:var(--panel2)}.pb-bc>summary{display:flex;align-items:center;gap:8px;padding:9px 11px;cursor:pointer;list-style:none;min-height:44px}.pb-bc>summary::-webkit-details-marker{display:none}.pb-bc .bc-t{flex:1 1 auto;min-width:0}.pb-bc .bc-t em{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:#7c3aed}.pb-bc .bc-t b{display:block;margin-top:1px;font-size:14.5px;font-weight:900;line-height:1.35;word-break:keep-all}.pb-bc>summary>i{flex:0 0 auto;font-style:normal;color:var(--sub);font-size:12px}.pb-bc[open]>summary>i{transform:rotate(180deg)}" +
