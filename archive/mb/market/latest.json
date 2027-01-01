@@ -1,5 +1,5 @@
 {
- "fetched_kst": "2027-01-01 23:30",
+ "fetched_kst": "2027-01-02 00:30",
  "items": {
   "sp500": {
    "value": 7265.61,
@@ -36,13 +36,13 @@
   },
   "vix": {
    "value": 17.69,
-   "prev": 16.82,
-   "change": 0.87,
-   "change_pct": 5.17,
-   "asof_utc": "2026-12-31T08:00:00+00:00",
-   "asof_kst": "12/31 17:00",
-   "market_state": null,
-   "src": "Yahoo Finance ^VIX",
+   "prev": 17.69,
+   "change": 0.0,
+   "change_pct": 0.0,
+   "asof_utc": "2026-12-31",
+   "asof_kst": "12/31/26 EST",
+   "market_state": "REG_MKT",
+   "src": "CNBC .VIX",
    "name": "VIX"
   },
   "us10y": {
@@ -50,10 +50,10 @@
    "prev": 5.056,
    "change": 0.144,
    "change_pct": 2.85,
-   "asof_utc": "2026-12-31T13:20:00+00:00",
-   "asof_kst": "12/31 22:20",
-   "market_state": null,
-   "src": "Yahoo Finance ^TNX",
+   "asof_utc": "2026-12-31T14:30:00.000-0500",
+   "asof_kst": "2:30 PM EST",
+   "market_state": "REG_MKT",
+   "src": "CNBC US10Y",
    "name": "미 10년 금리"
   },
   "us30y": {
@@ -253,6 +253,8 @@
   "yahoo ^GSPC": "HTTP Error 429: Too Many Requests",
   "yahoo ^IXIC": "HTTP Error 429: Too Many Requests",
   "yahoo ^DJI": "HTTP Error 429: Too Many Requests",
+  "yahoo ^VIX": "HTTP Error 429: Too Many Requests",
+  "yahoo ^TNX": "HTTP Error 429: Too Many Requests",
   "yahoo ^TYX": "HTTP Error 429: Too Many Requests",
   "yahoo 2YY=F": "HTTP Error 429: Too Many Requests",
   "yahoo KRW=X": "HTTP Error 429: Too Many Requests",
