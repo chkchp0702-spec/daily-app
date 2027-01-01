@@ -1,6 +1,6 @@
 /* 📦 app.b10.js — tools/bundle.py 가 index.html 의 📦list 목록 순서대로 합친 조각 10/10 (ux1221.js … trim1228.js). 직접 고치지 말 것(원본 .js 를 고치고 다시 합침). */
 if(typeof __bs!=="function"){window.__bs=window.__bk=window.__be=function(){};}
-__bs(10,102,["ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js", "ux1231.js", "split.js", "mkt1224.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js", "pro1226.js", "pro1227.js", "wow1227.js", "trim1228.js"],[4, 117, 202, 280, 447, 604, 719, 1108, 1156, 1375, 1432, 1476, 1500, 1637, 1752, 2313]);
+__bs(10,102,["ux1221.js", "ux1221b.js", "ux1223.js", "ux1225.js", "ux1231.js", "split.js", "mkt1224.js", "stab.js", "tm.js", "selfcheck.js", "harvest.js", "shelter.js", "pro1226.js", "pro1227.js", "wow1227.js", "trim1228.js"],[4, 117, 202, 280, 447, 604, 719, 1151, 1199, 1418, 1475, 1519, 1543, 1680, 1795, 2356]);
 /* ======== ux1221.js ======== */
 /* 🚥 12/21 A12/21-1 「종목리포트 첫 줄 = 홈 깔때기의 결론 한 문장」 (사용자 12/21 「ㅇㅇ 네 뜻대로 진행」)
    종목리포트 맨 위 「지금은 관망·주목·진입 후보」 줄(plus3.js verdictCard .vd — 국면·52주·목표가 점수)을 **바꿔 끼움**(줄 추가 없음).
@@ -940,23 +940,54 @@ __bk(107);
       '<circle cx="' + X(n - 1) + '" cy="' + Y(c[n - 1]) + '" r="3.5" fill="' + col + '"/></svg>' +
       '<span class="mk-cl"><i style="background:' + col + '"></i>종가 <i style="background:#f2a93b"></i>50일 평균' + (useL ? ' <i class="dash"></i>' + (g.share >= 100 ? "줄이는 선 " : "다시 사는 선 ") + n0(L) : '') + '<small>' + md(H.d && H.d[0]) + ' ~ ' + md(H.last) + '</small></span></div>';
   }
+  /* 🎨 1/1 사용자 「모든 시장 · 쉽게 · 우와~~~ 소리 · 중학생도 이해하기 쉽게」 — 📄 시장 한 장(13곳 공통)을 글줄 대신 그림으로 (숫자·판정은 say.js __ezE.grid 그대로 · 새 계산 없음)
+     ① 한마디 판정 + 배터리(주식 몫) ② 🏁 선까지 거리 길 ③ 1년 그림 ④ 🔦 바닥인가요? 4칸 계단 ⑤ 🎲 10번 중 몇 번(점) + 100만원 상자 ⑥ 🥊 맞대결 ⑦ 이번 주 ⑧ 센 업종·종목 */
+  function w7(p){ var a = 100 + (+p || 0), t = Math.abs(a) >= 1000 ? a.toFixed(0) : a.toFixed(1); return t.replace(/\.0$/, "") + "만원"; }
   function sheetHtml(k){
     var g = G(k); if (!g) return "";
-    var N = NAT[k], T = TR && TR[N], w = weekOf(k), ed = edgeOf(g);
+    var N = NAT[k], T = TR && TR[N], w = weekOf(k), ed = edgeOf(g), sh = g.share, full = sh != null && sh >= 100, none = sh != null && sh <= 0;
     var h = '<div class="mk-sh-h"><div><b>' + e(g.name) + '</b><small>' + (NN[N] || "") + (g.day ? " · " + e(g.day) + " 종가" : "") + '</small></div><span class="' + cl(g.chg) + '">' + sg(g.chg) + '</span><button type="button" data-mk24x="1" aria-label="닫기">✕</button></div>';
-    h += '<div class="mk-sq"><span><small>규칙상 주식 몫</small><b>' + (g.share == null ? "–" : g.share + "%") + '</b></span><span><small>바닥 점검</small><b>' + (g.lv == null ? "–" : LVI[g.lv] + " " + LVT[g.lv]) + '</b></span><span><small>6개월 이익 확률</small><b>' + (g.up6 == null ? "–" : Math.round(g.up6) + "%") + '</b></span></div>';
+    /* ① 판정 + 배터리 */
+    if (sh != null){
+      var vk = full ? "ok" : none ? "rest" : "half", seg = Math.max(0, Math.min(4, Math.round(sh / 25))), bt = "";
+      for (var i = 0; i < 4; i++) bt += '<i class="' + (i < seg ? "on" : "") + '"></i>';
+      h += '<div class="m7-vd ' + vk + '"><div class="m7-bt" aria-hidden="true">' + bt + '</div><p><b>' + (full ? "지금은 주식을 다 담는 때예요" : none ? "지금은 쉬는 때예요" : "지금은 " + sh + "%만 담는 때예요") + '</b>' +
+        '<small>' + (full ? "지수가 기준선 위에 있어요 · 규칙상 주식 100%" : none ? "지수가 기준선 아래에 있어요 · 규칙상 주식 0%(전부 현금)" : "아직 기준선 아래예요 · 규칙상 주식 " + sh + "% · 나머지는 현금") + '</small></p></div>';
+    }
+    /* ② 선까지 거리 */
+    var up = !full && g.dist != null, dn = full && g.ddn != null && g.ddn >= 0, dv = up ? g.dist : dn ? g.ddn : null;
+    if (dv != null && g.line){
+      var pos = Math.max(6, Math.min(94, 94 - Math.min(dv, 20) / 20 * 84));   // 선에 가까울수록 오른쪽(깃발 쪽)
+      h += '<div class="m7-rd' + (ed ? " hot" : "") + (dn ? " dn" : "") + '"><p class="t">' + (dn ? "🛡 줄이는 선까지" : "🏁 다시 사는 선까지") + (ed ? ' <em>바로 앞</em>' : '') + '</p>' +
+        '<p class="big">' + (dv <= 0.05 ? (dn ? "선에 닿았어요" : "선을 넘었어요") : (dn ? '<b>' + dv.toFixed(1) + '%</b> 더 내리면 주식을 줄여요' : '<b>' + dv.toFixed(1) + '%</b> 더 오르면 ' + (g.nxt != null && g.nxt < 100 ? "더 사요" : "다시 사요"))) + '</p>' +
+        '<div class="rail" aria-hidden="true"><u style="width:' + pos.toFixed(0) + '%"></u><i class="me" style="left:' + pos.toFixed(0) + '%">' + (dn ? "🏃" : "🏃") + '</i><i class="fl">' + (dn ? "🛡" : "🏁") + '</i></div>' +
+        '<p class="ends"><span>지금</span><span>' + (dn ? "줄이는 선 " : "다시 사는 선 ") + '<b>' + n0(g.line) + '</b></span></p>' +
+        '<p class="s">' + e(g.when || "") + (g.hold && String(g.when || "").indexOf(g.hold) < 0 ? " · " + e(g.hold) : "") + (g.mdays && g.mdays.n ? " · 요즘 속도면 약 " + g.mdays.n + "거래일" + (g.mdays.d ? "(" + md(g.mdays.d) + "쯤)" : "") : "") + (g.us ? " · S&P500·나스닥100은 한 묶음 규칙(선은 S&P500 기준)" : "") + '</p></div>';
+    } else if (g.when) h += '<p class="mk-sl' + (ed ? " hot" : "") + '"><em>🔓 ' + (full ? "줄이는 때" : "다시 사는 때") + '</em>' + e(g.when) + (g.far ? '<small>' + e(g.far) + '</small>' : '') + '</p>';
     h += chart(g);
-    if (g.when) h += '<p class="mk-sl' + (ed ? " hot" : "") + '"><em>🔓 ' + (g.share >= 100 ? "줄이는 때" : "다시 사는 때") + '</em>' + e(g.when) + (g.far ? '<small>' + e(g.far) + (g.us ? " · S&P500·나스닥100 한 묶음 규칙(선은 S&P500 기준)" : "") + '</small>' : '') + '</p>';
-    if (g.up6 != null) h += '<p class="mk-sl"><em>🎲 과거 같은 판정이던 날</em>100만원 넣고 6개월 — 10번 중 ' + Math.round(g.up6 / 10) + '번 이익' + (g.r6 != null ? ' · 평균 ' + won(g.r6) : '') + (g.m6 != null ? ' · 도중 ' + won(g.m6) + '까지 견딤' : '') + (g.broke != null ? '<small>10번 중 ' + Math.round(g.broke / 10) + '번은 저점을 한 번 더 깼어요' + (g.pool ? " · 13곳 합친 숫자" : "") + '</small>' : '') + '</p>';
-    if (g.duel && g.duel.c){ var a = g.duel.c.now, b = g.duel.c.wait; h += '<p class="mk-sl"><em>🥊 지금 사기 vs 선 넘길 기다리기</em>바로 산 쪽 평균 ' + won(a.avg) + '(도중 ' + won(a.dip) + ') · 기다린 쪽 ' + won(b.avg) + '(도중 ' + won(b.dip) + ')<small>과거 이 자리에서 100만원 · 6개월</small></p>'; }
-    if (w) h += '<p class="mk-sl' + (w.on ? " good" : "") + '"><em>' + e(w.t) + '</em>' + e(w.s) + '</p>';
+    /* ④ 바닥인가요? */
+    if (g.lv != null){ var st = ""; for (var j = 0; j < 4; j++) st += '<span class="' + (j === g.lv ? "on" : j < g.lv ? "past" : "") + '"><i>' + LVI[j] + '</i>' + LVT[j] + '</span>';
+      h += '<div class="m7-bx"><p class="t">🔦 바닥인가요?</p><p class="m7-st">' + st + '</p></div>'; }
+    /* ⑤ 지금 같은 날에 샀다면 */
+    if (g.up6 != null){ var n10 = Math.round(g.up6 / 10), dots = "", gk = g.up6 >= 60 ? "g" : g.up6 < 50 ? "b" : "";
+      for (var q = 0; q < 10; q++) dots += '<i class="' + (q < n10 ? "" : "x") + '"></i>';
+      h += '<div class="m7-bx"><p class="t">🎲 과거에 지금 같은 날 100만원을 넣었다면 <small>6개월 뒤</small></p><p class="m7-dt" aria-hidden="true">' + dots + '</p>' +
+        '<p class="m7-dc"><b>10번 중 ' + n10 + '번</b> 이익이었어요 <em class="' + gk + '">' + (g.up6 >= 60 ? "꽤 괜찮은 자리" : g.up6 < 50 ? "반반보다 불리한 자리" : "동전 던지기와 비슷") + '</em></p>' +
+        '<p class="m7-wn">' + (g.r6 != null ? '<span class="' + cl(g.r6) + '"><small>6개월 뒤 보통</small><b>' + w7(g.r6) + '</b></span>' : '') + (g.m6 != null ? '<span class="dn"><small>도중 가장 힘들 때</small><b>' + w7(g.m6) + '</b></span>' : '') +
+        (g.broke != null ? '<span><small>저점을 또 깬 적</small><b>10번 중 ' + Math.round(g.broke / 10) + '번</b></span>' : '') + '</p>' +
+        ((g.n6 || g.pool) ? '<p class="s">' + (g.n6 ? "지난 " + (g.yrs ? g.yrs + "년 동안 " : "") + "같은 판정이던 " + Number(g.n6).toLocaleString() + "번을 모은 숫자" : "") + (g.pool ? (g.n6 ? " · " : "") + "13곳을 합친 숫자" : "") + '</p>' : '') + '</div>'; }
+    /* ⑥ 맞대결 */
+    if (g.duel && g.duel.c){ var a = g.duel.c.now, b = g.duel.c.wait, aw = a.avg >= b.avg;
+      h += '<div class="m7-bx"><p class="t">🥊 지금 바로 사기 vs 선 넘길 기다리기 <small>100만원 · 6개월</small></p><p class="m7-du"><span class="' + (aw ? "win" : "") + '"><small>' + (aw ? "👑 " : "") + '지금 바로 사기</small><b class="' + cl(a.avg) + '">' + w7(a.avg) + '</b><small>도중 ' + w7(a.dip) + '까지</small></span>' +
+        '<span class="' + (aw ? "" : "win") + '"><small>' + (aw ? "" : "👑 ") + '기다렸다 사기</small><b class="' + cl(b.avg) + '">' + w7(b.avg) + '</b><small>도중 ' + w7(b.dip) + '까지</small></span></p></div>'; }
+    if (w) h += '<p class="m7-nw' + (w.on ? " good" : "") + '"><b>' + e(w.t) + '</b>' + e(w.s) + '</p>';
     if (T){
       var us = N === "US", ld = (T.lead || []).slice(0, 3), sk = (T.stk || []).slice(0, 3);
       if (ld.length || sk.length){
         h += '<div class="mk-st"><div class="mk-hh"><b>' + (NN[N] || "") + ' 센 업종 · 센 종목</b><span>3개월 수익률</span></div>';
         if (ld.length) h += '<p>' + ld.map(function(s){ return '<span>' + (s.icon || "") + " " + e(s.name) + ' <b class="' + cl(s.m && s.m[1]) + '">' + sg(s.m && s.m[1], 0) + '</b></span>'; }).join("") + '</p>';
         if (sk.length) h += '<p>' + sk.map(function(s){ return '<span>' + e(s.n) + (us && s.s ? '<i>' + e(s.s) + '</i>' : '') + ' <b class="' + cl(s.r3) + '">' + sg(s.r3, 0) + '</b></span>'; }).join("") + '</p>';
-        h += '<span class="mk-nt">나라 기준(지수별 아님) · 추세가 이어지는 곳 · 매수 추천 아님' + (g.share != null && g.share <= 0 ? " · 이 시장은 규칙상 쉬는 중" : "") + '</span></div>';
+        h += '<span class="mk-nt">나라 기준(지수별 아님) · 추세가 이어지는 곳 · 매수 추천 아님' + (none ? " · 이 시장은 규칙상 쉬는 중" : "") + '</span></div>';
       }
     }
     h += '<div class="mk-sb"><button type="button" data-ezrace="' + (k === "nasdaq" ? "nasdaq" : k) + '" data-mk24x="1">판정 자세히 (예전 13곳 한 판) ›</button><button type="button" class="pri" data-mk24x="1">닫기</button></div>' +
@@ -1083,6 +1114,18 @@ __bk(107);
     ".mk-cv{border:1px solid var(--line);border-radius:14px;padding:8px 8px 6px;margin-bottom:10px}.mk-cv svg{display:block;width:100%;height:auto;color:var(--text)}.mk-cl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:11.5px;color:var(--sub);margin-top:4px}.mk-cl i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:3px;vertical-align:3px}.mk-cl i.dash{background:none;border-top:2px dashed var(--text);height:0}.mk-cl small{margin-left:auto;font-size:11px}" +
     ".mk-sl{margin:0;border-top:1px solid var(--line);padding:10px 0;font-size:14.5px;line-height:1.5;word-break:keep-all}.mk-sl em{display:block;font-style:normal;font-size:12px;font-weight:800;color:var(--sub);margin-bottom:1px}.mk-sl small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}.mk-sl.hot em{color:#c2620a}.mk-sl.good em{color:#178a4c}" +
     ".mk-st{border-top:1px solid var(--line);padding-top:10px}.mk-st .mk-hh{margin-bottom:6px}.mk-st .mk-hh>b{font-size:14.5px}.mk-st p{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px}.mk-st p span{background:var(--panel2);border-radius:10px;padding:5px 9px;font-size:13px;font-weight:700;white-space:nowrap}" +
+    ".m7-vd{display:flex;align-items:center;gap:13px;border-radius:16px;padding:13px 14px;margin-bottom:10px}.m7-vd p{margin:0;min-width:0}.m7-vd b{display:block;font-size:18px;font-weight:900;line-height:1.3;word-break:keep-all}.m7-vd small{display:block;font-size:13px;color:var(--sub);font-weight:700;line-height:1.4;margin-top:2px;word-break:keep-all}" +
+    ".m7-vd.ok{background:rgba(47,158,68,.14)}.m7-vd.ok b{color:color-mix(in srgb,#2f9e44 78%,var(--text))}.m7-vd.half{background:rgba(245,159,0,.15)}.m7-vd.half b{color:color-mix(in srgb,#e8890c 62%,var(--text))}.m7-vd.rest{background:rgba(57,135,229,.13)}.m7-vd.rest b{color:color-mix(in srgb,var(--down,#1971c2) 80%,var(--text))}" +
+    ".m7-bt{flex:none;display:flex;flex-direction:column-reverse;gap:3px;width:30px;padding:4px;border-radius:8px;box-shadow:inset 0 0 0 2.5px color-mix(in srgb,var(--sub) 70%,transparent);position:relative}.m7-bt::before{content:\"\";position:absolute;top:-5px;left:9px;width:12px;height:4px;border-radius:2px 2px 0 0;background:color-mix(in srgb,var(--sub) 70%,transparent)}.m7-bt i{display:block;height:8px;border-radius:2px;background:color-mix(in srgb,var(--sub) 18%,transparent)}.m7-vd.ok .m7-bt i.on{background:#2f9e44}.m7-vd.half .m7-bt i.on{background:#f0a020}" +
+    ".m7-rd,.m7-bx{background:var(--panel2);border-radius:16px;padding:12px 14px;margin-bottom:10px}.m7-rd p,.m7-bx p{margin:0}.m7-rd .t,.m7-bx .t{font-size:13px;font-weight:900;color:var(--sub);word-break:keep-all}.m7-bx .t small{font-weight:700;margin-left:4px;font-size:13px}.m7-rd .t em{font-style:normal;color:#fff;background:#e8590c;border-radius:6px;padding:1px 7px;margin-left:4px;font-size:13px}" +
+    ".m7-rd .big{font-size:16px;font-weight:800;margin-top:3px;word-break:keep-all;line-height:1.4}.m7-rd .big b{font-size:24px;font-weight:900;color:var(--up,#e03131);letter-spacing:-.02em}.m7-rd.dn .big b{color:var(--down,#1971c2)}.m7-rd.hot{box-shadow:inset 0 0 0 2px #e8590c}" +
+    ".m7-rd .rail{position:relative;height:12px;border-radius:999px;background:color-mix(in srgb,var(--sub) 20%,transparent);margin:26px 14px 6px 6px}.m7-rd .rail u{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--up,#e03131) 35%,transparent),var(--up,#e03131));text-decoration:none}.m7-rd.dn .rail u{background:linear-gradient(90deg,color-mix(in srgb,var(--down,#1971c2) 35%,transparent),var(--down,#1971c2))}" +
+    ".m7-rd .rail i{position:absolute;font-style:normal;font-size:20px;line-height:1;top:-23px}.m7-rd .rail i.me{transform:translateX(-50%) scaleX(-1)}.m7-rd .rail i.fl{right:-14px;top:-20px;font-size:22px}" +
+    ".m7-rd .ends{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--sub)}.m7-rd .ends b{color:var(--text);font-weight:900}.m7-rd .s,.m7-bx .s{font-size:13px;color:var(--sub);line-height:1.5;margin-top:6px;word-break:keep-all}" +
+    ".m7-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px!important}.m7-st span{border-radius:11px;padding:7px 2px;text-align:center;font-size:13px;font-weight:800;color:var(--sub);background:var(--panel);line-height:1.3;word-break:keep-all;opacity:.55}.m7-st span i{display:block;font-style:normal;font-size:17px;margin-bottom:2px}.m7-st span.on{opacity:1;color:var(--text);box-shadow:inset 0 0 0 2px var(--text);font-weight:900}.m7-st span.past{opacity:.8}" +
+    ".m7-dt{display:flex;gap:6px;margin-top:9px!important}.m7-dt i{flex:1 1 0;max-width:24px;aspect-ratio:1;border-radius:50%;background:var(--up,#e03131)}.m7-dt i.x{background:none;box-shadow:inset 0 0 0 2.5px color-mix(in srgb,var(--sub) 50%,transparent)}.m7-dc{font-size:14px;color:var(--sub);font-weight:700;margin-top:7px!important;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.m7-dc b{font-size:18px;font-weight:900;color:var(--text)}.m7-dc em{font-style:normal;font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--panel)}.m7-dc em.g{background:rgba(47,158,68,.15);color:color-mix(in srgb,#2f9e44 78%,var(--text))}.m7-dc em.b{background:rgba(57,135,229,.14);color:color-mix(in srgb,var(--down,#1971c2) 80%,var(--text))}" +
+    ".m7-wn,.m7-du{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px;margin-top:9px!important}.m7-wn span,.m7-du span{background:var(--panel);border-radius:12px;padding:8px 5px;text-align:center;min-width:0}.m7-wn small,.m7-du small{display:block;font-size:13px;font-weight:700;color:var(--sub);line-height:1.3;word-break:keep-all}.m7-wn b,.m7-du b{display:block;font-size:17px;font-weight:900;white-space:nowrap;letter-spacing:-.02em;margin:2px 0}.m7-wn .up b,.m7-du b.up{color:var(--up,#e03131)}.m7-wn .dn b,.m7-du b.dn{color:var(--down,#1971c2)}.m7-du span.win{box-shadow:inset 0 0 0 2px #f0a020}" +
+    ".m7-nw{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:var(--sub);font-weight:700;border-left:3px solid var(--line);padding:2px 0 2px 10px;word-break:keep-all}.m7-nw b{display:block;color:var(--text);font-weight:900;font-size:14.5px}.m7-nw.good{border-left-color:#2f9e44}.mk-shb .mk-cv{margin-bottom:10px}.mk-shb .mk-st{display:block;gap:0;font-size:inherit;color:inherit;margin-bottom:0}" +
     ".mk-sb{display:flex;gap:8px;margin-top:12px}.mk-sb button{flex:1;font:inherit;font-size:14px;font-weight:800;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:13px;padding:12px 8px;cursor:pointer;min-height:46px}.mk-sb button.pri{background:var(--text);color:var(--panel);border-color:var(--text);flex:0 0 34%}" +
     ".mk-in{display:block;font-size:12.5px;color:var(--sub);margin-bottom:10px}.mk-in input{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:16px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.mk-pv img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}" +
     /* 시장 칸에서 겹치는 예전 칸 숨김: 시각 줄·코스피/코스닥 두 칸·나머지 11곳 (지도가 대신) · 🇰🇷 가 아닐 땐 한국 「왜 올랐나」도 */
