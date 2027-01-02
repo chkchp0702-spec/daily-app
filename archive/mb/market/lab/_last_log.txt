@@ -1,5 +1,15 @@
-=== src/lab/k1211_shelter.py 2027-01-02 01:18:11 KST
-/tmp/tmp.udt9OPDFY9/r/src/lab/k1211_shelter.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  R = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "ok": False, "steps": []}
-{"at": "2027-01-02 01:18 UTC", "ok": true, "steps": [["clone", 0, "dating files:  97% (205/211)\nUpdating files:  98% (207/211)\nUpdating files:  99% (209/211)\nUpdating files: 100% (211/211)\nUpdating files: 100% (211/211), done.\n"], ["sparse", 0, ""]], "free_gb": 41.5, "sha": "175bf81", "files": 1934, "mb": 109.3, "ver": "20270101i"}
+=== src/lab/k0102_accshadow.py 2027-01-02 01:48:10 KST
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
+$WBA: possibly delisted; no timezone found
+$BK: possibly delisted; no price data found  (1d 2006-01-01 -> 2027-01-01)
+
+2 Failed downloads:
+['WBA']: possibly delisted; no timezone found
+['BK']: possibly delisted; no price data found  (1d 2006-01-01 -> 2027-01-01)
+/tmp/tmp.ELy5M3MJW6/r/src/lab/k0102_accshadow.py:151: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  dd = pd.concat({'up': up, 'usd': btc_raw, 'fx': krw.reindex(btc_raw.index, method='ffill')}, axis=1).dropna()
+CUR 앞 17.25 -19.8 | 뒤 21.33 -21.1 1.18 | h2 16.38 -21.1 최악 -17.5 배율 93.0
+ACC 앞 21.53 -17.0 | 뒤 31.48 -25.2 1.55 | h2 23.04 -25.2 최악 -19.9 배율 93.0
+P_CUR 앞 16.26 -17.4 | 뒤 19.97 -18.0 1.29 | h2 16.31 -18.0 최악 -9.9 배율 78.6
+P_ACC 앞 19.99 -14.8 | 뒤 28.42 -18.8 1.65 | h2 21.4 -18.8 최악 -11.5 배율 78.6
 === 끝 코드=0
