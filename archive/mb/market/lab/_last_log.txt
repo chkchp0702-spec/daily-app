@@ -1,20 +1,5 @@
-=== src/lab/k0101_lowvol.py 2027-01-01 14:48:11 KST
-CUR {'cagr': 13.88, 'mdd': -20.4, 'sharpe': 1.02, 'yrs': 10.0} F0 {'cagr': 13.88, 'mdd': -20.4, 'sharpe': 1.02, 'yrs': 10.0} 9
-DEF|spy|0.5|off {'cagr': 13.45, 'mdd': -19.9, 'sharpe': 1.007, 'yrs': 10.0} 294.0 9
-DEF|spy|1.0|off {'cagr': 13.02, 'mdd': -19.9, 'sharpe': 0.99, 'yrs': 10.0} 379.0 9
-DEF|eq|0.5|off {'cagr': 12.71, 'mdd': -20.5, 'sharpe': 0.974, 'yrs': 10.0} 379.0 9
-DEF|eq|1.0|off {'cagr': 11.5, 'mdd': -21.2, 'sharpe': 0.908, 'yrs': 10.0} 549.0 9
-SPLV|spy|0.5|off {'cagr': 13.37, 'mdd': -20.4, 'sharpe': 1.0, 'yrs': 10.0} 294.0 9
-SPLV|spy|1.0|off {'cagr': 12.86, 'mdd': -20.9, 'sharpe': 0.977, 'yrs': 10.0} 379.0 9
-SPLV|eq|0.5|off {'cagr': 12.55, 'mdd': -21.5, 'sharpe': 0.961, 'yrs': 10.0} 379.0 9
-SPLV|eq|1.0|off {'cagr': 11.2, 'mdd': -23.2, 'sharpe': 0.881, 'yrs': 10.0} 549.0 9
-USMV|spy|0.5|off {'cagr': 13.47, 'mdd': -20.1, 'sharpe': 1.004, 'yrs': 10.0} 294.0 9
-USMV|spy|1.0|off {'cagr': 13.07, 'mdd': -20.5, 'sharpe': 0.987, 'yrs': 10.0} 379.0 9
-USMV|eq|0.5|off {'cagr': 12.76, 'mdd': -21.0, 'sharpe': 0.972, 'yrs': 10.0} 379.0 9
-USMV|eq|1.0|off {'cagr': 11.62, 'mdd': -22.2, 'sharpe': 0.911, 'yrs': 10.0} 549.0 10
-DEF|spy|0.5|always {'cagr': 13.35, 'mdd': -19.0, 'sharpe': 1.078, 'yrs': 10.0} 209.0 10
-DEF|spy|1.0|always {'cagr': 12.77, 'mdd': -18.1, 'sharpe': 1.124, 'yrs': 10.0} 209.0 10
-DEF|eq|0.5|always {'cagr': 11.85, 'mdd': -18.4, 'sharpe': 1.105, 'yrs': 10.0} 209.0 10
-DEF|eq|1.0|always {'cagr': 9.53, 'mdd': -17.2, 'sharpe': 0.964, 'yrs': 10.0} 209.0 10
-S&P {'cagr': 14.26, 'mdd': -33.7, 'sharpe': 0.823, 'yrs': 10.0} | 지금 {'cagr': 13.88, 'mdd': -20.4, 'sharpe': 1.02, 'yrs': 10.0} | 고른 USMV|spy|1.0|off {'cagr': 13.07, 'mdd': -20.5, 'sharpe': 0.987, 'yrs': 10.0} | reject shake_ok False secs 10
+=== src/lab/k1211_shelter.py 2027-01-02 01:18:11 KST
+/tmp/tmp.udt9OPDFY9/r/src/lab/k1211_shelter.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  R = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "ok": False, "steps": []}
+{"at": "2027-01-02 01:18 UTC", "ok": true, "steps": [["clone", 0, "dating files:  97% (205/211)\nUpdating files:  98% (207/211)\nUpdating files:  99% (209/211)\nUpdating files: 100% (211/211)\nUpdating files: 100% (211/211), done.\n"], ["sparse", 0, ""]], "free_gb": 41.5, "sha": "175bf81", "files": 1934, "mb": 109.3, "ver": "20270101i"}
 === 끝 코드=0
